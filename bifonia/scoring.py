@@ -512,9 +512,8 @@ def score_verb(words: list, idx: int) -> int:
     next2_raw = words[idx + 2] if idx + 2 < len(words) else ""
     score = 0
 
-    # Sentence-initial, so no article before it: likely a 1st-person verb. A
-    # word alone is a citation form, which takes the default reading.
-    if idx == 0 and len(words) > 1:
+    # Sentence-initial, so no article before it: likely a 1st-person verb.
+    if idx == 0:
         score += 3
 
     if prev_word in PRON:
@@ -747,6 +746,9 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
     DEFAULT_POS wins.
     """
     word = words[idx]
+    # A word alone is a citation form: no context, so its default reading.
+    if len(words) == 1:
+        return DEFAULT_POS.get(word, "NOUN")
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
