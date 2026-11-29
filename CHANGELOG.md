@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3a1](https://github.com/TigreGotico/bifonia/tree/0.7.3a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.2a2...0.7.3a1)
+
+**Merged pull requests:**
+
+- fix: a word alone takes its default class in guess\_pos \(colher\) [\#121](https://github.com/TigreGotico/bifonia/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a word alone takes the default reading, not the sentence-initial verb [\#120](https://github.com/TigreGotico/bifonia/pull/120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a2](https://github.com/TigreGotico/bifonia/tree/0.7.2a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.2a1...0.7.2a2)
