@@ -512,8 +512,9 @@ def score_verb(words: list, idx: int) -> int:
     next2_raw = words[idx + 2] if idx + 2 < len(words) else ""
     score = 0
 
-    # Sentence-initial, so no article before it: likely a 1st-person verb.
-    if idx == 0:
+    # Sentence-initial, so no article before it: likely a 1st-person verb. A
+    # word alone is a citation form, which takes the default reading.
+    if idx == 0 and len(words) > 1:
         score += 3
 
     if prev_word in PRON:
