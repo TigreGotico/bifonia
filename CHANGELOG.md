@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.5a1](https://github.com/TigreGotico/bifonia/tree/0.7.5a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.4a1...0.7.5a1)
+
+**Merged pull requests:**
+
+- fix: a word before "de" and a bare noun takes the noun reading [\#124](https://github.com/TigreGotico/bifonia/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.4a1](https://github.com/TigreGotico/bifonia/tree/0.7.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.3a1...0.7.4a1)
