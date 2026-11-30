@@ -78,6 +78,8 @@ _HEAD_LOCATIVE = voc("head_locative")
 _TOLA_DET_PREV = voc("tola_det_prev")
 _MOLHO_NOUN_PREV = voc("molho_noun_prev")
 _ADVERBIAL_DE = voc("adverbial_de")
+_DE_GOVERNING_VERBS = voc("de_governing_verbs")
+_DE_CAUSE_NOUNS = voc("de_cause_nouns")
 _OBJECT_PRONOUNS = voc("object_pronouns")
 _OBJECT_DET = voc("object_determiners")
 _A_LOCUTIONS = voc("a_locutions")
@@ -374,9 +376,18 @@ def score_noun(words: list, idx: int) -> int:
     # "posto" as the participle of "pôr" ("foi posto") has the closed o of the noun.
     if word == "posto" and prev_word in _PASSIVE_AUX:
         score += 8
-    # "do/da/dos/das" open a genitive. Plain "de" stays out: "gosto de X" is a verb.
+    # "do/da/dos/das" open a genitive.
     if next_word in _DE_CONTRACTIONS:
         score += 3
+    # "de" + a bare noun is a noun complement ("espeto de pau", "sopro de vento"),
+    # except after a verb that takes "de" ("gosto de café") and before an
+    # infinitive, a pronoun, an adverbial locution ("de manhã") or a cause
+    # ("choro de alegria").
+    next2 = _next2(words, idx)
+    if (next_word == "de" and word not in _DE_GOVERNING_VERBS
+            and next2 and not _is_infinitive(next2)
+            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE | _DE_CAUSE_NOUNS):
+        score += 4
     # Closed-o noun locutions «em torno de», «ao/no/do torno» and «em troco de»;
     # the 1sg verbs «torno»/«troco» never follow these prepositions.
     if word == "torno" and prev_word in _AROUND_PREP:

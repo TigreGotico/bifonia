@@ -32,7 +32,7 @@
     {
      "label": "rules (no model)",
      "scores": [
-      88.0
+      88.6
      ],
      "bold": [
       0,
@@ -42,7 +42,7 @@
     {
      "label": "ensemble (`guess_sense`)",
      "scores": [
-      88.0
+      88.6
      ]
     }
    ],

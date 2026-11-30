@@ -1,0 +1,22 @@
+# de_cause_nouns.voc — Nouns AFTER 'de' that name the cause of a feeling or a
+# bodily reaction (choro de alegria, coro de vergonha, gelo de medo). After a
+# 1sg verb such a phrase does not make the word a noun. The tokenizer splits
+# 'mal-estar' into 'mal' and '-estar', so the list holds 'mal'.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+alegria
+dor
+frio
+inveja
+mal
+medo
+nojo
+pena
+raiva
+riso
+saudade
+saudades
+susto
+tristeza
+vergonha
