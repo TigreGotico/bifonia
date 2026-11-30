@@ -1,6 +1,7 @@
 # de_state_nouns.voc — Nouns of a feeling or a bodily state with no abstract
 # suffix (alegria, medo, frio). After 'de' they name the cause of a 1sg verb
-# ('Choro de raiva', 'Tremo de frio'), so 'X de <noun>' stays a verb. Nouns with
+# ('Choro de raiva', 'Coro de vergonha'), so 'X de <noun>' stays a verb when X
+# is in de_cause_verbs.voc. Nouns with
 # an abstract suffix (-ção, -dade, -eza ...) need no entry: scoring tests the suffix.
 # The tokenizer splits 'mal-estar' into 'mal' and '-estar', so the list holds 'mal'.
 #

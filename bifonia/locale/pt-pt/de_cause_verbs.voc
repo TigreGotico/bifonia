@@ -1,0 +1,12 @@
+# de_cause_verbs.voc — 1sg forms of verbs of feeling or bodily reaction that
+# take 'de' + the cause (chorar de raiva, corar de vergonha, gelar de medo,
+# rolar de riso). Only for these words does 'X de <state noun>' keep the verb;
+# other homographs read 'X de <state noun>' as a noun phrase ('sopro de alívio').
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+choro
+congelo
+coro
+gelo
+rolo
