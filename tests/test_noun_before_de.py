@@ -38,3 +38,18 @@ def test_verb_before_de_stays_a_verb(sentence, expected):
 ])
 def test_corte_de_keeps_the_cut_reading(sentence, expected):
     assert add_extra_diacritics(sentence, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("Choro de cansaço.", "Chóro de cansaço."),
+    ("Choro de desespero.", "Chóro de desespêro."),
+    ("Choro de alívio.", "Chóro de alívio."),
+    ("Choro de ciúmes.", "Chóro de ciúmes."),
+    ("Choro de pânico.", "Chóro de pânico."),
+    ("Choro de emoção.", "Chóro de emoção."),
+    ("espeto de pau", "espêto de pau"),
+    ("sopro de vento", "sôpro de vento"),
+    ("corte de cabelo", "córte de cabelo"),
+])
+def test_state_noun_without_suffix_keeps_the_verb(sentence, expected):
+    assert add_extra_diacritics(sentence, lang="pt-PT") == expected
