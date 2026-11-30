@@ -29,7 +29,7 @@ The runnable scripts are in [examples/](../examples/).
 <!-- results:support -->
 | lect | level | gold set | rules accuracy |
 |---|---|---|---|
-| pt-PT | full: senses, IPA and diacritics from Infopédia, for every roster word | [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences) | 95.2% (gold), 88.0% (wild) |
+| pt-PT | full: senses, IPA and diacritics from Infopédia, for every roster word | [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences) | 95.2% (gold), 88.5% (wild) |
 | pt-BR | diacritics only: the pt-PT senses with the sourced rows of `bifonia/data/lect_overrides.csv` and `bifonia/data/context_free_marks.csv` | no sentence gold set; `tests/test_lect_overrides.py` and `tests/test_context_free_marks.py` check the rows | no sentence gold |
 <!-- /results:support -->
 
