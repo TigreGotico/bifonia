@@ -26,10 +26,10 @@ def test_every_results_table_is_on_a_page():
 
 def test_the_support_table_reads_the_rules_scores():
     page = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
-    assert "| 95.2% (gold), 88.6% (wild) |" in page
+    assert "| 95.2% (gold), 88.5% (wild) |" in page
 
 
 def test_rules_ood_score():
     results = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
     rules = next(r for r in results["tables"]["ood"]["rows"] if r["label"] == "rules (no model)")
-    assert rules["scores"] == [88.6]
+    assert rules["scores"] == [88.5]

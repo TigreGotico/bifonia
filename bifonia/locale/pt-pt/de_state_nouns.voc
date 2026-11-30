@@ -1,0 +1,26 @@
+# de_state_nouns.voc — Nouns of a feeling or a bodily state with no abstract
+# suffix (alegria, medo, frio). After 'de' they name the cause of a 1sg verb
+# ('Choro de raiva', 'Tremo de frio'), so 'X de <noun>' stays a verb. Nouns with
+# an abstract suffix (-ção, -dade, -eza ...) need no entry: scoring tests the suffix.
+# The tokenizer splits 'mal-estar' into 'mal' and '-estar', so the list holds 'mal'.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+alegria
+calor
+dor
+fome
+frio
+inveja
+mal
+medo
+nojo
+pena
+raiva
+riso
+saudade
+saudades
+sede
+sono
+susto
+vergonha

@@ -22,6 +22,19 @@ def test_noun_before_de_noun(sentence, lang, expected):
     ("Gosto de café.", "Gósto de café."),
     ("Choro de alegria quando te vejo.", "Chóro de alegria quando te vejo."),
     ("Troco de casaco antes de sair.", "Tróco de casaco antes de sair."),
+    ("Choro de emoção.", "Chóro de emoção."),
+    ("Choro de felicidade.", "Chóro de felicidade."),
+    ("Choro de raiva.", "Chóro de raiva."),
+    ("Toco de ouvido.", "Tóco de ouvido."),
+    ("Almoço de pé.", "Almóço de pé."),
 ])
 def test_verb_before_de_stays_a_verb(sentence, expected):
+    assert add_extra_diacritics(sentence, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("Quer um bom corte de cabelo?", "Quer um bom córte de cabelo?"),
+    ("corte de recursos humanos", "córte de recursos humanos"),
+])
+def test_corte_de_keeps_the_cut_reading(sentence, expected):
     assert add_extra_diacritics(sentence, lang="pt-PT") == expected

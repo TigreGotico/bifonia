@@ -25,7 +25,7 @@ from bifonia.text import (
 from bifonia.data import (
     ADP_IPA, ADJ_IPA, NOUNS_IPA, VERBS_IPA,
     DEFAULT_POS, DEFAULT_SENSE, BASE_SCORE,
-    POS_SENSES,
+    POS_SENSES, POS_AMBIGUOUS,
     DET, PRON, AUX_VERBS, NUMERIC,
     BEFORE_PREP, AFTER_PREP, NEVER_AFTER_PREP,
     SOBRE_GOV, QUANT, STOPPABLE_THINGS,
@@ -79,7 +79,8 @@ _TOLA_DET_PREV = voc("tola_det_prev")
 _MOLHO_NOUN_PREV = voc("molho_noun_prev")
 _ADVERBIAL_DE = voc("adverbial_de")
 _DE_GOVERNING_VERBS = voc("de_governing_verbs")
-_DE_CAUSE_NOUNS = voc("de_cause_nouns")
+_DE_STATE_NOUNS = voc("de_state_nouns")
+_ABSTRACT_SUFFIXES = ("ção", "são", "dade", "eza", "ura", "ice", "ência", "ância", "ismo")
 _OBJECT_PRONOUNS = voc("object_pronouns")
 _OBJECT_DET = voc("object_determiners")
 _A_LOCUTIONS = voc("a_locutions")
@@ -379,14 +380,17 @@ def score_noun(words: list, idx: int) -> int:
     # "do/da/dos/das" open a genitive.
     if next_word in _DE_CONTRACTIONS:
         score += 3
-    # "de" + a bare noun is a noun complement ("espeto de pau", "sopro de vento"),
-    # except after a verb that takes "de" ("gosto de café") and before an
-    # infinitive, a pronoun, an adverbial locution ("de manhã") or a cause
-    # ("choro de alegria").
+    # "de" + a concrete noun is a noun complement ("espeto de pau", "sopro de
+    # vento"). "de" + a feeling or a state is the cause after a 1sg verb ("choro
+    # de emoção", "tremo de frio"). Not after a verb that takes "de" ("gosto de
+    # café"), and not for a word whose noun POS maps to two readings (corte):
+    # there the boost picks a sense, not a part of speech.
     next2 = _next2(words, idx)
     if (next_word == "de" and word not in _DE_GOVERNING_VERBS
+            and word not in POS_AMBIGUOUS
             and next2 and not _is_infinitive(next2)
-            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE | _DE_CAUSE_NOUNS):
+            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE | _DE_STATE_NOUNS
+            and not next2.endswith(_ABSTRACT_SUFFIXES)):
         score += 4
     # Closed-o noun locutions «em torno de», «ao/no/do torno» and «em troco de»;
     # the 1sg verbs «torno»/«troco» never follow these prepositions.
