@@ -1,0 +1,7 @@
+# de_state_heads.voc — Nouns that head a fixed noun phrase 'N de <feeling>'
+# ('sopro de alívio'). For these words the noun reading wins before 'de' and a
+# state noun, where other homographs keep the 1sg verb ('Choro de raiva').
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+sopro

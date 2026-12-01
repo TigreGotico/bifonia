@@ -80,6 +80,7 @@ _MOLHO_NOUN_PREV = voc("molho_noun_prev")
 _ADVERBIAL_DE = voc("adverbial_de")
 _DE_GOVERNING_VERBS = voc("de_governing_verbs")
 _DE_STATE_NOUNS = voc("de_state_nouns")
+_DE_STATE_HEADS = voc("de_state_heads")
 _ABSTRACT_SUFFIXES = ("ção", "são", "dade", "eza", "ura", "ice", "ência", "ância", "ismo")
 _OBJECT_PRONOUNS = voc("object_pronouns")
 _OBJECT_DET = voc("object_determiners")
@@ -382,15 +383,17 @@ def score_noun(words: list, idx: int) -> int:
         score += 3
     # "de" + a concrete noun is a noun complement ("espeto de pau", "sopro de
     # vento"). "de" + a feeling or a state is the cause after a 1sg verb ("choro
-    # de emoção", "tremo de frio"). Not after a verb that takes "de" ("gosto de
+    # de emoção", "tremo de frio"), except after a fixed noun head ("sopro de
+    # alívio"). Not after a verb that takes "de" ("gosto de
     # café"), and not for a word whose noun POS maps to two readings (corte):
     # there the boost picks a sense, not a part of speech.
     next2 = _next2(words, idx)
     if (next_word == "de" and word not in _DE_GOVERNING_VERBS
             and word not in POS_AMBIGUOUS
             and next2 and not _is_infinitive(next2)
-            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE | _DE_STATE_NOUNS
-            and not next2.endswith(_ABSTRACT_SUFFIXES)):
+            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE
+            and (word in _DE_STATE_HEADS
+                 or (next2 not in _DE_STATE_NOUNS and not next2.endswith(_ABSTRACT_SUFFIXES)))):
         score += 4
     # Closed-o noun locutions «em torno de», «ao/no/do torno» and «em troco de»;
     # the 1sg verbs «torno»/«troco» never follow these prepositions.
