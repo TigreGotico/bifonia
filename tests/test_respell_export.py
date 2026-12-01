@@ -2,7 +2,10 @@
 
 The pinned rows come from TigreGotico/bifonia-pt-homographs-wild revision 80d3c6b:
 6,640 sentences, and every one of its 130 rows of acordo, sede, torre and para has
-the same sense (bifonia #113 counts the acordo, para and torre rows).
+the same sense (bifonia #113 counts the acordo, para and torre rows). The gold set
+TigreGotico/bifonia-pt-homographs-gold revision f1e90dc removes unstable words: it has
+41 "like" rows (the verb, [ˈɡɔʃtu]) and 24 "taste" rows (the noun, [ˈɡoʃtu]) of gosto,
+and 38 "thirst" rows and 33 "seat" rows of sede.
 """
 import csv
 import re
@@ -31,18 +34,25 @@ def test_each_row_is_a_known_sense_with_consistent_counts():
         assert row["sense"] in HOMOGRAPHS[row["word"]]
         assert 0 < int(row["sense_rows"]) <= int(row["word_rows"])
         assert 2 * int(row["sense_rows"]) >= int(row["word_rows"])
-    assert sum(int(r["word_rows"]) for r in rows) == 6640
-    assert len(rows) == 110
+    assert sum(int(r["word_rows"]) for r in rows) == 5641
+    assert len(rows) == 95
 
 
 @pytest.mark.parametrize("word, sense, form", [
-    ("acordo", "agreement", "acôrdo"), ("sede", "seat", "séde"), ("torre", "tower", "tôrre"),
+    ("acordo", "agreement", "acôrdo"), ("torre", "tower", "tôrre"),
 ])
 def test_the_pinned_rows_respell_to_their_form(built, word, sense, form):
     row = next(r for r in _rows() if r["word"] == word)
     assert (row["sense"], row["sense_rows"], row["word_rows"]) == (sense, "130", "130")
     assert respell.apply(built[0], word) == form
     assert respell.apply(built[0], word.upper()) == form
+
+
+@pytest.mark.parametrize("word", ["gosto", "sede", "olho", "colher", "corte"])
+def test_a_word_with_an_unstable_reading_has_no_fixed_reading(built, word):
+    """In "eu gosto", gosto is the verb [ˈɡɔʃtu]; the fixed noun reading gôsto is wrong."""
+    assert respell.apply(built[0], word) == word
+    assert word in built[1]["no-stable-count"]
 
 
 def test_para_takes_no_mark_and_other_words_pass_through(built):
@@ -55,7 +65,7 @@ def test_para_takes_no_mark_and_other_words_pass_through(built):
 def test_each_value_is_what_add_extra_diacritics_writes_for_the_dominant_sense(built, monkeypatch):
     senses = respell.dominant()
     words = built[0]["respell"]["words"]
-    assert len(words) > 100
+    assert len(words) == 90
     wrong = []
     for word, value in words.items():
         monkeypatch.setattr(bifonia, "guess_sense", lambda *a, s=senses[word], **k: s)
@@ -74,7 +84,7 @@ def test_a_words_row_is_one_lowercase_nfc_token_that_changes(built):
 
 def test_every_homograph_is_exported_or_counted_as_left_out(built):
     fragment, left_out = built
-    out = set(left_out["no-real-text-count"]) | set(left_out["unmarked-reading"])
+    out = set(left_out["no-stable-count"]) | set(left_out["unmarked-reading"])
     assert set(fragment["respell"]["words"]) | out == set(HOMOGRAPHS)
     assert not set(fragment["respell"]["words"]) & out
     assert fragment["respell"]["rewrite"] == []
@@ -111,8 +121,8 @@ def test_the_fragment_compiles_and_reads_alike_in_orthography2ipa(built):
     assert [w for w in words if interpreter.respell(w) != respell.apply(fragment, w)] == []
 
 
-def test_the_file_is_the_output_of_the_build_script_at_80d3c6b():
+def test_the_file_is_the_output_of_the_build_script_at_80d3c6b_and_f1e90dc():
     """A changed row needs a rerun of scripts/build_respell_dominant.py and a new hash."""
     import hashlib
     digest = hashlib.sha256(respell._CSV.read_bytes()).hexdigest()
-    assert digest == "61e82a6db4a0d59e0520bfad79f4b595f45a4b1c958ba8261235e7fcfa0b2547"
+    assert digest == "f2126270f6f6bfb5faac55ec220ef8fabe6ecf801dbf147a6514d6ce943fc590"
