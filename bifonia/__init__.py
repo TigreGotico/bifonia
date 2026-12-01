@@ -415,8 +415,9 @@ _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
 
 
 def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
-                postag: str = None) -> str:
-    """Return the most likely meaning slug for the ambiguous word at *idx*.
+                postag: str = None) -> str | None:
+    """Return the most likely meaning slug for the ambiguous word at *idx*, or
+    None when the word is not a known homograph.
 
     A diacritized token (pre-AO1990, or output of :func:`add_extra_diacritics`)
     gives its sense directly (*séde* → seat, *pára* → stop); a form shared by
@@ -434,6 +435,8 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     if senses and len(senses) == 1:
         return senses[0]
     base = _DIACRITIZED_TO_BASE.get(token, token)
+    if base not in AMBIGUOUS_WORDS:
+        return None
     normalised = words
     if base != raw:
         normalised = list(words)
@@ -456,8 +459,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     return _rule_sense(base, normalised, idx)
 
 
-def guess_pos(words: list, idx: int, proper: bool = False) -> str:
-    """Return the lexical class (a UDEP tag) whose pronunciation the word at *idx* takes.
+def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
+    """Return the lexical class (a UDEP tag) whose pronunciation the word at *idx*
+    takes, or None when the word is not a known homograph.
 
     This is not a POS tagger: the class can differ from the syntactic slot. In
     "aquela tola comprou um carro" ``tola`` is a subject but keeps the adjective
@@ -472,6 +476,8 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
     raw = words[idx]
     token = _strip_edge(raw)
     base = _DIACRITIZED_TO_BASE.get(token, token)
+    if base not in AMBIGUOUS_WORDS:
+        return None
     if token in _DIACRITIZED_TO_SENSES:
         return SENSE_POS[base][guess_sense(words, idx, proper=proper)]
     if base != raw:
