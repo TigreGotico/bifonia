@@ -659,6 +659,11 @@ def score_verb(words: list, idx: int) -> int:
         if next_word == "a" and next2_word == "meio":
             score += 4
 
+    # A list item is a noun or an adjective, not a 1sg verb ("e colher
+    # amostras," is an infinitive).
+    if _list_item(words, idx) and not _is_infinitive(word):
+        score -= 3
+
     # An infinitive before it, in the same clause ("Depois de nadar, seco…" is
     # two clauses).
     prev_raw = words[idx - 1] if idx > 0 else ""
@@ -818,13 +823,64 @@ _PRIOR_WORDS = frozenset(
 _SPEAKER_MARKERS = voc("speaker_markers")
 
 
+_LIST_COORD = {"e", "ou"}
+
+
+def _list_items(words: list, idx: int) -> list:
+    """Return the indexes of the one-word items of the list around *idx*."""
+    items = []
+    j = idx
+    while j > 0 and (words[j - 1][-1] in ",;" or words[j - 1] in _LIST_COORD):
+        j -= 2 if words[j - 1] in _LIST_COORD else 1
+        if j < 0 or words[j] in _LIST_COORD:
+            break
+        items.append(j)
+    j = idx
+    while j + 1 < len(words) and (words[j][-1] in ",;" or words[j + 1] in _LIST_COORD):
+        j += 2 if words[j + 1] in _LIST_COORD else 1
+        if j >= len(words):
+            break
+        items.append(j)
+    return items
+
+
+def _finite_1sg(words: list, j: int) -> bool:
+    """Return True for a bare 1sg present form: "-o" with no determiner before
+    it, or a roster verb ("saio", "peço", "rogo")."""
+    w = _strip(words[j])
+    if w in VERBS_IPA:
+        return True
+    return (w.endswith("o") and not w.endswith(("ão", "ndo")) and w not in _FUNC_WORDS
+            and (j == 0 or _strip(words[j - 1]) not in DET | QUANT))
+
+
+def _list_item(words: list, idx: int) -> bool:
+    """Return True for a word between list separators: a comma, a semicolon or
+    "e"/"ou" before it, and "e"/"ou"/"nem", another comma or semicolon, or the
+    sentence end after it ("cor, gosto, textura", "doce, amargo e azedo").
+    A list with a 1sg verb as another item, or in first-person speech, lists
+    verbs: "depois, almoço e saio", "eu acordo, almoço e jogo"."""
+    if idx == 0 or words[idx - 1][-1] not in ",;" and words[idx - 1] not in _LIST_COORD:
+        return False
+    next_raw = words[idx + 1] if idx + 1 < len(words) else ""
+    if next_raw and next_raw[-1] not in ",;" and next_raw not in _COORDINATION - {"como"}:
+        return False
+    if any(_strip(w) in _SPEAKER_MARKERS for w in words):
+        return False
+    # Adjectives in -o fill an adjective list ("doce, amargo, azedo"), so only
+    # a roster verb marks a verb list there.
+    if words[idx] in ADJ_IPA:
+        return not any(_strip(words[j]) in VERBS_IPA for j in _list_items(words, idx))
+    return not any(_finite_1sg(words, j) for j in _list_items(words, idx))
+
+
 def _noun_prior_applies(words: list, idx: int) -> bool:
     """Return True unless the 1sg verb reading is likely: at a clause start,
     after "só" ("só sossego"), or in a sentence with a first- or second-person
     word (speech, where "gosto de" and "olho para" are frequent)."""
     prev_raw = words[idx - 1] if idx > 0 else ""
-    if not prev_raw or prev_raw[-1] in ".,;:!?" or prev_raw == "só" \
-            or _after_opening_time_adverb(words, idx):
+    if not prev_raw or prev_raw[-1] in ".,;:!?" and not _list_item(words, idx) \
+            or prev_raw == "só" or _after_opening_time_adverb(words, idx):
         return False
     # A copula never takes a 1sg verb after it ("você é desprezo"), even in speech.
     if prev_raw in _COPULA:
@@ -900,6 +956,10 @@ def _resolve_sede(words: list, idx: int) -> str:
             seat += 2
     if prev_word == "de":                       # "morto de sede", "queixou-se de sede"
         thirst += 3
+    if prev_word == "em" and next_word == "de":  # the legal locution "em sede de recurso"
+        seat += 6
+    if prev_word == "como":                     # "tem como sede a cidade" = HQ
+        seat += 3
     if prev_word in {"na", "à", "numa", "pela", "duma"}:   # locative: the HQ building
         seat += 2
     if next_word in {"no", "na", "nos", "nas", "em"}:      # "sede no Porto" = HQ at a place
