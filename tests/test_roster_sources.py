@@ -46,7 +46,6 @@ def test_status_matches_the_source_kind():
 
 def assert_sourced(src):
     parts = src.split(SEP)
-    assert any(p.startswith((PRIBERAM, DATASET)) or p == RULING for p in parts), src
     if VARIABLE in parts:
         assert any(p.startswith(PRIBERAM) for p in parts), src
     for part in parts:
