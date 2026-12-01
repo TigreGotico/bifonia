@@ -97,6 +97,12 @@ def _sense(sentence, word):
     ('sede', 'thirst', 'Deram-lhe água para a sede.'),
     ('sede', 'thirst', 'Remédio para a sede excessiva.'),
     ('sede', 'thirst', 'Dei-lhe um copo para a sede.'),
+    ('sede', 'thirst', 'Foi buscar água para a sede.'),
+    ('sede', 'thirst', 'Vou beber para a sede passar.'),
+    ('sede', 'thirst', 'Vamos beber água para a sede.'),
+    ('sede', 'thirst', 'Foram comprar sumo para a sede.'),
+    ('sede', 'thirst', 'Voltou a beber um copo para a sede.'),
+    ('sede', 'seat', 'Seguiu para a sede.'),
 ])
 def test_sense(word, sense, sentence):
     assert _sense(sentence, word) == sense

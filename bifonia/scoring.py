@@ -112,6 +112,7 @@ _AROUND_PREP = voc("around_prep")            # "em torno" locution
 _SEDE_SEAT   = voc("sede_seat_cues")
 _SEDE_THIRST = voc("sede_thirst_cues")
 _SEDE_MOTION = voc("sede_motion_verbs")
+_MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
 # "molho" bundle/soak cues (open ɔ) vs the default sauce reading (closed o)
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
@@ -981,7 +982,9 @@ def _resolve_sede(words: list, idx: int) -> str:
         seat += 2
     # "voltou para a sede"; "água para a sede" is thirst.
     if prev_word in _ARTICLES and _prev2(words, idx) == "para" \
-            and any(w in _SEDE_MOTION for w in _left(words, idx, 5)[2:]):
+            and (_left(words, idx, 3)[2:] and _left(words, idx, 3)[2] in _SEDE_MOTION
+                 or _left(words, idx, 4)[3:] and _left(words, idx, 4)[2] in _MOTION_ADV
+                 and _left(words, idx, 4)[3] in _SEDE_MOTION):
         seat += 2
     if next_word in {"no", "na", "nos", "nas", "em"}:      # "sede no Porto" = HQ at a place
         seat += 3
