@@ -2,8 +2,9 @@
 
 The pinned rows come from TigreGotico/bifonia-pt-homographs-wild revision 80d3c6b:
 6,640 sentences, and every one of its 130 rows of acordo, sede, torre and para has
-the same sense (bifonia #113 counts the acordo, para and torre rows). The gold set
-TigreGotico/bifonia-pt-homographs-gold revision f1e90dc removes unstable words: it has
+the same sense (bifonia #113 counts the acordo, para and torre rows). The build script
+removes the words whose reading is not stable across that set and
+TigreGotico/bifonia-pt-homographs-gold revision f1e90dc. The gold set has
 41 "like" rows (the verb, [ˈɡɔʃtu]) and 24 "taste" rows (the noun, [ˈɡoʃtu]) of gosto,
 and 38 "thirst" rows and 33 "seat" rows of sede.
 """
