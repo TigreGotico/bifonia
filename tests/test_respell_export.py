@@ -109,3 +109,10 @@ def test_the_fragment_compiles_and_reads_alike_in_orthography2ipa(built):
     interpreter = Interpreter(layout.encode(compiler.build_ir("pt-PT", fragments=[fragment])))
     words = sorted(HOMOGRAPHS) + ["casa"]
     assert [w for w in words if interpreter.respell(w) != respell.apply(fragment, w)] == []
+
+
+def test_the_file_is_the_output_of_the_build_script_at_80d3c6b():
+    """A changed row needs a rerun of scripts/build_respell_dominant.py and a new hash."""
+    import hashlib
+    digest = hashlib.sha256(respell._CSV.read_bytes()).hexdigest()
+    assert digest == "61e82a6db4a0d59e0520bfad79f4b595f45a4b1c958ba8261235e7fcfa0b2547"

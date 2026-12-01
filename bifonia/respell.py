@@ -7,7 +7,7 @@ the ``rewrite`` rows. The fragment has no rewrite rows.
 It is a fallback for a run without bifonia. Each word gets one fixed reading, the
 dominant sense of ``data/respell_dominant.csv`` (``scripts/build_respell_dominant.py``),
 and its value is the form that :func:`bifonia.add_extra_diacritics` writes for that
-sense (sede -> sêde). The context rules of bifonia choose the reading per sentence and
+sense (sede -> séde). The context rules of bifonia choose the reading per sentence and
 are more accurate; the fragment lists them in ``unsupported``.
 Run ``python -m bifonia.respell`` to print the fragment.
 """
