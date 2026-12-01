@@ -8,16 +8,10 @@ data/context_free_marks.csv.
 """
 
 import csv
-import functools
 import pathlib
 import unicodedata
 
-from linguatag import with_default_region
-
-# Every lookup reads the tag, and linguatag does not cache it.
-_canonical = functools.lru_cache(maxsize=None)(with_default_region)
-
-from bifonia.vocab import voc
+from bifonia.vocab import portuguese_tag, voc
 
 _CSV = pathlib.Path(__file__).parent / "data" / "heterophonic_homographs.csv"
 _LECT_CSV = pathlib.Path(__file__).parent / "data" / "lect_overrides.csv"
@@ -100,7 +94,7 @@ with _MARKS_CSV.open(encoding="utf-8") as fh:
 def _for_lect(table: dict, lang: str) -> dict:
     """Return the entry of *table* for the longest lect that is *lang* or a parent
     of it."""
-    tag = _canonical(lang.strip())
+    tag = portuguese_tag(lang)
     matches = [lect for lect in table if tag == lect or tag.startswith(lect + "-")]
     return table[max(matches, key=len)] if matches else {}
 
@@ -110,11 +104,11 @@ def lect_overrides(lang: str) -> dict:
 
     A tag matches an override lect when it is that lect or one of its sub-lects,
     case-insensitively and with ``_`` read as ``-``: ``pt-BR``, ``pt_br`` and
-    ``pt-BR-x-rj`` all match ``pt-BR``. Surrounding whitespace is ignored, and a
-    script subtag that IANA suppresses for the language is dropped, so ``pt-Latn-BR``
-    also matches ``pt-BR``, and ``pt-Cyrl-BR`` matches no lect. ``None``,
-    an empty tag and a tag that matches no lect return an empty dict, so they keep
-    the default European Portuguese marking.
+    ``pt-BR-x-rj`` all match ``pt-BR``. Surrounding whitespace is ignored, and the
+    ``Latn`` script subtag is dropped, so ``pt-Latn-BR`` also matches ``pt-BR``.
+    ``None``, an empty tag and a tag that matches no lect return an empty dict, so
+    they keep the default European Portuguese marking. A tag of another language
+    raises ``ValueError``.
     """
     return _for_lect(LECT_OVERRIDES, lang) if lang else {}
 
@@ -126,7 +120,7 @@ def context_free_marks(lang: str) -> dict:
     lect code of the table that is the tag or its parent: ``pt-BR-x-sp`` takes
     the rows that passed for ``pt-BR-x-sp``, and ``pt-BR-x-foo`` the rows of
     ``pt-BR``. ``None`` and an empty tag mean ``pt-PT``, the default lect, and a tag
-    without a region takes the default region of its language: ``pt`` is ``pt-PT``. The table has codes of pt-PT and pt-BR only, so every other
+    without a region is ``pt-PT``. The table has codes of pt-PT and pt-BR only, so every other
     tag, ``pt-AO`` and ``pt-UY`` included, returns an empty dict: no
     transcription of those lects was checked.
     """

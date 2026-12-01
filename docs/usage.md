@@ -17,7 +17,7 @@ uv pip install --prerelease=allow bifonia    # latest alpha from PyPI
 uv pip install --prerelease=allow -e ".[test]"   # from a clone, with pytest
 ```
 
-bifonia has one runtime dependency, linguatag, which reads language tags. bifonia publishes alpha releases from the `dev` branch, so `--prerelease=allow` gives the API that these pages describe.
+bifonia has no runtime dependencies. bifonia publishes alpha releases from the `dev` branch, so `--prerelease=allow` gives the API that these pages describe.
 
 ## Quick start
 
@@ -95,7 +95,7 @@ print(add_extra_diacritics(sentence))           # Resolveu o problema desta fór
 `AMBIGUOUS_WORDS` is the set of the 132 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
 
 ### `add_extra_diacritics(sentence, lang="pt-PT", *, context_free=True) → str`
-Returns the sentence with non-canonical diacritics inserted on ambiguous words, to force correct downstream G2P output. *lang* selects the lect, and `None` means the default. `pt-BR`, `pt-UY` and their sub-lects apply the rows in `bifonia/data/lect_overrides.csv`; every other tag keeps the European marks. See [Lects](lects.md).
+Returns the sentence with non-canonical diacritics inserted on ambiguous words, to force correct downstream G2P output. *lang* selects the lect, and `None` means the default. bifonia reads Portuguese only. It reads a tag case-insensitively, with `_` read as `-`: `pt`, `pt_PT` and `PT-pt` give `pt-PT`, and `pt_br` gives `pt-BR`. A tag without a region gives `pt-PT`. A tag of another language, such as `en` or `es-ES`, raises `ValueError`. `pt-BR`, `pt-UY` and their sub-lects apply the rows in `bifonia/data/lect_overrides.csv`; every other Portuguese tag keeps the European marks. See [Lects](lects.md).
 
 After the homographs, the function writes the marks that need no context from `bifonia/data/context_free_marks.csv`, such as *pêra* for pt-PT and *assembléia* for pt-BR. Each row names the pt-PT and pt-BR lect codes where it passed, and a tag takes the rows of its longest matching code. `None` and a bare `pt` mean `pt-PT`. See [Marks that need no context](context_free_marks.md). The table follows the readings of orthography2ipa. A caller with another G2P can pass `context_free=False`, and the function then writes the homograph marks only:
 

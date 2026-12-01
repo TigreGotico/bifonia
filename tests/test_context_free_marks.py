@@ -53,7 +53,7 @@ BR_NO_TREMA_LANGS = ["pt-BR-x-bahia", "pt-BR-x-caipira", "pt-BR-x-ce", "pt-BR-x-
                      "pt-BR-x-mg", "pt-BR-x-norte", "pt-BR-x-pr", "pt-BR-x-recife", "pt-BR-x-rj",
                      "pt-BR-x-sp", "pt-BR-x-sul",
                      "pt-BR-x-sao-paulo", "pt-BR-x-rio-janeiro", "pt-BR-x-fluminense"]
-UNCHECKED_LANGS = ["pt-AO", "pt-MZ", "pt-UY", "pt-brx", "en"]
+UNCHECKED_LANGS = ["pt-AO", "pt-MZ", "pt-UY", "pt-brx"]
 
 # (sentence, pt-PT output, pt-BR output, output of a pt-BR sub-lect with no trema)
 CASES = [
