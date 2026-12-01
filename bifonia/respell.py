@@ -29,8 +29,9 @@ _CSV = pathlib.Path(__file__).parent / "data" / "respell_dominant.csv"
 UNSUPPORTED: Dict[str, str] = {
     "context-rules": "bifonia chooses the reading of a homograph from its sentence "
                      "(add_extra_diacritics); the fragment gives one fixed reading per word",
-    "no-real-text-count": "a homograph that bifonia-pt-homographs-wild does not hold has no "
-                          "dominant reading, so o2i reads the bare word",
+    "no-stable-count": "a homograph that bifonia-pt-homographs-wild does not hold, or whose "
+                       "dominant reading is not stable across the wild and gold sets, has no "
+                       "dominant reading, so o2i reads the bare word",
     "unmarked-reading": "the dominant reading takes no mark (para as a preposition), "
                         "so o2i reads the bare word",
 }
@@ -62,7 +63,7 @@ def build() -> Tuple[dict, Dict[str, List[str]]]:
     for word in sorted(HOMOGRAPHS):
         left_out["context-rules"].append(word)
         if word not in senses:
-            left_out["no-real-text-count"].append(word)
+            left_out["no-stable-count"].append(word)
             continue
         form = _DIACRITIZED.get((word, senses[word]))
         if form is None:
