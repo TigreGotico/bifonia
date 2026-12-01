@@ -11,7 +11,7 @@ import unicodedata
 
 import pytest
 
-from bifonia import add_extra_diacritics
+from bifonia import _strip_edge, add_extra_diacritics, guess_sense, proper_flags, tokenize
 
 
 def _mark(sentence, word):
@@ -81,6 +81,18 @@ def _mark(sentence, word):
     ('Raramente posto alguma coisa.', 'posto', 'ó'),
     ('Eu posto todas as noites.', 'posto', 'ó'),
     ('Eu posto o meu trabalho no site.', 'posto', 'ó'),
+    ('Acordei cansado e solto o cão.', 'solto', 'ó'),
+    ('Fico calado e solto um suspiro.', 'solto', 'ó'),
+    ('Deixo tudo arrumado e solto os cães.', 'solto', 'ó'),
+    ('Tenho o cão preso e solto-o à tarde.', 'solto', 'ó'),
+    ('Eu posto isto no Facebook todos os dias.', 'posto', 'ó'),
+    ('Eu posto isso no grupo.', 'posto', 'ó'),
+    ('Nunca posto isso online.', 'posto', 'ó'),
+    ('Amanhã posto isto no blog.', 'posto', 'ó'),
+    ('Eu já posto isto.', 'posto', 'ó'),
+    ('Eu posto que nem um louco.', 'posto', 'ó'),
+    ('Tinha posto a mesa.', 'posto', 'ô'),
+    ('Devia tê-lo posto com o meu pai.', 'posto', 'ô'),
 ])
 def test_mark(sentence, word, vowel):
     assert _mark(sentence, word) == vowel
@@ -93,3 +105,14 @@ def test_mark(sentence, word, vowel):
 ])
 def test_mark_1sg_after_adverbial(sentence, word, vowel):
     assert _mark(sentence, word) == vowel
+
+
+@pytest.mark.parametrize("sentence, sense", [
+    ("O plano foi posto em prática.", "placed"),
+    ("Tinha posto a mesa.", "placed"),
+    ("Eu posto fotos.", "post"),
+])
+def test_posto_sense(sentence, sense):
+    words = tokenize(sentence)
+    idx = next(i for i, t in enumerate(words) if _strip_edge(t) == "posto")
+    assert guess_sense(words, idx, proper=proper_flags(sentence)[idx]) == sense
