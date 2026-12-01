@@ -392,6 +392,11 @@ def score_noun(words: list, idx: int) -> int:
     # "posto" as the participle of "pôr" ("foi posto") has the closed o of the noun.
     if word == "posto" and prev_word in _PASSIVE_AUX:
         score += 8
+    # The concessive "posto que" and the absolute "posto isto/isso" are the
+    # participle of "pôr", closed o (Priberam «posto |pô|»: "posto isto, vamos ao
+    # trabalho").
+    if word == "posto" and next_word in ("que", "isto", "isso"):
+        score += 8
     # "do/da/dos/das" open a genitive.
     if next_word in _DE_CONTRACTIONS:
         score += 3
@@ -783,6 +788,12 @@ def score_adj(words: list, idx: int) -> int:
     # Predicative: a copula before it.
     if prev_word in _COPULA:
         score += 5
+    # "solto" after a copula or a passive auxiliary ("foi solto", "está solto"),
+    # or coordinated with a participle ("foi preso e solto"), is the participle
+    # or adjective, closed o (Priberam «solto |ô|»). The 1sg "eu solto" is open.
+    if words[idx] == "solto" and (prev_word in _COPULA | _PASSIVE_AUX
+                                  or prev_word == "e" and _is_participle(prev2_word)):
+        score += 8
 
     # Comparative or superlative: "mais/menos seco".
     if prev_word in _COMPARATIVES:
