@@ -60,7 +60,7 @@ Each row of `heterophonic_homographs.csv` names the source of its IPA in the `so
 
 | Status | Meaning | Form of `source` |
 | :--- | :--- | :--- |
-| `sourced` | A trusted, pinned dataset or a saved dictionary page gives the vowel. | `infopedia-pt-heterophones@<sha>: <url>`, a Priberam page in the papers library followed by its vowel mark (`…/priberam_solto.html\|ô\|`), or `Miro (native speaker) ruling` |
+| `sourced` | A trusted, pinned dataset or a saved dictionary page gives the vowel. | `infopedia-pt-heterophones@<sha>: <url>`, a Priberam page in the papers library followed by its vowel mark (`…/priberam_solto.html\|ô\|`), or `Miro (native speaker) ruling`. A Priberam page that gives two vowels adds the part `variable ó/ô`. |
 | `scraped` | An Infopédia page gives the IPA, but no pinned or saved copy of the page exists. | the Infopédia URL |
 | `rule` | A cited general rule gives the vowel. | the citation |
 | `unsourced` | No source gives the vowel for this sense. | `none` |

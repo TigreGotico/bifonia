@@ -13,6 +13,7 @@ STATUSES = {"sourced", "scraped", "rule", "unsourced"}
 DATASET = "infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/"
 PRIBERAM = "Languages/Portuguese/Orthography and Dictionaries/priberam_"
 RULING = "Miro (native speaker) ruling"
+VARIABLE = "variable ó/ô"
 SEP = " ; "
 
 
@@ -43,7 +44,7 @@ def test_status_matches_the_source_kind():
                     path, _, quote = part.partition("|")
                     assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), r
                 else:
-                    assert part.startswith(DATASET) or part == RULING, r
+                    assert part.startswith(DATASET) or part in (RULING, VARIABLE), r
         elif status == "unsourced":
             assert src == "none", r
 
@@ -52,7 +53,7 @@ def test_status_counts(capsys):
     counts = collections.Counter(r["status"] for r in _rows())
     with capsys.disabled():
         print("\nroster status counts:", dict(sorted(counts.items())))
-    assert counts == {"sourced": 285, "scraped": 9, "unsourced": 5}
+    assert counts == {"sourced": 291, "unsourced": 8}
 
 
 @pytest.mark.skipif(not PAPERS.is_dir(), reason="the Papers library is local to the maintainers")
