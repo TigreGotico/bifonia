@@ -38,7 +38,8 @@ def bar_chart(rows, title, path):
 
 
 # 1) wild-set accuracy by approach (the table that scripts/benchmark_ood.py reproduces)
-bar_chart(TABLES["ood"]["rows"], "Wild-set accuracy — 6,640 real sentences (110 words)", OUT / "ood_accuracy.png")
+ood = TABLES["ood"]
+bar_chart(ood["rows"], ood["columns"][1][0].upper() + ood["columns"][1][1:], OUT / "ood_accuracy.png")
 
 # 2) spaCy, rules and the hybrid ensemble by subset of the older wild measurement
 sub = TABLES["wild_subsets"]["rows"]
@@ -51,7 +52,8 @@ for off, col, name, c in [(-w, 1, "spaCy (POS→sense)", ORANGE), (0, 2, "rules"
         ax.text(i + off, v + 1, f"{v:.0f}", ha="center", fontsize=8)
 ax.set_xticks(x); ax.set_xticklabels([f"{r['label']}\n(n={r['scores'][0]})" for r in sub])
 ax.set_ylim(0, 105); ax.set_ylabel("Accuracy (%)")
-ax.set_title("POS-separable vs same-POS readings (wild, 7,119 sentences)")
+n_all = next(r["scores"][0] for r in sub if r["label"] == "all")
+ax.set_title(f"POS-separable vs same-POS readings (older wild set, {n_all:,} sentences)")
 ax.legend(frameon=False, loc="lower left"); ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout(); plt.savefig(OUT / "ensemble_breakdown.png", dpi=140); plt.close()
 

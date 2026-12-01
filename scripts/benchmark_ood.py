@@ -32,12 +32,13 @@ from bifonia.model import SenseModel, NB_PATH, PERCEPTRON_PATH
 ROOT = pathlib.Path(__file__).parent.parent
 TRAIN = ROOT / "hf" / "train.jsonl"
 HF_REPO = "TigreGotico/bifonia-pt-homographs-wild"
+HF_REVISION = "7792f26f5fccfce49e87b8d0e0ff0ddd6bf19553"
 TAG_CACHE = ROOT / "scratch" / "ood_tagger_cache.json"
 
 
 def _load_ood():
     from huggingface_hub import hf_hub_download
-    path = hf_hub_download(HF_REPO, "test.jsonl", repo_type="dataset")
+    path = hf_hub_download(HF_REPO, "test.jsonl", repo_type="dataset", revision=HF_REVISION)
     return [json.loads(l) for l in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
 
 

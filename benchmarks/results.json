@@ -3,7 +3,7 @@
   "ood": {
    "columns": [
     "approach",
-    "wild-set accuracy"
+    "wild-set accuracy (6,640 sentences, 110 words)"
    ],
    "align": "|---|---|",
    "format": [
@@ -13,26 +13,26 @@
     {
      "label": "most-common (corpus-derived majority sense)",
      "scores": [
-      53.2
+      52.7
      ],
      "note": "†"
     },
     {
      "label": "Naive-Bayes (all roster words)",
      "scores": [
-      83.9
+      85.1
      ]
     },
     {
      "label": "perceptron (all roster words)",
      "scores": [
-      85.2
+      86.2
      ]
     },
     {
      "label": "rules (no model)",
      "scores": [
-      91.1
+      92.9
      ],
      "bold": [
       0,
@@ -42,7 +42,7 @@
     {
      "label": "ensemble (`guess_sense`)",
      "scores": [
-      91.1
+      92.9
      ]
     }
    ],
