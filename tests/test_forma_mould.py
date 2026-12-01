@@ -12,8 +12,8 @@ from bifonia import add_extra_diacritics, tokenize
 
 
 def _forma(sentence):
-    out = tokenize(add_extra_diacritics(sentence, "pt-PT"))
-    return next(t for t in out if t.strip(".,;:!?").lower() in ("forma", "fôrma", "fórma"))
+    out = [t.strip(".,;:!?") for t in tokenize(add_extra_diacritics(sentence, "pt-PT"))]
+    return next(t for t in out if t in ("forma", "fôrma", "fórma"))
 
 
 @pytest.mark.parametrize("sentence, expected", [
@@ -28,6 +28,12 @@ def _forma(sentence):
     ("Uma forma de arte.", "fórma"),
     ("Essa forma de governo caiu.", "fórma"),
     ("Uma pá em forma de pão.", "fórma"),
+    ("A pedra tem forma de pão.", "fórma"),
+    ("O queijo da Serra tem a forma de queijo tradicional.", "fórma"),
+    ("A neve é uma forma de gelo.", "fórma"),
+    ("Não há outra forma de pão.", "fórma"),
+    ("A única forma de gelo que conheço.", "fórma"),
+    ("Comprei a forma, de bolo não sei.", "fórma"),
 ])
 def test_forma_mould_frame(sentence, expected):
     assert _forma(sentence) == expected

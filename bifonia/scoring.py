@@ -499,7 +499,10 @@ def score_noun(words: list, idx: int) -> int:
         toks = [_strip(w) for w in words]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
+        # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.
+        lead = _prev2(words, idx) if prev_word in _ARTICLES | {"um", "uma"} else prev_word
         shape = (prev_word in _FORMA_SHAPE_PREV
+                 or lead in _TER | _COPULA
                  or next_word == "como"
                  or (next_word == "de" and _is_infinitive(next2))
                  or next2 in _FORMA_SHAPE_NEXT)
@@ -1063,7 +1066,9 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
         if cue.requires_prev is not None and _prev(words, idx) != cue.requires_prev:
             continue
         if cue.frame is not None:
-            hit = (_next(words, idx) in cue.frame
+            # Punctuation between the words breaks the frame ("forma, de bolo").
+            hit = (words[idx] == _strip(words[idx])
+                   and idx + 1 < len(words) and words[idx + 1] in cue.frame
                    and _fold(_next2(words, idx)) in _folded(voc(cue.voc)))
             score = 2 if hit else 0
         else:

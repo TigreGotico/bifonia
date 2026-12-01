@@ -97,7 +97,8 @@ class CueOnly:
                     continue
             if cue.frame is not None:
                 nxt = ex.words[ex.idx + 1:ex.idx + 3]
-                hit = (len(nxt) == 2 and nxt[0].strip(".,;:!?-") in cue.frame
+                hit = (len(nxt) == 2 and ex.words[ex.idx] == ex.words[ex.idx].strip(".,;:!?-")
+                       and nxt[0] in cue.frame
                        and fold(nxt[1].strip(".,;:!?-")) in folded(voc(cue.voc)))
                 score = 2 if hit else 0
             else:
