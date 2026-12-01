@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.4a1](https://github.com/TigreGotico/bifonia/tree/0.9.4a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.3a1...0.9.4a1)
+
+**Merged pull requests:**
+
+- fix: closed o for participle solto and for posto que / posto isto [\#167](https://github.com/TigreGotico/bifonia/pull/167) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.3a1](https://github.com/TigreGotico/bifonia/tree/0.9.3a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.2a1...0.9.3a1)
