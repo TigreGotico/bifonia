@@ -65,3 +65,19 @@ def test_sourced_quote_is_in_the_saved_file():
                 path, _, quote = part.partition("|")
                 text = (PAPERS / path).read_text(encoding="utf-8")
                 assert "|" + quote in text, r
+
+
+DATASET_URLS = pathlib.Path(__file__).parent / "fixtures" / "infopedia_pt_heterophones_urls.csv"
+
+
+def test_bundled_infopedia_urls_equal_the_pinned_dataset():
+    # Snapshot of word, ipa and url of infopedia-pt-heterophones at the pinned sha.
+    with DATASET_URLS.open(encoding="utf-8") as fh:
+        pinned = {(r["word"], r["ipa"]): r["url"] for r in csv.DictReader(fh)}
+    bundled = ROSTER.parent / "infopedia_pt.csv"
+    with bundled.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    key = lambda r: (r["word"], r["ipa"].replace("g", "ɡ"))
+    matched = [r for r in rows if key(r) in pinned]
+    assert len(matched) == 275
+    assert [(r["word"], r["ipa"], r["url"]) for r in matched if r["url"] != pinned[key(r)]] == []
