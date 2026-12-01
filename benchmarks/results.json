@@ -3,7 +3,7 @@
   "ood": {
    "columns": [
     "approach",
-    "OOD accuracy"
+    "wild-set accuracy"
    ],
    "align": "|---|---|",
    "format": [
@@ -180,7 +180,7 @@
   "wild_hybrid": {
    "columns": [
     "approach",
-    "OOD accuracy"
+    "wild-set accuracy"
    ],
    "align": "|---|---|",
    "format": [

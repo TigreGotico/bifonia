@@ -1,11 +1,13 @@
 """
-Out-of-distribution benchmark: evaluate every disambiguation approach on real
+Wild-set benchmark: evaluate every disambiguation approach on real
 Portuguese sentences, not synthetic ones.
 
-The OOD set is the public Hugging Face dataset
+The wild set is the public Hugging Face dataset
 ``TigreGotico/bifonia-pt-homographs-wild`` (real Wikipedia + web sentences, one
 meaning labelled per sentence). It is downloaded on demand, so no third-party text
-lives in this repository. This is the honest generalisation number — synthetic
+lives in this repository. Language-model agents labelled it, and the rules were
+developed on these sentences, so the score measures regression, not
+generalisation. Synthetic
 benchmarks (``benchmark_tagger.py``) run several points higher because their train
 and test sentences share phrasing.
 

@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 OUT="docs/img"
 BLUE="#2c6fbb"; GREY="#b8c4d0"; GREEN="#2e8b57"; ORANGE="#e08a1e"
 
-# 1) OOD accuracy by approach
+# 1) wild-set accuracy by approach
 approaches=[("majority sense*",47.4,GREY),("Naive-Bayes",84.7,GREY),("perceptron",85.6,GREY),
             ("rules\n(zero-dep)",89.8,BLUE),("spaCy lg\n(POS→sense)",91.6,ORANGE),
             ("hybrid ensemble\n(POS⊕rules)",95.3,GREEN)]
@@ -14,7 +14,7 @@ names=[a[0] for a in approaches]; vals=[a[1] for a in approaches]; cols=[a[2] fo
 bars=ax.bar(names,vals,color=cols,edgecolor="white")
 for b,v in zip(bars,vals): ax.text(b.get_x()+b.get_width()/2,v+0.6,f"{v:.1f}",ha="center",fontsize=10,fontweight="bold")
 ax.set_ylim(0,100); ax.set_ylabel("Accuracy (%)")
-ax.set_title("Out-of-distribution accuracy — 7,119 real sentences (112 words)")
+ax.set_title("Wild-set accuracy — 7,119 real sentences (112 words)")
 ax.spines[["top","right"]].set_visible(False)
 ax.text(0,-14,"* corpus-derived majority sense; wild dominant-sense baseline ≈ 75%",fontsize=7,color="#666")
 plt.tight_layout(); plt.savefig(f"{OUT}/ood_accuracy.png",dpi=140); plt.close()

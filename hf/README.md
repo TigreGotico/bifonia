@@ -58,9 +58,9 @@ closed vowel), so `sense`, not `pos`, is the label a model should predict.
 ## Construction & validation
 
 Sentences were generated with an LLM and then **validated for semantics and
-grammaticality by a stronger independent model** plus rule-based audits against
-[infopédia](https://www.infopedia.pt). Pronunciation labels were verified against
-the dictionary's open/closed-vowel marks. Sentences whose homograph was in the
+grammaticality by a second, stronger model** plus rule-based audits against
+[infopédia](https://www.infopedia.pt). Language-model agents compared the pronunciation
+labels with the dictionary's open/closed-vowel marks. No person verified each label. Sentences whose homograph was in the
 wrong reading, ungrammatical, or not European Portuguese were removed. Figurative
 and idiomatic uses of the same reading (same pronunciation) are kept.
 
