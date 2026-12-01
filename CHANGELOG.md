@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.1a1](https://github.com/TigreGotico/bifonia/tree/0.8.1a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.0a2...0.8.1a1)
+
+**Merged pull requests:**
+
+- fix: indefinite and postposed subjects keep para the verb after an adverb [\#149](https://github.com/TigreGotico/bifonia/pull/149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.0a2](https://github.com/TigreGotico/bifonia/tree/0.8.0a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.0a1...0.8.0a2)
