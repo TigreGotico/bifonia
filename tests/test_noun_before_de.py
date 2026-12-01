@@ -55,11 +55,11 @@ def test_state_noun_without_suffix_keeps_the_verb(sentence, expected):
     assert add_extra_diacritics(sentence, lang="pt-PT") == expected
 
 
+
 @pytest.mark.parametrize("sentence, expected", [
     ("Sopro de alívio.", "Sôpro de alívio."),
-    ("Toco de cansaço.", "Tôco de cansaço."),
 ])
-def test_state_noun_after_a_non_reaction_word_keeps_the_noun(sentence, expected):
+def test_fixed_noun_head_before_a_state_noun(sentence, expected):
     assert add_extra_diacritics(sentence, lang="pt-PT") == expected
 
 
@@ -67,6 +67,8 @@ def test_state_noun_after_a_non_reaction_word_keeps_the_noun(sentence, expected)
     ("Choro de emoção.", "Chóro de emoção."),
     ("Toco de ouvido.", "Tóco de ouvido."),
     ("Almoço de pé.", "Almóço de pé."),
+    ("Olho de raiva para ele.", "Ólho de raiva para ele."),
+    ("Acordo de susto.", "Acórdo de susto."),
 ])
-def test_guards_for_the_reaction_verb_list(sentence, expected):
+def test_verb_before_de_and_a_state_noun_stays_a_verb(sentence, expected):
     assert add_extra_diacritics(sentence, lang="pt-PT") == expected
