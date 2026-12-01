@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0a2](https://github.com/TigreGotico/bifonia/tree/0.8.0a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.0a1...0.8.0a2)
+
+**Merged pull requests:**
+
+- chore: retire the context-free marks build script [\#148](https://github.com/TigreGotico/bifonia/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.0a1](https://github.com/TigreGotico/bifonia/tree/0.8.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.11a1...0.8.0a1)
