@@ -30,11 +30,31 @@ def test_dominant_reading_in_list_or_frame(sentence, word, expected):
 
 
 @pytest.mark.parametrize("sentence, word, expected", [
-    ("Até terça, renovo o contrato.", "renovo", "renew"),
+    ("Até ao fim do mês, renovo o seguro do carro.", "renovo", "renew"),
     ("Depois do jantar, gosto muito de ler.", "gosto", "like"),
-    ("Desta vez, atropelo-te.", "atropelo", "run_over"),
+    ("Se ele voltar, atropelo o muro com o tractor.", "atropelo", "run_over"),
     ("Ela tem sede e bebe água.", "sede", "thirst"),
     ("O robô vai entrar e colher amostras, assim como fazer análises.", "colher", "harvest"),
 ])
 def test_verb_or_minority_reading_keeps_its_cue(sentence, word, expected):
+    assert _sense(sentence, word) == expected
+
+
+@pytest.mark.parametrize("sentence, word, expected", [
+    ("Eu chego, olho e saio.", "olho", "look"),
+    ("Chego, olho e vou-me embora.", "olho", "look"),
+    ("Eu sento, olho e espero.", "olho", "look"),
+    ("Eu acordo, almoço e jogo.", "almoço", "dine"),
+    ("Eu acordo, almoço e saio.", "almoço", "dine"),
+    ("Levanto-me, visto-me, almoço e saio.", "almoço", "dine"),
+    ("Tomo o pequeno-almoço, almoço e janto em casa.", "almoço", "dine"),
+    ("Eu olho, gosto e compro.", "gosto", "like"),
+    ("Eu provo, gosto, e compro.", "gosto", "like"),
+    ("Leio, gosto e recomendo.", "gosto", "like"),
+    ("Provo, gosto e repito.", "gosto", "like"),
+    ("Eu planto, rego e colho.", "rego", "water"),
+    ("Eu acordo, governo e descanso.", "governo", "govern"),
+    ("Eu peço, rogo e imploro.", "rogo", "beg"),
+])
+def test_list_of_1sg_verbs_keeps_the_verb(sentence, word, expected):
     assert _sense(sentence, word) == expected

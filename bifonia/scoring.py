@@ -823,11 +823,22 @@ _PRIOR_WORDS = frozenset(
 _SPEAKER_MARKERS = voc("speaker_markers")
 
 
+def _opens_on_1sg(words: list) -> bool:
+    """Return True when the first token is a bare -o word that is no function
+    word or gerund, as a clause-initial 1sg verb is ("Provo, gosto e repito")."""
+    first = _strip(words[0])
+    return first.endswith("o") and not first.endswith("ndo") and first not in _FUNC_WORDS and words[0][-1] not in ".:;"
+
+
 def _list_item(words: list, idx: int) -> bool:
     """Return True for a word between list separators: a comma, a semicolon or
     "e"/"ou" before it, and "e"/"ou"/"nem", another comma or semicolon, or the
     sentence end after it ("cor, gosto, textura", "doce, amargo e azedo")."""
     if idx == 0 or words[idx - 1][-1] not in ",;" and words[idx - 1] not in {"e", "ou"}:
+        return False
+    # First-person speech or a sentence that opens on a bare 1sg form lists
+    # verbs: "eu acordo, almoço e saio", "leio, gosto e recomendo".
+    if any(_strip(w) in _SPEAKER_MARKERS for w in words) or _opens_on_1sg(words):
         return False
     next_raw = words[idx + 1] if idx + 1 < len(words) else ""
     return not next_raw or next_raw[-1] in ",;" or next_raw in _COORDINATION - {"como"}
