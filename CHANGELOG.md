@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.4a3](https://github.com/TigreGotico/bifonia/tree/0.9.4a3) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.4a2...0.9.4a3)
+
+**Merged pull requests:**
+
+- docs: state that language-model agents labelled the gold and wild sets [\#171](https://github.com/TigreGotico/bifonia/pull/171) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.4a2](https://github.com/TigreGotico/bifonia/tree/0.9.4a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.4a1...0.9.4a2)
@@ -391,17 +399,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.10a1...0.3.11a1)
 
-**Merged pull requests:**
-
-- fix: do not flag a word in capitals as a proper noun [\#52](https://github.com/TigreGotico/bifonia/pull/52) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.3.10a1](https://github.com/TigreGotico/bifonia/tree/0.3.10a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.9a1...0.3.10a1)
-
-**Merged pull requests:**
-
-- fix: read lect override forms in NFC [\#53](https://github.com/TigreGotico/bifonia/pull/53) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.9a1](https://github.com/TigreGotico/bifonia/tree/0.3.9a1) (2026-11-06)
 
