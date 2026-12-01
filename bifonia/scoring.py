@@ -55,6 +55,7 @@ _TER          = voc("possession_verbs")
 _TRANS_VERB   = voc("trans_verbs")
 _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
+_SPOON_KINDS  = voc("colher_spoon_kinds")
 _PARA_VERB_NEXT = voc("para_verb_next")
 _ADV_BRIDGE   = voc("adv_bridge")
 _OPTATIVE_ADV = voc("optative_adv")     # talvez/oxalá/tomara → present subjunctive
@@ -110,6 +111,8 @@ _AROUND_PREP = voc("around_prep")            # "em torno" locution
 # meaning cues of the two noun senses of "sede"
 _SEDE_SEAT   = voc("sede_seat_cues")
 _SEDE_THIRST = voc("sede_thirst_cues")
+_SEDE_MOTION = voc("sede_motion_verbs")
+_MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
 # "molho" bundle/soak cues (open ɔ) vs the default sauce reading (closed o)
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
@@ -229,6 +232,9 @@ def score_adp(words: list, idx: int) -> int:
             score += 5
         # por+o already holds the article, so an article after it rules out the
         # contraction.
+        # The correlative "tanto pelo X como/quanto pelo Y".
+        if prev_word == "tanto" and any(w in ("como", "quanto") for w in _right(words, idx, 8)):
+            score += 4
         if next_word in _ARTICLES:
             score -= 8
         elif idx > 0:
@@ -367,6 +373,13 @@ def score_noun(words: list, idx: int) -> int:
     next_word = _next(words, idx)
 
     word = words[idx]
+    # The noun "pelo" (hair) is masculine singular, so a feminine or plural word
+    # before it ("ambos pelo", "guerra fria pelo") is no determiner or adjective
+    # of it. A bare "a" is also the preposition of "montar a pelo" (bareback).
+    if word == "pelo" and prev_word in DET | QUANT | _PRENOMINAL_ADJ and prev_word != "cada" \
+            and (prev_word in _FEM_DET or prev_word.endswith(("a", "s"))) \
+            and (prev_word != "a" or next_word == "menos"):
+        return 0
     score = 0
     # An intensifier before "sobre" is an adverb ("sabe muito sobre X"), and
     # "a/uma tola" fits the noun and the substantive adjective equally.
@@ -409,6 +422,11 @@ def score_noun(words: list, idx: int) -> int:
     # «colher», where "de colher" can be the infinitive.
     if prev_word in _COMPLEMENT_PREPS and word != "colher":
         score += 3
+    # The spoon: "colher de chá", "com colher", "meia colher", "em forma de colher".
+    if word == "colher" and (next_word == "de" and next2 in _SPOON_KINDS
+                             or prev_word in ("com", "meia")
+                             or prev_word == "de" and _prev2(words, idx) in ("forma", "formato")):
+        score += 8
     # Coordination or comparison before it ("X e Y", "como X"): real text is
     # noun-dominant, so this cuts the most common false-verb error.
     if prev_word in _COORDINATION:
@@ -961,6 +979,12 @@ def _resolve_sede(words: list, idx: int) -> str:
     if prev_word == "como":                     # "tem como sede a cidade" = HQ
         seat += 3
     if prev_word in {"na", "à", "numa", "pela", "duma"}:   # locative: the HQ building
+        seat += 2
+    # "voltou para a sede"; "água para a sede" is thirst.
+    if prev_word in _ARTICLES and _prev2(words, idx) == "para" \
+            and (_left(words, idx, 3)[2:] and _left(words, idx, 3)[2] in _SEDE_MOTION
+                 or _left(words, idx, 4)[3:] and _left(words, idx, 4)[2] in _MOTION_ADV
+                 and _left(words, idx, 4)[3] in _SEDE_MOTION):
         seat += 2
     if next_word in {"no", "na", "nos", "nas", "em"}:      # "sede no Porto" = HQ at a place
         seat += 3

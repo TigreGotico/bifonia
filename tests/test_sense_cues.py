@@ -1,0 +1,117 @@
+"""Sense cues for colher, pelo and sede on real-text patterns.
+
+The spoon (open ɛ): "colher de chá", "com colher", "meia colher", "em forma de
+colher". The contraction por+o: "pelo" the noun (hair) is masculine singular, so
+a feminine or plural word before it ("a pelo menos", "ambos pelo") is no
+determiner of it, and "tanto pelo X como pelo Y" is the correlative. The seat
+(open ɛ): "cidade-sede", "nova sede", "sede social", "para a sede".
+"""
+import pytest
+
+from bifonia import _strip_edge, guess_sense, proper_flags, tokenize
+
+
+def _sense(sentence, word):
+    words = tokenize(sentence)
+    idx = next(i for i, t in enumerate(words) if _strip_edge(t).split("-")[-1] == word)
+    return guess_sense(words, idx, proper=proper_flags(sentence)[idx])
+
+
+@pytest.mark.parametrize("word, sense, sentence", [
+    ('colher', 'spoon', 'Junte uma colher de chá de sal à massa.'),
+    ('colher', 'spoon', 'Adicione duas colheres... e mais uma colher de sopa de azeite.'),
+    ('colher', 'spoon', 'Mexa o molho com uma colher de pau.'),
+    ('colher', 'spoon', 'A sopa come-se com colher.'),
+    ('colher', 'spoon', 'Basta meia colher de açúcar.'),
+    ('colher', 'spoon', 'O bico da ave tem forma de colher.'),
+    ('colher', 'spoon', 'Uma pá com o formato de colher.'),
+    ('colher', 'spoon', 'Passa-me a colher, por favor.'),
+    ('colher', 'spoon', 'A colher caiu ao chão.'),
+    ('colher', 'spoon', 'Comprei uma colher de prata na feira.'),
+    ('colher', 'spoon', 'Ele bebeu o café e pousou a colher no pires.'),
+    ('colher', 'spoon', 'Ponha uma colher de sobremesa de mel no chá.'),
+    ('colher', 'spoon', 'O pedreiro alisou o reboco com a colher de pedreiro.'),
+    ('colher', 'harvest', 'É tempo de colher as uvas.'),
+    ('colher', 'harvest', 'Os agricultores começaram a colher o trigo.'),
+    ('colher', 'harvest', 'Vamos colher as laranjas amanhã.'),
+    ('colher', 'harvest', 'Antes de colher os frutos, espere que amadureçam.'),
+    ('colher', 'harvest', 'Ela voltou a colher flores no campo.'),
+    ('colher', 'harvest', 'É preciso colher amostras de sangue.'),
+    ('colher', 'harvest', 'Pretendem colher informações sobre o caso.'),
+    ('colher', 'harvest', 'Saiu cedo para colher cogumelos.'),
+    ('colher', 'harvest', 'Quem semeia ventos há de colher tempestades.'),
+    ('colher', 'harvest', 'Não deixem de colher os louros da vitória.'),
+    ('colher', 'harvest', 'Os investigadores vão colher depoimentos das testemunhas.'),
+    ('pelo', 'by_the', 'Passámos pelo centro da cidade.'),
+    ('pelo', 'by_the', 'Ganharam a pelo menos três jogos.'),
+    ('pelo', 'by_the', 'Remontam a pelo menos mil anos.'),
+    ('pelo', 'by_the', 'Isso deve-se tanto pelo preço como pela qualidade.'),
+    ('pelo', 'by_the', 'O prémio foi atribuído a ambos pelo trabalho conjunto.'),
+    ('pelo', 'by_the', 'Muitas delas pelo próprio autor.'),
+    ('pelo', 'by_the', 'O livro foi escrito pelo professor.'),
+    ('pelo', 'by_the', 'Obrigado pelo jantar.'),
+    ('pelo', 'by_the', 'Lutaram pelo direito ao voto.'),
+    ('pelo', 'by_the', 'Ele entrou pelo portão principal.'),
+    ('pelo', 'by_the', 'Pelo menos tentámos.'),
+    ('pelo', 'by_the', 'Foi eleito pelo povo.'),
+    ('pelo', 'by_the', 'A guerra fria terminou pelo colapso da União Soviética.'),
+    ('pelo', 'hair', 'O cão tem o pelo muito comprido.'),
+    ('pelo', 'hair', 'Encontrei um pelo na sopa.'),
+    ('pelo', 'hair', 'O pelo do gato está a cair.'),
+    ('pelo', 'hair', 'É um cão de pelo curto.'),
+    ('pelo', 'hair', 'Ela escova o pelo do cavalo todos os dias.'),
+    ('pelo', 'hair', 'O urso tem pelo espesso.'),
+    ('pelo', 'hair', 'Cada pelo do animal foi analisado.'),
+    ('pelo', 'hair', 'Esse pelo é macio.'),
+    ('pelo', 'hair', 'O seu pelo brilhava ao sol.'),
+    ('pelo', 'hair', 'Um pelo branco ficou no casaco.'),
+    ('sede', 'seat', 'A empresa mudou a sede para Lisboa.'),
+    ('sede', 'seat', 'Brasília foi cidade-sede do torneio.'),
+    ('sede', 'seat', 'A FIFA procura uma nova sede para os jogos.'),
+    ('sede', 'seat', 'O clube reuniu-se na sua sede social.'),
+    ('sede', 'seat', 'Voltaram todos para a sede.'),
+    ('sede', 'seat', 'A sede governamental foi ocupada.'),
+    ('sede', 'seat', 'A sede da empresa fica no Porto.'),
+    ('sede', 'seat', 'Os manifestantes concentraram-se junto da sede do partido.'),
+    ('sede', 'seat', 'A ONU tem sede em Nova Iorque.'),
+    ('sede', 'seat', 'Fomos à sede do sindicato.'),
+    ('sede', 'seat', 'A sede do banco foi assaltada.'),
+    ('sede', 'seat', 'O município é sede de concelho.'),
+    ('sede', 'thirst', 'Tenho muita sede.'),
+    ('sede', 'thirst', 'Estou com sede.'),
+    ('sede', 'thirst', 'Bebeu um copo de água para matar a sede.'),
+    ('sede', 'thirst', 'Morria de sede no deserto.'),
+    ('sede', 'thirst', 'A sede de poder corrompeu-o.'),
+    ('sede', 'thirst', 'O calor dá sede.'),
+    ('sede', 'thirst', 'Vamos saciar a sua sede.'),
+    ('sede', 'thirst', 'Ninguém tem sede agora.'),
+    ('sede', 'thirst', 'A sede apertava e não havia água.'),
+    ('sede', 'thirst', 'Posso tirar-lhe a sede.'),
+    ('sede', 'thirst', 'Ele tem sede de vingança.'),
+    ('sede', 'thirst', 'Sentiste fome ou sede?'),
+    ('sede', 'thirst', 'A tua sede aumenta cada dia.'),
+    ('pelo', 'hair', 'Gosto de montar a pelo.'),
+    ('pelo', 'hair', 'Cavalgou a pelo até à aldeia.'),
+    ('pelo', 'hair', 'Andava a pelo pelos campos.'),
+    ('sede', 'thirst', 'Bebeu para a sede passar.'),
+    ('sede', 'thirst', 'Deram-lhe água para a sede.'),
+    ('sede', 'thirst', 'Remédio para a sede excessiva.'),
+    ('sede', 'thirst', 'Dei-lhe um copo para a sede.'),
+    ('sede', 'thirst', 'Foi buscar água para a sede.'),
+    ('sede', 'thirst', 'Vou beber para a sede passar.'),
+    ('sede', 'thirst', 'Vamos beber água para a sede.'),
+    ('sede', 'thirst', 'Foram comprar sumo para a sede.'),
+    ('sede', 'thirst', 'Voltou a beber um copo para a sede.'),
+    ('sede', 'seat', 'Seguiu para a sede.'),
+])
+def test_sense(word, sense, sentence):
+    assert _sense(sentence, word) == sense
+
+
+@pytest.mark.xfail(strict=True, reason="'colher de' + a time word reads as the spoon frame")
+@pytest.mark.parametrize("sentence", [
+    "O agricultor quer colher de manhã cedo.",
+    "Começaram a colher de madrugada.",
+])
+def test_colher_de_time_is_the_verb(sentence):
+    assert _sense(sentence, "colher") == "harvest"
