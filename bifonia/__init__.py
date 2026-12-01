@@ -162,6 +162,7 @@ _DIACRITIZED: dict = {
     ("porto",      "carry"):      "pórto",
     ("posto",      "station"):    "pôsto",
     ("posto",      "post"):       "pósto",
+    ("posto",      "placed"):     "pôsto",
     ("rego",       "furrow"):     "rêgo",
     ("rego",       "water"):      "régo",
     ("seco",       "dry"):        "sêco",

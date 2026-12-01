@@ -124,6 +124,10 @@ _FORA_ADVERB_PREV = voc("fora_adverb_prev")
 _FORA_ADVERB_NEXT = voc("fora_adverb_next")
 _FORA_BRIDGE = voc("fora_bridge_adverbs")
 _IRREGULAR_PARTICIPLES = voc("irregular_participles")
+_PERFECT_AUX = {"ter", "tê", "tem", "têm", "tinha", "tinham", "tenha", "tenham", "tivesse",
+                "tivessem", "teria", "teriam", "tido", "tendo", "havia", "haviam", "haja", "hajam",
+                "houvesse", "houvessem", "haver", "havendo"}
+_OBJECT_START = {"o", "a", "os", "as", "um", "uma", "me", "te", "lhe", "nos", "vos", "lhes"}
 _PARTICIPLE_LOOKALIKES = voc("participle_lookalikes")
 # contracted prep+article forms ("no", "à", "do", …)
 _CONTRACTED_DET = voc("contracted_det")
@@ -389,8 +393,11 @@ def score_noun(words: list, idx: int) -> int:
         # After a determiner "sobre" can only be the noun (the sail).
         if word == "sobre":
             score += 7
-    # "posto" as the participle of "pôr" ("foi posto") has the closed o of the noun.
-    if word == "posto" and prev_word in _PASSIVE_AUX:
+    # The concessive "posto que" and the absolute "posto isto/isso" open a
+    # clause, closed o (Priberam «posto |pô|»: "posto isto, vamos ao trabalho").
+    # Elsewhere "posto isto" is the 1sg of postar ("eu posto isto no blog").
+    if word == "posto" and next_word in ("que", "isto", "isso") \
+            and (idx == 0 or words[idx - 1][-1] == ","):
         score += 8
     # "do/da/dos/das" open a genitive.
     if next_word in _DE_CONTRACTIONS:
@@ -783,6 +790,21 @@ def score_adj(words: list, idx: int) -> int:
     # Predicative: a copula before it.
     if prev_word in _COPULA:
         score += 5
+    # "solto" and "posto" after a copula or an auxiliary ("foi solto", "tinha
+    # posto"), or coordinated with a participle ("foi preso e solto"), are the
+    # participle or adjective, closed o (Priberam «solto |ô|», «posto |pô|»).
+    # The 1sg ("eu solto o cão", "fico calado e solto um suspiro") is open: an
+    # enclitic after it, or an object after "PART e", marks the verb.
+    if words[idx] in ("solto", "posto") and not next_word.startswith("-"):
+        if prev_word in _COPULA | _PASSIVE_AUX | _PERFECT_AUX \
+                or prev_word.startswith("-") and prev2_word in _PERFECT_AUX:
+            score += 10
+        elif prev_word == "e" and _is_participle(prev2_word) and next_word not in _OBJECT_START:
+            score += 8
+    # The participle "posto" takes only these cues; the generic adjective
+    # cues below would read "amanhã posto isto" (1sg of postar) as one.
+    if words[idx] == "posto":
+        return score
 
     # Comparative or superlative: "mais/menos seco".
     if prev_word in _COMPARATIVES:
