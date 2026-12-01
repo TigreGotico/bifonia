@@ -143,7 +143,7 @@ The wild set is **sense-skewed**: Wikipedia is encyclopedic (noun-heavy), so for
 | **bifonia rules** | **94%** |
 <!-- /results:balanced_hard -->
 
-![Balanced hard subset: rules vs spaCy per word](img/balanced_hard.png)
+![Balanced hard subset: accuracy by approach](img/balanced_hard.png)
 
 Per word (rules): `sede` 88, `forma` 78, `molho` 94, `gosto` 99, `corte` 100, `gozo` 98, `coro` 99, `posto` 94. On the same-POS pairs (`sede`, `molho`, `coro`, `gozo`) spaCy is pinned at about 50% (chance), since it has no POS signal to use, while the meaning-keyed rules resolve them.
 
