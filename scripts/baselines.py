@@ -28,7 +28,7 @@ from typing import NamedTuple, Protocol
 from bifonia import HOMOGRAPHS, tokenize
 from bifonia.cues import SENSE_CUES
 from bifonia.features import extract_features, load_structural_vocs
-from bifonia.text import cue_score, folded
+from bifonia.text import cue_score, fold, folded
 from bifonia.vocab import voc
 
 ALPHA = 0.5  # additive smoothing for the decision-list log-likelihood ratio
@@ -95,7 +95,14 @@ class CueOnly:
                 prev = ex.words[ex.idx - 1] if ex.idx > 0 else ""
                 if prev.strip(".,;:!?-") != cue.requires_prev:
                     continue
-            score = cue_score(ex.words, ex.idx, folded(voc(cue.voc)))
+            if cue.frame is not None:
+                nxt = ex.words[ex.idx + 1:ex.idx + 3]
+                hit = (len(nxt) == 2 and ex.words[ex.idx] == ex.words[ex.idx].strip(".,;:!?-")
+                       and nxt[0] in cue.frame
+                       and fold(nxt[1].strip(".,;:!?-")) in folded(voc(cue.voc)))
+                score = 2 if hit else 0
+            else:
+                score = cue_score(ex.words, ex.idx, folded(voc(cue.voc)))
             if score > best_score:
                 best, best_score = cue.sense, score
         return best

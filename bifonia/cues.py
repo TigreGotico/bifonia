@@ -14,10 +14,13 @@ from typing import NamedTuple, Optional
 class Cue(NamedTuple):
     """A cue wordlist (*voc*) that votes for *sense*. With *requires_prev* set it
     counts only when the token before the homograph is that word: "de cor" is
-    by heart, a bare "cor" stays colour."""
+    by heart, a bare "cor" stays colour. With *frame* set it counts only the voc
+    word right after one of the frame words that follows the homograph: "forma
+    de bolo" is the mould, "forma de pagamento" stays shape."""
     sense: str
     voc: str
     requires_prev: Optional[str] = None
+    frame: Optional[tuple[str, ...]] = None
 
 
 class CueRule(NamedTuple):
@@ -42,7 +45,8 @@ SENSE_CUES: dict[str, CueRule] = {
     "cor":  CueRule("colour", (Cue("by_heart", "cor_memory_cues", requires_prev="de"),)),
     # shape (open ɔ, ˈfɔɾmɐ) vs the «fôrma» baking-tin/mould (closed o, ˈformɐ):
     # baking/casting cues, else the abstract shape reading.
-    "forma": CueRule("shape", (Cue("mould", "mould_cues"),)),
+    "forma": CueRule("shape", (Cue("mould", "mould_cues"),
+                               Cue("mould", "bakeware", frame=("de", "para")))),
 }
 
 

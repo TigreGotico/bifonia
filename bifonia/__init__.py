@@ -406,9 +406,10 @@ def _sense_model():
     return SenseModel.load()
 
 
-def _rule_sense(base: str, words: list, idx: int, pos: str = None,
+def _rule_sense(base: str, words: list, normalised: list, idx: int, pos: str = None,
                 proper: bool = False) -> str:
-    resolved_pos = pos or _scoring_guess_pos(words, idx, proper=proper)
+    # The sense cues read the raw tokens: a comma on the target breaks a frame.
+    resolved_pos = pos or _scoring_guess_pos(normalised, idx, proper=proper)
     return _resolve_sense(base, words, idx, resolved_pos)
 
 
@@ -450,14 +451,14 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
         if cands and len(cands) == 1:
             return cands[0]
     if pos is not None:
-        return _rule_sense(base, normalised, idx, pos)
+        return _rule_sense(base, words, normalised, idx, pos)
     if proper:
-        return _rule_sense(base, normalised, idx, proper=True)
+        return _rule_sense(base, words, normalised, idx, proper=True)
     model = _sense_model()
     if (model.has(base) and model.route(base) == "model"
             and model.margin(base, normalised, idx) >= model.margin_tau(base)):
         return model.predict(base, normalised, idx)
-    return _rule_sense(base, normalised, idx)
+    return _rule_sense(base, words, normalised, idx)
 
 
 def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:

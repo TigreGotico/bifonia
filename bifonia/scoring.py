@@ -18,6 +18,7 @@ from bifonia.cues import SENSE_CUES
 from bifonia.text import (
     DEVERBAL_SUFFIXES as _DEVERBAL_SFX,
     cue_score as _cue_score,
+    fold as _fold,
     folded as _folded,
     looks_verb as _looks_verb,
     strip_punct as _strip,
@@ -498,7 +499,10 @@ def score_noun(words: list, idx: int) -> int:
         toks = [_strip(w) for w in words]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
+        # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.
+        lead = _prev2(words, idx) if prev_word in _ARTICLES | {"um", "uma"} else prev_word
         shape = (prev_word in _FORMA_SHAPE_PREV
+                 or lead in _TER | _COPULA
                  or next_word == "como"
                  or (next_word == "de" and _is_infinitive(next2))
                  or next2 in _FORMA_SHAPE_NEXT)
@@ -1053,14 +1057,22 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
     scores highest with :func:`cue_score`, or the rule's default when none scores.
 
     A cue with ``requires_prev`` counts only when the token before the homograph
-    is that word (the "de" in "de cor").
+    is that word (the "de" in "de cor"). A cue with ``frame`` counts only its voc
+    word right after a frame word ("forma de bolo").
     """
     rule = SENSE_CUES[word]
     best, best_score = rule.default, 0
     for cue in rule.cues:
         if cue.requires_prev is not None and _prev(words, idx) != cue.requires_prev:
             continue
-        score = _cue_score(words, idx, _folded(voc(cue.voc)))
+        if cue.frame is not None:
+            # Punctuation between the words breaks the frame ("forma, de bolo").
+            hit = (words[idx] == _strip(words[idx])
+                   and idx + 1 < len(words) and words[idx + 1] in cue.frame
+                   and _fold(_next2(words, idx)) in _folded(voc(cue.voc)))
+            score = 2 if hit else 0
+        else:
+            score = _cue_score(words, idx, _folded(voc(cue.voc)))
         if score > best_score:
             best, best_score = cue.sense, score
     return best
