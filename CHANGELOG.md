@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.4a1](https://github.com/TigreGotico/bifonia/tree/0.8.4a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.3a1...0.8.4a1)
+
+**Merged pull requests:**
+
+- fix\(respell\): rebuild respell\_dominant.csv from wild 3f1cdb6 [\#156](https://github.com/TigreGotico/bifonia/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.3a1](https://github.com/TigreGotico/bifonia/tree/0.8.3a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.2a1...0.8.3a1)
@@ -382,10 +390,6 @@
 ## [0.3.6a1](https://github.com/TigreGotico/bifonia/tree/0.3.6a1) (2026-11-02)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.5a2...0.3.6a1)
-
-**Merged pull requests:**
-
-- fix: give pt-UY the pt-BR lect overrides [\#36](https://github.com/TigreGotico/bifonia/pull/36) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.5a2](https://github.com/TigreGotico/bifonia/tree/0.3.5a2) (2026-11-02)
 
