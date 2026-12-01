@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.8a1](https://github.com/TigreGotico/bifonia/tree/0.7.8a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.7a1...0.7.8a1)
+
+**Merged pull requests:**
+
+- fix: a noun prior keeps the dominant reading on one weak verb cue [\#133](https://github.com/TigreGotico/bifonia/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.7a1](https://github.com/TigreGotico/bifonia/tree/0.7.7a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.6a1...0.7.7a1)
