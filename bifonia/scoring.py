@@ -544,7 +544,8 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
     nxt = _next(words, idx)
     if nxt in _COPULA or nxt in AUX_VERBS:
         return True
-    if not nxt or nxt in _FUNC_WORDS or nxt in _PREP_GOVERNING:
+    # "melhor"/"pior" after a 1sg verb are comparative adverbs: "Hoje jogo melhor".
+    if not nxt or nxt in _FUNC_WORDS or nxt in _PREP_GOVERNING or nxt in ("melhor", "pior"):
         return False
     if _looks_verb(nxt) or nxt in _PRENOMINAL_ADJ or nxt in _EVALUATIVE_ADJ:
         return True

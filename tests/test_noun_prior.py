@@ -41,6 +41,11 @@ def test_verb_reading_in_speech(sentence, word, expected):
     ("A seguir troco o pneu.", "troco", "exchange"),
     ("Ele disse que hoje sossego.", "sossego", "soothe"),
     ("Hoje almoço com a Maria.", "almoço", "dine"),
+    ("Hoje jogo melhor.", "jogo", "play"),
+    ("Hoje jogo pior.", "jogo", "play"),
+    ("Hoje troco melhor.", "troco", "exchange"),
+    ("Hoje almoço melhor.", "almoço", "dine"),
+    ("Hoje olho melhor.", "olho", "look"),
 ])
 def test_verb_reading_after_opening_time_adverb(sentence, word, expected):
     assert _sense(sentence, word) == expected
