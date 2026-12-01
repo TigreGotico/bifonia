@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.3a1](https://github.com/TigreGotico/bifonia/tree/0.9.3a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.2a1...0.9.3a1)
+
+**Merged pull requests:**
+
+- fix: sense cues for colher spoon, pelo contraction and sede seat [\#164](https://github.com/TigreGotico/bifonia/pull/164) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.2a1](https://github.com/TigreGotico/bifonia/tree/0.9.2a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.1a1...0.9.2a1)
@@ -390,10 +398,6 @@
 ## [0.3.8a1](https://github.com/TigreGotico/bifonia/tree/0.3.8a1) (2026-11-04)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.7a2...0.3.8a1)
-
-**Merged pull requests:**
-
-- fix\(scripts\): read rebuild\_infopedia paths and service from arguments [\#47](https://github.com/TigreGotico/bifonia/pull/47) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.7a2](https://github.com/TigreGotico/bifonia/tree/0.3.7a2) (2026-11-04)
 
