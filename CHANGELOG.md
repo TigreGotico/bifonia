@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.6a1](https://github.com/TigreGotico/bifonia/tree/0.7.6a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.5a1...0.7.6a1)
+
+**Merged pull requests:**
+
+- fix: state nouns without a suffix keep the 1sg verb before "de" [\#127](https://github.com/TigreGotico/bifonia/pull/127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.5a1](https://github.com/TigreGotico/bifonia/tree/0.7.5a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.4a1...0.7.5a1)
