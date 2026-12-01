@@ -1,0 +1,111 @@
+"""The dominant-reading respell fragment (o2i IR v1, section 3.2.1).
+
+The pinned rows come from TigreGotico/bifonia-pt-homographs-wild revision 80d3c6b:
+6,640 sentences, and every one of its 130 rows of acordo, sede, torre and para has
+the same sense (bifonia #113 counts the acordo, para and torre rows).
+"""
+import csv
+import re
+import unicodedata
+
+import pytest
+
+import bifonia
+from bifonia import respell
+from bifonia.data import HOMOGRAPHS
+
+
+@pytest.fixture(scope="module")
+def built():
+    return respell.build()
+
+
+def _rows():
+    with respell._CSV.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def test_each_row_is_a_known_sense_with_consistent_counts():
+    rows = _rows()
+    for row in rows:
+        assert row["sense"] in HOMOGRAPHS[row["word"]]
+        assert 0 < int(row["sense_rows"]) <= int(row["word_rows"])
+        assert 2 * int(row["sense_rows"]) >= int(row["word_rows"])
+    assert sum(int(r["word_rows"]) for r in rows) == 6640
+    assert len(rows) == 110
+
+
+@pytest.mark.parametrize("word, sense, form", [
+    ("acordo", "agreement", "acôrdo"), ("sede", "seat", "séde"), ("torre", "tower", "tôrre"),
+])
+def test_the_pinned_rows_respell_to_their_form(built, word, sense, form):
+    row = next(r for r in _rows() if r["word"] == word)
+    assert (row["sense"], row["sense_rows"], row["word_rows"]) == (sense, "130", "130")
+    assert respell.apply(built[0], word) == form
+    assert respell.apply(built[0], word.upper()) == form
+
+
+def test_para_takes_no_mark_and_other_words_pass_through(built):
+    fragment, left_out = built
+    assert "para" in left_out["unmarked-reading"]
+    assert respell.apply(fragment, "Para") == "Para"
+    assert respell.apply(fragment, "casa") == "casa"
+
+
+def test_each_value_is_what_add_extra_diacritics_writes_for_the_dominant_sense(built, monkeypatch):
+    senses = respell.dominant()
+    words = built[0]["respell"]["words"]
+    assert len(words) > 100
+    wrong = []
+    for word, value in words.items():
+        monkeypatch.setattr(bifonia, "guess_sense", lambda *a, s=senses[word], **k: s)
+        written = bifonia.add_extra_diacritics(word, "pt-PT", context_free=False)
+        if written != value:
+            wrong.append((word, value, written))
+    assert wrong == []
+
+
+def test_a_words_row_is_one_lowercase_nfc_token_that_changes(built):
+    for key, value in built[0]["respell"]["words"].items():
+        assert key == unicodedata.normalize("NFC", key.casefold())
+        assert value == unicodedata.normalize("NFC", value.casefold())
+        assert key != value and value and not re.search(r"\s", value)
+
+
+def test_every_homograph_is_exported_or_counted_as_left_out(built):
+    fragment, left_out = built
+    out = set(left_out["no-real-text-count"]) | set(left_out["unmarked-reading"])
+    assert set(fragment["respell"]["words"]) | out == set(HOMOGRAPHS)
+    assert not set(fragment["respell"]["words"]) & out
+    assert fragment["respell"]["rewrite"] == []
+    assert any(u.startswith("context-rules: ") for u in fragment["unsupported"])
+
+
+_VOWELS = "aeiouɐɨɛɔ"
+
+
+def _stressed_vowel(ipa):
+    found = re.search(f"ˈ[^{_VOWELS}]*([{_VOWELS}])", ipa)
+    return found and found.group(1)
+
+
+def test_orthography2ipa_reads_the_vowel_of_the_dominant_sense(built):
+    o2i = pytest.importorskip("orthography2ipa")
+    g2p = o2i.G2P("pt-PT")
+    senses = respell.dominant()
+    wrong = [(w, v, g2p.transcribe_word(v)) for w, v in built[0]["respell"]["words"].items()
+             if _stressed_vowel(g2p.transcribe_word(v)) != _stressed_vowel(HOMOGRAPHS[w][senses[w]])]
+    assert wrong == []
+
+
+def test_the_fragment_compiles_and_reads_alike_in_orthography2ipa(built):
+    compiler = pytest.importorskip("orthography2ipa.ir.compiler")
+    if not hasattr(compiler, "merge_respell_fragments"):
+        pytest.skip("the installed orthography2ipa has no respell part (o2i#2898)")
+    from orthography2ipa.ir import layout
+    from orthography2ipa.ir.interpreter import Interpreter
+
+    fragment = built[0]
+    interpreter = Interpreter(layout.encode(compiler.build_ir("pt-PT", fragments=[fragment])))
+    words = sorted(HOMOGRAPHS) + ["casa"]
+    assert [w for w in words if interpreter.respell(w) != respell.apply(fragment, w)] == []
