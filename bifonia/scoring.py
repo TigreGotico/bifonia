@@ -97,7 +97,7 @@ _BAKE_PURPOSE = voc("bake_purpose")
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
 _TIME_ADV = voc("time_adverbs")
 _PARA_PREV_SUBJ = voc("para_prev_subj")
-_DEMONSTRATIVE_SUBJ = {"isto", "isso", "aquilo", "tudo"}
+_DEMONSTRATIVE_SUBJ = {"isto", "isso", "aquilo", "tudo", "ninguém", "nada", "alguém"}
 _PREP_GOVERNING = voc("prep_governing")
 _CLITICS_ALL  = voc("clitics_all")
 _EXCL_DET     = voc("exclamative_det")
@@ -695,7 +695,10 @@ def score_verb(words: list, idx: int) -> int:
             and words[idx][-1] not in ".,;:!?":
         before = words[idx - 3] if idx >= 3 else ""
         clause_start = not before or before[-1] in ".,;:!?"
+        # An adverb at the clause start leaves no verb before it, and the subject
+        # comes after "para": "Aqui nunca para nenhum autocarro."
         subject = (prev2_word in PRON or prev2_word in _DEMONSTRATIVE_SUBJ
+                   or prev2_word in _POST_VERB_ADVERBS or prev2_word in _TIME_ADV
                    or _prev(words, idx - 2) in _SUBJ_DET)
         if clause_start and not subject:
             score -= 4 + (3 if prev_word in _PARA_PREV_SUBJ else 0)
