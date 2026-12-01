@@ -58,3 +58,30 @@ def test_verb_or_minority_reading_keeps_its_cue(sentence, word, expected):
 ])
 def test_list_of_1sg_verbs_keeps_the_verb(sentence, word, expected):
     assert _sense(sentence, word) == expected
+
+
+@pytest.mark.parametrize("sentence, word, expected", [
+    ("Eu solto o cão.", "solto", "release"),
+    ("Eu colmo o telhado.", "colmo", "thatch"),
+    ("Eu gosto de vocês.", "gosto", "like"),
+    ("Eu olho para vocês.", "olho", "look"),
+    ("Eu acordo cedo.", "acordo", "wake"),
+    ("Eu jogo à bola.", "jogo", "play"),
+    ("Eu almoço às duas.", "almoço", "dine"),
+    ("Eu governo o país.", "governo", "govern"),
+    ("Eu rego as flores.", "rego", "water"),
+    ("Eu choro muito.", "choro", "weep"),
+    ("Eu troco de roupa.", "troco", "exchange"),
+    ("Eu desprezo isso.", "desprezo", "despise"),
+    ("Eu toco piano.", "toco", "play"),
+    ("Eu posto fotos.", "posto", "post"),
+    ("Eu conforto-a.", "conforto", "soothe"),
+    ("Tu soltas e eu solto.", "solto", "release"),
+    ("Ele disse que eu solto o cão.", "solto", "release"),
+    ("Não, eu jogo.", "jogo", "play"),
+    ("Eu também almoço cá.", "almoço", "dine"),
+    ("Eu não gosto.", "gosto", "like"),
+])
+def test_pronoun_and_1sg_verb_keeps_the_verb(sentence, word, expected):
+    """Guard rows: they pass on dev 83a3751 too and must not change."""
+    assert _sense(sentence, word) == expected
