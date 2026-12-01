@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0a1](https://github.com/TigreGotico/bifonia/tree/0.9.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.4a1...0.9.0a1)
+
+**Merged pull requests:**
+
+- feat\(data\): per-sense source and status columns in the roster [\#158](https://github.com/TigreGotico/bifonia/pull/158) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.4a1](https://github.com/TigreGotico/bifonia/tree/0.8.4a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.3a1...0.8.4a1)
@@ -383,10 +391,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.6a1...0.3.7a1)
 
-**Merged pull requests:**
-
-- fix: skip degree, duration and step-label locutions before a molho object [\#39](https://github.com/TigreGotico/bifonia/pull/39) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.3.6a1](https://github.com/TigreGotico/bifonia/tree/0.3.6a1) (2026-11-02)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.5a2...0.3.6a1)
@@ -394,10 +398,6 @@
 ## [0.3.5a2](https://github.com/TigreGotico/bifonia/tree/0.3.5a2) (2026-11-02)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.5a1...0.3.5a2)
-
-**Merged pull requests:**
-
-- docs: explain why African and Asian lects keep the European marks [\#38](https://github.com/TigreGotico/bifonia/pull/38) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.5a1](https://github.com/TigreGotico/bifonia/tree/0.3.5a1) (2026-11-02)
 
