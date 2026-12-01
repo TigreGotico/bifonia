@@ -3,7 +3,7 @@ on real text.
 
 The counts come from two Hugging Face datasets:
 
-- TigreGotico/bifonia-pt-homographs-wild (``test.jsonl``, revision 80d3c6b): real
+- TigreGotico/bifonia-pt-homographs-wild (``test.jsonl``, revision 3f1cdb6): real
   sentences, mostly encyclopedic, each with the sense of one homograph. The dominant
   sense of a word is its most frequent sense in that set; a tie goes to the sense that
   comes first in bifonia/data/heterophonic_homographs.csv.

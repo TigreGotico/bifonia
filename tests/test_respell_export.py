@@ -1,6 +1,6 @@
 """The dominant-reading respell fragment (o2i IR v1, section 3.2.1).
 
-The pinned rows come from TigreGotico/bifonia-pt-homographs-wild revision 80d3c6b:
+The pinned rows come from TigreGotico/bifonia-pt-homographs-wild revision 3f1cdb6:
 6,640 sentences, and every one of its 130 rows of acordo, sede, torre and para has
 the same sense (bifonia #113 counts the acordo, para and torre rows). The build script
 removes the words whose reading is not stable across that set and
@@ -35,8 +35,8 @@ def test_each_row_is_a_known_sense_with_consistent_counts():
         assert row["sense"] in HOMOGRAPHS[row["word"]]
         assert 0 < int(row["sense_rows"]) <= int(row["word_rows"])
         assert 2 * int(row["sense_rows"]) >= int(row["word_rows"])
-    assert sum(int(r["word_rows"]) for r in rows) == 5641
-    assert len(rows) == 95
+    assert sum(int(r["word_rows"]) for r in rows) == 5684
+    assert len(rows) == 96
 
 
 @pytest.mark.parametrize("word, sense, form", [
@@ -66,7 +66,7 @@ def test_para_takes_no_mark_and_other_words_pass_through(built):
 def test_each_value_is_what_add_extra_diacritics_writes_for_the_dominant_sense(built, monkeypatch):
     senses = respell.dominant()
     words = built[0]["respell"]["words"]
-    assert len(words) == 90
+    assert len(words) == 91
     wrong = []
     for word, value in words.items():
         monkeypatch.setattr(bifonia, "guess_sense", lambda *a, s=senses[word], **k: s)
@@ -122,8 +122,8 @@ def test_the_fragment_compiles_and_reads_alike_in_orthography2ipa(built):
     assert [w for w in words if interpreter.respell(w) != respell.apply(fragment, w)] == []
 
 
-def test_the_file_is_the_output_of_the_build_script_at_80d3c6b_and_f1e90dc():
+def test_the_file_is_the_output_of_the_build_script_at_3f1cdb6_and_f1e90dc():
     """A changed row needs a rerun of scripts/build_respell_dominant.py and a new hash."""
     import hashlib
     digest = hashlib.sha256(respell._CSV.read_bytes()).hexdigest()
-    assert digest == "f2126270f6f6bfb5faac55ec220ef8fabe6ecf801dbf147a6514d6ce943fc590"
+    assert digest == "6b8a3f116eb6ac98c4fce00b4ad3a2654e7425d25013a257c5133490e3328e46"
