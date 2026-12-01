@@ -154,7 +154,7 @@ class LogisticRegression:
     The one **numpy** baseline (imported lazily) — every other baseline here is
     pure stdlib. It answers the project's open question directly: given the same
     features the rules use (including the CUE: features), can a learned linear
-    model beat the rules out-of-distribution? Trained with full-batch gradient
+    model beat the rules on the wild set? Trained with full-batch gradient
     descent and L2; falls back to the training majority for unseen words.
     """
     name = "logreg"

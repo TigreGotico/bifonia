@@ -184,7 +184,7 @@ Measure sense-prediction accuracy two ways:
 ```bash
 python scripts/benchmark_tagger.py --no-taggers   # synthetic held-out split (per-word breakdown)
 uv pip install --prerelease=allow huggingface_hub
-python scripts/benchmark_ood.py                   # out-of-distribution real-text set (downloads from Hugging Face)
+python scripts/benchmark_ood.py                   # wild real-text set (downloads from Hugging Face)
 ```
 
 `benchmark_tagger.py` fails with a `ValueError` on homograph tokens that carry trailing punctuation ([#43](https://github.com/TigreGotico/bifonia/issues/43)). Both scripts also score spaCy and Stanza when those packages and their Portuguese models are installed. [`benchmarks.md`](benchmarks.md) gives the results.

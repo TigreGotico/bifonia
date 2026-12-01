@@ -93,7 +93,7 @@ A row enters the table for a lect code only when it passes three checks. A cited
 
 `guess_sense` is a per-word ensemble. A word goes to the model only when the model passes the route gate in [`methodology.md`](methodology.md), and the rule engine serves every other word.
 
-[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the out-of-distribution set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The OOD set is the more representative measure: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
+[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the wild set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The rules were developed on the wild set, so it measures regression, not generalisation. It uses real text, so it is closer to use than the synthetic split: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
 
 ### When the scorer succeeds
 
@@ -123,7 +123,7 @@ Common failure modes:
 
 `forma` carries two senses on two IPA forms: *mould* (`ˈfoɾmɐ`, closed-o, `NOUN`) and *shape* (`ˈfɔɾmɐ`, open-o, `VERB`), where *shape* absorbs manner/way/geometric-form readings and 3sg *formar*. The closed-o mould reading fires only on explicit baking-tin cues; everything else defaults to open-o. `molho` is parallel: *sauce* (`ˈmoʎu`, `NOUN`) vs *bundle* (`ˈmɔʎu`, `VERB`). Separating "baking mould" from "manner/way", or "sauce" from "bundle of keys", requires comprehension of the noun phrase that local context cannot always supply.
 
-The learned models were trained to address these cases. On the real-text OOD set they trail the rule engine ([`benchmarks.md`](benchmarks.md)), so the shipped model routes no word away from the rules.
+The learned models were trained to address these cases. On the real-text wild set they trail the rule engine ([`benchmarks.md`](benchmarks.md)), so the shipped model routes no word away from the rules.
 
 ## Learned statistical models
 
@@ -216,7 +216,7 @@ Key metrics: sense accuracy, precision/recall per `sense`, and the per-bucket br
 The `sense` label and per-reading `ipa` make this a heterophonic-homograph disambiguation benchmark, published as two datasets (schema `{word, sense, pos, ipa, sentence}`):
 
 - [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic corpus with stratified train/test splits, for training and synthetic evaluation.
-- [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): real Wikipedia and web sentences forming an OOD test set, labels annotated by an LLM, licensed CC-BY-SA-4.0.
+- [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): real Wikipedia and web sentences labelled by language-model agents, a regression set for the rules, licensed CC-BY-SA-4.0.
 
 ```python
 from datasets import load_dataset
@@ -224,7 +224,7 @@ synthetic = load_dataset("TigreGotico/bifonia-pt-homographs")
 wild = load_dataset("TigreGotico/bifonia-pt-homographs-wild")
 ```
 
-Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies the out-of-distribution measure that synthetic splits cannot.
+Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies the real-text measure that synthetic splits cannot.
 
 ---
 [← Dataset](dataset.md) · [Index](index.md) · [Marks that need no context →](context_free_marks.md)

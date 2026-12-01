@@ -11,7 +11,7 @@ Two corpus-using models, both serialised to the same JSON shape consumed by
 
 Trains only on hf/train.jsonl (never test). A seeded internal validation fold per
 word drives perceptron early-stopping. The per-word `route` gate reads the
-hand-curated behavioral set (tests/test_sentences.jsonl): a word is flagged
+behavioral set written by language-model agents (tests/test_sentences.jsonl): a word is flagged
 `route="model"` only when it has at least 3 behavioral cases, the model gets
 strictly more of them right than the corpus-free rule engine, and the model loses
 no case the rules get right. Otherwise it stays on the rules. Deterministic: same
@@ -35,7 +35,7 @@ from bifonia.scoring import guess_pos as _rule_pos, resolve_sense as _rule_resol
 
 ROOT = pathlib.Path(__file__).parent.parent
 TRAIN = ROOT / "hf" / "train.jsonl"
-BEHAV = ROOT / "tests" / "test_sentences.jsonl"   # hand-curated OOD behavioral set
+BEHAV = ROOT / "tests" / "test_sentences.jsonl"   # behavioral set written by language-model agents
 OUT = {"nb": ROOT / "bifonia" / "data" / "sense_model_nb.json",
        "perceptron": ROOT / "bifonia" / "data" / "sense_model_perceptron.json"}
 ALPHA = 1.0
@@ -210,7 +210,7 @@ def build_model(kind, by_word, behav, min_count, epochs, val_frac, seed):
         rule_val = sum(1 for _, gold, ws, idx in val_ex
                        if rule_sense(word, ws, idx) == gold) / len(val_ex)
         # Behavioral non-regression: the model must not lose to rules on the
-        # hand-curated out-of-distribution test sentences (guards against the
+        # behavioral test sentences written by language-model agents (guards against the
         # model memorising corpus templates while regressing real phrasings).
         beh = behav.get(word, [])
         model_ok = [predict(weights, bias, feats, senses) == gold
@@ -222,10 +222,10 @@ def build_model(kind, by_word, behav, min_count, epochs, val_frac, seed):
         # the disambiguate suite asserts every case, and function words like
         # `pelo` can win on average while regressing the dominant reading).
         regress = any(r and not m for r, m in zip(rule_ok, model_ok))
-        # Adopt the model only when it STRICTLY beats the rules on the hand-curated
-        # behavioral set (our out-of-distribution proxy) with no per-case regression.
+        # Adopt the model only when it STRICTLY beats the rules on the behavioral
+        # set (written by language-model agents; a real-phrasing proxy) with no per-case regression.
         # In-distribution corpus val is circular — the corpus labels were assigned by
-        # the rules, so a model that merely matches val often generalises worse OOD
+        # the rules, so a model that merely matches val often generalises worse on real text
         # (see docs/benchmarks.md). Behavioral improvement is the only honest signal.
         route = ("model" if (model_beh > rule_beh and not regress
                              and len(beh) >= 3) else "rules")
@@ -254,7 +254,7 @@ def main():
     vocs = load_structural_vocs("pt-pt")
     print("loading examples…")
     by_word = load_examples(TRAIN, vocs)
-    # The behavioral set gates model adoption as an out-of-distribution proxy, so
+    # The behavioral set gates model adoption as a real-phrasing proxy, so
     # it must not contain any sentence the model trained on.
     train_sents = {json.loads(l)["sentence"].strip().lower()
                    for l in TRAIN.read_text(encoding="utf-8").splitlines() if l.strip()}
