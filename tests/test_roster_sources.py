@@ -39,21 +39,37 @@ def test_status_matches_the_source_kind():
         if status == "scraped":
             assert src.startswith("https://www.infopedia.pt/"), r
         elif status == "sourced":
-            for part in src.split(SEP):
-                if part.startswith(PRIBERAM):
-                    path, _, quote = part.partition("|")
-                    assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), r
-                else:
-                    assert part.startswith(DATASET) or part in (RULING, VARIABLE), r
+            assert_sourced(src)
         elif status == "unsourced":
             assert src == "none", r
+
+
+def assert_sourced(src):
+    parts = src.split(SEP)
+    assert any(p.startswith((PRIBERAM, DATASET)) or p == RULING for p in parts), src
+    if VARIABLE in parts:
+        assert any(p.startswith(PRIBERAM) for p in parts), src
+    for part in parts:
+        if part.startswith(PRIBERAM):
+            path, _, quote = part.partition("|")
+            assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), src
+        else:
+            assert part.startswith(DATASET) or part in (RULING, VARIABLE), src
+
+
+def test_variable_alone_is_not_a_source():
+    with pytest.raises(AssertionError):
+        assert_sourced(VARIABLE)
+    with pytest.raises(AssertionError):
+        assert_sourced(VARIABLE + SEP + RULING)
 
 
 def test_status_counts(capsys):
     counts = collections.Counter(r["status"] for r in _rows())
     with capsys.disabled():
         print("\nroster status counts:", dict(sorted(counts.items())))
-    assert counts == {"sourced": 291, "unsourced": 8}
+    assert counts == {"sourced": 299}
+    assert counts["unsourced"] == 0
 
 
 @pytest.mark.skipif(not PAPERS.is_dir(), reason="the Papers library is local to the maintainers")
