@@ -25,7 +25,7 @@ from bifonia.text import (
 from bifonia.data import (
     ADP_IPA, ADJ_IPA, NOUNS_IPA, VERBS_IPA,
     DEFAULT_POS, DEFAULT_SENSE, BASE_SCORE,
-    POS_SENSES, POS_AMBIGUOUS,
+    POS_SENSES, POS_AMBIGUOUS, HOMOGRAPHS,
     DET, PRON, AUX_VERBS, NUMERIC,
     BEFORE_PREP, AFTER_PREP, NEVER_AFTER_PREP,
     SOBRE_GOV, QUANT, STOPPABLE_THINGS,
@@ -752,6 +752,31 @@ def score_adj(words: list, idx: int) -> int:
     return score
 
 
+# Words whose DEFAULT_POS is NOUN and whose other reading is a finite verb form
+# ("o gosto" against "gosto de"). In expository text the noun is the dominant
+# reading, so guess_pos adds NOUN_PRIOR to the noun. The prior beats a bare 1sg
+# form (+2), ties a determiner two places back (+3), and a tie goes to
+# DEFAULT_POS; a strong cue (+4 or more) or two cues still win. An infinitive
+# ("colher") is a cue of its own, and a noun whose senses have two IPAs
+# ("corte": court and cut) has no single reading to favour.
+NOUN_PRIOR = 2
+_PRIOR_WORDS = frozenset(
+    w for w, pos in DEFAULT_POS.items()
+    if pos == "NOUN" and not _is_infinitive(w)
+    and len({HOMOGRAPHS[w][s] for s in POS_SENSES[w]["NOUN"]}) == 1)
+_SPEAKER_MARKERS = voc("speaker_markers")
+
+
+def _noun_prior_applies(words: list, idx: int) -> bool:
+    """Return True unless the 1sg verb reading is likely: at a clause start,
+    after "só" ("só sossego"), or in a sentence with a first- or second-person
+    word (speech, where "gosto de" and "olho para" are frequent)."""
+    prev_raw = words[idx - 1] if idx > 0 else ""
+    if not prev_raw or prev_raw[-1] in ".,;:!?" or prev_raw == "só":
+        return False
+    return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
+
+
 def guess_pos(words: list, idx: int, proper: bool = False) -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
@@ -776,6 +801,9 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
         scores["VERB"] = score_verb(words, idx) + bias.get("VERB", 0)
     if word in ADJ_IPA:
         scores["ADJ"] = score_adj(words, idx) + bias.get("ADJ", 0)
+
+    if word in _PRIOR_WORDS and "VERB" in scores and _noun_prior_applies(words, idx):
+        scores["NOUN"] += NOUN_PRIOR
 
     if proper and "NOUN" in scores:
         nxt = _next(words, idx)

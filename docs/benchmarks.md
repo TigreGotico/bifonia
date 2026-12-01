@@ -28,8 +28,8 @@ The script downloads `test.jsonl` from [`TigreGotico/bifonia-pt-homographs-wild`
 
 | approach (continued) | OOD accuracy |
 |---|---|
-| **rules (no model)** | **88.5%** |
-| ensemble (`guess_sense`) | 88.5% |
+| **rules (no model)** | **91.1%** |
+| ensemble (`guess_sense`) | 91.1% |
 <!-- /results:ood -->
 
 The ensemble equals the rules, because the shipped perceptron model routes no word to the model.
@@ -47,8 +47,9 @@ The dataset is keyed on **(sense, POS) combos**: each meaning slug carries the s
 ### Reading these numbers
 
 - bifonia's rule engine is **offline and deterministic, with no model**. Unlike a POS tagger, it disambiguates **same-POS lexical pairs** (`sede` thirst/seat, `corte` cut/court, `forma` mould/shape, `molho` sauce/bundle), where a POS tagger can only fall back to the majority sense.
-- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules out-of-distribution (83.9% and 85.2% against 88.5%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and generalizes worse on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
-- The wild set is encyclopedic and noun-heavy, so one reading dominates most words. A high score on it partly reflects the dominant sense. The balanced sets in the last section test the minority readings.
+- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules out-of-distribution (83.9% and 85.2% against 91.1%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and generalizes worse on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
+- The wild set is encyclopedic and noun-heavy, so one reading dominates most words. A high score on it partly reflects the dominant sense. A fixed reading per word, the most frequent reading of each word in the wild set itself, gets 97.2% of the readings right; the rules get 94.4%. On the sense-balanced gold set the same fixed reading gets 88.5% and the rules 96.1%. On skewed text a fixed reading wins, and the rules win where the minority readings occur. The balanced sets in the last section test the minority readings.
+- For a noun whose other reading is a finite verb form (`gosto`, `peso`, `esboço`), the rules add a small noun prior that one weak verb cue cannot overcome. The prior does not apply at a clause start, after `só`, or in a sentence with a first- or second-person word, where the 1sg verb reading is frequent.
 
 ## Synthetic (in-distribution)
 
@@ -75,7 +76,7 @@ The disambiguation axis is **vowel quality** (open ɔ/ɛ vs closed o/e). POS pre
 
 The obvious approach is to tag the part of speech and pick the pronunciation from it. This does not work when two readings share a POS. `sede` thirst and seat are both nouns, and `forma` mould and shape are both nouns.
 
-A system can look as if it solves this problem without solving it. Encyclopedic text such as Wikipedia is noun-skewed: one reading dominates and the minority readings barely occur, so a POS tagger that predicts the majority sense scores well on this text. The honest test is a sense-balanced set where the minority readings occur. `bifonia-pt-homographs-gold` is that set: 2,233 real sentences over 40 words from OpenSubtitles, Wikipedia and web pages, labelled independently of the engine. About 68% of the sentences (1,512) are on words where one part of speech carries two readings. On the POS-ambiguous readings spaCy reaches 89% and the meaning-keyed rules reach 96%. A tagger has no signal to separate two senses that share a part of speech.
+A system can look as if it solves this problem without solving it. Encyclopedic text such as Wikipedia is noun-skewed: one reading dominates and the minority readings barely occur, so a POS tagger that predicts the majority sense scores well on this text. The honest test is a sense-balanced set where the minority readings occur. `bifonia-pt-homographs-gold` is that set: 2,233 real sentences over 40 words from OpenSubtitles, Wikipedia and web pages, labelled independently of the engine. About 68% of the sentences (1,512) are on words where one part of speech carries two readings. On the POS-ambiguous readings spaCy reaches 89% and the meaning-keyed rules reach 97%. A tagger has no signal to separate two senses that share a part of speech.
 
 ## Results without a reproduction command
 
@@ -96,13 +97,13 @@ No script in this repository produces the numbers in this section, so a fresh cl
 |---|:---:|:---:|
 | spaCy `pt_core_news_lg` (POS→sense) | 90.6% | 89% |
 | logistic regression (numpy, +cues) | 92.2% | 94% |
-| **rules (no model)** | **95.2%** | **96%** |
+| **rules (no model)** | **96.1%** | **97%** |
 | **hybrid ensemble (POS tag ⊕ rules)** | **96.0%** | **97%** |
 <!-- /results:realgold -->
 
 ![Balanced real gold: accuracy by approach](img/realgold_approaches.png)
 
-Scoring is by **reading** (open/closed IPA), the G2P-relevant target. On the POS-ambiguous core, the meaning rules hold **96%** and the ensemble **97%**, against spaCy's **89%**. Every learned model (decision list, logistic regression) trails the rules out-of-distribution, the same corpus-circularity seen elsewhere.
+Scoring is by **reading** (open/closed IPA), the G2P-relevant target. On the POS-ambiguous core, the meaning rules and the ensemble both hold **97%**, against spaCy's **89%**. Every learned model (decision list, logistic regression) trails the rules out-of-distribution, the same corpus-circularity seen elsewhere.
 
 ### Wild set with spaCy and the hybrid ensemble
 
