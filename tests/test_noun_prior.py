@@ -40,8 +40,23 @@ def test_verb_reading_in_speech(sentence, word, expected):
     ("Ainda hoje olho para trás.", "olho", "look"),
     ("A seguir troco o pneu.", "troco", "exchange"),
     ("Ele disse que hoje sossego.", "sossego", "soothe"),
+    ("Hoje almoço com a Maria.", "almoço", "dine"),
 ])
 def test_verb_reading_after_opening_time_adverb(sentence, word, expected):
+    assert _sense(sentence, word) == expected
+
+
+@pytest.mark.parametrize("sentence, word, expected", [
+    ("Hoje jogo é às oito.", "jogo", "game"),
+    ("Ontem jogo foi adiado.", "jogo", "game"),
+    ("Amanhã almoço é às duas.", "almoço", "lunch"),
+    ("Hoje esforço físico é raro.", "esforço", "effort"),
+    ("Logo apelo popular surgiu.", "apelo", "appeal"),
+    ("Agora governo novo toma posse.", "governo", "government"),
+    ("Ele disse que amanhã jogo começa cedo.", "jogo", "game"),
+])
+def test_noun_subject_after_opening_time_adverb(sentence, word, expected):
+    """A copula, a finite verb or an adjective after the word marks a bare subject noun (#138)."""
     assert _sense(sentence, word) == expected
 
 

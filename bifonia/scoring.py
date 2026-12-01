@@ -526,7 +526,33 @@ def _after_opening_time_adverb(words: list, idx: int) -> bool:
             i -= 1
         skipped = True
         i -= 1
-    return skipped and (i < 0 or words[i][-1] in ".,;:!?" or words[i] == "que")
+    if not (skipped and (i < 0 or words[i][-1] in ".,;:!?" or words[i] == "que")):
+        return False
+    return not _subject_predicate_follows(words, idx)
+
+
+def _is_verb_form(word: str) -> bool:
+    return word in _COPULA or word in AUX_VERBS or _looks_verb(word)
+
+
+def _subject_predicate_follows(words: list, idx: int) -> bool:
+    """Return True if the word at *idx* is a bare subject noun: a copula, a
+    finite verb or an adjective follows it ("Hoje jogo é às oito", "Agora
+    governo novo toma posse", "Amanhã jogo começa cedo")."""
+    if words[idx][-1] in ".,;:!?":
+        return False
+    nxt = _next(words, idx)
+    if nxt in _COPULA or nxt in AUX_VERBS:
+        return True
+    if not nxt or nxt in _FUNC_WORDS or nxt in _PREP_GOVERNING:
+        return False
+    if _looks_verb(nxt) or nxt in _PRENOMINAL_ADJ or nxt in _EVALUATIVE_ADJ:
+        return True
+    # A modifier and then the verb: "esforço físico é", "apelo popular surgiu".
+    if words[idx + 1][-1] not in ".,;:!?" and _is_verb_form(_next2(words, idx)):
+        return True
+    # A present-tense verb and then an adverb: "jogo começa cedo".
+    return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
 
 
 def score_verb(words: list, idx: int) -> int:
