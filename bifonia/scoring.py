@@ -823,25 +823,55 @@ _PRIOR_WORDS = frozenset(
 _SPEAKER_MARKERS = voc("speaker_markers")
 
 
-def _opens_on_1sg(words: list) -> bool:
-    """Return True when the first token is a bare -o word that is no function
-    word or gerund, as a clause-initial 1sg verb is ("Provo, gosto e repito")."""
-    first = _strip(words[0])
-    return first.endswith("o") and not first.endswith("ndo") and first not in _FUNC_WORDS and words[0][-1] not in ".:;"
+_LIST_COORD = {"e", "ou"}
+
+
+def _list_items(words: list, idx: int) -> list:
+    """Return the indexes of the one-word items of the list around *idx*."""
+    items = []
+    j = idx
+    while j > 0 and (words[j - 1][-1] in ",;" or words[j - 1] in _LIST_COORD):
+        j -= 2 if words[j - 1] in _LIST_COORD else 1
+        if j < 0 or words[j] in _LIST_COORD:
+            break
+        items.append(j)
+    j = idx
+    while j + 1 < len(words) and (words[j][-1] in ",;" or words[j + 1] in _LIST_COORD):
+        j += 2 if words[j + 1] in _LIST_COORD else 1
+        if j >= len(words):
+            break
+        items.append(j)
+    return items
+
+
+def _finite_1sg(words: list, j: int) -> bool:
+    """Return True for a bare 1sg present form: "-o" with no determiner before
+    it, or a roster verb ("saio", "peço", "rogo")."""
+    w = _strip(words[j])
+    if w in VERBS_IPA:
+        return True
+    return (w.endswith("o") and not w.endswith(("ão", "ndo")) and w not in _FUNC_WORDS
+            and (j == 0 or _strip(words[j - 1]) not in DET | QUANT))
 
 
 def _list_item(words: list, idx: int) -> bool:
     """Return True for a word between list separators: a comma, a semicolon or
     "e"/"ou" before it, and "e"/"ou"/"nem", another comma or semicolon, or the
-    sentence end after it ("cor, gosto, textura", "doce, amargo e azedo")."""
-    if idx == 0 or words[idx - 1][-1] not in ",;" and words[idx - 1] not in {"e", "ou"}:
-        return False
-    # First-person speech or a sentence that opens on a bare 1sg form lists
-    # verbs: "eu acordo, almoço e saio", "leio, gosto e recomendo".
-    if any(_strip(w) in _SPEAKER_MARKERS for w in words) or _opens_on_1sg(words):
+    sentence end after it ("cor, gosto, textura", "doce, amargo e azedo").
+    A list with a 1sg verb as another item, or in first-person speech, lists
+    verbs: "depois, almoço e saio", "eu acordo, almoço e jogo"."""
+    if idx == 0 or words[idx - 1][-1] not in ",;" and words[idx - 1] not in _LIST_COORD:
         return False
     next_raw = words[idx + 1] if idx + 1 < len(words) else ""
-    return not next_raw or next_raw[-1] in ",;" or next_raw in _COORDINATION - {"como"}
+    if next_raw and next_raw[-1] not in ",;" and next_raw not in _COORDINATION - {"como"}:
+        return False
+    if any(_strip(w) in _SPEAKER_MARKERS for w in words):
+        return False
+    # Adjectives in -o fill an adjective list ("doce, amargo, azedo"), so only
+    # a roster verb marks a verb list there.
+    if words[idx] in ADJ_IPA:
+        return not any(_strip(words[j]) in VERBS_IPA for j in _list_items(words, idx))
+    return not any(_finite_1sg(words, j) for j in _list_items(words, idx))
 
 
 def _noun_prior_applies(words: list, idx: int) -> bool:

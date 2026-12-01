@@ -55,6 +55,14 @@ def test_verb_or_minority_reading_keeps_its_cue(sentence, word, expected):
     ("Eu planto, rego e colho.", "rego", "water"),
     ("Eu acordo, governo e descanso.", "governo", "govern"),
     ("Eu peço, rogo e imploro.", "rogo", "beg"),
+    ("Depois, almoço e saio.", "almoço", "dine"),
+    ("Ao domingo acordo tarde, almoço e durmo.", "almoço", "dine"),
+    ("Se puder, almoço e volto.", "almoço", "dine"),
+    ("Amanhã acordo cedo, almoço e parto.", "almoço", "dine"),
+    ("Hoje provo, gosto e compro.", "gosto", "like"),
+    ("Ainda assim, provo, gosto e repito.", "gosto", "like"),
+    ("Nesse caso, peço, rogo e imploro.", "rogo", "beg"),
+    ("Lá chego, olho e decido.", "olho", "look"),
 ])
 def test_list_of_1sg_verbs_keeps_the_verb(sentence, word, expected):
     assert _sense(sentence, word) == expected
