@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.9a1](https://github.com/TigreGotico/bifonia/tree/0.7.9a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.8a1...0.7.9a1)
+
+**Merged pull requests:**
+
+- fix: a time adverb at a clause start keeps a 1sg verb against the noun prior [\#137](https://github.com/TigreGotico/bifonia/pull/137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.8a1](https://github.com/TigreGotico/bifonia/tree/0.7.8a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.7a1...0.7.8a1)
