@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2a1](https://github.com/TigreGotico/bifonia/tree/0.9.2a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.1a1...0.9.2a1)
+
+**Merged pull requests:**
+
+- fix: source the 8 unsourced roster readings by native-speaker ruling [\#162](https://github.com/TigreGotico/bifonia/pull/162) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.1a1](https://github.com/TigreGotico/bifonia/tree/0.9.1a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.0a1...0.9.1a1)
@@ -390,10 +398,6 @@
 ## [0.3.7a2](https://github.com/TigreGotico/bifonia/tree/0.3.7a2) (2026-11-04)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.7a1...0.3.7a2)
-
-**Merged pull requests:**
-
-- docs: correct stale claims and add a docs index and AGENTS.md [\#45](https://github.com/TigreGotico/bifonia/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.7a1](https://github.com/TigreGotico/bifonia/tree/0.3.7a1) (2026-11-02)
 
