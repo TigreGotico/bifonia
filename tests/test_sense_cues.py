@@ -90,6 +90,22 @@ def _sense(sentence, word):
     ('sede', 'thirst', 'Ele tem sede de vingança.'),
     ('sede', 'thirst', 'Sentiste fome ou sede?'),
     ('sede', 'thirst', 'A tua sede aumenta cada dia.'),
+    ('pelo', 'hair', 'Gosto de montar a pelo.'),
+    ('pelo', 'hair', 'Cavalgou a pelo até à aldeia.'),
+    ('pelo', 'hair', 'Andava a pelo pelos campos.'),
+    ('sede', 'thirst', 'Bebeu para a sede passar.'),
+    ('sede', 'thirst', 'Deram-lhe água para a sede.'),
+    ('sede', 'thirst', 'Remédio para a sede excessiva.'),
+    ('sede', 'thirst', 'Dei-lhe um copo para a sede.'),
 ])
 def test_sense(word, sense, sentence):
     assert _sense(sentence, word) == sense
+
+
+@pytest.mark.xfail(strict=True, reason="'colher de' + a time word reads as the spoon frame")
+@pytest.mark.parametrize("sentence", [
+    "O agricultor quer colher de manhã cedo.",
+    "Começaram a colher de madrugada.",
+])
+def test_colher_de_time_is_the_verb(sentence):
+    assert _sense(sentence, "colher") == "harvest"
