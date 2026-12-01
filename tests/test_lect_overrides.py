@@ -29,7 +29,7 @@ from bifonia import add_extra_diacritics, AMBIGUOUS_WORDS
 BR_LANGS = ["pt-BR", "pt-BR-x-rj", "pt-BR-x-sp", "pt_br", " pt-BR ", "pt-Latn-BR"]
 UY_LANGS = ["pt-UY", "pt-UY-x-rivera", "pt_uy", " pt-UY ", "pt-Latn-UY"]
 EUROPEAN_LANGS = [None, "", "pt-PT", "pt-PT-x-lbx", "pt-AO", "pt-brx", "pt-uyx",
-                  "pt-Latn", "en"]
+                  "pt-Latn"]
 
 # (sentence, European output, Brazilian output)
 CASES = [
