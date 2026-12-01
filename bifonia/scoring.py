@@ -95,6 +95,7 @@ _DURATION_MODIFIERS = voc("duration_modifiers")
 _POR_CONTRACTIONS = voc("por_contractions")
 _BAKE_PURPOSE = voc("bake_purpose")
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
+_TIME_ADV = voc("time_adverbs")
 _PARA_PREV_SUBJ = voc("para_prev_subj")
 _DEMONSTRATIVE_SUBJ = {"isto", "isso", "aquilo", "tudo"}
 _PREP_GOVERNING = voc("prep_governing")
@@ -513,6 +514,21 @@ def score_noun(words: list, idx: int) -> int:
     return score
 
 
+def _after_opening_time_adverb(words: list, idx: int) -> bool:
+    """Return True if only time adverbs stand between a clause start (or "que")
+    and *idx*: "Hoje apelo", "A seguir troco", "disse que hoje sossego"."""
+    i = idx - 1
+    skipped = False
+    while i >= 0 and _strip(words[i]) in _TIME_ADV and words[i][-1] not in ".,;:!?":
+        if _strip(words[i]) == "seguir":
+            if i == 0 or words[i - 1] != "a":
+                return False
+            i -= 1
+        skipped = True
+        i -= 1
+    return skipped and (i < 0 or words[i][-1] in ".,;:!?" or words[i] == "que")
+
+
 def score_verb(words: list, idx: int) -> int:
     word = words[idx]
     prev_word = _prev(words, idx)
@@ -531,7 +547,7 @@ def score_verb(words: list, idx: int) -> int:
     score = 0
 
     # Sentence-initial, so no article before it: likely a 1st-person verb.
-    if idx == 0:
+    if idx == 0 or _after_opening_time_adverb(words, idx):
         score += 3
 
     if prev_word in PRON:
@@ -775,8 +791,12 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     after "só" ("só sossego"), or in a sentence with a first- or second-person
     word (speech, where "gosto de" and "olho para" are frequent)."""
     prev_raw = words[idx - 1] if idx > 0 else ""
-    if not prev_raw or prev_raw[-1] in ".,;:!?" or prev_raw == "só":
+    if not prev_raw or prev_raw[-1] in ".,;:!?" or prev_raw == "só" \
+            or _after_opening_time_adverb(words, idx):
         return False
+    # A copula never takes a 1sg verb after it ("você é desprezo"), even in speech.
+    if prev_raw in _COPULA:
+        return True
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 

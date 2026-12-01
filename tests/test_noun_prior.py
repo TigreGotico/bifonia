@@ -19,6 +19,7 @@ def _sense(sentence, word):
     ("O plano exige menos peso e mais força nas pernas.", "peso", "weight"),
     ("O primeiro esboço da obra perdeu-se.", "esboço", "sketch"),
     ("O ciclo de auto reforço aumenta a evaporação.", "reforço", "reinforcement"),
+    ("Agora tudo que sobrou por você é desprezo.", "desprezo", "contempt"),
 ])
 def test_noun_reading_without_strong_cue(sentence, word, expected):
     assert _sense(sentence, word) == expected
@@ -30,4 +31,24 @@ def test_noun_reading_without_strong_cue(sentence, word, expected):
     ("Então apenas sobro eu.", "sobro", "be_left_over"),
 ])
 def test_verb_reading_in_speech(sentence, word, expected):
+    assert _sense(sentence, word) == expected
+
+
+@pytest.mark.parametrize("sentence, word, expected", [
+    ("Hoje apelo à calma.", "apelo", "call_out"),
+    ("Amanhã gosto de ir.", "gosto", "like"),
+    ("Ainda hoje olho para trás.", "olho", "look"),
+    ("A seguir troco o pneu.", "troco", "exchange"),
+    ("Ele disse que hoje sossego.", "sossego", "soothe"),
+])
+def test_verb_reading_after_opening_time_adverb(sentence, word, expected):
+    assert _sense(sentence, word) == expected
+
+
+@pytest.mark.parametrize("sentence, word, expected", [
+    ("Você sabe que gosto de ler.", "gosto", "like"),
+    ("Você sabe porque gosto de ler.", "gosto", "like"),
+    ("Vocês sabem porque olho para trás.", "olho", "look"),
+])
+def test_verb_reading_addressed_to_voce(sentence, word, expected):
     assert _sense(sentence, word) == expected
