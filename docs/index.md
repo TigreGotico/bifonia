@@ -38,7 +38,7 @@ No other language is in scope, including es-CO, fr-FR, it-IT, de-DE, nl-NL, da-D
 ## Related projects
 
 - [`TigreGotico/tugaphone`](https://github.com/TigreGotico/tugaphone): a Portuguese G2P for several Lusophone lects. It depends on bifonia and runs `add_extra_diacritics` before it phonemizes.
-- [`TigreGotico/orthography2ipa`](https://github.com/TigreGotico/orthography2ipa): the grapheme-to-phoneme engine that tugaphone runs. `scripts/build_context_free_marks.py` checks each context-free mark against it.
+- [`TigreGotico/orthography2ipa`](https://github.com/TigreGotico/orthography2ipa): the grapheme-to-phoneme engine that tugaphone runs. Each context-free mark passed a check against it.
 - [`TigreGotico/o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons): the `pt-PT` and `pt-BR` residual lexicons of orthography2ipa. Its NILC entries are a pt-BR source for the context-free marks.
 - [`TigreGotico/tugalex`](https://github.com/TigreGotico/tugalex): a Portuguese pronunciation lexicon. Its AO1990 maps are the norm source of the context-free marks.
 - [`TigreGotico/silabificador`](https://github.com/TigreGotico/silabificador): a rule-based Portuguese syllabifier.

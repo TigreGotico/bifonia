@@ -81,8 +81,8 @@ with _LECT_CSV.open(encoding="utf-8") as fh:
 
 # Marks that need no context: lect code → {word: form}. Each row names the
 # orthography2ipa lect codes where it passed the checks of
-# scripts/build_context_free_marks.py ("pt-BR|pt-BR-x-cuiaba|..."), which builds
-# the file and records the evidence. The context table owns its words, so a row
+# docs/context_free_marks.md ("pt-BR|pt-BR-x-cuiaba|...") and records the
+# evidence. The context table owns its words, so a row
 # for one of them is rejected.
 CONTEXT_FREE_MARKS: dict = {}
 with _MARKS_CSV.open(encoding="utf-8") as fh:
