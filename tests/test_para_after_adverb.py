@@ -16,6 +16,17 @@ from bifonia import guess_sense, tokenize
     ("Ana já para.", "stop"),
     ("Corre, nunca para.", "stop"),
     ("Chove, não para!", "stop"),
+    ("Ninguém nunca para aqui.", "stop"),
+    ("Nada nunca para aqui.", "stop"),
+    ("Alguém sempre para o carro aqui.", "stop"),
+    ("Aqui nunca para nenhum autocarro.", "stop"),
+    ("Hoje não para o comboio.", "stop"),
+    ("Agora já para a cama!", "purpose"),
+    ("Amanhã já para Lisboa.", "purpose"),
+    ("Agora sempre para a frente.", "purpose"),
+    ("Hoje já para a cama.", "purpose"),
+    pytest.param("Ana nunca para o carro aqui.", "stop", marks=pytest.mark.xfail(
+        strict=True, reason="#115: a bare name before the adverb reads as a clause-initial verb")),
 ])
 def test_para_after_an_adverb(sentence, sense):
     words = tokenize(sentence)
