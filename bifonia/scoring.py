@@ -695,10 +695,12 @@ def score_verb(words: list, idx: int) -> int:
             and words[idx][-1] not in ".,;:!?":
         before = words[idx - 3] if idx >= 3 else ""
         clause_start = not before or before[-1] in ".,;:!?"
-        # An adverb at the clause start leaves no verb before it, and the subject
-        # comes after "para": "Aqui nunca para nenhum autocarro."
+        # An adverb at the clause start and a negation leave no verb before "para",
+        # and the subject comes after it: "Aqui nunca para nenhum autocarro." A
+        # verbless directive keeps the preposition: "Hoje já para a cama."
         subject = (prev2_word in PRON or prev2_word in _DEMONSTRATIVE_SUBJ
-                   or prev2_word in _POST_VERB_ADVERBS or prev2_word in _TIME_ADV
+                   or (prev_word in ("não", "nunca", "jamais")
+                       and (prev2_word in _POST_VERB_ADVERBS or prev2_word in _TIME_ADV))
                    or _prev(words, idx - 2) in _SUBJ_DET)
         if clause_start and not subject:
             score -= 4 + (3 if prev_word in _PARA_PREV_SUBJ else 0)
