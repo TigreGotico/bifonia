@@ -21,7 +21,7 @@ or orthography2ipa:
 - areia: Michaelis areia [aˈɾejɐ] has a closed vowel, so pt-BR keeps «areia»
   although the pt-BR norm wrote «aréia».
 - ideia, estreia: also forms of idear and estrear, a second reading
-  (EAR_VERB_RULE in scripts/build_context_free_marks.py), so pt-BR leaves them
+  (Priberam conjugar/atear: ateia), so pt-BR leaves them
   unmarked.
 - ateia: pt.wiktionary gives the verb forms of atear /ɐˈtej.ɐ/ for Brazil, so
   pt-BR leaves «ateia» unmarked.
@@ -33,6 +33,7 @@ rows are.
 
 import csv
 import importlib.util
+import re
 import shutil
 import unicodedata
 from pathlib import Path
@@ -291,3 +292,21 @@ def test_context_free_false_keeps_the_brazilian_overrides():
     sentence = "O abono de família subiu."
     assert add_extra_diacritics(sentence, lang="pt-BR", context_free=False) == sentence
     assert add_extra_diacritics(sentence, lang="pt-PT", context_free=False) != sentence
+
+
+def test_committed_table_is_the_source_of_truth():
+    """tugalex 3.0 removed the AO1990 maps, so no script builds the table and no
+    file may point at one. The CSV keeps one row per word, sorted, in LF lines."""
+    root = Path(__file__).resolve().parents[1]
+    assert not (root / "scripts" / "build_context_free_marks.py").exists()
+    for path in [root / "AGENTS.md", root / "README.md", *root.glob("docs/*.md")]:
+        assert "build_context_free_marks" not in path.read_text(encoding="utf-8"), path
+    raw = (Path(bifonia.data.__file__).parent / "data" / "context_free_marks.csv").read_bytes()
+    assert b"\r" not in raw and raw.endswith(b"\n") and not raw.endswith(b"\n\n")
+    header = raw.split(b"\n", 1)[0].decode()
+    assert header == "word,form,lects,norm_source,pronunciation_source,transcription"
+    words = [row["word"] for row in _rows()]
+    assert words == sorted(set(words))
+    for row in _rows():
+        maps = re.findall(r"tugalex (\S+): ", row["norm_source"])
+        assert maps and set(maps) <= {"acordo_ortografico_pt_PT.csv", "acordo_ortografico_pt_BR.csv"}, row
