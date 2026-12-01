@@ -52,7 +52,23 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 | `ipa` | str | IPA transcription this `(word, sense)` reading carries |
 | `sentence` | str | Full sentence context using the plain (undiacritized) word form |
 
-`bifonia/data/heterophonic_homographs.csv` carries the per-reading IPA table with columns `word,sense,pos,ipa` (one row per `(word, sense)`).
+`bifonia/data/heterophonic_homographs.csv` carries the per-reading IPA table with columns `word,sense,pos,ipa,source,status` (one row per `(word, sense)`).
+
+### Roster sources
+
+Each row of `heterophonic_homographs.csv` names the source of its IPA in the `source` column, and the strength of that source in the `status` column. When a row has more than one source, the `source` column separates them with ` ; `.
+
+| Status | Meaning | Form of `source` |
+| :--- | :--- | :--- |
+| `sourced` | A trusted, pinned dataset or a saved dictionary page gives the vowel. | `infopedia-pt-heterophones@<sha>: <url>`, a Priberam page in the papers library followed by its vowel mark (`…/priberam_solto.html\|ô\|`), or `Miro (native speaker) ruling` |
+| `scraped` | An Infopédia page gives the IPA, but no pinned or saved copy of the page exists. | the Infopédia URL |
+| `rule` | A cited general rule gives the vowel. | the citation |
+| `unsourced` | No source gives the vowel for this sense. | `none` |
+
+The dataset source is the Hugging Face dataset `TigreGotico/infopedia-pt-heterophones`, pinned to one commit. A verb row in that dataset cites the page of its lemma (`soltar` for the verb reading of *solto*). A Priberam mark is the closed or open vowel mark of the dictionary entry that covers the sense, for example `|ô|` in the entry for *solto* (adjective).
+
+`tests/test_roster_sources.py` refuses a row with an empty source or an unknown status, and it fixes the count of each status. To change a status, change the count in that test too.
+
 
 ---
 

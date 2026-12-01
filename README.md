@@ -41,7 +41,7 @@ print(disambiguate(words, i))    # ˈsɛdɨ
 | [docs/methodology.md](docs/methodology.md) | the two engines, the architecture and the corpus build |
 | [docs/benchmarks.md](docs/benchmarks.md) | accuracy of every approach, and which numbers a command reproduces |
 | [docs/data_quality.md](docs/data_quality.md) | how the corpus labels are checked |
-| [docs/dataset.md](docs/dataset.md) | the corpus schema, counts, splits and Hub datasets |
+| [docs/dataset.md](docs/dataset.md) | the corpus schema, counts, splits, Hub datasets and the source of each roster IPA |
 | [docs/diacritics_restoration.md](docs/diacritics_restoration.md) | the task framed as diacritics restoration |
 | [docs/context_free_marks.md](docs/context_free_marks.md) | marks that need no context, such as *pêra* |
 | [docs/lects.md](docs/lects.md) | Brazilian, Uruguayan, African and Asian Portuguese |
