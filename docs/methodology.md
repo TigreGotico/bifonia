@@ -27,7 +27,7 @@ The bucket key is the **meaning**, not part of speech: two senses can share a PO
 
 ### Source of truth
 
-The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `{"word", "sense", "pos", "ipa", "sentence"}`. The per-reading IPA table lives in `bifonia/data/heterophonic_homographs.csv` (columns `word,sense,pos,ipa`), keyed on `(word, sense)`. `bifonia/corpus.py` loads the JSONL into a `CORPUS` dict (`word → {sense: [sentences]}`) at import time.
+The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `{"word", "sense", "pos", "ipa", "sentence"}`. The per-reading IPA table lives in `bifonia/data/heterophonic_homographs.csv` (columns `word,sense,pos,ipa,source,status`), keyed on `(word, sense)`. `bifonia/corpus.py` loads the JSONL into a `CORPUS` dict (`word → {sense: [sentences]}`) at import time.
 
 ### LLM-assisted generation, native review, scorer filtering
 

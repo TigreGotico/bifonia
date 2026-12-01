@@ -1,300 +1,300 @@
-word,sense,pos,ipa
-acerto,adjust,VERB,ɐˈsɛɾtu
-acerto,settlement,NOUN,ɐˈseɾtu
-acordo,agreement,NOUN,ɐˈkoɾdu
-acordo,wake,VERB,ɐˈkɔɾdu
-cerro,hill,NOUN,ˈseʁu
-cerro,shut,VERB,ˈsɛʁu
-choro,weep,VERB,ˈʃɔɾu
-choro,weeping,NOUN,ˈʃoɾu
-colher,harvest,VERB,kuˈʎeɾ
-colher,spoon,NOUN,kuˈʎɛɾ
-começo,begin,VERB,kuˈmɛsu
-começo,beginning,NOUN,kuˈmesu
-conserto,mend,VERB,kõˈsɛɾtu
-conserto,repair,NOUN,kõˈseɾtu
-coro,blush,VERB,ˈkɔɾu
-coro,choir,NOUN,ˈkoɾu
-corte,court,NOUN,ˈkoɾtɨ
-corte,cut,NOUN|VERB,ˈkɔɾtɨ
-forma,mould,NOUN,ˈfoɾmɐ
-forma,shape,NOUN|VERB,ˈfɔɾmɐ
-gosto,like,VERB,ˈɡɔʃtu
-gosto,taste,NOUN,ˈɡoʃtu
-gozo,enjoy,VERB,ˈɡɔzu
-gozo,enjoyment,NOUN,ˈɡozu
-jogo,game,NOUN,ˈʒoɡu
-jogo,play,VERB,ˈʒɔɡu
-molho,bundle,NOUN|VERB,ˈmɔʎu
-molho,sauce,NOUN,ˈmoʎu
-olho,eye,NOUN,ˈoʎu
-olho,look,VERB,ˈɔʎu
-para,purpose,ADP,ˈpɐɾɐ
-para,stop,VERB,ˈpaɾɐ
-pelo,by_the,ADP,ˈpɨlu
-pelo,hair,NOUN,ˈpelu
-pelo,peel,VERB,ˈpɛlu
-peso,weigh,VERB,ˈpɛzu
-peso,weight,NOUN,ˈpezu
-porto,carry,VERB,ˈpɔɾtu
-porto,harbour,NOUN,ˈpoɾtu
-posto,post,VERB,ˈpɔʃtu
-posto,station,NOUN,ˈpoʃtu
-rego,furrow,NOUN,ˈʁeɡu
-rego,water,VERB,ˈʁɛɡu
-seco,dry,ADJ,ˈseku
-seco,dry_vb,VERB,ˈsɛku
-sede,seat,NOUN,ˈsɛdɨ
-sede,thirst,NOUN,ˈsedɨ
-sobre,about,ADP,ˈsobɾɨ
-sobre,leftover,VERB,ˈsɔbɾɨ
-sobre,sail,NOUN,ˈsobɾɨ
-tola,foolish,ADJ|NOUN,ˈtolɐ
-tola,head,NOUN,ˈtɔlɐ
-torre,roast,VERB,ˈtɔʁɨ
-torre,tower,NOUN,ˈtoʁɨ
-transtorno,disorder,NOUN,tɾɐ̃ʃˈtoɾnu
-transtorno,upset,VERB,tɾɐ̃ʃˈtɔɾnu
-torno,lathe,NOUN,ˈtoɾnu
-torno,turn,VERB,ˈtɔɾnu
-troco,change,NOUN,ˈtɾoku
-troco,exchange,VERB,ˈtɾɔku
-toco,stump,NOUN,ˈtoku
-toco,play,VERB,ˈtɔku
-rogo,plea,NOUN,ˈʁoɡu
-rogo,beg,VERB,ˈʁɔɡu
-choco,addled,ADJ,ˈʃoku
-choco,cuttlefish,NOUN,ˈʃoku
-choco,hatch,VERB,ˈʃɔku
-contorno,contour,NOUN,kõˈtoɾnu
-contorno,circumvent,VERB,kõˈtɔɾnu
-entorno,surroundings,NOUN,ẽˈtoɾnu
-entorno,spill,VERB,ẽˈtɔɾnu
-almoço,lunch,NOUN,aɫˈmosu
-almoço,dine,VERB,aɫˈmɔsu
-rolo,roll,NOUN,ˈʁolu
-rolo,tumble,VERB,ˈʁɔlu
-soco,punch,NOUN,ˈsoku
-soco,strike,VERB,ˈsɔku
-esforço,effort,NOUN,ɨʃˈfoɾsu
-esforço,strive,VERB,ɨʃˈfɔɾsu
-conforto,comfort,NOUN,kõˈfoɾtu
-conforto,soothe,VERB,kõˈfɔɾtu
-aborto,abortion,NOUN,ɐˈboɾtu
-aborto,abort,VERB,ɐˈbɔɾtu
-adorno,adornment,NOUN,ɐˈdoɾnu
-adorno,adorn,VERB,ɐˈdɔɾnu
-reforço,reinforcement,NOUN,ʁɨˈfoɾsu
-reforço,reinforce,VERB,ʁɨˈfɔɾsu
-soldo,pay,NOUN,ˈsoɫdu
-soldo,weld,VERB,ˈsɔɫdu
-esboço,sketch,NOUN,ɨʒˈbosu
-esboço,outline,VERB,ɨʒˈbɔsu
-governo,government,NOUN,ɡuˈveɾnu
-governo,govern,VERB,ɡuˈvɛɾnu
-emprego,job,NOUN,ẽˈpɾeɡu
-emprego,employ,VERB,ẽˈpɾɛɡu
-selo,stamp,NOUN,ˈselu
-selo,seal,VERB,ˈsɛlu
-gelo,ice,NOUN,ˈʒelu
-gelo,freeze,VERB,ˈʒɛlu
-zelo,zeal,NOUN,ˈzelu
-zelo,tend,VERB,ˈzɛlu
-cerco,siege,NOUN,ˈseɾku
-cerco,surround,VERB,ˈsɛɾku
-erro,error,NOUN,ˈeʁu
-erro,err,VERB,ˈɛʁu
-tempero,seasoning,NOUN,tẽˈpeɾu
-tempero,season,VERB,tẽˈpɛɾu
-sopro,breath,NOUN,ˈsopɾu
-sopro,blow,VERB,ˈsɔpɾu
-forro,lining,NOUN,ˈfoʁu
-forro,line,VERB,ˈfɔʁu
-dobro,double,NOUN,ˈdobɾu
-dobro,fold,VERB,ˈdɔbɾu
-abono,allowance,NOUN,ɐˈbonu
-abono,vouch,VERB,ɐˈbɔnu
-logro,deceit,NOUN,ˈloɡɾu
-logro,deceive,VERB,ˈlɔɡɾu
-topo,summit,NOUN,ˈtopu
-topo,bump_into,VERB,ˈtɔpu
-jorro,jet,NOUN,ˈʒoʁu
-jorro,gush,VERB,ˈʒɔʁu
-golfo,gulf,NOUN,ˈɡoɫfu
-golfo,spew,VERB,ˈɡɔɫfu
-colmo,culm,NOUN,ˈkoɫmu
-colmo,thatch,VERB,ˈkɔɫmu
-fosso,ditch,NOUN,ˈfosu
-fosso,root_up,VERB,ˈfɔsu
-toldo,awning,NOUN,ˈtoɫdu
-toldo,cloud_over,VERB,ˈtɔɫdu
-arrojo,boldness,NOUN,ɐˈʁoʒu
-arrojo,hurl,VERB,ɐˈʁɔʒu
-despojo,spoils,NOUN,dɨsˈpoʒu
-despojo,strip,VERB,dɨsˈpɔʒu
-cobro,cessation,NOUN,ˈkobɾu
-cobro,collect,VERB,ˈkɔbɾu
-domo,dome,NOUN,ˈdomu
-domo,tame,VERB,ˈdɔmu
-sobro,cork_oak,NOUN,ˈsobɾu
-sobro,be_left_over,VERB,ˈsɔbɾu
-retorno,return,NOUN,ʁɨˈtoɾnu
-retorno,go_back,VERB,ʁɨˈtɔɾnu
-desgosto,sorrow,NOUN,dɨʒˈɡoʃtu
-desgosto,dislike,VERB,dɨʒˈɡɔʃtu
-desconforto,discomfort,NOUN,dɨʃkõˈfoɾtu
-desconforto,discomfit,VERB,dɨʃkõˈfɔɾtu
-desdobro,unfolding,NOUN,dɨʒˈdobɾu
-desdobro,unfold,VERB,dɨʒˈdɔbɾu
-redobro,redoubling,NOUN,ʁɨˈdobɾu
-redobro,redouble,VERB,ʁɨˈdɔbɾu
-reboco,plaster,NOUN,ʁɨˈboku
-reboco,tow,VERB,ʁɨˈbɔku
-decoro,decorum,NOUN,dɨˈkoɾu
-decoro,memorize,VERB,dɨˈkɔɾu
-estofo,stuffing,NOUN,ɨʃˈtofu
-estofo,upholster,VERB,ɨʃˈtɔfu
-destroço,wreckage,NOUN,dɨʃˈtɾosu
-destroço,wreck,VERB,dɨʃˈtɾɔsu
-desafogo,relief,NOUN,dɨzɐˈfoɡu
-desafogo,relieve,VERB,dɨzɐˈfɔɡu
-arroto,belch,NOUN,ɐˈʁotu
-arroto,burp,VERB,ɐˈʁɔtu
-consolo,consolation,NOUN,kõˈsolu
-consolo,console,VERB,kõˈsɔlu
-desconsolo,disconsolation,NOUN,dɨʃkõˈsolu
-desconsolo,dishearten,VERB,dɨʃkõˈsɔlu
-desacordo,disagreement,NOUN,dɨzɐˈkoɾdu
-desacordo,disagree,VERB,dɨzɐˈkɔɾdu
-engodo,bait,NOUN,ẽˈɡodu
-engodo,lure,VERB,ẽˈɡɔdu
-escorço,foreshortening,NOUN,ɨʃˈkoɾsu
-escorço,foreshorten,VERB,ɨʃˈkɔɾsu
-desaforo,insolence,NOUN,dɨzɐˈfoɾu
-desaforo,affront,VERB,dɨzɐˈfɔɾu
-abrolho,caltrop,NOUN,ɐˈbɾoʎu
-abrolho,sprout,VERB,ɐˈbɾɔʎu
-rola,turtledove,NOUN,ˈɾolɐ
-rola,rolls,VERB,ˈɾɔlɐ
-solto,loose,ADJ,ˈsoɫtu
-solto,release,VERB,ˈsɔɫtu
-encosto,backrest,NOUN,ẽˈkoʃtu
-encosto,lean,VERB,ẽˈkɔʃtu
-apelo,appeal,NOUN,ɐˈpelu
-apelo,call_out,VERB,ɐˈpɛlu
-desprezo,contempt,NOUN,dɨʃˈpɾezu
-desprezo,despise,VERB,dɨʃˈpɾɛzu
-enredo,plot,NOUN,ẽˈʁedu
-enredo,entangle,VERB,ẽˈʁɛdu
-desenredo,denouement,NOUN,dɨzẽˈʁedu
-desenredo,disentangle,VERB,dɨzẽˈʁɛdu
-espeto,skewer,NOUN,ɨʃˈpetu
-espeto,stab,VERB,ɨʃˈpɛtu
-aperto,squeeze,NOUN,ɐˈpeɾtu
-aperto,tighten,VERB,ɐˈpɛɾtu
-desvelo,devotion,NOUN,dɨʒˈvelu
-desvelo,unveil,VERB,dɨʒˈvɛlu
-repelo,hair_pull,NOUN,ʁɨˈpelu
-repelo,pluck,VERB,ʁɨˈpɛlu
-arrepelo,hair_pulling,NOUN,ɐʁɨˈpelu
-arrepelo,snatch,VERB,ɐʁɨˈpɛlu
-congelo,freezing,NOUN,kõˈʒelu
-congelo,freeze,VERB,kõˈʒɛlu
-arremesso,throw,NOUN,ɐʁɨˈmesu
-arremesso,fling,VERB,ɐʁɨˈmɛsu
-arremedo,imitation,NOUN,ɐʁɨˈmedu
-arremedo,mimic,VERB,ɐʁɨˈmɛdu
-despego,detachment,NOUN,dɨʃˈpeɡu
-despego,detach,VERB,dɨʃˈpɛɡu
-desapego,indifference,NOUN,dɨzɐˈpeɡu
-desapego,let_go,VERB,dɨzɐˈpɛɡu
-apego,attachment,NOUN,ɐˈpeɡu
-apego,cling,VERB,ɐˈpɛɡu
-desemprego,noun,NOUN,dɨzẽˈpɾeɡu
-desemprego,verb,VERB,dɨzẽˈpɾɛɡu
-desmantelo,dismantling,NOUN,dɨʒmɐ̃ˈtelu
-desmantelo,dismantle,VERB,dɨʒmɐ̃ˈtɛlu
-atropelo,trampling,NOUN,ɐtɾuˈpelu
-atropelo,run_over,VERB,ɐtɾuˈpɛlu
-degelo,thaw,NOUN,dɨˈʒelu
-degelo,thaw_out,VERB,dɨˈʒɛlu
-desgelo,defrosting,NOUN,dɨˈʒelu
-desgelo,defrost,VERB,dɨˈʒɛlu
-desespero,despair,NOUN,dɨzɨʃˈpeɾu
-desespero,despair_at,VERB,dɨzɨʃˈpɛɾu
-escabelo,stool,NOUN,ɨʃkɐˈbelu
-escabelo,dishevel,VERB,ɨʃkɐˈbɛlu
-novelo,yarn_ball,NOUN,nuˈvelu
-novelo,narrate,VERB,nuˈvɛlu
-relevo,relief_terrain,NOUN,ʁɨˈlevu
-relevo,emphasize,VERB,ʁɨˈlɛvu
-aceno,nod,NOUN,ɐˈsenu
-aceno,beckon,VERB,ɐˈsɛnu
-sopeso,heft,NOUN,suˈpezu
-sopeso,weigh_up,VERB,suˈpɛzu
-empeno,warping,NOUN,ẽˈpenu
-empeno,warp,VERB,ẽˈpɛnu
-desempeno,straightening,NOUN,dɨzẽˈpenu
-desempeno,straighten,VERB,dɨzẽˈpɛnu
-sossego,calm,NOUN,suˈseɡu
-sossego,soothe,VERB,suˈsɛɡu
-desassossego,disquiet,NOUN,dɨzɐsuˈseɡu
-desassossego,disturb,VERB,dɨzɐsuˈsɛɡu
-esmero,meticulousness,NOUN,ɨʒˈmeɾu
-esmero,perfect,VERB,ɨʒˈmɛɾu
-azedo,sour,ADJ,ɐˈzedu
-azedo,turn_sour,VERB,ɐˈzɛdu
-desempeço,riddance,NOUN,dɨzẽˈpesu
-desempeço,free_up,VERB,dɨzẽˈpɛsu
-desemperro,unjamming,NOUN,dɨzẽˈpeʁu
-desemperro,unjam,VERB,dɨzẽˈpɛʁu
-emperro,jam,NOUN,ẽˈpeʁu
-emperro,stick,VERB,ẽˈpɛʁu
-bola,ball,NOUN,ˈbɔlɐ
-bola,loaf,NOUN,ˈbolɐ
-cor,by_heart,NOUN,ˈkɔɾ
-cor,colour,NOUN,ˈkoɾ
-lobo,lobe,NOUN,ˈlɔbu
-lobo,wolf,NOUN,ˈlobu
-polo,pole,NOUN,ˈpɔlu
-polo,fledgling,NOUN,ˈpolu
-renovo,renew,VERB,ʁɨˈnɔvu
-renovo,shoot,NOUN,ʁɨˈnovu
-soma,add,VERB,ˈsɔmɐ
-soma,sum,NOUN,ˈsomɐ
-força,force,VERB,ˈfɔɾsɐ
-força,strength,NOUN,ˈfoɾsɐ
-fora,had_been,VERB,ˈfoɾɐ
-fora,outside,ADV,ˈfɔɾɐ
-corte,court_of_law,NOUN,ˈkoɾtɨ
-corte,court_martial,NOUN,ˈkoɾtɨ
-corte,cutoff,NOUN,ˈkɔɾtɨ
-corte,cutback,NOUN,ˈkɔɾtɨ
-corte,closure,NOUN,ˈkɔɾtɨ
-forma,manner,NOUN,ˈfɔɾmɐ
-forma,kind,NOUN,ˈfɔɾmɐ
-peso,burden,NOUN,ˈpezu
-peso,importance,NOUN,ˈpezu
-peso,currency,NOUN,ˈpezu
-polo,hub,NOUN,ˈpɔlu
-polo,sport_polo,NOUN,ˈpɔlu
-selo,wax_seal,NOUN,ˈselu
-selo,seal_mark,NOUN,ˈselu
-selo,hallmark,NOUN,ˈselu
-selo,record_label,NOUN,ˈselu
-rego,crack,NOUN,ˈʁeɡu
-estofo,mettle,NOUN,ɨʃˈtofu
-lobo,sea_dog,NOUN,ˈlobu
-lobo,fur_seal,NOUN,ˈlobu
-força,by_force,NOUN,ˈfoɾsɐ
-força,encouragement,NOUN,ˈfoɾsɐ
-força,go_ahead,NOUN,ˈfoɾsɐ
-jogo,at_stake,NOUN,ˈʒoɡu
-atropelo,running_over,NOUN,ɐtɾuˈpelu
-cor,political_affiliation,NOUN,ˈkoɾ
-decoro,decorate,VERB,dɨˈkɔɾu
-porto,good_end,NOUN,ˈpoɾtu
-sede,legal_context,NOUN,ˈsɛdɨ
-posto,given_that,NOUN,ˈpoʃtu
-molho,soaking,NOUN,ˈmoʎu
-torno,around,NOUN,ˈtoɾnu
+word,sense,pos,ipa,source,status
+acerto,adjust,VERB,ɐˈsɛɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/acertar,sourced
+acerto,settlement,NOUN,ɐˈseɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/acerto,sourced
+acordo,agreement,NOUN,ɐˈkoɾdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/acordo,sourced
+acordo,wake,VERB,ɐˈkɔɾdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/acordar,sourced
+cerro,hill,NOUN,ˈseʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cerro,sourced
+cerro,shut,VERB,ˈsɛʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cerrar,sourced
+choro,weep,VERB,ˈʃɔɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/chorar,sourced
+choro,weeping,NOUN,ˈʃoɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/choro,sourced
+colher,harvest,VERB,kuˈʎeɾ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/colher,sourced
+colher,spoon,NOUN,kuˈʎɛɾ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/colher,sourced
+começo,begin,VERB,kuˈmɛsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/começar,sourced
+começo,beginning,NOUN,kuˈmesu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/começo,sourced
+conserto,mend,VERB,kõˈsɛɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/consertar,sourced
+conserto,repair,NOUN,kõˈseɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/conserto,sourced
+coro,blush,VERB,ˈkɔɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/corar,sourced
+coro,choir,NOUN,ˈkoɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/coro,sourced
+corte,court,NOUN,ˈkoɾtɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/corte ; Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ô|,sourced
+corte,cut,NOUN|VERB,ˈkɔɾtɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cortar ; Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ó|,sourced
+forma,mould,NOUN,ˈfoɾmɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/forma ; Languages/Portuguese/Orthography and Dictionaries/priberam_forma.html|ô|,sourced
+forma,shape,NOUN|VERB,ˈfɔɾmɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/formar ; Languages/Portuguese/Orthography and Dictionaries/priberam_forma.html|ó|,sourced
+gosto,like,VERB,ˈɡɔʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gostar,sourced
+gosto,taste,NOUN,ˈɡoʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gosto,sourced
+gozo,enjoy,VERB,ˈɡɔzu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gozar,sourced
+gozo,enjoyment,NOUN,ˈɡozu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gozo,sourced
+jogo,game,NOUN,ˈʒoɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/jogo ; Languages/Portuguese/Orthography and Dictionaries/priberam_jogo.html|jô|,sourced
+jogo,play,VERB,ˈʒɔɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/jogar,sourced
+molho,bundle,NOUN|VERB,ˈmɔʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/molhar ; Languages/Portuguese/Orthography and Dictionaries/priberam_molho.html|mó|,sourced
+molho,sauce,NOUN,ˈmoʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/molho ; Languages/Portuguese/Orthography and Dictionaries/priberam_molho.html|mô|,sourced
+olho,eye,NOUN,ˈoʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/olho,sourced
+olho,look,VERB,ˈɔʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/olhar,sourced
+para,purpose,ADP,ˈpɐɾɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/para,sourced
+para,stop,VERB,ˈpaɾɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/parar,sourced
+pelo,by_the,ADP,ˈpɨlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/pelo,sourced
+pelo,hair,NOUN,ˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/pelo ; Languages/Portuguese/Orthography and Dictionaries/priberam_pelo.html|ê|,sourced
+pelo,peel,VERB,ˈpɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/pelar,sourced
+peso,weigh,VERB,ˈpɛzu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/pesar,sourced
+peso,weight,NOUN,ˈpezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/peso ; Languages/Portuguese/Orthography and Dictionaries/priberam_peso.html|ê|,sourced
+porto,carry,VERB,ˈpɔɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/portar,sourced
+porto,harbour,NOUN,ˈpoɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/porto ; Languages/Portuguese/Orthography and Dictionaries/priberam_porto.html|pô|,sourced
+posto,post,VERB,ˈpɔʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/postar,sourced
+posto,station,NOUN,ˈpoʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/posto,sourced
+rego,furrow,NOUN,ˈʁeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rego ; Languages/Portuguese/Orthography and Dictionaries/priberam_rego.html|ê|,sourced
+rego,water,VERB,ˈʁɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/regar,sourced
+seco,dry,ADJ,ˈseku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/seco,sourced
+seco,dry_vb,VERB,ˈsɛku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/secar,sourced
+sede,seat,NOUN,ˈsɛdɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sede ; Languages/Portuguese/Orthography and Dictionaries/priberam_sede.html|é|,sourced
+sede,thirst,NOUN,ˈsedɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sede ; Languages/Portuguese/Orthography and Dictionaries/priberam_sede.html|ê|,sourced
+sobre,about,ADP,ˈsobɾɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sobre ; Languages/Portuguese/Orthography and Dictionaries/priberam_sobre.html|sô|,sourced
+sobre,leftover,VERB,ˈsɔbɾɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sobrar,sourced
+sobre,sail,NOUN,ˈsobɾɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sobre,sourced
+tola,foolish,ADJ|NOUN,ˈtolɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/tola,sourced
+tola,head,NOUN,ˈtɔlɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/tola,sourced
+torre,roast,VERB,ˈtɔʁɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/torrar,sourced
+torre,tower,NOUN,ˈtoʁɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/torre,sourced
+transtorno,disorder,NOUN,tɾɐ̃ʃˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/transtorno,sourced
+transtorno,upset,VERB,tɾɐ̃ʃˈtɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/transtornar,sourced
+torno,lathe,NOUN,ˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/torno ; Languages/Portuguese/Orthography and Dictionaries/priberam_torno.html|ô|,sourced
+torno,turn,VERB,ˈtɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/tornar,sourced
+troco,change,NOUN,ˈtɾoku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/troco,sourced
+troco,exchange,VERB,ˈtɾɔku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/trocar,sourced
+toco,stump,NOUN,ˈtoku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/toco,sourced
+toco,play,VERB,ˈtɔku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/tocar,sourced
+rogo,plea,NOUN,ˈʁoɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rogo,sourced
+rogo,beg,VERB,ˈʁɔɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rogar,sourced
+choco,addled,ADJ,ˈʃoku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/choco,sourced
+choco,cuttlefish,NOUN,ˈʃoku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/choco,sourced
+choco,hatch,VERB,ˈʃɔku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/chocar,sourced
+contorno,contour,NOUN,kõˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/contorno,sourced
+contorno,circumvent,VERB,kõˈtɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/contornar,sourced
+entorno,surroundings,NOUN,ẽˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/entorno,sourced
+entorno,spill,VERB,ẽˈtɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/entornar,sourced
+almoço,lunch,NOUN,ɐɫˈmosu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/almoço ; Languages/Portuguese/Orthography and Dictionaries/priberam_almoço.html|mô|,sourced
+almoço,dine,VERB,ɐɫˈmɔsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/almoçar,sourced
+rolo,roll,NOUN,ˈʁolu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rolo,sourced
+rolo,tumble,VERB,ˈʁɔlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rolar,sourced
+soco,punch,NOUN,ˈsoku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/soco,sourced
+soco,strike,VERB,ˈsɔku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/socar,sourced
+esforço,effort,NOUN,ɨʃˈfoɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esforço,sourced
+esforço,strive,VERB,ɨʃˈfɔɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esforçar,sourced
+conforto,comfort,NOUN,kõˈfoɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/conforto,sourced
+conforto,soothe,VERB,kõˈfɔɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/confortar,sourced
+aborto,abortion,NOUN,ɐˈboɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/aborto,sourced
+aborto,abort,VERB,ɐˈbɔɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/abortar,sourced
+adorno,adornment,NOUN,ɐˈdoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/adorno,sourced
+adorno,adorn,VERB,ɐˈdɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/adornar,sourced
+reforço,reinforcement,NOUN,ʁɨˈfoɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/reforço,sourced
+reforço,reinforce,VERB,ʁɨˈfɔɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/reforçar,sourced
+soldo,pay,NOUN,ˈsoɫdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/soldo,sourced
+soldo,weld,VERB,ˈsɔɫdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/soldar,sourced
+esboço,sketch,NOUN,ɨʒˈbosu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esboço,sourced
+esboço,outline,VERB,ɨʒˈbɔsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esboçar,sourced
+governo,government,NOUN,ɡuˈveɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/governo,sourced
+governo,govern,VERB,ɡuˈvɛɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/governar,sourced
+emprego,job,NOUN,ẽˈpɾeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/emprego,sourced
+emprego,employ,VERB,ẽˈpɾɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/empregar,sourced
+selo,stamp,NOUN,ˈselu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selo ; Languages/Portuguese/Orthography and Dictionaries/priberam_selo.html|ê|,sourced
+selo,seal,VERB,ˈsɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selar,sourced
+gelo,ice,NOUN,ˈʒelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gelo,sourced
+gelo,freeze,VERB,ˈʒɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/gelar,sourced
+zelo,zeal,NOUN,ˈzelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/zelo,sourced
+zelo,tend,VERB,ˈzɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/zelar,sourced
+cerco,siege,NOUN,ˈseɾku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cerco,sourced
+cerco,surround,VERB,ˈsɛɾku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cercar,sourced
+erro,error,NOUN,ˈeʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/erro,sourced
+erro,err,VERB,ˈɛʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/errar,sourced
+tempero,seasoning,NOUN,tẽˈpeɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/tempero,sourced
+tempero,season,VERB,tẽˈpɛɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/temperar,sourced
+sopro,breath,NOUN,ˈsopɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sopro,sourced
+sopro,blow,VERB,ˈsɔpɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/soprar,sourced
+forro,lining,NOUN,ˈfoʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/forro,sourced
+forro,line,VERB,ˈfɔʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/forrar,sourced
+dobro,double,NOUN,ˈdobɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/dobro,sourced
+dobro,fold,VERB,ˈdɔbɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/dobrar,sourced
+abono,allowance,NOUN,ɐˈbonu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/abono,sourced
+abono,vouch,VERB,ɐˈbɔnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/abonar,sourced
+logro,deceit,NOUN,ˈloɡɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/logro,sourced
+logro,deceive,VERB,ˈlɔɡɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/lograr,sourced
+topo,summit,NOUN,ˈtopu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/topo,sourced
+topo,bump_into,VERB,ˈtɔpu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/topar,sourced
+jorro,jet,NOUN,ˈʒoʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/jorro,sourced
+jorro,gush,VERB,ˈʒɔʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/jorrar,sourced
+golfo,gulf,NOUN,ˈɡoɫfu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/golfo,sourced
+golfo,spew,VERB,ˈɡɔɫfu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/golfar,sourced
+colmo,culm,NOUN,ˈkoɫmu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/colmo ; Languages/Portuguese/Orthography and Dictionaries/priberam_colmo.html|cô|,sourced
+colmo,thatch,VERB,ˈkɔɫmu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/colmar,sourced
+fosso,ditch,NOUN,ˈfosu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/fosso,sourced
+fosso,root_up,VERB,ˈfɔsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/fossar,sourced
+toldo,awning,NOUN,ˈtoɫdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/toldo,sourced
+toldo,cloud_over,VERB,ˈtɔɫdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/toldar,sourced
+arrojo,boldness,NOUN,ɐˈʁoʒu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arrojo,sourced
+arrojo,hurl,VERB,ɐˈʁɔʒu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arrojar,sourced
+despojo,spoils,NOUN,dɨsˈpoʒu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/despojo,sourced
+despojo,strip,VERB,dɨsˈpɔʒu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/despojar,sourced
+cobro,cessation,NOUN,ˈkobɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cobro,sourced
+cobro,collect,VERB,ˈkɔbɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/cobrar,sourced
+domo,dome,NOUN,ˈdomu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/domo,sourced
+domo,tame,VERB,ˈdɔmu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/domar,sourced
+sobro,cork_oak,NOUN,ˈsobɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sobro,sourced
+sobro,be_left_over,VERB,ˈsɔbɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sobrar,sourced
+retorno,return,NOUN,ʁɨˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/retorno,sourced
+retorno,go_back,VERB,ʁɨˈtɔɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/retornar,sourced
+desgosto,sorrow,NOUN,dɨʒˈɡoʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desgosto,sourced
+desgosto,dislike,VERB,dɨʒˈɡɔʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desgostar,sourced
+desconforto,discomfort,NOUN,dɨʃkõˈfoɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desconforto,sourced
+desconforto,discomfit,VERB,dɨʃkõˈfɔɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desconfortar,sourced
+desdobro,unfolding,NOUN,dɨʒˈdobɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desdobro,sourced
+desdobro,unfold,VERB,dɨʒˈdɔbɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desdobrar,sourced
+redobro,redoubling,NOUN,ʁɨˈdobɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/redobro,sourced
+redobro,redouble,VERB,ʁɨˈdɔbɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/redobrar,sourced
+reboco,plaster,NOUN,ʁɨˈboku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/reboco,sourced
+reboco,tow,VERB,ʁɨˈbɔku,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rebocar,sourced
+decoro,decorum,NOUN,dɨˈkoɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/decoro ; Languages/Portuguese/Orthography and Dictionaries/priberam_decoro.html|ô|,sourced
+decoro,memorize,VERB,dɨˈkɔɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/decorar,sourced
+estofo,stuffing,NOUN,ɨʃˈtofu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/estofo ; Languages/Portuguese/Orthography and Dictionaries/priberam_estofo.html|ô|,sourced
+estofo,upholster,VERB,ɨʃˈtɔfu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/estofar,sourced
+destroço,wreckage,NOUN,dɨʃˈtɾosu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/destroço,sourced
+destroço,wreck,VERB,dɨʃˈtɾɔsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/destroçar,sourced
+desafogo,relief,NOUN,dɨzɐˈfoɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desafogo,sourced
+desafogo,relieve,VERB,dɨzɐˈfɔɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desafogar,sourced
+arroto,belch,NOUN,ɐˈʁotu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arroto,sourced
+arroto,burp,VERB,ɐˈʁɔtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arrotar,sourced
+consolo,consolation,NOUN,kõˈsolu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/consolo,sourced
+consolo,console,VERB,kõˈsɔlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/consolar,sourced
+desconsolo,disconsolation,NOUN,dɨʃkõˈsolu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desconsolo,sourced
+desconsolo,dishearten,VERB,dɨʃkõˈsɔlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desconsolar,sourced
+desacordo,disagreement,NOUN,dɨzɐˈkoɾdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desacordo,sourced
+desacordo,disagree,VERB,dɨzɐˈkɔɾdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desacordar,sourced
+engodo,bait,NOUN,ẽˈɡodu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/engodo,sourced
+engodo,lure,VERB,ẽˈɡɔdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/engodar,sourced
+escorço,foreshortening,NOUN,ɨʃˈkoɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/escorço,sourced
+escorço,foreshorten,VERB,ɨʃˈkɔɾsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/escorçar,sourced
+desaforo,insolence,NOUN,dɨzɐˈfoɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desaforo,sourced
+desaforo,affront,VERB,dɨzɐˈfɔɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desaforar,sourced
+abrolho,caltrop,NOUN,ɐˈbɾoʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/abrolho,sourced
+abrolho,sprout,VERB,ɐˈbɾɔʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/abrolhar,sourced
+rola,turtledove,NOUN,ˈɾolɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rola,sourced
+rola,rolls,VERB,ˈɾɔlɐ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rolar,sourced
+solto,loose,ADJ,ˈsoɫtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/solto ; Languages/Portuguese/Orthography and Dictionaries/priberam_solto.html|ô|,sourced
+solto,release,VERB,ˈsɔɫtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/soltar,sourced
+encosto,backrest,NOUN,ẽˈkoʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/encosto,sourced
+encosto,lean,VERB,ẽˈkɔʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/encostar,sourced
+apelo,appeal,NOUN,ɐˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/apelo,sourced
+apelo,call_out,VERB,ɐˈpɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/apelar,sourced
+desprezo,contempt,NOUN,dɨʃˈpɾezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desprezo,sourced
+desprezo,despise,VERB,dɨʃˈpɾɛzu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desprezar,sourced
+enredo,plot,NOUN,ẽˈʁedu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/enredo,sourced
+enredo,entangle,VERB,ẽˈʁɛdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/enredar,sourced
+desenredo,denouement,NOUN,dɨzẽˈʁedu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desenredo,sourced
+desenredo,disentangle,VERB,dɨzẽˈʁɛdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desenredar,sourced
+espeto,skewer,NOUN,ɨʃˈpetu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/espeto,sourced
+espeto,stab,VERB,ɨʃˈpɛtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/espetar,sourced
+aperto,squeeze,NOUN,ɐˈpeɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/aperto,sourced
+aperto,tighten,VERB,ɐˈpɛɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/apertar,sourced
+desvelo,devotion,NOUN,dɨʒˈvelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desvelo,sourced
+desvelo,unveil,VERB,dɨʒˈvɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desvelar,sourced
+repelo,hair_pull,NOUN,ʁɨˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/repelo,sourced
+repelo,pluck,VERB,ʁɨˈpɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/repelar,sourced
+arrepelo,hair_pulling,NOUN,ɐʁɨˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arrepelo,sourced
+arrepelo,snatch,VERB,ɐʁɨˈpɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arrepelar,sourced
+congelo,freezing,NOUN,kõˈʒelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/congelo,sourced
+congelo,freeze,VERB,kõˈʒɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/congelar,sourced
+arremesso,throw,NOUN,ɐʁɨˈmesu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arremesso,sourced
+arremesso,fling,VERB,ɐʁɨˈmɛsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arremessar,sourced
+arremedo,imitation,NOUN,ɐʁɨˈmedu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arremedo,sourced
+arremedo,mimic,VERB,ɐʁɨˈmɛdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/arremedar,sourced
+despego,detachment,NOUN,dɨʃˈpeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/despego,sourced
+despego,detach,VERB,dɨʃˈpɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/despegar,sourced
+desapego,indifference,NOUN,dɨzɐˈpeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desapego,sourced
+desapego,let_go,VERB,dɨzɐˈpɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desapegar,sourced
+apego,attachment,NOUN,ɐˈpeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/apego,sourced
+apego,cling,VERB,ɐˈpɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/apegar,sourced
+desemprego,noun,NOUN,dɨzẽˈpɾeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desemprego,sourced
+desemprego,verb,VERB,dɨzẽˈpɾɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desempregar,sourced
+desmantelo,dismantling,NOUN,dɨʒmɐ̃ˈtelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desmantelo,sourced
+desmantelo,dismantle,VERB,dɨʒmɐ̃ˈtɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desmantelar,sourced
+atropelo,trampling,NOUN,ɐtɾuˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/atropelo ; Languages/Portuguese/Orthography and Dictionaries/priberam_atropelo.html|ê|,sourced
+atropelo,run_over,VERB,ɐtɾuˈpɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/atropelar,sourced
+degelo,thaw,NOUN,dɨˈʒelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/degelo,sourced
+degelo,thaw_out,VERB,dɨˈʒɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/degelar,sourced
+desgelo,defrosting,NOUN,dɨˈʒelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desgelo,sourced
+desgelo,defrost,VERB,dɨˈʒɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desgelar,sourced
+desespero,despair,NOUN,dɨzɨʃˈpeɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desespero,sourced
+desespero,despair_at,VERB,dɨzɨʃˈpɛɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desesperar,sourced
+escabelo,stool,NOUN,ɨʃkɐˈbelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/escabelo,sourced
+escabelo,dishevel,VERB,ɨʃkɐˈbɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/escabelar,sourced
+novelo,yarn_ball,NOUN,nuˈvelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/novelo,sourced
+novelo,narrate,VERB,nuˈvɛlu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/novelar,sourced
+relevo,relief_terrain,NOUN,ʁɨˈlevu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/relevo,sourced
+relevo,emphasize,VERB,ʁɨˈlɛvu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/relevar,sourced
+aceno,nod,NOUN,ɐˈsenu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/aceno,sourced
+aceno,beckon,VERB,ɐˈsɛnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/acenar,sourced
+sopeso,heft,NOUN,suˈpezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sopeso,sourced
+sopeso,weigh_up,VERB,suˈpɛzu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sopesar,sourced
+empeno,warping,NOUN,ẽˈpenu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/empeno,sourced
+empeno,warp,VERB,ẽˈpɛnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/empenar,sourced
+desempeno,straightening,NOUN,dɨzẽˈpenu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desempeno,sourced
+desempeno,straighten,VERB,dɨzẽˈpɛnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desempenar,sourced
+sossego,calm,NOUN,suˈseɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sossego,sourced
+sossego,soothe,VERB,suˈsɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sossegar,sourced
+desassossego,disquiet,NOUN,dɨzɐsuˈseɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desassossego,sourced
+desassossego,disturb,VERB,dɨzɐsuˈsɛɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desassossegar,sourced
+esmero,meticulousness,NOUN,ɨʒˈmeɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esmero,sourced
+esmero,perfect,VERB,ɨʒˈmɛɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/esmerar,sourced
+azedo,sour,ADJ,ɐˈzedu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/azedo,sourced
+azedo,turn_sour,VERB,ɐˈzɛdu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/azedar,sourced
+desempeço,riddance,NOUN,dɨzẽˈpesu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desempeço,sourced
+desempeço,free_up,VERB,dɨzẽˈpɛsu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desempeçar,sourced
+desemperro,unjamming,NOUN,dɨzẽˈpeʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desemperro,sourced
+desemperro,unjam,VERB,dɨzẽˈpɛʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/desemperrar,sourced
+emperro,jam,NOUN,ẽˈpeʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/emperro,sourced
+emperro,stick,VERB,ẽˈpɛʁu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/emperrar,sourced
+bola,ball,NOUN,ˈbɔlɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/bola,scraped
+bola,loaf,NOUN,ˈbolɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/bola,scraped
+cor,by_heart,NOUN,ˈkɔɾ,Languages/Portuguese/Orthography and Dictionaries/priberam_cor.html|ó|,sourced
+cor,colour,NOUN,ˈkoɾ,Languages/Portuguese/Orthography and Dictionaries/priberam_cor.html|ô|,sourced
+lobo,lobe,NOUN,ˈlɔbu,Languages/Portuguese/Orthography and Dictionaries/priberam_lobo.html|ló|,sourced
+lobo,wolf,NOUN,ˈlobu,Languages/Portuguese/Orthography and Dictionaries/priberam_lobo.html|lô|,sourced
+polo,pole,NOUN,ˈpɔlu,Languages/Portuguese/Orthography and Dictionaries/priberam_polo.html|ó|,sourced
+polo,fledgling,NOUN,ˈpolu,Languages/Portuguese/Orthography and Dictionaries/priberam_polo.html|ô|,sourced
+renovo,renew,VERB,ʁɨˈnɔvu,https://www.infopedia.pt/dicionarios/lingua-portuguesa/renovo,scraped
+renovo,shoot,NOUN,ʁɨˈnovu,https://www.infopedia.pt/dicionarios/lingua-portuguesa/renovo,scraped
+soma,add,VERB,ˈsɔmɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/soma,scraped
+soma,sum,NOUN,ˈsomɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/soma,scraped
+força,force,VERB,ˈfɔɾsɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/for%C3%A7a,scraped
+força,strength,NOUN,ˈfoɾsɐ,Languages/Portuguese/Orthography and Dictionaries/priberam_força.html|ô|,sourced
+fora,had_been,VERB,ˈfoɾɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/fora,scraped
+fora,outside,ADV,ˈfɔɾɐ,https://www.infopedia.pt/dicionarios/lingua-portuguesa/fora,scraped
+corte,court_of_law,NOUN,ˈkoɾtɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/corte ; Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ô| ; Miro (native speaker) ruling,sourced
+corte,court_martial,NOUN,ˈkoɾtɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/corte ; Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ô| ; Miro (native speaker) ruling,sourced
+corte,cutoff,NOUN,ˈkɔɾtɨ,Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ó|,sourced
+corte,cutback,NOUN,ˈkɔɾtɨ,Languages/Portuguese/Orthography and Dictionaries/priberam_corte.html|ó|,sourced
+corte,closure,NOUN,ˈkɔɾtɨ,none,unsourced
+forma,manner,NOUN,ˈfɔɾmɐ,Languages/Portuguese/Orthography and Dictionaries/priberam_forma.html|ó|,sourced
+forma,kind,NOUN,ˈfɔɾmɐ,none,unsourced
+peso,burden,NOUN,ˈpezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/peso ; Languages/Portuguese/Orthography and Dictionaries/priberam_peso.html|ê|,sourced
+peso,importance,NOUN,ˈpezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/peso ; Languages/Portuguese/Orthography and Dictionaries/priberam_peso.html|ê|,sourced
+peso,currency,NOUN,ˈpezu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/peso,sourced
+polo,hub,NOUN,ˈpɔlu,Languages/Portuguese/Orthography and Dictionaries/priberam_polo.html|ó|,sourced
+polo,sport_polo,NOUN,ˈpɔlu,Languages/Portuguese/Orthography and Dictionaries/priberam_polo.html|ó|,sourced
+selo,wax_seal,NOUN,ˈselu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selo ; Languages/Portuguese/Orthography and Dictionaries/priberam_selo.html|ê|,sourced
+selo,seal_mark,NOUN,ˈselu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selo ; Languages/Portuguese/Orthography and Dictionaries/priberam_selo.html|ê|,sourced
+selo,hallmark,NOUN,ˈselu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selo,sourced
+selo,record_label,NOUN,ˈselu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/selo,sourced
+rego,crack,NOUN,ˈʁeɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/rego ; Languages/Portuguese/Orthography and Dictionaries/priberam_rego.html|ê|,sourced
+estofo,mettle,NOUN,ɨʃˈtofu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/estofo,sourced
+lobo,sea_dog,NOUN,ˈlobu,Languages/Portuguese/Orthography and Dictionaries/priberam_lobo.html|lô|,sourced
+lobo,fur_seal,NOUN,ˈlobu,none,unsourced
+força,by_force,NOUN,ˈfoɾsɐ,Languages/Portuguese/Orthography and Dictionaries/priberam_força.html|ô|,sourced
+força,encouragement,NOUN,ˈfoɾsɐ,none,unsourced
+força,go_ahead,NOUN,ˈfoɾsɐ,none,unsourced
+jogo,at_stake,NOUN,ˈʒoɡu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/jogo ; Languages/Portuguese/Orthography and Dictionaries/priberam_jogo.html|jô|,sourced
+atropelo,running_over,NOUN,ɐtɾuˈpelu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/atropelo ; Languages/Portuguese/Orthography and Dictionaries/priberam_atropelo.html|ê|,sourced
+cor,political_affiliation,NOUN,ˈkoɾ,Languages/Portuguese/Orthography and Dictionaries/priberam_cor.html|ô|,sourced
+decoro,decorate,VERB,dɨˈkɔɾu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/decorar,sourced
+porto,good_end,NOUN,ˈpoɾtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/porto ; Languages/Portuguese/Orthography and Dictionaries/priberam_porto.html|pô|,sourced
+sede,legal_context,NOUN,ˈsɛdɨ,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/sede ; Languages/Portuguese/Orthography and Dictionaries/priberam_sede.html|é|,sourced
+posto,given_that,NOUN,ˈpoʃtu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/posto ; Languages/Portuguese/Orthography and Dictionaries/priberam_posto.html|pô|,sourced
+molho,soaking,NOUN,ˈmoʎu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/molho ; Languages/Portuguese/Orthography and Dictionaries/priberam_molho.html|mô|,sourced
+torno,around,NOUN,ˈtoɾnu,infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/dicionarios/lingua-portuguesa/torno ; Languages/Portuguese/Orthography and Dictionaries/priberam_torno.html|ô|,sourced

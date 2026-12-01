@@ -166,7 +166,7 @@ Sense-prediction accuracy for every approach is in [`benchmarks.md`](benchmarks.
 | `ipa` | IPA transcription this `(word, sense)` reading carries |
 | `sentence` | Source sentence using the plain (undiacritized) word form |
 
-The IPA table `bifonia/data/heterophonic_homographs.csv` carries the same fields minus `sentence` (columns `word,sense,pos,ipa`), one row per `(word, sense)`.
+The IPA table `bifonia/data/heterophonic_homographs.csv` carries the same fields minus `sentence` (columns `word,sense,pos,ipa,source,status`), one row per `(word, sense)`.
 
 ## Heavier model architectures
 
