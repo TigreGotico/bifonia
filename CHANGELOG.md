@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.4a2](https://github.com/TigreGotico/bifonia/tree/0.9.4a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.4a1...0.9.4a2)
+
+**Merged pull requests:**
+
+- refactor: read Portuguese tags without linguatag [\#170](https://github.com/TigreGotico/bifonia/pull/170) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.4a1](https://github.com/TigreGotico/bifonia/tree/0.9.4a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.3a1...0.9.4a1)
@@ -398,10 +406,6 @@
 ## [0.3.9a1](https://github.com/TigreGotico/bifonia/tree/0.3.9a1) (2026-11-06)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.8a1...0.3.9a1)
-
-**Merged pull requests:**
-
-- fix: keep letter case in add\_extra\_diacritics [\#50](https://github.com/TigreGotico/bifonia/pull/50) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.8a1](https://github.com/TigreGotico/bifonia/tree/0.3.8a1) (2026-11-04)
 
