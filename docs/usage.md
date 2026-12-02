@@ -182,12 +182,12 @@ python scripts/train.py --model perceptron --min-count 3 --seed 1337
 Measure sense-prediction accuracy two ways:
 
 ```bash
-python scripts/benchmark_tagger.py --no-taggers   # synthetic held-out split (per-word breakdown)
+python scripts/benchmark_tagger.py --no-taggers   # synthetic test split (per-word breakdown)
 uv pip install --prerelease=allow huggingface_hub
 python scripts/benchmark_ood.py                   # wild real-text set (downloads from Hugging Face)
 ```
 
-`benchmark_tagger.py` fails with a `ValueError` on homograph tokens that carry trailing punctuation ([#43](https://github.com/TigreGotico/bifonia/issues/43)). Both scripts also score spaCy and Stanza when those packages and their Portuguese models are installed. [`benchmarks.md`](benchmarks.md) gives the results.
+`benchmark_tagger.py --no-taggers` runs to the end and exits 0 on the committed corpus. Both scripts also score spaCy and Stanza when those packages and their Portuguese models are installed. [`benchmarks.md`](benchmarks.md) gives the results.
 
 ---
 [Index](index.md) · [Methodology →](methodology.md)

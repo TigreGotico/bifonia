@@ -328,7 +328,7 @@ Both senses are **nouns**. They are distinguished by meaning, not by POS.
 | thirst (NOUN) | ˈsedɨ | sêde | sede física ou figurada: «tenho sede», «matar a sede», «sede de poder», thirst | *Tenho muita sêde depois do exercício.* |
 | seat (NOUN) | ˈsɛdɨ | séde | sede social de organização ou instituição («a sede da empresa», «na sede do partido»), headquarters, seat | *A séde da empresa fica em Lisboa.* |
 
-For non-native speakers: the only word here whose two senses share a POS, so it is separated by meaning cues (`sede de X` → thirst, `sede da empresa` → seat) rather than by grammar.
+For non-native speakers: the two senses share a POS (19 roster words have such a pair), so they are separated by meaning cues (`sede de X` → thirst, `sede da empresa` → seat) rather than by grammar.
 
 [sede](https://www.infopedia.pt/dicionarios/lingua-portuguesa/sede)
 

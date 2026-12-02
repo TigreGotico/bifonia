@@ -93,7 +93,7 @@ A row enters the table for a lect code only when it passes three checks. A cited
 
 `guess_sense` is a per-word ensemble. A word goes to the model only when the model passes the route gate in [`methodology.md`](methodology.md), and the rule engine serves every other word.
 
-[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the wild set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The rules were developed on the wild set, so it measures regression, not generalisation. It uses real text, so it is closer to use than the synthetic split: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
+[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the wild set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The rules were developed on the wild set, so it measures regression, not generalisation. Its sentences are real, but agents labelled them: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher, and neither score is held out. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
 
 ### When the scorer succeeds
 
@@ -183,7 +183,7 @@ Loss:   cross-entropy, ignore non-ambiguous positions
 
 ### BERTimbau fine-tune
 
-BERTimbau (neuralmind/bert-base-portuguese-cased) provides rich contextual embeddings. Fine-tune with a token classification head on the corpus records. The model has seen the ambiguous words in diverse contexts, so it generalizes well even on the harder (long-range dependency) cases.
+BERTimbau (neuralmind/bert-base-portuguese-cased) provides rich contextual embeddings. Fine-tune with a token classification head on the corpus records. The model has seen the ambiguous words in diverse contexts. No score for it is recorded in this repository.
 
 Input: the `sentence` field.
 Label: the position of the ambiguous word is tagged with its `sense` class.
@@ -224,7 +224,7 @@ synthetic = load_dataset("TigreGotico/bifonia-pt-homographs")
 wild = load_dataset("TigreGotico/bifonia-pt-homographs-wild")
 ```
 
-Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies the real-text measure that synthetic splits cannot.
+Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies a regression check on real sentences that the synthetic splits cannot.
 
 ---
 [← Dataset](dataset.md) · [Index](index.md) · [Marks that need no context →](context_free_marks.md)

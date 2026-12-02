@@ -30,6 +30,8 @@ The script downloads `test.jsonl` from [`TigreGotico/bifonia-pt-homographs-wild`
 |---|---|
 | **rules (no model)** | **92.9%** |
 | ensemble (`guess_sense`) | 92.9% |
+
+*In-sample: LLM-labelled, rules tuned on this set.*
 <!-- /results:ood -->
 
 The ensemble equals the rules, because the shipped perceptron model routes no word to the model.
@@ -99,6 +101,8 @@ No script in this repository produces the numbers in this section, so a fresh cl
 | logistic regression (numpy, +cues) | 92.2% | 94% |
 | **rules (no model)** | **96.1%** | **97%** |
 | **hybrid ensemble (POS tag ⊕ rules)** | **96.0%** | **97%** |
+
+*In-sample: LLM-labelled, rules tuned on this set. The POS-ambiguous count of 1,512 comes from no script.*
 <!-- /results:realgold -->
 
 ![Balanced real gold: accuracy by approach](img/realgold_approaches.png)
@@ -115,6 +119,8 @@ These numbers were measured on 7,119 sentences over 112 words. The published wil
 | spaCy `pt_core_news_lg` (POS → sense) | 91.6% |
 | rules (no model) | 89.9% |
 | hybrid ensemble (POS tag ⊕ rules) | 95.3% |
+
+*In-sample: LLM-labelled, rules tuned on this set. The set has 7,119 sentences, not the published 6,640.*
 <!-- /results:wild_hybrid -->
 
 ![Wild-set accuracy by approach](img/ood_accuracy.png)
@@ -125,6 +131,8 @@ These numbers were measured on 7,119 sentences over 112 words. The published wil
 | POS-separable | 6583 | 94.8% | 89.9% | **95.8%** |
 | POS-ambiguous | 536 | **52.6%** | 89.7% | **89.9%** |
 | **all** | 7119 | 91.6% | 89.9% | **95.3%** |
+
+*In-sample: LLM-labelled, rules tuned on this set.*
 <!-- /results:wild_subsets -->
 
 ![Per-subset accuracy: spaCy vs rules vs ensemble](img/ensemble_breakdown.png)
@@ -141,6 +149,8 @@ The wild set is **sense-skewed**: Wikipedia is encyclopedic (noun-heavy), so for
 | most-common | 50% |
 | spaCy `pt_core_news_lg` (POS→sense) | 59% |
 | **bifonia rules** | **94%** |
+
+*In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set of these 1,280 sentences is not recorded, so the numbers cannot be checked. No script reproduces the table.*
 <!-- /results:balanced_hard -->
 
 ![Balanced hard subset: accuracy by approach](img/balanced_hard.png)
@@ -149,7 +159,7 @@ Per word (rules): `sede` 88, `forma` 78, `molho` 94, `gosto` 99, `corte` 100, `g
 
 ### Baselines without a model
 
-`scripts/baselines.py` defines the baselines below as classes behind one `Baseline` protocol, with `load_examples` and `score` helpers. It has no command-line entry point. All the baselines except logistic regression are **pure stdlib**. They were fit on the synthetic train split and scored on a real-text set.
+`scripts/baselines.py` defines the baselines below as classes behind one `Baseline` protocol, with `load_examples` and `score` helpers. It has no command-line entry point. All the baselines except logistic regression are **pure stdlib**. They were fit on the synthetic train split and scored on a set of real sentences that `results.json` does not name.
 
 <!-- results:baselines -->
 | baseline | all words | POS-ambiguous (same-POS) |
@@ -162,11 +172,13 @@ Per word (rules): `sede` 88, `forma` 78, `molho` 94, `gosto` 99, `corte` 100, `g
 |---|---|---|
 | logistic regression (numpy, same features incl. CUE:) | 92.2% | 93.3% |
 | **rules (no model)** | **96.2%** | **98.3%** |
+
+*In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set is not recorded, so the numbers cannot be checked. `scripts/baselines.py` holds the baseline classes and score helpers, and no committed command records this run.*
 <!-- /results:baselines -->
 
-![Baselines without a model on real text](img/baselines.png)
+![Baselines without a model, in-sample](img/baselines.png)
 
-The numpy logistic regression is the strongest *learned* model. The CUE: features lift it well past the decision list, yet it **still trails the rules** by about 3 to 4 points. With the same cues the rules use, a learned linear model gets close but does not beat them on real text, because the corpus it learns from is itself rule-labelled. The sense-cue registry alone reaches 87.5% on the same-POS words, so the curated cues carry most of the signal before any POS reasoning or learning.
+The numpy logistic regression is the strongest *learned* model here. The CUE: features lift it well past the decision list, yet it **still trails the rules** by about 3 to 4 points. With the same cues the rules use, a learned linear model gets close but does not beat them on this set, because the corpus it learns from is itself rule-labelled. The sense-cue registry alone reaches 87.5% on the same-POS words, so the curated cues carry most of the signal before any POS reasoning or learning.
 
 ---
 [← Methodology](methodology.md) · [Index](index.md) · [Data quality →](data_quality.md)

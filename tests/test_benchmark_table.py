@@ -33,3 +33,8 @@ def test_rules_ood_score():
     results = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
     rules = next(r for r in results["tables"]["ood"]["rows"] if r["label"] == "rules (no model)")
     assert rules["scores"] == [92.9]
+
+
+def test_every_gold_and_wild_table_says_in_sample():
+    for name in ["ood", "realgold", "wild_hybrid", "wild_subsets", "balanced_hard", "baselines", "support"]:
+        assert "in-sample" in RESULTS["tables"][name]["note"].lower(), name

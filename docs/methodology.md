@@ -31,7 +31,7 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 
 ### LLM-assisted generation, native review, scorer filtering
 
-`scripts/corpus_gen.py` fans sentence generation out to multiple coding-agent providers in parallel (free bulk providers plus a stronger provider reserved for hard patterns and quality review). For each `(word, sense)`, a prompt specifies the target meaning and the hard patterns to cover, for example passive-voice frames for `posto` *station*, control-verb phrases for `colher` *harvest*, and route-noun context for `pelo` *by_the*. Generated sentences are run through the scorer: misclassifications either reveal a real scorer weakness (fix the rule) or a labelling error (fix the label or discard). Only sentences the scorer handles correctly are admitted, so the corpus carries no blind-generation label noise. Using several independently prompted agents widens vocabulary and phrasing variety.
+`scripts/corpus_gen.py` fans sentence generation out to multiple coding-agent providers in parallel (by default the `opencode-free`, `kilo` and `mimo` providers; `GEN_AGENTS` overrides the list). For each `(word, sense)`, a prompt specifies the target meaning and the hard patterns to cover, for example passive-voice frames for `posto` *station*, control-verb phrases for `colher` *harvest*, and route-noun context for `pelo` *by_the*. Generated sentences are run through the scorer: misclassifications either reveal a real scorer weakness (fix the rule) or a labelling error (fix the label or discard). Only sentences the scorer handles correctly are admitted, so the corpus carries no blind-generation label noise. Using several independently prompted agents widens vocabulary and phrasing variety.
 
 **Statistics:**
 
@@ -81,7 +81,7 @@ The structural `.voc` sets encode grammar (generic across Romance languages), no
 
 ### Per-word ensemble routing
 
-`scripts/train.py` trains only on `hf/train.jsonl`, never on test. A seeded per-word validation fold drives perceptron early-stopping. The **`route` gate** uses the hand-curated behavioural set in `tests/test_sentences.jsonl`. A word is flagged `route="model"` only when the word has at least three behavioural cases, the model gets more of them right than the rules, and the model loses no case that the rules get right. Otherwise it stays on the rules. The flag and a `margin_tau` threshold are written per word into the model JSON. At inference `guess_sense` reads them: model-routed words above their margin use the model, everything else uses the rules. In the shipped `sense_model_perceptron.json`, no word has `route="model"`. Training is deterministic, so the same seed yields byte-identical JSON.
+`scripts/train.py` trains only on `hf/train.jsonl`, never on test. A seeded per-word validation fold drives perceptron early-stopping. The **`route` gate** uses the behavioural set in `tests/test_sentences.jsonl`, which language-model agents wrote. A word is flagged `route="model"` only when the word has at least three behavioural cases, the model gets more of them right than the rules, and the model loses no case that the rules get right. Otherwise it stays on the rules. The flag and a `margin_tau` threshold are written per word into the model JSON. At inference `guess_sense` reads them: model-routed words above their margin use the model, everything else uses the rules. In the shipped `sense_model_perceptron.json`, no word has `route="model"`. Training is deterministic, so the same seed yields byte-identical JSON.
 
 ### Rule signal types
 
@@ -147,9 +147,9 @@ The meaning cues that disambiguate same-spelling readings live in **one declarat
 
 ## Benchmark comparison
 
-Sense-prediction accuracy is measured two ways. `scripts/benchmark_tagger.py` evaluates on a **synthetic** held-out split (the test partition of the generated corpus). `scripts/benchmark_ood.py` evaluates on the **wild set** of real Wikipedia and web sentences (`TigreGotico/bifonia-pt-homographs-wild`, downloaded on demand). Language-model agents labelled the wild set, and the rules were developed on it, so the script measures regression, not generalisation. Each approach sees the plain (un-diacritised) form, and the POS taggers map their POS output back to a sense.
+Sense-prediction accuracy is measured two ways. `scripts/benchmark_tagger.py` evaluates on the **synthetic** test split (the test partition of the generated corpus, with the same generator and labels as the training split). `scripts/benchmark_ood.py` evaluates on the **wild set** of real Wikipedia and web sentences (`TigreGotico/bifonia-pt-homographs-wild`, downloaded on demand). Language-model agents labelled the wild set, and the rules were developed on it, so the script measures regression, not generalisation. The sentences are real text, but agents labelled them and the score is in-sample. Each approach sees the plain (un-diacritised) form, and the POS taggers map their POS output back to a sense.
 
-Synthetic splits overstate accuracy, because their train and test sentences share phrasing. The wild set uses real text, so it is the closer measure. On it, the corpus-trained models trail the rules, because the corpus labels come from the rules.
+Synthetic splits overstate accuracy, because their train and test sentences share phrasing. The wild set uses real sentences with agent labels, so it is a closer regression check than the synthetic split. On it, the corpus-trained models trail the rules, because the corpus labels come from the rules.
 
 Models trained on the corpus do not beat the rules on the wild set. The corpus is rule-labelled, so a model can at best mimic the rules in-distribution, and it scores lower on real text. This holds for Naive-Bayes, the averaged perceptron and the classic Yarowsky decision list alike. The rules remain the strongest predictor, and an external POS tag can fuse on top of them (see `postag` in [`usage.md`](usage.md)). The hybrid mode trusts an external tagger only where one part of speech maps to exactly one sense. Everywhere else the rules decide.
 
@@ -158,13 +158,13 @@ The POS taggers (spaCy, Stanza) hit a **structural ceiling**: POS cannot separat
 [`benchmarks.md`](benchmarks.md) gives the results and says which ones a command reproduces. Run the benchmarks yourself (both report per-word breakdowns):
 
 ```bash
-python scripts/benchmark_tagger.py --no-taggers    # synthetic held-out split
+python scripts/benchmark_tagger.py --no-taggers    # synthetic test split
 python scripts/benchmark_tagger.py --word sede     # one word only
 uv pip install --prerelease=allow huggingface_hub
 python scripts/benchmark_ood.py                    # wild real-text set (downloads from Hugging Face)
 ```
 
-`benchmark_tagger.py` fails with a `ValueError` on homograph tokens that carry trailing punctuation ([#43](https://github.com/TigreGotico/bifonia/issues/43)).
+`benchmark_tagger.py --no-taggers` runs to the end and exits 0 on the committed corpus.
 
 ---
 

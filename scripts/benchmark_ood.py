@@ -110,7 +110,7 @@ def main():
             return sorted(cands, key=lambda s: -freq[word][s])[0]
         return most_common.get(word)
 
-    print("tagging OOD sentences (spaCy + Stanza)…")
+    print("tagging wild-set sentences (spaCy + Stanza)…")
     tags = _tag(recs)
 
     nb = SenseModel.load(str(NB_PATH))
@@ -150,7 +150,7 @@ def main():
         "ensemble": ensemble,
     }
 
-    print(f"OOD set: {len(recs)} real sentences, {len({r['word'] for r in recs})} words\n")
+    print(f"wild set: {len(recs)} real sentences, {len({r['word'] for r in recs})} words\n")
     print(f"{'approach':<14} accuracy")
     for name, fn in appr.items():
         ok = sum(1 for r in recs if fn(r) == r["sense"])
