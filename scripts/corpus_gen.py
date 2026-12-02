@@ -8,7 +8,7 @@ Generate for senses that need more sentences:
     python corpus_gen.py --word sede --sense thirst # one sense
     python corpus_gen.py --word sobre               # all senses of a word
 
-Output is written to staged/<word>__<sense>.txt for human review, then:
+Output is written to staged/<word>__<sense>.txt for staging, then:
     python corpus_gen.py --merge staged/<word>__<sense>.txt
 
 The bucket key is `sense` (a meaning slug); `pos` and `ipa` for each record are

@@ -31,7 +31,7 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 
 ### LLM-assisted generation, native review, scorer filtering
 
-`scripts/corpus_gen.py` fans sentence generation out to multiple coding-agent providers in parallel (free bulk providers plus a stronger provider reserved for hard patterns and quality review). For each `(word, sense)`, a prompt specifies the target meaning and the hard patterns to cover, for example passive-voice frames for `posto` *station*, control-verb phrases for `colher` *harvest*, and route-noun context for `pelo` *by_the*. Generated sentences are run through the scorer: misclassifications either reveal a real scorer weakness (fix the rule) or a labelling error (fix the label or discard). Only sentences the scorer handles correctly are admitted, so the corpus carries no blind-generation label noise. Using several independently prompted agents widens vocabulary and phrasing variety.
+`scripts/corpus_gen.py` fans sentence generation out to multiple coding-agent providers in parallel (by default the `opencode-free`, `kilo` and `mimo` providers; `GEN_AGENTS` overrides the list). For each `(word, sense)`, a prompt specifies the target meaning and the hard patterns to cover, for example passive-voice frames for `posto` *station*, control-verb phrases for `colher` *harvest*, and route-noun context for `pelo` *by_the*. Generated sentences are run through the scorer: misclassifications either reveal a real scorer weakness (fix the rule) or a labelling error (fix the label or discard). Only sentences the scorer handles correctly are admitted, so the corpus carries no blind-generation label noise. Using several independently prompted agents widens vocabulary and phrasing variety.
 
 **Statistics:**
 
@@ -81,7 +81,7 @@ The structural `.voc` sets encode grammar (generic across Romance languages), no
 
 ### Per-word ensemble routing
 
-`scripts/train.py` trains only on `hf/train.jsonl`, never on test. A seeded per-word validation fold drives perceptron early-stopping. The **`route` gate** uses the hand-curated behavioural set in `tests/test_sentences.jsonl`. A word is flagged `route="model"` only when the word has at least three behavioural cases, the model gets more of them right than the rules, and the model loses no case that the rules get right. Otherwise it stays on the rules. The flag and a `margin_tau` threshold are written per word into the model JSON. At inference `guess_sense` reads them: model-routed words above their margin use the model, everything else uses the rules. In the shipped `sense_model_perceptron.json`, no word has `route="model"`. Training is deterministic, so the same seed yields byte-identical JSON.
+`scripts/train.py` trains only on `hf/train.jsonl`, never on test. A seeded per-word validation fold drives perceptron early-stopping. The **`route` gate** uses the behavioural set in `tests/test_sentences.jsonl`, which language-model agents wrote. A word is flagged `route="model"` only when the word has at least three behavioural cases, the model gets more of them right than the rules, and the model loses no case that the rules get right. Otherwise it stays on the rules. The flag and a `margin_tau` threshold are written per word into the model JSON. At inference `guess_sense` reads them: model-routed words above their margin use the model, everything else uses the rules. In the shipped `sense_model_perceptron.json`, no word has `route="model"`. Training is deterministic, so the same seed yields byte-identical JSON.
 
 ### Rule signal types
 
