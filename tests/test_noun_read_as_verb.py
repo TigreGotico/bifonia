@@ -30,3 +30,10 @@ def test_noun_peso_erro_stay_closed(text, expected):
 def test_corte_orcamental_keeps_open_noun_reading():
     # corte NOUN cutback: ˈkɔɾtɨ (roster row corte,cutback)
     assert add_extra_diacritics("corte orçamental", lang="pt-PT") == "córte orçamental"
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=REASON)
+def test_corte_haircut_sense_is_open_in_both_places():
+    # Priberam corte 1 |ó|, sense 6: "Modo como se corta o cabelo (ex.: corte curto; corte escadeado)"
+    assert (add_extra_diacritics("corte curto; corte escadeado", lang="pt-PT")
+            == "córte curto; córte escadeado")
