@@ -40,6 +40,10 @@ _COPULA          = voc("copula")            # copular/semi-copular verbs
 _INTENSIFIERS    = voc("intensifiers")      # degree intensifiers (modify ADJ)
 _TEMPORAL_CONJ   = voc("temporal_conj")     # quando/enquanto
 _CONJ_SUBJ       = voc("conj_subjunctive")  # subjunctive-introducing conjunctions
+_OBJECT_CLITICS  = {"o", "a", "os", "as"}
+_PROCLITIC_TRIGGERS = voc("proclitic_triggers")       # não/nunca/já…: clitic before the verb
+_PROCLITIC_CONJ  = voc("proclitic_conjunctions")     # que/se/quando…: same, subordinate clause
+_PROCLITIC_CLAUSE_END = voc("proclitic_clause_end")  # bem/mal/fora…: closes the verb phrase
 _NEG_ADV         = voc("neg_adv")           # negation/frequency adverbs before finite verb
 _PASSIVE_AUX     = voc("passive_aux")       # past/subjunctive of ser (passive)
 
@@ -665,6 +669,21 @@ def score_verb(words: list, idx: int) -> int:
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
     if prev_word in _NEG_ADV:
         score += 4
+
+    # An object pronoun (o/a/os/as) after a negation or adverb ("não o olho", "nunca
+    # o jogo fora") is a proclitic, not an article, unless the word starts a
+    # subject noun phrase: a "de" phrase or a predicate follows ("não o jogo de
+    # ontem", "só o governo decide"), or an open-class word does. After a
+    # conjunction the verb needs the clause to end, or an adverb to close it
+    # ("quando o olho"); "que o jogo começa" is a subject.
+    if prev_word in _OBJECT_CLITICS and prev2_word in _PROCLITIC_TRIGGERS | _PROCLITIC_CONJ:
+        closed = not next_word or next_word in _PROCLITIC_CLAUSE_END | _POST_VERB_ADVERBS
+        noun_follows = (next_word == "de" or next_word in _DE_CONTRACTIONS
+                        or next_word in ("dele", "dela", "deles", "delas")
+                        or _subject_predicate_follows(words, idx)
+                        or next_word not in _FUNC_WORDS | _PREP_GOVERNING | _COORDINATION)
+        if closed or (prev2_word in _PROCLITIC_TRIGGERS and not noun_follows):
+            score += 10
 
     # Past or subjunctive of "ser" before it: a passive participle. Copular and
     # active forms stay out ("tem gosto", "é sobre X").

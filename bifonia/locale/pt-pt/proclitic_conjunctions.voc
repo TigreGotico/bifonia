@@ -1,0 +1,13 @@
+# proclitic_conjunctions.voc — Subordinating words that pull an object pronoun before the verb.
+# After one of them, "o/a/os/as" before an ambiguous word that ends the clause is a pronoun and the
+# word is a verb ('quando o olho.'); a finite verb after it makes "o X" a subject noun phrase
+# ('que o jogo começa'). Add conjunctions.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+como
+enquanto
+porque
+quando
+que
+se
