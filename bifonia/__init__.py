@@ -445,7 +445,7 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
             return cands[0]
     # The sense cues read the raw tokens: a comma on the target breaks a frame.
     if pos is not None:
-        return _resolve_sense(base, words, idx, pos)
+        return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
     if proper:
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, proper=True))
     model = _sense_model()
