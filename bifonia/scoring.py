@@ -42,10 +42,8 @@ _TEMPORAL_CONJ   = voc("temporal_conj")     # quando/enquanto
 _CONJ_SUBJ       = voc("conj_subjunctive")  # subjunctive-introducing conjunctions
 _OBJECT_CLITICS  = {"o", "a", "os", "as"}
 _PROCLITIC_TRIGGERS = voc("proclitic_triggers")       # não/nunca…: clitic before the verb
-_PROCLITIC_ADVERBS = voc("proclitic_adverb_triggers")  # já/só/também…: same, clause-initial only
+_PROCLITIC_ADVERBS = voc("proclitic_adverb_triggers")  # já/só/também…: same, after a subject pronoun
 _SUBJECT_PRONOUNS = {"eu", "tu", "ele", "ela", "você", "nós", "vós", "eles", "elas", "vocês"}
-_PROCLITIC_CONJ  = voc("proclitic_conjunctions")     # que/se/quando…: same, subordinate clause
-_PROCLITIC_CLAUSE_END = voc("proclitic_clause_end")  # bem/mal/fora…: closes the verb phrase
 _NEG_ADV         = voc("neg_adv")           # negation/frequency adverbs before finite verb
 _PASSIVE_AUX     = voc("passive_aux")       # past/subjunctive of ser (passive)
 
@@ -672,24 +670,14 @@ def score_verb(words: list, idx: int) -> int:
     if prev_word in _NEG_ADV:
         score += 4
 
-    # An object pronoun (o/a/os/as) directly after a trigger and before the word is a
-    # proclitic only in a closed set of frames; any other frame keeps the noun
-    # ("não o jogo, mas a casa", "só o governo"). A negation fires when the word ends
-    # the sentence or a closing adverb follows ("não o olho", "nunca o jogo fora"); an
-    # adverb needs a subject pronoun before it and the same ending, or opens the
-    # sentence and needs the closing adverb ("já o jogo bem"); a conjunction needs
-    # the closing adverb ("quando o olho mal").
-    if prev_word in _OBJECT_CLITICS and idx >= 2 and words[idx - 2][-1:] not in ".,;:!?":
-        # An article after the adverb opens a new clause behind a comma the tokenizer hides.
-        closing = next_word in _PROCLITIC_CLAUSE_END and next2_word not in _ARTICLES
-        if prev2_word in _PROCLITIC_TRIGGERS:
-            fires = closing or not next_word
-        elif prev2_word in _PROCLITIC_ADVERBS:
-            subject = idx >= 3 and _strip(words[idx - 3]) in _SUBJECT_PRONOUNS
-            fires = (closing or not next_word) if subject else idx == 2 and closing
-        else:
-            fires = prev2_word in _PROCLITIC_CONJ and closing
-        if fires:
+    # An object pronoun (o/a/os/as) before the last word of the sentence, after a
+    # negation ("não o olho") or after a subject pronoun and an adverb ("eu já o
+    # jogo"), is a proclitic, not an article. Any other frame keeps the noun.
+    if (prev_word in _OBJECT_CLITICS and not next_word and idx >= 2
+            and words[idx - 2][-1:] not in ".,;:!?"):
+        if prev2_word in _PROCLITIC_TRIGGERS or (
+                prev2_word in _PROCLITIC_ADVERBS and idx >= 3
+                and _strip(words[idx - 3]) in _SUBJECT_PRONOUNS):
             score += 10
 
     # Past or subjunctive of "ser" before it: a passive participle. Copular and
