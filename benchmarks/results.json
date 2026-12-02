@@ -273,7 +273,7 @@
     "balanced hard subset (8 words, n=1280)"
    ],
    "align": "|---|---|",
-   "note": "In-sample: LLM-labelled, rules tuned on this set. The source set of these 1,280 sentences is not recorded, and no script reproduces the table.",
+   "note": "In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set of these 1,280 sentences is not recorded, so the numbers cannot be checked. No script reproduces the table.",
    "format": [
     "{:.0f}%"
    ],
@@ -309,7 +309,7 @@
     "POS-ambiguous (same-POS)"
    ],
    "align": "|---|---|---|",
-   "note": "In-sample: LLM-labelled, rules tuned on this set. The set is not named here, and no script reproduces the table.",
+   "note": "In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set is not recorded, so the numbers cannot be checked. `scripts/baselines.py` holds the baseline classes and score helpers, and no committed command records this run.",
    "format": [
     "{:.1f}%",
     "{:.1f}%"

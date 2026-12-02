@@ -150,7 +150,7 @@ The wild set is **sense-skewed**: Wikipedia is encyclopedic (noun-heavy), so for
 | spaCy `pt_core_news_lg` (POS→sense) | 59% |
 | **bifonia rules** | **94%** |
 
-*In-sample: LLM-labelled, rules tuned on this set. The source set of these 1,280 sentences is not recorded, and no script reproduces the table.*
+*In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set of these 1,280 sentences is not recorded, so the numbers cannot be checked. No script reproduces the table.*
 <!-- /results:balanced_hard -->
 
 ![Balanced hard subset: accuracy by approach](img/balanced_hard.png)
@@ -173,7 +173,7 @@ Per word (rules): `sede` 88, `forma` 78, `molho` 94, `gosto` 99, `corte` 100, `g
 | logistic regression (numpy, same features incl. CUE:) | 92.2% | 93.3% |
 | **rules (no model)** | **96.2%** | **98.3%** |
 
-*In-sample: LLM-labelled, rules tuned on this set. The set is not named here, and no script reproduces the table.*
+*In-sample: treat these numbers as in-sample, never as held-out or independent. The scored set is not recorded, so the numbers cannot be checked. `scripts/baselines.py` holds the baseline classes and score helpers, and no committed command records this run.*
 <!-- /results:baselines -->
 
 ![Baselines without a model, in-sample](img/baselines.png)
