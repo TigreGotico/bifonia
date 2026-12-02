@@ -6,6 +6,7 @@
     "wild-set accuracy (6,640 sentences, 110 words)"
    ],
    "align": "|---|---|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set.",
    "format": [
     "{:.1f}%"
    ],
@@ -110,6 +111,7 @@
     "POS-ambiguous subset (n=1,512)"
    ],
    "align": "|---|:---:|:---:|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set. The POS-ambiguous count of 1,512 comes from no script.",
    "format": [
     "{:.1f}%",
     "{:.0f}%"
@@ -183,6 +185,7 @@
     "wild-set accuracy"
    ],
    "align": "|---|---|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set. The set has 7,119 sentences, not the published 6,640.",
    "format": [
     "{:.1f}%"
    ],
@@ -216,6 +219,7 @@
     "**ensemble**"
    ],
    "align": "|---|---|---|---|---|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set.",
    "format": [
     "{:d}",
     "{:.1f}%",
@@ -269,6 +273,7 @@
     "balanced hard subset (8 words, n=1280)"
    ],
    "align": "|---|---|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set. The source set of these 1,280 sentences is not recorded, and no script reproduces the table.",
    "format": [
     "{:.0f}%"
    ],
@@ -304,6 +309,7 @@
     "POS-ambiguous (same-POS)"
    ],
    "align": "|---|---|---|",
+   "note": "In-sample: LLM-labelled, rules tuned on this set. The set is not named here, and no script reproduces the table.",
    "format": [
     "{:.1f}%",
     "{:.1f}%"
@@ -360,6 +366,7 @@
     "rules accuracy"
    ],
    "align": "|---|---|---|---|",
+   "note": "Both scores are in-sample: LLM-labelled, rules tuned on these sets.",
    "format": [
     "{}",
     "{}",
@@ -369,7 +376,7 @@
     {
      "label": "pt-PT",
      "scores": [
-      "full: senses, IPA and diacritics from Infopédia, for every roster word",
+      "full: senses, IPA and diacritics for every roster word; 271 of the 300 reading rows cite Infopédia, and the other 29 cite only Priberam (21) or a native-speaker ruling (8)",
       "[`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences)",
       {
        "ref": [

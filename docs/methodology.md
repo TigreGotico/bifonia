@@ -147,9 +147,9 @@ The meaning cues that disambiguate same-spelling readings live in **one declarat
 
 ## Benchmark comparison
 
-Sense-prediction accuracy is measured two ways. `scripts/benchmark_tagger.py` evaluates on a **synthetic** held-out split (the test partition of the generated corpus). `scripts/benchmark_ood.py` evaluates on the **wild set** of real Wikipedia and web sentences (`TigreGotico/bifonia-pt-homographs-wild`, downloaded on demand). Language-model agents labelled the wild set, and the rules were developed on it, so the script measures regression, not generalisation. Each approach sees the plain (un-diacritised) form, and the POS taggers map their POS output back to a sense.
+Sense-prediction accuracy is measured two ways. `scripts/benchmark_tagger.py` evaluates on the **synthetic** test split (the test partition of the generated corpus, with the same generator and labels as the training split). `scripts/benchmark_ood.py` evaluates on the **wild set** of real Wikipedia and web sentences (`TigreGotico/bifonia-pt-homographs-wild`, downloaded on demand). Language-model agents labelled the wild set, and the rules were developed on it, so the script measures regression, not generalisation. The sentences are real text, but agents labelled them and the score is in-sample. Each approach sees the plain (un-diacritised) form, and the POS taggers map their POS output back to a sense.
 
-Synthetic splits overstate accuracy, because their train and test sentences share phrasing. The wild set uses real text, so it is the closer measure. On it, the corpus-trained models trail the rules, because the corpus labels come from the rules.
+Synthetic splits overstate accuracy, because their train and test sentences share phrasing. The wild set uses real sentences with agent labels, so it is a closer regression check than the synthetic split. On it, the corpus-trained models trail the rules, because the corpus labels come from the rules.
 
 Models trained on the corpus do not beat the rules on the wild set. The corpus is rule-labelled, so a model can at best mimic the rules in-distribution, and it scores lower on real text. This holds for Naive-Bayes, the averaged perceptron and the classic Yarowsky decision list alike. The rules remain the strongest predictor, and an external POS tag can fuse on top of them (see `postag` in [`usage.md`](usage.md)). The hybrid mode trusts an external tagger only where one part of speech maps to exactly one sense. Everywhere else the rules decide.
 
@@ -158,13 +158,13 @@ The POS taggers (spaCy, Stanza) hit a **structural ceiling**: POS cannot separat
 [`benchmarks.md`](benchmarks.md) gives the results and says which ones a command reproduces. Run the benchmarks yourself (both report per-word breakdowns):
 
 ```bash
-python scripts/benchmark_tagger.py --no-taggers    # synthetic held-out split
+python scripts/benchmark_tagger.py --no-taggers    # synthetic test split
 python scripts/benchmark_tagger.py --word sede     # one word only
 uv pip install --prerelease=allow huggingface_hub
 python scripts/benchmark_ood.py                    # wild real-text set (downloads from Hugging Face)
 ```
 
-`benchmark_tagger.py` fails with a `ValueError` on homograph tokens that carry trailing punctuation ([#43](https://github.com/TigreGotico/bifonia/issues/43)).
+`benchmark_tagger.py --no-taggers` runs to the end and exits 0 on the committed corpus.
 
 ---
 

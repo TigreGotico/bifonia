@@ -2,6 +2,7 @@
 
 Each table sits between ``<!-- results:NAME -->`` and ``<!-- /results:NAME -->``.
 Run ``python scripts/benchmark_table.py`` after a change to results.json.
+A table's optional ``note`` prints in italics under it.
 """
 import json
 import re
@@ -47,7 +48,10 @@ def render(table, tables=None):
         cont = dict(table, columns=[table["columns"][0] + " (continued)"] + table["columns"][1:])
         parts.append("| " + " | ".join(cont["columns"]) + " |\n" + table["align"] + "\n"
                      + "".join(rows[split:]))
-    return "\n".join(parts)
+    text = "\n".join(parts)
+    if "note" in table:
+        text += f"\n*{table['note']}*\n"
+    return text
 
 
 def build_page(page_text, results):

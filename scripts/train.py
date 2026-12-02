@@ -225,7 +225,7 @@ def build_model(kind, by_word, behav, min_count, epochs, val_frac, seed):
         # Adopt the model only when it STRICTLY beats the rules on the behavioral
         # set (written by language-model agents; a real-phrasing proxy) with no per-case regression.
         # In-distribution corpus val is circular — the corpus labels were assigned by
-        # the rules, so a model that merely matches val often generalises worse on real text
+        # the rules, so matching val shows only that a model copies the rules
         # (see docs/benchmarks.md). Behavioral improvement is the only honest signal.
         route = ("model" if (model_beh > rule_beh and not regress
                              and len(beh) >= 3) else "rules")

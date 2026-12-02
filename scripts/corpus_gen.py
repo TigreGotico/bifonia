@@ -382,7 +382,7 @@ def merge_staged(staged_file: Path):
     if ipa is None:
         print(f"  unknown (word, sense) = ({word}, {sense}); not in CSV")
         return
-    # A staged line is admitted only if the rule engine independently reads it as
+    # A staged line is admitted only if the rule engine reads it as
     # the claimed sense — token-presence alone would let mislabelled sentences in.
     from bifonia import tokenize, disambiguate, _DIACRITIZED_TO_BASE
 
