@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.6a1](https://github.com/TigreGotico/bifonia/tree/0.9.6a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.5a1...0.9.6a1)
+
+**Merged pull requests:**
+
+- test: strict xfails and noun controls for the proclitic object pronoun [\#179](https://github.com/TigreGotico/bifonia/pull/179) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.5a1](https://github.com/TigreGotico/bifonia/tree/0.9.5a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.4a3...0.9.5a1)
@@ -398,10 +406,6 @@
 ## [0.3.12a1](https://github.com/TigreGotico/bifonia/tree/0.3.12a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.11a1...0.3.12a1)
-
-**Merged pull requests:**
-
-- fix: stop the first-word rule at a sentence end [\#56](https://github.com/TigreGotico/bifonia/pull/56) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.11a1](https://github.com/TigreGotico/bifonia/tree/0.3.11a1) (2026-11-10)
 
