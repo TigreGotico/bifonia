@@ -298,7 +298,6 @@ NUMERIC   = set(voc("numeric"))                    # cardinal number words
 SOBRE_GOV = set(voc("sobre_governors"))            # govern "sobre" as preposition
 NEVER_AFTER_PREP = set(voc("never_after_prep"))    # contracted forms invalid after ADP
 
-PREP = set(voc("ambiguous_preps"))
 
 BEFORE_PREP = set(voc("before_prep_extra")) | AUX_VERBS
 
