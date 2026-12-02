@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.6a2](https://github.com/TigreGotico/bifonia/tree/0.9.6a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.6a1...0.9.6a2)
+
+**Merged pull requests:**
+
+- refactor: simplify rule scoring helpers [\#182](https://github.com/TigreGotico/bifonia/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.6a1](https://github.com/TigreGotico/bifonia/tree/0.9.6a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.5a1...0.9.6a1)
@@ -391,17 +399,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.13a1...0.3.14a1)
 
-**Merged pull requests:**
-
-- fix: end sentences in proper\_flags as Portuguese does [\#59](https://github.com/TigreGotico/bifonia/pull/59) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.3.13a1](https://github.com/TigreGotico/bifonia/tree/0.3.13a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.3.12a1...0.3.13a1)
-
-**Merged pull requests:**
-
-- fix: reject a lect override form whose NFC length differs from its word [\#58](https://github.com/TigreGotico/bifonia/pull/58) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.12a1](https://github.com/TigreGotico/bifonia/tree/0.3.12a1) (2026-11-10)
 
