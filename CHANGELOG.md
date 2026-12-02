@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.6a3](https://github.com/TigreGotico/bifonia/tree/0.9.6a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.6a2...0.9.6a3)
+
+**Merged pull requests:**
+
+- test: strict xfails for noun peso/erro read as verb [\#187](https://github.com/TigreGotico/bifonia/pull/187) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.6a2](https://github.com/TigreGotico/bifonia/tree/0.9.6a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.6a1...0.9.6a2)
