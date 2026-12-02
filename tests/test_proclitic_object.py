@@ -1,11 +1,13 @@
-"""An object pronoun (o/a/os/as) before a roster word is a proclitic, so the word is the
-verb, only when it ends the sentence after a negation or a subject pronoun + adverb (score_verb). Verb vowels come from the VERB rows of
-bifonia/data/heterophonic_homographs.csv (olho ɔ, jogo ɔ, peso ɛ, gosto ɔ, começo ɛ, almoço ɔ,
-acordo ɔ, governo ɛ, força ɔ). The noun controls are pinned to the output of origin/dev, not to
-a source: they guard against a false verb reading."""
+"""A proclitic object pronoun (o/a/os/as) before a roster word is read as an article, so
+the verb gets the noun mark: "Eu não o olho." gives "ôlho", not "ólho". The verb rows are strict
+xfails for https://github.com/TigreGotico/bifonia/issues/180, with the VERB vowel from
+bifonia/data/heterophonic_homographs.csv. The noun rows are the frames a fix must leave unchanged."""
 import pytest
 
 from bifonia import add_extra_diacritics
+
+REASON = ("proclitic object pronoun reads as an article: "
+          "https://github.com/TigreGotico/bifonia/issues/180")
 
 VERB = [
     ("Eu não o olho.", "Eu não o ólho."),
@@ -20,28 +22,23 @@ VERB = [
     ("Nunca os olho.", "Nunca os ólho."),
     ("Eu já as peso.", "Eu já as péso."),
     ("Eu não o governo.", "Eu não o govérno."),
+    ("Nunca o jogo fora.", "Nunca o jógo fóra."),
+    ("Já o jogo bem.", "Já o jógo bem."),
+    ("Ele também o gosto muito.", "Ele também o gósto muito."),
+    ("Se o começo agora, acabo cedo.", "Se o coméço agora, acabo cedo."),
+    ("Ele diz que o acordo cedo.", "Ele diz que o acórdo cedo."),
+    ("Eu sei porque o governo mal.", "Eu sei porque o govérno mal."),
+    ("Eu nunca o acordo cedo.", "Eu nunca o acórdo cedo."),
+    ("Se o almoço agora, não janto.", "Se o almóço agora, não janto."),
+    ("Quando o jogo bem, ganho.", "Quando o jógo bem, ganho."),
+    ("Não o almoço mal.", "Não o almóço mal."),
+    ("Ele sabe que o governo bem.", "Ele sabe que o govérno bem."),
+    ("Eu também o gosto bem.", "Eu também o gósto bem."),
+    ("Só a peso quando chega.", "Só a péso quando chega."),
+    ("Também a olho com atenção.", "Também a ólho com atenção."),
 ]
 
-# Verb reading that the rule does not reach (stays as dev). The expected vowel is the VERB
-# vowel from the CSV.
-NOT_REACHED = [
-    ("Nunca o jogo fora.", "Nunca o jógo fóra.", "the word does not end the sentence"),
-    ("Já o jogo bem.", "Já o jógo bem.", "the word does not end the sentence"),
-    ("Ele também o gosto muito.", "Ele também o gósto muito.", "the word does not end the sentence"),
-    ("Se o começo agora, acabo cedo.", "Se o coméço agora, acabo cedo.", "the word does not end the sentence"),
-    ("Ele diz que o acordo cedo.", "Ele diz que o acórdo cedo.", "the word does not end the sentence"),
-    ("Eu sei porque o governo mal.", "Eu sei porque o govérno mal.", "the word does not end the sentence"),
-    ("Eu nunca o acordo cedo.", "Eu nunca o acórdo cedo.", "the word does not end the sentence"),
-    ("Se o almoço agora, não janto.", "Se o almóço agora, não janto.", "the word does not end the sentence"),
-    ("Quando o jogo bem, ganho.", "Quando o jógo bem, ganho.", "the word does not end the sentence"),
-    ("Não o almoço mal.", "Não o almóço mal.", "the word does not end the sentence"),
-    ("Ele sabe que o governo bem.", "Ele sabe que o govérno bem.", "the word does not end the sentence"),
-    ("Eu também o gosto bem.", "Eu também o gósto bem.", "the word does not end the sentence"),
-    ("Só a peso quando chega.", "Só a péso quando chega.", "the word does not end the sentence"),
-    ("Também a olho com atenção.", "Também a ólho com atenção.", "the word does not end the sentence"),
-]
-
-# Article + noun, pinned to the output on origin/dev.
+# Article + noun, pinned to the output on origin/dev, not to a source.
 NOUN = [
     ("Não o jogo, mas a casa.", "Não o jôgo, mas a casa."),
     ("Não o acordo, mas a casa.", "Não o acôrdo, mas a casa."),
@@ -291,7 +288,6 @@ NOUN = [
     ("Não o gosto, hoje a casa.", "Não o gôsto, hoje a casa."),
     ("Não a colher, hoje a casa.", "Não a colhér, hoje a casa."),
     ("Não a força, hoje a casa.", "Não a fôrça, hoje a casa."),
-    # Productive noun frames (superlative, adjective phrase, subject + adverb + verb, hidden comma).
     ("Nunca o jogo mais importante foi tão bom.", "Nunca o jôgo mais importante foi tão bom."),
     ("Nunca o acordo mais importante foi tão bom.", "Nunca o acôrdo mais importante foi tão bom."),
     ("Nunca a colher mais importante foi tão bom.", "Nunca a colhér mais importante foi tão bom."),
@@ -380,18 +376,44 @@ NOUN = [
     ("Não o acordo, mais tarde sim.", "Não o acôrdo, mais tarde sim."),
     ("Não a colher, mais tarde sim.", "Não a colhér, mais tarde sim."),
     ("Não a força, mais tarde sim.", "Não a fôrça, mais tarde sim."),
+    ("Foi o povo, não o jogo.", "Foi o povo, não o jôgo."),
+    ("Foi o povo, não o acordo.", "Foi o povo, não o acôrdo."),
+    ("Foi o povo, não a colher.", "Foi o povo, não a colhér."),
+    ("Foi o povo, não a força.", "Foi o povo, não a fôrça."),
+    ("Quero a casa, não o jogo.", "Quero a casa, não o jôgo."),
+    ("Quero a casa, não o acordo.", "Quero a casa, não o acôrdo."),
+    ("Quero a casa, não a colher.", "Quero a casa, não a colhér."),
+    ("Quero a casa, não a força.", "Quero a casa, não a fôrça."),
+    ("Ele quer a paz, nunca o jogo.", "Ele quer a paz, nunca o jôgo."),
+    ("Ele quer a paz, nunca o acordo.", "Ele quer a paz, nunca o acôrdo."),
+    ("Ele quer a paz, nunca a colher.", "Ele quer a paz, nunca a colhér."),
+    ("Ele quer a paz, nunca a força.", "Ele quer a paz, nunca a fôrça."),
+    ("Quero a paz e não o jogo.", "Quero a paz e não o jôgo."),
+    ("Quero a paz e não o acordo.", "Quero a paz e não o acôrdo."),
+    ("Quero a paz e não a colher.", "Quero a paz e não a colhér."),
+    ("Quero a paz e não a força.", "Quero a paz e não a fôrça."),
+    ("Prefiro a casa, jamais o jogo.", "Prefiro a casa, jamais o jôgo."),
+    ("Prefiro a casa, jamais o acordo.", "Prefiro a casa, jamais o acôrdo."),
+    ("Prefiro a casa, jamais a colher.", "Prefiro a casa, jamais a colhér."),
+    ("Prefiro a casa, jamais a força.", "Prefiro a casa, jamais a fôrça."),
+    ("Nem a casa, nem a rua, não o jogo.", "Nem a casa, nem a rua, não o jôgo."),
+    ("Nem a casa, nem a rua, não o acordo.", "Nem a casa, nem a rua, não o acôrdo."),
+    ("Nem a casa, nem a rua, não a colher.", "Nem a casa, nem a rua, não a colhér."),
+    ("Nem a casa, nem a rua, não a força.", "Nem a casa, nem a rua, não a fôrça."),
+    ("Para eles só o jogo.", "Para eles só o jôgo."),
+    ("Para eles só o acordo.", "Para eles só o acôrdo."),
+    ("Para eles só a colher.", "Para eles só a colhér."),
+    ("Para eles só a força.", "Para eles só a fôrça."),
+    ("Quem ganhou? Não o jogo.", "Quem ganhou? Não o jôgo."),
+    ("Quem ganhou? Não o acordo.", "Quem ganhou? Não o acôrdo."),
+    ("Quem ganhou? Não a colher.", "Quem ganhou? Não a colhér."),
+    ("Quem ganhou? Não a força.", "Quem ganhou? Não a fôrça."),
 ]
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=REASON)
 @pytest.mark.parametrize("text,expected", VERB)
 def test_proclitic_before_roster_word_is_verb(text, expected):
-    assert add_extra_diacritics(text) == expected
-
-
-@pytest.mark.parametrize("text,expected,frame", [
-    pytest.param(t, e, f, marks=pytest.mark.xfail(strict=True, reason=f"proclitic not reached: {f}"))
-    for t, e, f in NOT_REACHED])
-def test_proclitic_not_reached(text, expected, frame):
     assert add_extra_diacritics(text) == expected
 
 

@@ -40,10 +40,6 @@ _COPULA          = voc("copula")            # copular/semi-copular verbs
 _INTENSIFIERS    = voc("intensifiers")      # degree intensifiers (modify ADJ)
 _TEMPORAL_CONJ   = voc("temporal_conj")     # quando/enquanto
 _CONJ_SUBJ       = voc("conj_subjunctive")  # subjunctive-introducing conjunctions
-_OBJECT_CLITICS  = {"o", "a", "os", "as"}
-_PROCLITIC_TRIGGERS = voc("proclitic_triggers")       # não/nunca…: clitic before the verb
-_PROCLITIC_ADVERBS = voc("proclitic_adverb_triggers")  # já/só/também…: same, after a subject pronoun
-_SUBJECT_PRONOUNS = {"eu", "tu", "ele", "ela", "você", "nós", "vós", "eles", "elas", "vocês"}
 _NEG_ADV         = voc("neg_adv")           # negation/frequency adverbs before finite verb
 _PASSIVE_AUX     = voc("passive_aux")       # past/subjunctive of ser (passive)
 
@@ -669,16 +665,6 @@ def score_verb(words: list, idx: int) -> int:
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
     if prev_word in _NEG_ADV:
         score += 4
-
-    # An object pronoun (o/a/os/as) before the last word of the sentence, after a
-    # negation ("não o olho") or after a subject pronoun and an adverb ("eu já o
-    # jogo"), is a proclitic, not an article. Any other frame keeps the noun.
-    if (prev_word in _OBJECT_CLITICS and not next_word and idx >= 2
-            and words[idx - 2][-1:] not in ".,;:!?"):
-        if prev2_word in _PROCLITIC_TRIGGERS or (
-                prev2_word in _PROCLITIC_ADVERBS and idx >= 3
-                and _strip(words[idx - 3]) in _SUBJECT_PRONOUNS):
-            score += 10
 
     # Past or subjunctive of "ser" before it: a passive participle. Copular and
     # active forms stay out ("tem gosto", "é sobre X").
