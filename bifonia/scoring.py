@@ -118,7 +118,6 @@ _MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
 _BUNDLE_VERBS  = voc("bundle_verbs")        # pick/buy/tie/hold → resolves the greens
-_SOAK_VERBS    = voc("soak_verbs")          # "deixar/pôr/estar de molho" → soaking
 # "fora": cues of the pluperfect of ser/ir (closed o) against the adverb (open ɔ)
 _FORA_VERB_PREV = voc("fora_verb_prev")
 _FORA_ADVERB_PREV = voc("fora_adverb_prev")
@@ -1007,10 +1006,10 @@ def _resolve_sede(words: list, idx: int) -> str:
     if prev_word in {"na", "à", "numa", "pela", "duma"}:   # locative: the HQ building
         seat += 2
     # "voltou para a sede"; "água para a sede" is thirst.
+    left3, left4 = _left(words, idx, 3), _left(words, idx, 4)
     if prev_word in _ARTICLES and _prev2(words, idx) == "para" \
-            and (_left(words, idx, 3)[2:] and _left(words, idx, 3)[2] in _SEDE_MOTION
-                 or _left(words, idx, 4)[3:] and _left(words, idx, 4)[2] in _MOTION_ADV
-                 and _left(words, idx, 4)[3] in _SEDE_MOTION):
+            and (left3[2:] and left3[2] in _SEDE_MOTION
+                 or left4[3:] and left4[2] in _MOTION_ADV and left4[3] in _SEDE_MOTION):
         seat += 2
     if next_word in {"no", "na", "nos", "nas", "em"}:      # "sede no Porto" = HQ at a place
         seat += 3
