@@ -41,7 +41,9 @@ _INTENSIFIERS    = voc("intensifiers")      # degree intensifiers (modify ADJ)
 _TEMPORAL_CONJ   = voc("temporal_conj")     # quando/enquanto
 _CONJ_SUBJ       = voc("conj_subjunctive")  # subjunctive-introducing conjunctions
 _OBJECT_CLITICS  = {"o", "a", "os", "as"}
-_PROCLITIC_TRIGGERS = voc("proclitic_triggers")       # não/nunca/já…: clitic before the verb
+_PROCLITIC_TRIGGERS = voc("proclitic_triggers")       # não/nunca…: clitic before the verb
+_PROCLITIC_ADVERBS = voc("proclitic_adverb_triggers")  # já/só/também…: same, clause-initial only
+_SUBJECT_PRONOUNS = {"eu", "tu", "ele", "ela", "você", "nós", "vós", "eles", "elas", "vocês"}
 _PROCLITIC_CONJ  = voc("proclitic_conjunctions")     # que/se/quando…: same, subordinate clause
 _PROCLITIC_CLAUSE_END = voc("proclitic_clause_end")  # bem/mal/fora…: closes the verb phrase
 _NEG_ADV         = voc("neg_adv")           # negation/frequency adverbs before finite verb
@@ -673,16 +675,30 @@ def score_verb(words: list, idx: int) -> int:
     # An object pronoun (o/a/os/as) after a negation or adverb ("não o olho", "nunca
     # o jogo fora") is a proclitic, not an article, unless the word starts a
     # subject noun phrase: a "de" phrase or a predicate follows ("não o jogo de
-    # ontem", "só o governo decide"), or an open-class word does. After a
-    # conjunction the verb needs the clause to end, or an adverb to close it
-    # ("quando o olho"); "que o jogo começa" is a subject.
-    if prev_word in _OBJECT_CLITICS and prev2_word in _PROCLITIC_TRIGGERS | _PROCLITIC_CONJ:
-        closed = not next_word or next_word in _PROCLITIC_CLAUSE_END | _POST_VERB_ADVERBS
+    # ontem", "só o governo decide"), or an open-class word does. An adverb
+    # counts only when it opens the clause, alone or after a subject pronoun: after
+    # a verb it modifies the object ("não é só o jogo", "perdeu também o emprego").
+    # After a conjunction the verb needs an adverb to close the clause: a bare
+    # "disse que o jogo." or "que o jogo começa" is a subject.
+    if prev_word in _OBJECT_CLITICS and idx >= 2 and words[idx - 2][-1:] not in ".,;:!?":
+        opens = (idx == 2 or (idx == 3 and prev2_word in _PROCLITIC_ADVERBS
+                              and words[0] in _SUBJECT_PRONOUNS)
+                 or (idx >= 3 and words[idx - 3][-1:] in ",;:"))
+        closing = next_word in _PROCLITIC_CLAUSE_END | _POST_VERB_ADVERBS
         noun_follows = (next_word == "de" or next_word in _DE_CONTRACTIONS
                         or next_word in ("dele", "dela", "deles", "delas")
+                        or next_word in _NEG_ADV | _POR_CONTRACTIONS
                         or _subject_predicate_follows(words, idx)
                         or next_word not in _FUNC_WORDS | _PREP_GOVERNING | _COORDINATION)
-        if closed or (prev2_word in _PROCLITIC_TRIGGERS and not noun_follows):
+        if prev2_word in _PROCLITIC_TRIGGERS:
+            fires = closing or not next_word or not noun_follows
+        elif prev2_word in _PROCLITIC_ADVERBS:
+            fires = (closing or not next_word or not noun_follows) and opens
+        elif prev2_word in _PROCLITIC_CONJ:
+            fires = closing
+        else:
+            fires = False
+        if fires:
             score += 10
 
     # Past or subjunctive of "ser" before it: a passive participle. Copular and

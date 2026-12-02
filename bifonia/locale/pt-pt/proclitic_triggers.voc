@@ -1,17 +1,11 @@
-# proclitic_triggers.voc — Negations and adverbs that pull an object pronoun before the verb in
-# European Portuguese. After one of them, "o/a/os/as" before an ambiguous word is a pronoun and the
-# word is a verb ('não o olho', 'nunca o jogo fora'), unless a noun cue follows. Add triggers.
+# proclitic_triggers.voc — Negations that pull an object pronoun before the verb in European
+# Portuguese. After one of them, "o/a/os/as" before an ambiguous word is a pronoun and the word is a
+# verb ('não o olho', 'nunca o jogo fora'), unless a noun cue follows. Add triggers.
 #
 # Format: one term per line, lowercase; '#' starts a comment.
 
-ainda
-já
 jamais
 nada
 ninguém
 nunca
 não
-sempre
-só
-talvez
-também

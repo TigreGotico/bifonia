@@ -1,0 +1,12 @@
+# proclitic_adverb_triggers.voc — Adverbs that pull an object pronoun before the verb only when
+# they open the clause, alone or after a subject pronoun ('Já o jogo bem', 'Eu também o gosto').
+# After a verb they modify its object instead ('Não é só o jogo'). Add adverbs.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+ainda
+já
+sempre
+só
+talvez
+também
