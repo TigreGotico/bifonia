@@ -672,32 +672,23 @@ def score_verb(words: list, idx: int) -> int:
     if prev_word in _NEG_ADV:
         score += 4
 
-    # An object pronoun (o/a/os/as) after a negation or adverb ("não o olho", "nunca
-    # o jogo fora") is a proclitic, not an article, unless the word starts a
-    # subject noun phrase: a "de" phrase or a predicate follows ("não o jogo de
-    # ontem", "só o governo decide"), or an open-class word does. An adverb
-    # counts only when it opens the clause, alone or after a subject pronoun: after
-    # a verb it modifies the object ("não é só o jogo", "perdeu também o emprego").
-    # After a conjunction the verb needs an adverb to close the clause: a bare
-    # "disse que o jogo." or "que o jogo começa" is a subject.
+    # An object pronoun (o/a/os/as) directly after a trigger and before the word is a
+    # proclitic only in a closed set of frames; any other frame keeps the noun
+    # ("não o jogo, mas a casa", "só o governo"). A negation fires when the word ends
+    # the sentence or a closing adverb follows ("não o olho", "nunca o jogo fora"); an
+    # adverb needs a subject pronoun before it and the same ending, or opens the
+    # sentence and needs the closing adverb ("já o jogo bem"); a conjunction needs
+    # the closing adverb ("quando o olho mal").
     if prev_word in _OBJECT_CLITICS and idx >= 2 and words[idx - 2][-1:] not in ".,;:!?":
-        opens = (idx == 2 or (idx == 3 and prev2_word in _PROCLITIC_ADVERBS
-                              and words[0] in _SUBJECT_PRONOUNS)
-                 or (idx >= 3 and words[idx - 3][-1:] in ",;:"))
-        closing = next_word in _PROCLITIC_CLAUSE_END | _POST_VERB_ADVERBS
-        noun_follows = (next_word == "de" or next_word in _DE_CONTRACTIONS
-                        or next_word in ("dele", "dela", "deles", "delas")
-                        or next_word in _NEG_ADV | _POR_CONTRACTIONS
-                        or _subject_predicate_follows(words, idx)
-                        or next_word not in _FUNC_WORDS | _PREP_GOVERNING | _COORDINATION)
+        # An article after the adverb opens a new clause behind a comma the tokenizer hides.
+        closing = next_word in _PROCLITIC_CLAUSE_END and next2_word not in _ARTICLES
         if prev2_word in _PROCLITIC_TRIGGERS:
-            fires = closing or not next_word or not noun_follows
+            fires = closing or not next_word
         elif prev2_word in _PROCLITIC_ADVERBS:
-            fires = (closing or not next_word or not noun_follows) and opens
-        elif prev2_word in _PROCLITIC_CONJ:
-            fires = closing
+            subject = idx >= 3 and _strip(words[idx - 3]) in _SUBJECT_PRONOUNS
+            fires = (closing or not next_word) if subject else idx == 2 and closing
         else:
-            fires = False
+            fires = prev2_word in _PROCLITIC_CONJ and closing
         if fires:
             score += 10
 

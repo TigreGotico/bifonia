@@ -1,12 +1,22 @@
 # proclitic_clause_end.voc — Adverbs that close a verb phrase directly after the verb, so that
-# "o X <adverb>" after a conjunction is pronoun + verb ('que o jogo bem', 'quando o olho mal').
-# Add adverbs.
+# "o X <adverb>" after a trigger is pronoun + verb ('nunca o jogo fora', 'quando o olho mal').
+# The list is closed: any other word after X keeps the noun reading. Add adverbs.
 #
 # Format: one term per line, lowercase; '#' starts a comment.
 
+agora
+aqui
+ali
+assim
 bem
+cedo
 fora
+hoje
+lá
+mais
 mal
 muito
+nunca
 pouco
-sempre
+tarde
+também
