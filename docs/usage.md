@@ -121,7 +121,6 @@ The rules read each sentence below wrongly. A hint of `VERB` gives the right rea
 
 ```python
 from bifonia import tokenize, guess_sense
-
 for sentence, word in [("À noite jogo xadrez.", "jogo"),
                        ("Quando acordo, tomo café.", "acordo"),
                        ("À noite gosto de ler.", "gosto")]:
@@ -148,13 +147,11 @@ Any tagger that gives a UPOS tag for the word can supply the hint. This example 
 ```python
 from bifonia import tokenize, guess_sense
 from tugatagger import TugaTagger
-
 tagger = TugaTagger(engine="rules")
 def sense(sentence, word):
     upos = next(s.upos for s in tagger.analyze(sentence) if s.text.lower() == word)
     words = [w.strip(".,;:!?") for w in tokenize(sentence)]
     return upos, guess_sense(words, words.index(word), postag=upos)
-
 print(sense("Eu acordo.", "acordo"))
 print(sense("À noite jogo xadrez.", "jogo"))
 print(sense("Quando acordo, tomo café.", "acordo"))
