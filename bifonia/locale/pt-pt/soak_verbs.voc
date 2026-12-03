@@ -4,8 +4,7 @@
 #       the same vowel as the sauce, per Priberam and Aulete), distinguishing it from
 #       «gosto de molho» / «prato com molho» = sauce (closed o «môlho»).
 #       «deixei o grão de molho» (soaking) vs «gosto de molho picante» (sauce).
-# WHERE USED: bifonia/scoring.py → score_verb(), pattern «… de molho» with one of
-#       these verbs in the ±4-token left window.
+# WHERE USED: bifonia/cues.py FEATURE_CUES → features.py (CUE:soak).
 # EFFECT: feeds the model feature CUE:soak (features.py). The rule resolver does not read
 #       it: «de molho» defaults to the sauce reading, which is closed too.
 # HOW TO EXTEND: add verbs that take «de molho» = leave/put to soak. One per line.
