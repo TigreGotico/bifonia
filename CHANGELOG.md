@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.9.8a1](https://github.com/TigreGotico/bifonia/tree/0.9.8a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.7a1...0.9.8a1)
+
+**Merged pull requests:**
+
+- test: run the orthography2ipa parity tests in CI [\#195](https://github.com/TigreGotico/bifonia/pull/195) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: skip the clause-initial noun cue before an adjective and determiner [\#194](https://github.com/TigreGotico/bifonia/pull/194) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.9.7a1](https://github.com/TigreGotico/bifonia/tree/0.9.7a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.6a5...0.9.7a1)
+
+**Merged pull requests:**
+
+- fix: keep peso and erro closed after salvo and before an adjective [\#192](https://github.com/TigreGotico/bifonia/pull/192) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.6a5](https://github.com/TigreGotico/bifonia/tree/0.9.6a5) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.6a4...0.9.6a5)
@@ -381,7 +398,6 @@
 **Merged pull requests:**
 
 - docs: cite the 1943 vocabulary for the two readings of each homograph [\#71](https://github.com/TigreGotico/bifonia/pull/71) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: regenerate the hf/ splits from the corpus and retrain the models [\#70](https://github.com/TigreGotico/bifonia/pull/70) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.0](https://github.com/TigreGotico/bifonia/tree/0.5.0) (2026-11-16)
 
@@ -391,17 +407,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.0a2...0.5.0a3)
 
-**Merged pull requests:**
-
-- docs: give the Hub and committed word counts apart, and list ADV in guess\_pos [\#68](https://github.com/TigreGotico/bifonia/pull/68) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.5.0a2](https://github.com/TigreGotico/bifonia/tree/0.5.0a2) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.0a1...0.5.0a2)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#66](https://github.com/TigreGotico/bifonia/pull/66) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.0a1](https://github.com/TigreGotico/bifonia/tree/0.5.0a1) (2026-11-15)
 
