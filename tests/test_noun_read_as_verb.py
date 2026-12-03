@@ -52,3 +52,33 @@ def test_corte_haircut_sense_is_open_in_both_places():
 ])
 def test_verb_controls(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Torno prático este plano.", "Tórno prático este plano."),
+    ("Renovo periódico um contrato.", "Renóvo periódico um contrato."),
+])
+def test_factitive_verb_before_adjective_and_determiner(text, expected):
+    assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="a/o after the adjective is ambiguous: https://github.com/TigreGotico/bifonia/issues/193")
+@pytest.mark.parametrize("text,expected", [
+    ("Torno prático o plano.", "Tórno prático o plano."),
+    ("Torno pública a notícia.", "Tórno pública a notícia."),
+])
+def test_factitive_verb_before_adjective_and_a_o(text, expected):
+    assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Erro ortográfico a corrigir", "Êrro ortográfico a corrigir"),
+    ("Jogo político a sério", "Jôgo político a sério"),
+    ("Acordo político a cumprir", "Acôrdo político a cumprir"),
+    ("Peso ligeiro a bordo", "Pêso ligeiro a bordo"),
+    ("Esforço físico a longo prazo", "Esfôrço físico a longo prazo"),
+    ("Erro ortográfico o deixou perplexo", "Êrro ortográfico o deixou perplexo"),
+])
+def test_noun_phrase_before_a_or_o_keeps_noun_mark(text, expected):
+    assert add_extra_diacritics(text, lang="pt-PT") == expected
