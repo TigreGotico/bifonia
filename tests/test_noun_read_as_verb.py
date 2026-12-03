@@ -52,3 +52,13 @@ def test_corte_haircut_sense_is_open_in_both_places():
 ])
 def test_verb_controls(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Torno prático o plano.", "Tórno prático o plano."),
+    ("Torno pública a notícia.", "Tórno pública a notícia."),
+    ("Renovo periódico o contrato.", "Renóvo periódico o contrato."),
+])
+def test_factitive_verb_before_adjective_and_determiner(text, expected):
+    # "torno/renovo + adjective + object" is a 1sg verb with a predicative object
+    assert add_extra_diacritics(text, lang="pt-PT") == expected

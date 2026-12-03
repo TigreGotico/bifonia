@@ -66,6 +66,8 @@ _HEAD_STATE   = voc("head_state")
 _FORMA_SHAPE_PREV = voc("forma_shape_prev")
 _FORMA_SHAPE_NEXT = voc("forma_shape_next")
 _ARTICLES     = voc("articles")
+_ADJ_OBJECT_DET = {"o", "a", "os", "as", "um", "uma", "uns", "umas", "este", "esta",
+                   "esse", "essa", "aquele", "aquela"}
 _SING_ARTICLES = voc("sing_articles")
 _DE_CONTRACTIONS = voc("de_contractions")
 _CONTRACTED_A = voc("contracted_a")
@@ -426,8 +428,11 @@ def score_noun(words: list, idx: int) -> int:
     # ortográfico", "peso ligeiro"): a 1sg verb takes an adverb or an object.
     # The -ico/-ica adjectives are proparoxytone and carry an accent ("ortográfico"),
     # while the verbs fico/explico/indica do not.
+    # A determiner after the adjective makes the word a factitive verb ("Torno
+    # prático o plano").
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
-                     or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)):
+                     or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
+            and _next2(words, idx) not in _ADJ_OBJECT_DET:
         score += 4
     # A prenominal adjective before it makes it the noun head ("o atual governo").
     if prev_word in _PRENOMINAL_ADJ:
