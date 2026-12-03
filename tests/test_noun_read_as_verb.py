@@ -1,4 +1,5 @@
-"""Nouns read as verbs: strict xfails for https://github.com/TigreGotico/bifonia/issues/186.
+"""Nouns peso and erro keep the closed noun mark; verb controls keep the open mark.
+The corte haircut row is a strict xfail for https://github.com/TigreGotico/bifonia/issues/186.
 
 Expected marks: bifonia/data/heterophonic_homographs.csv (peso NOUN ˈpezu, erro NOUN ˈeʁu: closed
 [e]). Priberam gives |ê| for erro and the examples used here: "peso ligeiro, médio, pesado",
@@ -21,7 +22,6 @@ NOUN = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason=REASON)
 @pytest.mark.parametrize("text,expected", NOUN)
 def test_noun_peso_erro_stay_closed(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
@@ -37,3 +37,18 @@ def test_corte_haircut_sense_is_open_in_both_places():
     # Priberam corte 1 |ó|, sense 6: "Modo como se corta o cabelo (ex.: corte curto; corte escadeado)"
     assert (add_extra_diacritics("corte curto; corte escadeado", lang="pt-PT")
             == "córte curto; córte escadeado")
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("eu peso a farinha", "eu péso a farinha"),
+    ("peso a farinha", "péso a farinha"),
+    ("eu erro muito", "eu érro muito"),
+    ("salvo se chover", "salvo se chover"),
+    ("Acordo, fico em casa", "Acórdo, fico em casa"),
+    ("Choro, fico triste", "Chóro, fico triste"),
+    ("Gosto, fico", "Gósto, fico"),
+    ("Almoço, fico", "Almóço, fico"),
+    ("Peso, explico, repito", "Péso, explico, repito"),
+])
+def test_verb_controls(text, expected):
+    assert add_extra_diacritics(text, lang="pt-PT") == expected
