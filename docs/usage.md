@@ -150,7 +150,6 @@ from bifonia import tokenize, guess_sense
 from tugatagger import TugaTagger
 
 tagger = TugaTagger(engine="rules")
-
 def sense(sentence, word):
     upos = next(s.upos for s in tagger.analyze(sentence) if s.text.lower() == word)
     words = [w.strip(".,;:!?") for w in tokenize(sentence)]
