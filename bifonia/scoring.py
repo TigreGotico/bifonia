@@ -114,7 +114,7 @@ _SEDE_SEAT   = voc("sede_seat_cues")
 _SEDE_THIRST = voc("sede_thirst_cues")
 _SEDE_MOTION = voc("sede_motion_verbs")
 _MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
-# "molho" bundle/soak cues (open ɔ) vs the default sauce reading (closed o)
+# "molho" bundle cues (open ɔ) vs the default sauce reading (closed o); soaking is closed
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
 _BUNDLE_VERBS  = voc("bundle_verbs")        # pick/buy/tie/hold → resolves the greens

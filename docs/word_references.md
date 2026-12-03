@@ -47,7 +47,7 @@ The diacritic convention encodes vowel quality (acute = open, circumflex = close
 | gosto | NOUN / VERB | O fechado /o/ vs O aberto /ɔ/ | [gosto](https://www.infopedia.pt/dicionarios/lingua-portuguesa/gosto) |
 | gozo | NOUN / VERB | O fechado /o/ vs O aberto /ɔ/ | [gozo](https://www.infopedia.pt/dicionarios/lingua-portuguesa/gozo) |
 | jogo | NOUN / VERB | O fechado /o/ vs O aberto /ɔ/ | [jogo](https://www.infopedia.pt/dicionarios/lingua-portuguesa/jogo) |
-| molho | NOUN(sauce) / VERB(bundle+soak) | O fechado /o/ (sauce only) vs O aberto /ɔ/ (bundle + 1sg molhar) | [molho](https://www.infopedia.pt/dicionarios/lingua-portuguesa/molho) |
+| molho | NOUN(sauce, soaking) / VERB(bundle) | O fechado /o/ (sauce and soaking) vs O aberto /ɔ/ (bundle + 1sg molhar) | [molho](https://www.infopedia.pt/dicionarios/lingua-portuguesa/molho) |
 | olho | NOUN / VERB | O fechado /o/ vs O aberto /ɔ/ | [olho](https://www.infopedia.pt/dicionarios/lingua-portuguesa/olho) |
 | para | ADP / VERB | A átono /ɐ/ vs A tónico /a/ | [para](https://www.infopedia.pt/dicionarios/lingua-portuguesa/para) |
 | pelo | ADP / NOUN / VERB | schwa /ɨ/ vs E fechado /e/ vs E aberto /ɛ/ | [pelo](https://www.infopedia.pt/dicionarios/lingua-portuguesa/pelo) |
@@ -224,9 +224,10 @@ For non-native speakers: a high-frequency word. The NOUN is far more common in t
 | Sense (pos) | IPA | Diacritized | Meaning | Example |
 |-------------|-----|-------------|---------|---------|
 | sauce (NOUN) | ˈmoʎu | môlho | condimento líquido («molho de tomate», «molho béchamel»), sauce, gravy | *O môlho de tomate ficou delicioso.* |
-| bundle (VERB) | ˈmɔʎu | mólho | feixe/molho (de chaves, palha), «de molho» (em remojo), também 1.ª pessoa de *molhar* | *Trouxe um mólho de chaves.* |
+| soaking (NOUN) | ˈmoʎu | môlho | imersão em líquido («de molho», em remojo) | *Deixou o feijão de môlho durante a noite inteira.* |
+| bundle (VERB) | ˈmɔʎu | mólho | feixe/molho (de chaves, palha), também 1.ª pessoa de *molhar* | *Trouxe um mólho de chaves.* |
 
-For non-native speakers: open-o covers a bunch or bundle ("um mólho de chaves"), the idiom "de molho" (soaking), and "I soak/drench".
+For non-native speakers: open-o covers a bunch or bundle ("um mólho de chaves") and the verb "I soak/drench" (*molho os pés*). The idiom "de molho" (soaking) has closed o, as the sauce does.
 
 [molho](https://www.infopedia.pt/dicionarios/lingua-portuguesa/molho) · verb lemma *molhar*
 
