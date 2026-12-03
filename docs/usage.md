@@ -111,6 +111,67 @@ add_extra_diacritics("O dia subsequente.", lang="pt-BR", context_free=False)  # 
 
 The African and Asian lects pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL and pt-MO have no rows and keep the European marks. See [Lects](lects.md).
 
+## Part-of-speech hint
+
+bifonia works without a tagger. The `postag` hint is optional and helps only some homographs.
+
+### Pass the hint by hand
+
+The rules read each sentence below wrongly. A hint of `VERB` gives the right reading:
+
+```python
+from bifonia import tokenize, guess_sense
+for sentence, word in [("À noite jogo xadrez.", "jogo"),
+                       ("Quando acordo, tomo café.", "acordo"),
+                       ("À noite gosto de ler.", "gosto")]:
+    words = [w.strip(".,") for w in tokenize(sentence)]
+    i = words.index(word)
+    print(word, guess_sense(words, i), guess_sense(words, i, postag="VERB"))
+# jogo game play
+# acordo agreement wake
+# gosto taste like
+```
+
+Each line shows the word, the sense without a hint, and the sense with `postag="VERB"`.
+
+In these sentences a verb follows a time phrase or a conjunction, and the rules read it as a noun. The hint decides, because each of the three words has one verb sense.
+
+A wrong tag gives a wrong sense. With `postag="NOUN"`, the same three calls return `game`, `agreement` and `taste`.
+
+The hint does not help a word whose senses share one part of speech. Both senses of `sede` are nouns, so the rules decide for every tag.
+
+### Take the hint from a tagger
+
+Any tagger that gives a UPOS tag for the word can supply the hint. This example uses TugaTagger as one caller. bifonia does not depend on it, and you must install it yourself:
+
+```python
+from bifonia import tokenize, guess_sense
+from tugatagger import TugaTagger
+tagger = TugaTagger(engine="rules")
+def sense(sentence, word):
+    upos = next(s.upos for s in tagger.analyze(sentence) if s.text.lower() == word)
+    words = [w.strip(".,;:!?") for w in tokenize(sentence)]
+    return upos, guess_sense(words, words.index(word), postag=upos)
+print(sense("Eu acordo.", "acordo"))
+print(sense("À noite jogo xadrez.", "jogo"))
+print(sense("Quando acordo, tomo café.", "acordo"))
+print(sense("À noite gosto de ler.", "gosto"))
+# ('VERB', 'wake')
+# ('NOUN', 'game')
+# ('NOUN', 'agreement')
+# ('NOUN', 'taste')
+```
+
+The `rules` engine of TugaTagger tags `acordo` in the first sentence as a verb, and the hint gives `wake`. The rules of bifonia give the same reading without a hint.
+
+In the other three sentences it tags a verb as a noun. The hint then repeats the wrong reading of the rules. Check a tagger on your own text before you rely on its tags.
+
+### Measured effect
+
+`scripts/benchmark_ood.py` scores the tags of spaCy and Stanza. It has no option for another tagger, so this page gives no score for the hint from TugaTagger.
+
+The recorded scores of the hybrid with spaCy are in [Benchmarks](benchmarks.md#results-without-a-reproduction-command). Those sets are in-sample and LLM-labelled.
+
 ## Word coverage
 
 The roster has 132 words and 300 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
