@@ -422,6 +422,10 @@ def score_noun(words: list, idx: int) -> int:
         score += 6
     if word == "troco" and prev_word == "em":
         score += 6
+    # A clause-initial word followed by an adjective is a noun head ("erro
+    # ortográfico", "peso ligeiro"): a 1sg verb takes an adverb or an object.
+    if idx == 0 and (next_word in ("ligeiro", "ligeira") or next_word.endswith(("ico", "ica"))):
+        score += 4
     # A prenominal adjective before it makes it the noun head ("o atual governo").
     if prev_word in _PRENOMINAL_ADJ:
         score += 5
@@ -658,7 +662,9 @@ def score_verb(words: list, idx: int) -> int:
 
     if prev_word in _TEMPORAL_CONJ:
         score += 2
-    if prev_word in _CONJ_SUBJ:
+    # "salvo" before a bare noun is the preposition ("salvo erro"), not the
+    # conjunction ("salvo se").
+    if prev_word in _CONJ_SUBJ and prev_word != "salvo":
         score += 4
 
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
