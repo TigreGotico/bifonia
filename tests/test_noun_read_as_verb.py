@@ -44,6 +44,11 @@ def test_corte_haircut_sense_is_open_in_both_places():
     ("peso a farinha", "péso a farinha"),
     ("eu erro muito", "eu érro muito"),
     ("salvo se chover", "salvo se chover"),
+    ("Acordo, fico em casa", "Acórdo, fico em casa"),
+    ("Choro, fico triste", "Chóro, fico triste"),
+    ("Gosto, fico", "Gósto, fico"),
+    ("Almoço, fico", "Almóço, fico"),
+    ("Peso, explico, repito", "Péso, explico, repito"),
 ])
 def test_verb_controls(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
