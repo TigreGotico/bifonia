@@ -113,12 +113,12 @@ The African and Asian lects pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL and pt-MO h
 
 ## Word coverage
 
-The roster has 132 words and 299 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
+The roster has 132 words and 300 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
 
 ```python
 from bifonia import HOMOGRAPHS
 len(HOMOGRAPHS)                          # 132
-sum(map(len, HOMOGRAPHS.values()))       # 299
+sum(map(len, HOMOGRAPHS.values()))       # 300
 HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
 ```
 
