@@ -727,6 +727,11 @@ def score_verb(words: list, idx: int) -> int:
     if word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) and any(
             w in _COLHER_CTRL for w in left4[1:]):
         score += 6
+    # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
+    # hangs on the infinitive; the spoon takes a kind after "de" ("colher de
+    # chá"), never an adverbial locution.
+    if word == "colher" and next_word == "de" and next2_word in _ADVERBIAL_DE:
+        score += 6
 
     # "DET NOUN VERB": a subject determiner two places back.
     if prev2_word in _SUBJ_DET:
