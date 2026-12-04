@@ -107,6 +107,7 @@ def _sense(sentence, word):
 def test_sense(word, sense, sentence):
     assert _sense(sentence, word) == sense
 
+
 @pytest.mark.parametrize("sentence", [
     "O agricultor quer colher de manhã cedo.",
     "Começaram a colher de madrugada.",
