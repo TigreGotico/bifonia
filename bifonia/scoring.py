@@ -140,6 +140,8 @@ _PARTICIPLE_VOWELS = frozenset("aeiouáéíóúâêîôûãõ")
 _POSTPOSED_QUANT = {"todo", "toda", "todos", "todas", "mesmo", "mesma", "inteiro", "inteira"}
 # A contracted preposition opens a prepositional phrase, not a subject.
 _SUBJ_DET = DET - _LOCATIVE_CONTRACTIONS
+# Words that make a following "colher" the spoon noun.
+_COLHER_DET = DET | QUANT | NUMERIC | _POR_CONTRACTIONS
 _GOZO_EXCL_PREV = DET | QUANT | _PREP_GOVERNING
 _FUNC_WORDS = DET | QUANT | PRON | AUX_VERBS | _FUNC_EXTRA
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
@@ -724,13 +726,15 @@ def score_verb(words: list, idx: int) -> int:
     # A control verb 2 to 4 tokens before "a colher" ("começou a colher"), unless
     # an infinitive sits between them ("aprendeu a usar a colher").
     left4 = _left(words, idx, 4)
-    if word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) and any(
-            w in _COLHER_CTRL for w in left4[1:]):
+    control_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
+        and any(w in _COLHER_CTRL for w in left4[1:])
+    if control_a:
         score += 6
     # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
-    # hangs on the infinitive; the spoon takes a kind after "de" ("colher de
-    # chá"), never an adverbial locution.
-    if word == "colher" and next_word == "de" and next2_word in _ADVERBIAL_DE:
+    # hangs on the infinitive. A determiner before "colher" marks the spoon
+    # noun, unless that "a" is the infinitive marker after a control verb.
+    if word == "colher" and next_word == "de" and next2_word in _ADVERBIAL_DE \
+            and (control_a or prev_word not in _COLHER_DET):
         score += 6
 
     # "DET NOUN VERB": a subject determiner two places back.
