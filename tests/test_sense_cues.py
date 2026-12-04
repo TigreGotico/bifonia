@@ -107,8 +107,6 @@ def _sense(sentence, word):
 def test_sense(word, sense, sentence):
     assert _sense(sentence, word) == sense
 
-
-@pytest.mark.xfail(strict=True, reason="'colher de' + a time word reads as the spoon frame")
 @pytest.mark.parametrize("sentence", [
     "O agricultor quer colher de manhã cedo.",
     "Começaram a colher de madrugada.",
