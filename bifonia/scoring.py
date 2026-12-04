@@ -56,6 +56,7 @@ _TER          = voc("possession_verbs")
 _TRANS_VERB   = voc("trans_verbs")
 _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
+_COLHER_ASPECT = voc("colher_aspect_verbs")
 _SPOON_KINDS  = voc("colher_spoon_kinds")
 _PARA_VERB_NEXT = voc("para_verb_next")
 _ADV_BRIDGE   = voc("adv_bridge")
@@ -730,11 +731,13 @@ def score_verb(words: list, idx: int) -> int:
         and any(w in _COLHER_CTRL for w in left4[1:])
     if control_a:
         score += 6
+    aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
+        and any(w in _COLHER_ASPECT for w in left4[1:])
     # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
     # hangs on the infinitive. A determiner before "colher" marks the spoon
     # noun, unless that "a" is the infinitive marker after a control verb.
     if word == "colher" and next_word == "de" and next2_word in _ADVERBIAL_DE \
-            and (control_a or prev_word not in _COLHER_DET):
+            and (control_a or aspect_a or prev_word not in _COLHER_DET):
         score += 6
 
     # "DET NOUN VERB": a subject determiner two places back.
