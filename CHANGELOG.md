@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.9a1](https://github.com/TigreGotico/bifonia/tree/0.9.9a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.8a3...0.9.9a1)
+
+**Merged pull requests:**
+
+- fix: 'colher de' + time word reads as the verb, unless a determiner marks the spoon [\#204](https://github.com/TigreGotico/bifonia/pull/204) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: 'colher de' + time word reads as the verb \(harvest\), not the spoon [\#203](https://github.com/TigreGotico/bifonia/pull/203) ([kafiussamhanus](https://github.com/kafiussamhanus))
+
 ## [0.9.8a3](https://github.com/TigreGotico/bifonia/tree/0.9.8a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.8a2...0.9.8a3)
@@ -385,10 +394,6 @@
 ## [0.5.4a1](https://github.com/TigreGotico/bifonia/tree/0.5.4a1) (2026-11-19)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.3a1...0.5.4a1)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#76](https://github.com/TigreGotico/bifonia/pull/76) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.3a1](https://github.com/TigreGotico/bifonia/tree/0.5.3a1) (2026-11-19)
 
