@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.11a1](https://github.com/TigreGotico/bifonia/tree/0.9.11a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.10a1...0.9.11a1)
+
+**Merged pull requests:**
+
+- fix: 'a colher de' + time word after an aspect verb reads as the verb [\#207](https://github.com/TigreGotico/bifonia/pull/207) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.10a1](https://github.com/TigreGotico/bifonia/tree/0.9.10a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.9a1...0.9.10a1)
@@ -382,10 +390,6 @@
 ## [0.5.5a2](https://github.com/TigreGotico/bifonia/tree/0.5.5a2) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.5a1...0.5.5a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#80](https://github.com/TigreGotico/bifonia/pull/80) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.5a1](https://github.com/TigreGotico/bifonia/tree/0.5.5a1) (2026-11-21)
 
