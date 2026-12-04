@@ -1,5 +1,5 @@
 # colher_aspect_verbs.voc — Aspect and state verbs (estar, ficar, andar, voltar,
-# continuar) that take 'a' before an infinitive. 'a colher de' + time word after one
+# continuar, pôr-se) that take 'a' before an infinitive. 'a colher de' + time word after one
 # reads as the verb, as after a control verb. Unlike colher_control_verbs.voc,
 # the form alone does not score; it only gates the 'colher de <time>' rule.
 #
@@ -175,3 +175,5 @@ volto
 voltámos
 voltávamos
 voltáveis
+pôs
+puseram
