@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.10a1](https://github.com/TigreGotico/bifonia/tree/0.9.10a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.9a1...0.9.10a1)
+
+**Merged pull requests:**
+
+- fix: remove the duplicate ungated 'colher de' rule [\#208](https://github.com/TigreGotico/bifonia/pull/208) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.9a1](https://github.com/TigreGotico/bifonia/tree/0.9.9a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.8a3...0.9.9a1)
