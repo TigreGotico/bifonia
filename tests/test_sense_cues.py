@@ -111,6 +111,20 @@ def test_sense(word, sense, sentence):
 @pytest.mark.parametrize("sentence", [
     "O agricultor quer colher de manhã cedo.",
     "Começaram a colher de madrugada.",
+    "Vão colher de manhã.",
+    "Voltaram a colher de propósito as peras.",
 ])
 def test_colher_de_time_is_the_verb(sentence):
     assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "A colher de manhã estava suja.",
+    "A colher de novo estava na gaveta.",
+    "Lavei a colher de noite.",
+    "Uma colher de manhã chega para o xarope.",
+    "Usei a colher de vez em quando.",
+    "Ele tem uma colher de dia e outra de noite.",
+])
+def test_colher_de_time_after_determiner_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
