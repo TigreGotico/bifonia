@@ -128,3 +128,29 @@ def test_colher_de_time_is_the_verb(sentence):
 ])
 def test_colher_de_time_after_determiner_is_the_spoon(sentence):
     assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Começam a colher de manhã.",
+    "Começámos a colher de madrugada.",
+    pytest.param("Vou começar a colher de manhã.", marks=pytest.mark.xfail(strict=True, reason="bifonia#205")),
+    "Continuam a colher de noite.",
+    "Andam a colher de dia.",
+    pytest.param("Puseram-se a colher de madrugada.", marks=pytest.mark.xfail(strict=True, reason="bifonia#205")),
+    "Ficou a colher de véspera.",
+    "Estão a colher de manhã.",
+    "Estou a colher de manhã.",
+    "Estava a colher de tarde.",
+    "Voltou a colher de novo.",
+])
+def test_colher_de_time_after_control_verb_form_is_the_verb(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Passa a colher de novo.",
+    "Dá-me a colher de novo.",
+    "Trouxe a colher de manhã.",
+])
+def test_colher_de_time_after_passar_dar_trazer_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
