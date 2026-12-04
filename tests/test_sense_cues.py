@@ -148,6 +148,33 @@ def test_colher_de_time_after_control_verb_form_is_the_verb(sentence):
 
 
 @pytest.mark.parametrize("sentence", [
+    "Está a colher na gaveta?",
+    "Estava a colher em cima da mesa.",
+    "Ficou a colher na panela.",
+    "Anda a colher perdida pela casa.",
+    "Ficaram a colher e o garfo na mesa.",
+    "Estão a colher e a faca sujas.",
+    "A sopa está a colher fria.",
+    "Fica a colher dentro do copo.",
+    "Volta a colher para a gaveta.",
+    "Onde ficou a colher?",
+    "Está a colher lavada.",
+    "Estava a colher partida.",
+    "Continua a colher na mesa.",
+])
+def test_colher_after_aspect_verb_without_de_time_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    pytest.param("Estão a colher maçãs.", marks=pytest.mark.xfail(strict=True, reason="bifonia#205")),
+    pytest.param("Andam a colher azeitona.", marks=pytest.mark.xfail(strict=True, reason="bifonia#205")),
+])
+def test_colher_object_after_aspect_verb_is_the_verb(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
     "Passa a colher de novo.",
     "Dá-me a colher de novo.",
     "Trouxe a colher de manhã.",
