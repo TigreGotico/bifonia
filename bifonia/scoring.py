@@ -951,11 +951,13 @@ def _list_item(words: list, idx: int) -> bool:
 
 def _noun_prior_applies(words: list, idx: int) -> bool:
     """Return True unless the 1sg verb reading is likely: at a clause start,
-    after "só" ("só sossego"), or in a sentence with a first- or second-person
-    word (speech, where "gosto de" and "olho para" are frequent)."""
+    after "só" ("só sossego") or a temporal conjunction ("quando acordo"), or
+    in a sentence with a first- or second-person word (speech, where "gosto de"
+    and "olho para" are frequent)."""
     prev_raw = words[idx - 1] if idx > 0 else ""
     if not prev_raw or prev_raw[-1] in ".,;:!?" and not _list_item(words, idx) \
-            or prev_raw == "só" or _after_opening_time_adverb(words, idx):
+            or prev_raw == "só" or prev_raw in _TEMPORAL_CONJ \
+            or _after_opening_time_adverb(words, idx):
         return False
     # A copula never takes a 1sg verb after it ("você é desprezo"), even in speech.
     if prev_raw in _COPULA:
@@ -975,6 +977,9 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
+    # A first word before a name is the preposition: "Pelo Pedro", "Para Maria".
+    if proper and idx == 0 and word in ADP_IPA:
+        return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 

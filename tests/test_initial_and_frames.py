@@ -1,0 +1,37 @@
+"""Sentence-initial prepositions, all-caps input, and noun/verb frames.
+
+Each mark comes from ``data/heterophonic_homographs.csv``: the ADP readings of
+para, pelo and sobre take no mark; acordo wake is ɐˈkɔɾdu (acórdo); peso weight
+is ˈpezu (pêso); jogo game is ˈʒoɡu (jôgo); almoço lunch is ɐɫˈmosu (almôço);
+erro error is ˈeʁu (êrro).
+"""
+import pytest
+
+from bifonia import add_extra_diacritics
+
+ROWS = [
+    # A first word with a preposition reading before a name stays the preposition.
+    ("Pelo Pedro soube da notícia.", "Pelo Pedro soube da notícia."),
+    ("Sobre Lisboa não sei nada.", "Sobre Lisboa não sei nada."),
+    ("Para Maria é fácil.", "Para Maria é fácil."),
+    ("Pelo caminho encontrei o João.", "Pelo caminho encontrei o João."),
+    ("Pelo menos tentou.", "Pelo menos tentou."),
+    pytest.param("PARA TODOS", "PARA TODOS", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#214: sentence-initial para before todos reads as the verb")),
+    ("PELO PAÍS", "PELO PAÍS"),
+    # Frames.
+    ("Quando acordo, tomo café.", "Quando acórdo, tomo café."),
+    ("Ganhei peso este ano.", "Ganhei pêso este ano."),
+    pytest.param("Que jogo jogas?", "Que jôgo jogas?", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#216: a noun after interrogative que reads as the verb")),
+    pytest.param("Almoço, jantar e ceia.", "Almôço, jantar e ceia.", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#217: a list-initial noun reads as the verb")),
+    # One token: the roster default reading.
+    ("peso", "pêso"),
+    ("erro", "êrro"),
+]
+
+
+@pytest.mark.parametrize("sentence,expected", ROWS)
+def test_marks(sentence, expected):
+    assert add_extra_diacritics(sentence) == expected
