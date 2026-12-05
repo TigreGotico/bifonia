@@ -1,6 +1,6 @@
 """The lexical cues that tell apart the same-spelling readings of a heterophone.
 
-The rule engine (:func:`bifonia.scoring._resolve_by_cues`) and the model
+The rule engine (:func:`bifonia.senses._resolve_by_cues`) and the model
 features (:func:`bifonia.features.extract_features`) both read this table, so
 the model sees the same evidence as the rules. Each cue names a ``<name>.voc``
 wordlist under ``locale/<lang>/``. To add a same-POS word, add its ``.voc``

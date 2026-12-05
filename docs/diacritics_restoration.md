@@ -88,7 +88,7 @@ A row enters the table for a lect code only when it passes three checks. A cited
 
 `bifonia` resolves the sense with **two interchangeable engines**, both pure Python (see `docs/methodology.md`):
 
-- a **rule engine** (`scoring.py`): a hand-crafted context scorer that inspects a ±4-word window using integer signals for determiners, pronouns, passive auxiliaries, copular verbs, infinitive markers, degree adverbs, and governing verbs, then narrows the winning POS to a `sense`. It needs no corpus.
+- a **rule engine** (`scoring.py`, `noun_rules.py`, `verb_rules.py`, `senses.py`): a hand-crafted context scorer that inspects a ±4-word window using integer signals for determiners, pronouns, passive auxiliaries, copular verbs, infinitive markers, degree adverbs, and governing verbs, then narrows the winning POS to a `sense`. It needs no corpus.
 - **learned per-word models** (`model.py`, trained by `scripts/train.py`): a Naive-Bayes log-odds classifier and an averaged perceptron, fit from the labelled corpus over the language-agnostic features in `features.py`.
 
 `guess_sense` is a per-word ensemble. A word goes to the model only when the model passes the route gate in [`methodology.md`](methodology.md), and the rule engine serves every other word.

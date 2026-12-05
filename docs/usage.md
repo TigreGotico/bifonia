@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: the full API with its scoring signals, and the commands to install and test
-source: `bifonia/__init__.py`, `bifonia/scoring.py`
+source: `bifonia/__init__.py`, `bifonia/scoring.py`, `bifonia/noun_rules.py`, `bifonia/verb_rules.py`
 generated: no
 verify: sed -n '/^\x60\x60\x60python/,/^\x60\x60\x60/p' docs/usage.md | grep -vP '^\x60{3}' | python -I - && python -m pytest -q tests/test_disambiguate.py
 see: `docs/methodology.md`, `README.md`
@@ -219,7 +219,7 @@ The disambiguator assigns an integer score to each applicable POS using signals 
 - `DET NOUN ADJ` attributive pattern (DET at −2, content word at −1) → +4, suppressed across clause boundaries (comma/period on raw −1 token)
 - Post-positive: bare content noun immediately before, no clause boundary, next is not a direct-object DET → +3
 
-See `bifonia/scoring.py` for the complete signal table and per-word overrides.
+See `bifonia/scoring.py`, `bifonia/noun_rules.py` and `bifonia/verb_rules.py` for the complete signal table and per-word overrides.
 
 ## Punctuation handling
 

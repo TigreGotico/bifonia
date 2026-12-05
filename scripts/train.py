@@ -31,7 +31,8 @@ from collections import Counter, defaultdict
 
 from bifonia import tokenize
 from bifonia.features import extract_features, load_structural_vocs, STRUCTURAL_VOCS
-from bifonia.scoring import guess_pos as _rule_pos, resolve_sense as _rule_resolve
+from bifonia.scoring import guess_pos as _rule_pos
+from bifonia.senses import resolve_sense as _rule_resolve
 
 ROOT = pathlib.Path(__file__).parent.parent
 TRAIN = ROOT / "hf" / "train.jsonl"

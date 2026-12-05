@@ -9,7 +9,7 @@ have a similar shape where the rule must not change the reading.
 import pytest
 
 from bifonia import add_extra_diacritics, guess_sense
-from bifonia.scoring import list_head
+from bifonia.context import list_head
 
 PARA_TODOS = [
     # fire: para is the preposition

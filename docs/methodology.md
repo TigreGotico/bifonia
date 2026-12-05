@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how the corpus is built and how the rule and learned engines decide
-source: `scripts/train.py`, `scripts/dataset.py`, `bifonia/scoring.py`, `bifonia/model.py`
+source: `scripts/train.py`, `scripts/dataset.py`, `bifonia/scoring.py`, `bifonia/noun_rules.py`, `bifonia/verb_rules.py`, `bifonia/senses.py`, `bifonia/model.py`
 generated: no
 verify: python -m pytest -q tests/test_scoring.py tests/test_model.py tests/test_hf_split.py
 see: `docs/benchmarks.md`, `docs/dataset.md`
@@ -53,7 +53,7 @@ The split is built from `corpus.jsonl`, so every split sentence is a corpus sent
 
 ### Rule engine
 
-The scorer (`bifonia/scoring.py`) is a context-based integer-scoring system. For each candidate POS, a function (`score_adp`, `score_noun`, `score_verb`, `score_adj`) produces an integer score from signals in the ±4-word window. The POS with the highest score wins, and ties break to `DEFAULT_POS[word]`.
+The scorer (`bifonia/scoring.py`, with `noun_rules.py` and `verb_rules.py`) is a context-based integer-scoring system. For each candidate POS, a function (`score_adp`, `score_noun`, `score_verb`, `score_adj`) produces an integer score from signals in the ±4-word window. The POS with the highest score wins, and ties break to `DEFAULT_POS[word]`.
 
 The scorer then **narrows the winning POS to a `sense`** (`resolve_sense`). For most words each POS maps to exactly one sense, so this is a direct lookup. Where one POS carries several senses, `resolve_sense` calls the cue resolver for the words in `SENSE_CUES` (`bola`, `cor`, `forma`, `lobo`, `polo`) or a hand-written resolver (`sede`, `molho`, `tola`). For `sede`, whose two main senses (*thirst*, *seat/HQ*) are both nouns, `_resolve_sede` reads sense-specific cues from the local context: the preposition frame is the strongest signal (`sede de X` → thirst, `sede da/do X` → seat), reinforced by the `bifonia/locale/pt-pt/sede_{seat,thirst}_cues.voc` wordlists in the ±3 window. The rule engine needs no corpus, which makes it the right fit for a fork of a low-resource language.
 
@@ -129,7 +129,10 @@ bifonia/__init__.py  public API: tokenize, guess_sense, disambiguate, add_extra_
 bifonia/data.py      loads the roster CSVs and lect overrides (HOMOGRAPHS, POS_SENSES)
 bifonia/text.py      strip / accent-fold / proximity-weighted cue scoring   (shared, stdlib)
 bifonia/cues.py      SENSE_CUES + FEATURE_CUES: the cue registry             (single source of truth)
-bifonia/scoring.py   context rules + one generic cue resolver
+bifonia/context.py   shared wordlists and token-window tests
+bifonia/scoring.py   guess_pos, with the ADP and ADJ context scores
+bifonia/noun_rules.py, verb_rules.py   the NOUN and VERB context scores
+bifonia/senses.py    resolve_sense: the sede/molho resolvers + one generic cue resolver
 bifonia/features.py  language-agnostic features, incl. CUE:<sense> from the registry
 bifonia/model.py     loads and scores the learned NB / perceptron JSON models
 bifonia/corpus.py    loads bifonia/data/corpus.jsonl into CORPUS
