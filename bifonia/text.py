@@ -1,6 +1,6 @@
 """Text helpers shared by the rule engine and the model feature extractor.
 
-Both :mod:`bifonia.scoring` and :mod:`bifonia.features` use these, so a cue
+The rule modules and :mod:`bifonia.features` use these, so a cue
 gives the same evidence to a rule and to a learned feature. Pure stdlib, no
 ``bifonia`` imports. Tokens arrive lowercased, so nothing here changes case.
 """

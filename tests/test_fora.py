@@ -15,7 +15,7 @@ sources, not from the engine:
 import pytest
 
 from bifonia import add_extra_diacritics, disambiguate, tokenize
-from bifonia.scoring import score_verb
+from bifonia.verb_rules import score_verb
 
 OPEN = "ˈfɔɾɐ"     # Infopédia ˈfɔrɐ, with the tap ɾ that the roster writes
 CLOSED = "ˈfoɾɐ"

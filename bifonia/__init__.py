@@ -24,11 +24,9 @@ from bifonia.data import (
     lect_overrides,
 )
 from bifonia.model import SenseModel
-from bifonia.scoring import (
-    guess_pos as _scoring_guess_pos,
-    list_head as _scoring_list_head,
-    resolve_sense as _resolve_sense,
-)
+from bifonia.context import list_head as _scoring_list_head
+from bifonia.scoring import guess_pos as _scoring_guess_pos
+from bifonia.senses import resolve_sense as _resolve_sense
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR

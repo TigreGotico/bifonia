@@ -2,7 +2,8 @@
 import pytest
 
 from bifonia import tokenize
-from bifonia.scoring import _is_numeric, score_adp
+from bifonia.context import _is_numeric
+from bifonia.scoring import score_adp
 
 
 @pytest.mark.parametrize("word", ["5", "2024", "000", "-5", "cinco", "vinte"])
