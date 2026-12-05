@@ -81,7 +81,7 @@ class SenseModel:
 
     def predict(self, word: str, words: list, idx: int, vocs: dict = None) -> str:
         scores = self.scores(word, words, idx, vocs)
-        # a tie goes to the first sense name in sort order
+        # A tie goes to the first sense name in sort order.
         return max(sorted(scores), key=lambda s: scores[s])
 
     def margin(self, word: str, words: list, idx: int, vocs: dict = None) -> float:

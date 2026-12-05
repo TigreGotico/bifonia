@@ -37,7 +37,7 @@ def fold(text: str) -> str:
 
 @functools.lru_cache(maxsize=None)
 def folded(cues: frozenset[str]) -> frozenset[str]:
-    """Return an accent-folded copy of a cue set (cached: the sets are module constants)."""
+    """Return an accent-folded copy of a cue set."""
     return frozenset(fold(c) for c in cues)
 
 

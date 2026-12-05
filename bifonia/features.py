@@ -56,7 +56,6 @@ def load_structural_vocs(lang: str = "pt-pt") -> dict:
 
 
 def _tok(words: list, i: int) -> str:
-    """Stripped lowercase token at position i, or '' if out of range."""
     return _strip(words[i]).lower() if 0 <= i < len(words) else ""
 
 

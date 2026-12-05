@@ -242,11 +242,11 @@ def score_adp(words: list, idx: int) -> int:
         # Passive agent: a participle in the 3 tokens before ("foi aprovado pelo X").
         if any(_has_participle_ending(w) for w in _left(words, idx, 3)):
             score += 5
-        # por+o already holds the article, so an article after it rules out the
-        # contraction.
         # The correlative "tanto pelo X como/quanto pelo Y".
         if prev_word == "tanto" and any(w in ("como", "quanto") for w in _right(words, idx, 8)):
             score += 4
+        # por+o already holds the article, so an article after it rules out the
+        # contraction.
         if next_word in _ARTICLES:
             score -= 8
         elif idx > 0:
