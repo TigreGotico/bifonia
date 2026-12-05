@@ -451,8 +451,10 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     tail = raw[len(raw.rstrip(".,;:!?")):]
     if tail == "," and base in ADP_IPA:
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
-    # A first word, a comma, then one name closing a clause ("Para, Rui!") is a vocative.
-    vocative = idx == 0 and raw.endswith(",") and len(words) > 1 and words[1][-1:] in ",.!?"
+    # A first word, then a name between commas and a clause, is a verb with a
+    # vocative ("Acordo, Rui, e saio."); "Porto, Portugal." is a place.
+    vocative = idx == 0 and tail == "," and len(words) > 2 and words[1][-1:] == "," \
+        and words[2][-1:] not in ".,;:!?"
     # A first word heading a list of nouns ("Almoço, jantar e ceia.") is a noun.
     if base in NOUNS_IPA and idx == 0 and _scoring_list_head(words):
         return _resolve_sense(base, words, idx, "NOUN")

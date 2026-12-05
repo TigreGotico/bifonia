@@ -43,9 +43,9 @@ ROWS = [
     ("Olá. Para, Rui!", "Olá. Pára, Rui!"),
     ("Para, todos!", "Pára, todos!"),
     # A capitalised first word before a comma and a name is a name (#219).
-    pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=_I219),
-    pytest.param("Porto, Portugal.", "Pôrto, Portugal.", marks=_I219),
-    pytest.param("Corte, Madrid.", "Côrte, Madrid.", marks=_I219),
+    ("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro."),
+    ("Porto, Portugal.", "Pôrto, Portugal."),
+    ("Corte, Madrid.", "Côrte, Madrid."),
     ("PARA TODOS", "PARA TODOS"),
     ("PELO PAÍS", "PELO PAÍS"),
     # Frames.
