@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a2](https://github.com/TigreGotico/bifonia/tree/1.0.0a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a1...1.0.0a2)
+
+**Merged pull requests:**
+
+- docs: language support table for every docs-standard language [\#232](https://github.com/TigreGotico/bifonia/pull/232) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a1](https://github.com/TigreGotico/bifonia/tree/1.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.16a1...1.0.0a1)
@@ -397,10 +405,6 @@
 ## [0.6.0a2](https://github.com/TigreGotico/bifonia/tree/0.6.0a2) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.6.0a1...0.6.0a2)
-
-**Merged pull requests:**
-
-- chore: pin linguatag\>=0.4.5a1 [\#93](https://github.com/TigreGotico/bifonia/pull/93) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.6.0a1](https://github.com/TigreGotico/bifonia/tree/0.6.0a1) (2026-11-25)
 
