@@ -24,6 +24,22 @@ ROWS = [
     ("Para, por favor.", "Pára, por favor."),
     ("Pára, Maria!", "Pára, Maria!"),
     ("Para o Pedro foi fácil.", "Para o Pedro foi fácil."),
+    ("Acordo, Rui, e saio.", "Acórdo, Rui, e saio."),
+    ("Olho, Ana, e não vejo.", "Ólho, Ana, e não vejo."),
+    # A proper-flagged homograph that is not a first word keeps the name reading.
+    ("Instalação, Conserto, Manutenção e Limpeza de Coifas.", "Instalação, Consêrto, Manutenção e Limpeza de Coifas."),
+    ("A Suprema Corte, liderada pelo juiz, decidiu.", "A Suprema Côrte, liderada pelo juiz, decidiu."),
+    ("Visitei Lisboa, Porto, Braga e Faro.", "Visitei Lisboa, Pôrto, Braga e Faro."),
+    ("Então, Governo, que fazem?", "Então, Govêrno, que fazem?"),
+    ("Sim, Coro, cantem.", "Sim, Côro, cantem."),
+    ("Obrigado, Porto, por tudo.", "Obrigado, Pôrto, por tudo."),
+    # A first word followed by a list, not by one name, keeps the name reading.
+    ("Porto, Lisboa e Faro.", "Pôrto, Lisboa e Faro."),
+    ("Torre, Ana e Rui.", "Tôrre, Ana e Rui."),
+    pytest.param("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#219: a vocative after a colon reads as the preposition")),
+    pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#219: a first word before a comma and a list reads as the verb")),
     pytest.param("PARA TODOS", "PARA TODOS", marks=pytest.mark.xfail(
         strict=True, raises=AssertionError, reason="#214: sentence-initial para before todos reads as the verb")),
     ("PELO PAÍS", "PELO PAÍS"),
