@@ -9,6 +9,8 @@ import pytest
 
 from bifonia import add_extra_diacritics, guess_sense
 
+_I219 = pytest.mark.xfail(strict=True, raises=AssertionError, reason="#219")
+
 ROWS = [
     # A first word with a preposition reading before a name stays the preposition.
     ("Pelo Pedro soube da notícia.", "Pelo Pedro soube da notícia."),
@@ -36,10 +38,14 @@ ROWS = [
     # A first word followed by a list, not by one name, keeps the name reading.
     ("Porto, Lisboa e Faro.", "Pôrto, Lisboa e Faro."),
     ("Torre, Ana e Rui.", "Tôrre, Ana e Rui."),
-    pytest.param("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: a vocative after a colon reads as the preposition")),
-    pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: a first word before a comma and a list reads as the verb")),
+    # A preposition never stands before a comma (#219).
+    pytest.param("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!", marks=_I219),
+    pytest.param("Olá. Para, Rui!", "Olá. Pára, Rui!", marks=_I219),
+    pytest.param("Para, todos!", "Pára, todos!", marks=_I219),
+    # A capitalised first word before a comma and a name is a name (#219).
+    pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=_I219),
+    pytest.param("Porto, Portugal.", "Pôrto, Portugal.", marks=_I219),
+    pytest.param("Corte, Madrid.", "Côrte, Madrid.", marks=_I219),
     ("PARA TODOS", "PARA TODOS"),
     ("PELO PAÍS", "PELO PAÍS"),
     # Frames.
@@ -47,10 +53,18 @@ ROWS = [
     ("Ganhei peso este ano.", "Ganhei pêso este ano."),
     ("Que jogo jogas?", "Que jôgo jogas?"),
     ("Almoço, jantar e ceia.", "Almôço, jantar e ceia."),
-    pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: the noun acordo after quando reads as the verb")),
-    pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: the second Pelo of a name-like pair gets the Pêlo mark")),
+    pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=_I219),
+    pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=_I219),
+    # Interrogative and exclamative "que" + a noun (#219).
+    pytest.param("Que jogo vês?", "Que jôgo vês?", marks=_I219),
+    pytest.param("Que almoço há hoje?", "Que almôço há hoje?", marks=_I219),
+    pytest.param("Que jogo!", "Que jôgo!", marks=_I219),
+    pytest.param("Que jogo, perguntas?", "Que jógo, perguntas?", marks=_I219),
+    # A first noun of a list (#219).
+    pytest.param("Almoço ou jantar?", "Almôço ou jantar?", marks=_I219),
+    pytest.param("Acordo, tratado e lei.", "Acôrdo, tratado e lei.", marks=_I219),
+    # A demonstrative subject before "para" + a determiner (#219).
+    pytest.param("Isto para todos os relógios.", "Isto pára todos os relógios.", marks=_I219),
     # One token: the roster default reading.
     ("peso", "pêso"),
     ("erro", "êrro"),
