@@ -42,10 +42,7 @@ class SenseModel:
     """A loaded per-word sense classifier (NB or perceptron)."""
 
     def __init__(self, blob: dict):
-        self.version = blob.get("version", 1)
-        self.model_type = blob.get("model_type", "unknown")
-        self.config = blob.get("config", {})
-        self.lang = self.config.get("lang", "pt-pt")
+        self.lang = blob.get("config", {}).get("lang", "pt-pt")
         self.words = blob.get("words", {})
 
     @classmethod

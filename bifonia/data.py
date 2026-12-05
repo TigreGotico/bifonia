@@ -140,13 +140,6 @@ NOUNS_IPA: dict = _ipa_by_pos("NOUN")
 ADP_IPA: dict = _ipa_by_pos("ADP")
 ADJ_IPA: dict = _ipa_by_pos("ADJ")
 
-# The dominant sense of each same-POS word; in the library only scoring._resolve_sede reads it.
-DEFAULT_SENSE: dict = {
-    "sede": "thirst",
-    "bola": "ball", "cor": "colour", "lobo": "wolf", "polo": "pole",
-    "corte": "cut", "forma": "shape", "molho": "sauce", "tola": "foolish",
-}
-
 # The POS when context scoring gives no single winner.
 DEFAULT_POS: dict = {
     "para": "ADP",

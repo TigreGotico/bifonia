@@ -25,7 +25,7 @@ from bifonia.text import (
 )
 from bifonia.data import (
     ADP_IPA, ADJ_IPA, NOUNS_IPA, VERBS_IPA,
-    DEFAULT_POS, DEFAULT_SENSE, BASE_SCORE,
+    DEFAULT_POS, BASE_SCORE,
     POS_SENSES, POS_AMBIGUOUS, HOMOGRAPHS,
     DET, PRON, AUX_VERBS, NUMERIC,
     BEFORE_PREP, AFTER_PREP, NEVER_AFTER_PREP,
@@ -1098,7 +1098,7 @@ def _resolve_sede(words: list, idx: int) -> str:
         return "seat"
     if thirst > seat:
         return "thirst"
-    return DEFAULT_SENSE.get("sede", "thirst")
+    return "thirst"
 
 
 def _resolve_molho(words: list, idx: int) -> str:
