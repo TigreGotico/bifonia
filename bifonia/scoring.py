@@ -608,7 +608,7 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
     return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
 
 
-def score_verb(words: list, idx: int) -> int:
+def score_verb(words: list, idx: int, tail: str = "") -> int:
     word = words[idx]
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
@@ -687,10 +687,16 @@ def score_verb(words: list, idx: int) -> int:
     if prev_word in _CONJ_SUBJ and prev_word != "salvo":
         score += 4
 
-    # A sentence-initial interrogative "que" + a noun + a finite verb: "Que jogo jogas?".
-    if idx == 1 and prev_word == "que" and words[-1][-1:] == "?" \
-            and next_word not in _FUNC_WORDS | _PREP_GOVERNING \
-            and (_is_verb_form(next_word) or next_word.endswith(("as", "es", "ens", "am", "em", "mos", "ste"))):
+    # A sentence-initial interrogative or exclamative "que" + a noun, alone or
+    # before a finite verb: "Que jogo!", "Que jogo jogas?", "Que almoço há hoje?".
+    # A comma after it keeps the verb: "Que jogo, perguntas?".
+    if idx == 1 and prev_word == "que" and tail != "," and (
+            not next_word and tail in ("?", "!")
+            or words[-1][-1:] in "?!" and (
+                next_word == "há"
+                or next_word not in _FUNC_WORDS | _PREP_GOVERNING
+                and (_is_verb_form(next_word)
+                     or next_word.endswith(("as", "es", "ês", "ens", "am", "em", "mos", "ste"))))):
         score -= 9
 
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
@@ -983,31 +989,32 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
-def guess_pos(words: list, idx: int, proper: bool = False, adp: bool = True) -> str:
+def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
     *proper* marks a mid-sentence capitalised word (a likely proper noun, as in
     "Cerro Corá"): it adds a strong NOUN bias unless an enclitic after it marks
     a verb host. When no POS scores above 0, or several tie, the word's
-    DEFAULT_POS wins. *adp* False drops the preposition reading.
+    DEFAULT_POS wins. *tail* is the punctuation that the caller stripped off
+    the target; a preposition never takes a comma.
     """
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria".
-    if adp and proper and idx == 0 and word in ADP_IPA:
+    if tail != "," and proper and idx == 0 and word in ADP_IPA:
         return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
     scores = {}
-    if adp and word in ADP_IPA:
+    if tail != "," and word in ADP_IPA:
         scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
         scores["NOUN"] = score_noun(words, idx) + bias.get("NOUN", 0)
     if word in VERBS_IPA:
-        scores["VERB"] = score_verb(words, idx) + bias.get("VERB", 0)
+        scores["VERB"] = score_verb(words, idx, tail) + bias.get("VERB", 0)
     if word in ADJ_IPA:
         scores["ADJ"] = score_adj(words, idx) + bias.get("ADJ", 0)
 
@@ -1022,7 +1029,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, adp: bool = True) -> 
     best_score = max(scores.values())
     if best_score <= 0:
         default = DEFAULT_POS.get(word, "NOUN")
-        return default if adp or default != "ADP" else max(scores, key=scores.get)
+        return default if default != "ADP" or tail != "," else max(scores, key=scores.get)
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:

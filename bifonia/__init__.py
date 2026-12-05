@@ -448,8 +448,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     if pos is not None:
         return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
     # A preposition never stands before a comma: "Para, todos!", "gritou: Para, Rui!".
-    if raw.endswith(",") and base in ADP_IPA:
-        return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, adp=False))
+    tail = raw[len(raw.rstrip(".,;:!?")):]
+    if tail == "," and base in ADP_IPA:
+        return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
     # A first word, a comma, then one name closing a clause ("Para, Rui!") is a vocative.
     vocative = idx == 0 and raw.endswith(",") and len(words) > 1 and words[1][-1:] in ",.!?"
     # A first word heading a list of nouns ("Almoço, jantar e ceia.") is a noun.
@@ -461,7 +462,7 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     if (model.has(base) and model.route(base) == "model"
             and model.margin(base, normalised, idx) >= model.margin_tau(base)):
         return model.predict(base, normalised, idx)
-    return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx))
+    return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
 
 
 def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:

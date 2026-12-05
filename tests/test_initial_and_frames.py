@@ -56,10 +56,10 @@ ROWS = [
     pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=_I219),
     pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=_I219),
     # Interrogative and exclamative "que" + a noun (#219).
-    pytest.param("Que jogo vês?", "Que jôgo vês?", marks=_I219),
-    pytest.param("Que almoço há hoje?", "Que almôço há hoje?", marks=_I219),
-    pytest.param("Que jogo!", "Que jôgo!", marks=_I219),
-    pytest.param("Que jogo, perguntas?", "Que jógo, perguntas?", marks=_I219),
+    ("Que jogo vês?", "Que jôgo vês?"),
+    ("Que almoço há hoje?", "Que almôço há hoje?"),
+    ("Que jogo!", "Que jôgo!"),
+    ("Que jogo, perguntas?", "Que jógo, perguntas?"),
     # A first noun of a list (#219).
     pytest.param("Almoço ou jantar?", "Almôço ou jantar?", marks=_I219),
     pytest.param("Acordo, tratado e lei.", "Acôrdo, tratado e lei.", marks=_I219),
