@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.15a1](https://github.com/TigreGotico/bifonia/tree/0.9.15a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.14a1...0.9.15a1)
+
+**Merged pull requests:**
+
+- fix: que + noun, a list-initial noun and para todos keep their reading [\#221](https://github.com/TigreGotico/bifonia/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.14a1](https://github.com/TigreGotico/bifonia/tree/0.9.14a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.13a1...0.9.14a1)
@@ -390,10 +398,6 @@
 ## [0.5.5a5](https://github.com/TigreGotico/bifonia/tree/0.5.5a5) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.5a4...0.5.5a5)
-
-**Merged pull requests:**
-
-- refactor: read language tags with linguatag [\#88](https://github.com/TigreGotico/bifonia/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.5a4](https://github.com/TigreGotico/bifonia/tree/0.5.5a4) (2026-11-24)
 
