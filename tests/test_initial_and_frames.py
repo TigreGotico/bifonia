@@ -9,8 +9,6 @@ import pytest
 
 from bifonia import add_extra_diacritics, guess_sense
 
-_I219 = pytest.mark.xfail(strict=True, raises=AssertionError, reason="#219")
-
 ROWS = [
     # A first word with a preposition reading before a name stays the preposition.
     ("Pelo Pedro soube da notícia.", "Pelo Pedro soube da notícia."),
@@ -53,7 +51,7 @@ ROWS = [
     ("Ganhei peso este ano.", "Ganhei pêso este ano."),
     ("Que jogo jogas?", "Que jôgo jogas?"),
     ("Almoço, jantar e ceia.", "Almôço, jantar e ceia."),
-    pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=_I219),
+    ("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra."),
     ("Pelo Sim Pelo Não", "Pelo Sim Pelo Não"),
     # Interrogative and exclamative "que" + a noun (#219).
     ("Que jogo vês?", "Que jôgo vês?"),

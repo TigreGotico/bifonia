@@ -385,7 +385,7 @@ def _fora_is_verb(words: list, idx: int) -> bool:
             and prev_word not in DET | QUANT | PRON | _FUNC_EXTRA)
 
 
-def score_noun(words: list, idx: int) -> int:
+def score_noun(words: list, idx: int, tail: str = "") -> int:
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
 
@@ -465,6 +465,11 @@ def score_noun(words: list, idx: int) -> int:
     # The object of a transitive verb ("encontrou consolo", "procura emprego").
     if prev_word in _TRANS_VERB:
         score += 3
+    # The subject of an existential "há" that closes its clause: "Quando acordo
+    # não há, há guerra." ("Quando acordo não há café." keeps the verb.)
+    exist = idx + 2 if next_word == "não" else idx + 1
+    if not tail and exist < len(words) and words[exist][:-1] == "há" and words[exist][-1] in ".,;:!?":
+        score += 6
     # "pelo" as fur: "tem pelo", "o pelo", "pelo do cão". por+o never takes an
     # article of its own.
     if word == "pelo" and prev_word in _TER:
@@ -1021,7 +1026,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     if tail != "," and word in ADP_IPA:
         scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
-        scores["NOUN"] = score_noun(words, idx) + bias.get("NOUN", 0)
+        scores["NOUN"] = score_noun(words, idx, tail) + bias.get("NOUN", 0)
     if word in VERBS_IPA:
         scores["VERB"] = score_verb(words, idx, tail) + bias.get("VERB", 0)
     if word in ADJ_IPA:
