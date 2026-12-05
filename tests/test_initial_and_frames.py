@@ -61,8 +61,8 @@ ROWS = [
     ("Que jogo!", "Que jôgo!"),
     ("Que jogo, perguntas?", "Que jógo, perguntas?"),
     # A first noun of a list (#219).
-    pytest.param("Almoço ou jantar?", "Almôço ou jantar?", marks=_I219),
-    pytest.param("Acordo, tratado e lei.", "Acôrdo, tratado e lei.", marks=_I219),
+    ("Almoço ou jantar?", "Almôço ou jantar?"),
+    ("Acordo, tratado e lei.", "Acôrdo, tratado e lei."),
     # A demonstrative subject before "para" + a determiner (#219).
     pytest.param("Isto para todos os relógios.", "Isto pára todos os relógios.", marks=_I219),
     # One token: the roster default reading.

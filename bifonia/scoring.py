@@ -941,6 +941,7 @@ def _finite_1sg(words: list, j: int) -> bool:
     if w in VERBS_IPA:
         return True
     return (w.endswith("o") and not w.endswith(("ão", "ndo")) and w not in _FUNC_WORDS
+            and not _has_participle_ending(w)
             and (j == 0 or _strip(words[j - 1]) not in DET | QUANT))
 
 
@@ -965,11 +966,12 @@ def _list_item(words: list, idx: int) -> bool:
 
 
 def list_head(words: list) -> bool:
-    """Return True when the first word, with its comma, opens a list of one-word
-    items that ends the sentence and has no 1sg verb: "Almoço, jantar e ceia."."""
-    if len(words) < 3 or words[0][-1:] != "," or not all(words):
+    """Return True when the first word, with a comma or "e"/"ou" after it, opens a
+    list of one-word items that ends the sentence and has no 1sg verb: "Almoço,
+    jantar e ceia.", "Almoço ou jantar?"."""
+    if len(words) < 3 or not all(words) or words[0][-1:] != "," and words[1] not in _LIST_COORD:
         return False
-    items = [j for j in _list_items(words, 1) if j] + [1]
+    items = _list_items(words, 0)
     return max(items) == len(words) - 1 and not any(_finite_1sg(words, j) for j in items)
 
 
