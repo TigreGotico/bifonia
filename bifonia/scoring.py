@@ -718,8 +718,14 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
             score += 4
         if next_word in STOPPABLE_THINGS:
             score += 3
-        # "pára o/a [STOPPABLE]"
-        if next_word in _ARTICLES and next2_word in STOPPABLE_THINGS:
+        # "pára o/a [STOPPABLE]"; after a clause-initial subject also "Isto pára
+        # todos os relógios" ("Dei isto para todos os carros" is the preposition).
+        obj = _right(words, idx, 3)
+        if obj[:1] in (["todos"], ["todas"]) and prev_word in PRON | _DEMONSTRATIVE_SUBJ \
+                and (idx == 1 or words[idx - 2][-1:] in ".,;:!?"):
+            obj = obj[1:]
+        if len(obj) > 1 and obj[0] in _ARTICLES \
+                and (obj[1] in STOPPABLE_THINGS or obj[1][-1:] == "s" and obj[1][:-1] in STOPPABLE_THINGS):
             score += 3
         # "para a meio": stops halfway
         if next_word == "a" and next2_word == "meio":

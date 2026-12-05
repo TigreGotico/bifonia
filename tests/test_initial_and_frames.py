@@ -64,7 +64,7 @@ ROWS = [
     ("Almoço ou jantar?", "Almôço ou jantar?"),
     ("Acordo, tratado e lei.", "Acôrdo, tratado e lei."),
     # A demonstrative subject before "para" + a determiner (#219).
-    pytest.param("Isto para todos os relógios.", "Isto pára todos os relógios.", marks=_I219),
+    ("Isto para todos os relógios.", "Isto pára todos os relógios."),
     # One token: the roster default reading.
     ("peso", "pêso"),
     ("erro", "êrro"),
