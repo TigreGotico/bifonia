@@ -403,6 +403,102 @@
       "no sentence gold set; `tests/test_lect_overrides.py` and `tests/test_context_free_marks.py` check the rows",
       "no sentence gold"
      ]
+    },
+    {
+     "label": "pt-UY",
+     "scores": [
+      "diacritics only, with the pt-BR rows of `bifonia/data/lect_overrides.csv` (inferred, not sourced) and no context-free marks",
+      "no sentence gold set, and `tests/test_lect_overrides.py` checks the rows",
+      "no sentence gold"
+     ]
+    },
+    {
+     "label": "pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL, pt-MO",
+     "scores": [
+      "fallback to pt-PT: the pt-PT marks, with no override rows and no context-free marks",
+      "no sentence gold set",
+      "no sentence gold"
+     ]
+    },
+    {
+     "label": "es-CO",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "fr-FR",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "it-IT",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "de-DE",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "nl-NL",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "da-DK",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "kab",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "hi-IN",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "bn-IN",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
+    },
+    {
+     "label": "mwr",
+     "scores": [
+      "not supported: `add_extra_diacritics` raises `ValueError`",
+      "none",
+      "none"
+     ]
     }
    ]
   }

@@ -38,3 +38,47 @@ def test_rules_ood_score():
 def test_every_gold_and_wild_table_says_in_sample():
     for name in ["ood", "realgold", "wild_hybrid", "wild_subsets", "balanced_hard", "baselines", "support"]:
         assert "in-sample" in RESULTS["tables"][name]["note"].lower(), name
+
+
+SUPPORT_LABELS = ["pt-PT", "pt-BR", "pt-UY", "pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL, pt-MO",
+                  "es-CO", "fr-FR", "it-IT", "de-DE", "nl-NL", "da-DK", "kab", "hi-IN", "bn-IN", "mwr"]
+FALLBACK_LECTS = SUPPORT_LABELS[3].split(", ")
+UNSUPPORTED = SUPPORT_LABELS[4:]
+
+
+def _support_rows():
+    return {r["label"]: r for r in RESULTS["tables"]["support"]["rows"]}
+
+
+def test_support_table_has_one_row_per_docs_standard_language_in_order():
+    assert list(_support_rows()) == SUPPORT_LABELS
+    page = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
+    rendered = [line.split(" | ")[0].removeprefix("| ") for line in page.splitlines()
+                if line.startswith("| ") and line.split(" | ")[0].removeprefix("| ") in SUPPORT_LABELS]
+    assert rendered == SUPPORT_LABELS
+
+
+def test_support_rows_for_pt_lects_match_the_code():
+    import bifonia
+    from bifonia.data import context_free_marks, lect_overrides
+    rows = _support_rows()
+    assert lect_overrides("pt-PT") == {} and context_free_marks("pt-PT")
+    assert lect_overrides("pt-BR") and context_free_marks("pt-BR")
+    assert lect_overrides("pt-UY") == lect_overrides("pt-BR")
+    assert context_free_marks("pt-UY") == {}
+    assert "pt-BR rows" in rows["pt-UY"]["scores"][0]
+    for lect in FALLBACK_LECTS:
+        assert lect_overrides(lect) == {} and context_free_marks(lect) == {}, lect
+        assert bifonia.add_extra_diacritics("Ele soma os números.", lang=lect) == \
+            bifonia.add_extra_diacritics("Ele soma os números.", lang="pt-PT"), lect
+    assert "fallback" in rows[SUPPORT_LABELS[3]]["scores"][0]
+
+
+def test_unsupported_support_rows_raise():
+    import pytest
+    import bifonia
+    rows = _support_rows()
+    for tag in UNSUPPORTED:
+        assert rows[tag]["scores"][0].startswith("not supported"), tag
+        with pytest.raises(ValueError):
+            bifonia.add_extra_diacritics("Ele soma os números.", lang=tag)

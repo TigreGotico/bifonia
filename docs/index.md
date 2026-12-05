@@ -31,11 +31,23 @@ The runnable scripts are in [examples/](../examples/).
 |---|---|---|---|
 | pt-PT | full: senses, IPA and diacritics for every roster word; 271 of the 300 reading rows cite Infopédia, and the other 29 cite only Priberam (21) or a native-speaker ruling (8) | [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences) | 96.1% (gold), 92.9% (wild) |
 | pt-BR | diacritics only: the pt-PT senses with the sourced rows of `bifonia/data/lect_overrides.csv` and `bifonia/data/context_free_marks.csv` | no sentence gold set; `tests/test_lect_overrides.py` and `tests/test_context_free_marks.py` check the rows | no sentence gold |
+| pt-UY | diacritics only, with the pt-BR rows of `bifonia/data/lect_overrides.csv` (inferred, not sourced) and no context-free marks | no sentence gold set, and `tests/test_lect_overrides.py` checks the rows | no sentence gold |
+| pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL, pt-MO | fallback to pt-PT: the pt-PT marks, with no override rows and no context-free marks | no sentence gold set | no sentence gold |
+| es-CO | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| fr-FR | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| it-IT | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| de-DE | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| nl-NL | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| da-DK | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| kab | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| hi-IN | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| bn-IN | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
+| mwr | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
 
 *Both scores are in-sample: LLM-labelled, rules tuned on these sets.*
 <!-- /results:support -->
 
-No other language is in scope, including es-CO, fr-FR, it-IT, de-DE, nl-NL, da-DK, kab, hi-IN, bn-IN and mwr. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) covers these languages.
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) covers the languages that the table marks as not supported.
 
 ## Related projects
 
