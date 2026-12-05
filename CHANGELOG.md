@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/TigreGotico/bifonia/tree/1.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.16a1...1.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: simplify the scoring code [\#228](https://github.com/TigreGotico/bifonia/pull/228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.16a1](https://github.com/TigreGotico/bifonia/tree/0.9.16a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.15a1...0.9.16a1)
@@ -397,10 +405,6 @@
 ## [0.6.0a1](https://github.com/TigreGotico/bifonia/tree/0.6.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.5a5...0.6.0a1)
-
-**Merged pull requests:**
-
-- feat: context\_free flag on add\_extra\_diacritics [\#91](https://github.com/TigreGotico/bifonia/pull/91) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.5a5](https://github.com/TigreGotico/bifonia/tree/0.5.5a5) (2026-11-25)
 
