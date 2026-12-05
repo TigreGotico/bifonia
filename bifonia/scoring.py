@@ -230,6 +230,9 @@ def score_adp(words: list, idx: int) -> int:
         # Kept narrow, because "sempre/logo/aqui/lá" also follow the verb "pára".
         if next_word in _DEFERRAL_ADV:
             score += 3
+        # A first "para todos/todas" is purpose; "pára tudo" stays the verb.
+        if idx == 0 and next_word in ("todos", "todas"):
+            score += 3
         # "está pronto para": a copula and a predicative adjective before it.
         if _prev2(words, idx) in _COPULA:
             score += 4
@@ -684,6 +687,12 @@ def score_verb(words: list, idx: int) -> int:
     if prev_word in _CONJ_SUBJ and prev_word != "salvo":
         score += 4
 
+    # A sentence-initial interrogative "que" + a noun + a finite verb: "Que jogo jogas?".
+    if idx == 1 and prev_word == "que" and words[-1][-1:] == "?" \
+            and next_word not in _FUNC_WORDS | _PREP_GOVERNING \
+            and (_is_verb_form(next_word) or next_word.endswith(("as", "es", "ens", "am", "em", "mos", "ste"))):
+        score -= 9
+
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
     if prev_word in _NEG_ADV:
         score += 4
@@ -947,6 +956,15 @@ def _list_item(words: list, idx: int) -> bool:
     if words[idx] in ADJ_IPA:
         return not any(_strip(words[j]) in VERBS_IPA for j in _list_items(words, idx))
     return not any(_finite_1sg(words, j) for j in _list_items(words, idx))
+
+
+def list_head(words: list) -> bool:
+    """Return True when the first word, with its comma, opens a list of one-word
+    items that ends the sentence and has no 1sg verb: "Almoço, jantar e ceia."."""
+    if len(words) < 3 or words[0][-1:] != "," or not all(words):
+        return False
+    items = [j for j in _list_items(words, 1) if j] + [1]
+    return max(items) == len(words) - 1 and not any(_finite_1sg(words, j) for j in items)
 
 
 def _noun_prior_applies(words: list, idx: int) -> bool:

@@ -40,16 +40,13 @@ ROWS = [
         strict=True, raises=AssertionError, reason="#219: a vocative after a colon reads as the preposition")),
     pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=pytest.mark.xfail(
         strict=True, raises=AssertionError, reason="#219: a first word before a comma and a list reads as the verb")),
-    pytest.param("PARA TODOS", "PARA TODOS", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#214: sentence-initial para before todos reads as the verb")),
+    ("PARA TODOS", "PARA TODOS"),
     ("PELO PAÍS", "PELO PAÍS"),
     # Frames.
     ("Quando acordo, tomo café.", "Quando acórdo, tomo café."),
     ("Ganhei peso este ano.", "Ganhei pêso este ano."),
-    pytest.param("Que jogo jogas?", "Que jôgo jogas?", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#216: a noun after interrogative que reads as the verb")),
-    pytest.param("Almoço, jantar e ceia.", "Almôço, jantar e ceia.", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#217: a list-initial noun reads as the verb")),
+    ("Que jogo jogas?", "Que jôgo jogas?"),
+    ("Almoço, jantar e ceia.", "Almôço, jantar e ceia."),
     pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=pytest.mark.xfail(
         strict=True, raises=AssertionError, reason="#219: the noun acordo after quando reads as the verb")),
     pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=pytest.mark.xfail(
