@@ -385,7 +385,7 @@ def _fora_is_verb(words: list, idx: int) -> bool:
             and prev_word not in DET | QUANT | PRON | _FUNC_EXTRA)
 
 
-def score_noun(words: list, idx: int) -> int:
+def score_noun(words: list, idx: int, tail: str = "") -> int:
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
 
@@ -465,6 +465,11 @@ def score_noun(words: list, idx: int) -> int:
     # The object of a transitive verb ("encontrou consolo", "procura emprego").
     if prev_word in _TRANS_VERB:
         score += 3
+    # The subject of an existential "há" that closes its clause: "Quando acordo
+    # não há, há guerra." ("Quando acordo não há café." keeps the verb.)
+    exist = idx + 2 if next_word == "não" else idx + 1
+    if not tail and exist < len(words) and words[exist][:-1] == "há" and words[exist][-1] in ".,;:!?":
+        score += 6
     # "pelo" as fur: "tem pelo", "o pelo", "pelo do cão". por+o never takes an
     # article of its own.
     if word == "pelo" and prev_word in _TER:
@@ -608,7 +613,7 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
     return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
 
 
-def score_verb(words: list, idx: int) -> int:
+def score_verb(words: list, idx: int, tail: str = "") -> int:
     word = words[idx]
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
@@ -687,10 +692,16 @@ def score_verb(words: list, idx: int) -> int:
     if prev_word in _CONJ_SUBJ and prev_word != "salvo":
         score += 4
 
-    # A sentence-initial interrogative "que" + a noun + a finite verb: "Que jogo jogas?".
-    if idx == 1 and prev_word == "que" and words[-1][-1:] == "?" \
-            and next_word not in _FUNC_WORDS | _PREP_GOVERNING \
-            and (_is_verb_form(next_word) or next_word.endswith(("as", "es", "ens", "am", "em", "mos", "ste"))):
+    # A sentence-initial interrogative or exclamative "que" + a noun, alone or
+    # before a finite verb: "Que jogo!", "Que jogo jogas?", "Que almoço há hoje?".
+    # A comma after it keeps the verb: "Que jogo, perguntas?".
+    if idx == 1 and prev_word == "que" and tail != "," and (
+            not next_word and tail in ("?", "!")
+            or words[-1][-1:] in "?!" and (
+                next_word == "há"
+                or next_word not in _FUNC_WORDS | _PREP_GOVERNING
+                and (_is_verb_form(next_word)
+                     or next_word.endswith(("as", "es", "ês", "ens", "am", "em", "mos", "ste"))))):
         score -= 9
 
     # Negation or frequency adverb before it: "não gosto", "nunca sobre".
@@ -712,8 +723,14 @@ def score_verb(words: list, idx: int) -> int:
             score += 4
         if next_word in STOPPABLE_THINGS:
             score += 3
-        # "pára o/a [STOPPABLE]"
-        if next_word in _ARTICLES and next2_word in STOPPABLE_THINGS:
+        # "pára o/a [STOPPABLE]"; after a clause-initial subject also "Isto pára
+        # todos os relógios" ("Dei isto para todos os carros" is the preposition).
+        obj = _right(words, idx, 3)
+        if obj[:1] in (["todos"], ["todas"]) and prev_word in PRON | _DEMONSTRATIVE_SUBJ \
+                and (idx == 1 or words[idx - 2][-1:] in ".,;:!?"):
+            obj = obj[1:]
+        if len(obj) > 1 and obj[0] in _ARTICLES \
+                and (obj[1] in STOPPABLE_THINGS or obj[1][-1:] == "s" and obj[1][:-1] in STOPPABLE_THINGS):
             score += 3
         # "para a meio": stops halfway
         if next_word == "a" and next2_word == "meio":
@@ -935,6 +952,7 @@ def _finite_1sg(words: list, j: int) -> bool:
     if w in VERBS_IPA:
         return True
     return (w.endswith("o") and not w.endswith(("ão", "ndo")) and w not in _FUNC_WORDS
+            and not _has_participle_ending(w)
             and (j == 0 or _strip(words[j - 1]) not in DET | QUANT))
 
 
@@ -959,11 +977,12 @@ def _list_item(words: list, idx: int) -> bool:
 
 
 def list_head(words: list) -> bool:
-    """Return True when the first word, with its comma, opens a list of one-word
-    items that ends the sentence and has no 1sg verb: "Almoço, jantar e ceia."."""
-    if len(words) < 3 or words[0][-1:] != "," or not all(words):
+    """Return True when the first word, with a comma or "e"/"ou" after it, opens a
+    list of one-word items that ends the sentence and has no 1sg verb: "Almoço,
+    jantar e ceia.", "Almoço ou jantar?"."""
+    if len(words) < 3 or not all(words) or words[0][-1:] != "," and words[1] not in _LIST_COORD:
         return False
-    items = [j for j in _list_items(words, 1) if j] + [1]
+    items = _list_items(words, 0)
     return max(items) == len(words) - 1 and not any(_finite_1sg(words, j) for j in items)
 
 
@@ -983,31 +1002,36 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
-def guess_pos(words: list, idx: int, proper: bool = False) -> str:
+def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
     *proper* marks a mid-sentence capitalised word (a likely proper noun, as in
     "Cerro Corá"): it adds a strong NOUN bias unless an enclitic after it marks
     a verb host. When no POS scores above 0, or several tie, the word's
-    DEFAULT_POS wins.
+    DEFAULT_POS wins. *tail* is the punctuation that the caller stripped off
+    the target.
     """
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
-    # A first word before a name is the preposition: "Pelo Pedro", "Para Maria".
-    if proper and idx == 0 and word in ADP_IPA:
+    # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
+    # clause a parenthesis can follow it ("dias para, então, ser usado").
+    no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
+    # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
+    # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
+    if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
         return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
     scores = {}
-    if word in ADP_IPA:
+    if not no_adp and word in ADP_IPA:
         scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
-        scores["NOUN"] = score_noun(words, idx) + bias.get("NOUN", 0)
+        scores["NOUN"] = score_noun(words, idx, tail) + bias.get("NOUN", 0)
     if word in VERBS_IPA:
-        scores["VERB"] = score_verb(words, idx) + bias.get("VERB", 0)
+        scores["VERB"] = score_verb(words, idx, tail) + bias.get("VERB", 0)
     if word in ADJ_IPA:
         scores["ADJ"] = score_adj(words, idx) + bias.get("ADJ", 0)
 
@@ -1021,7 +1045,8 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
 
     best_score = max(scores.values())
     if best_score <= 0:
-        return DEFAULT_POS.get(word, "NOUN")
+        default = DEFAULT_POS.get(word, "NOUN")
+        return default if default != "ADP" or not no_adp else max(scores, key=scores.get)
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:

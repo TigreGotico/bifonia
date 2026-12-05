@@ -36,10 +36,15 @@ ROWS = [
     # A first word followed by a list, not by one name, keeps the name reading.
     ("Porto, Lisboa e Faro.", "Pôrto, Lisboa e Faro."),
     ("Torre, Ana e Rui.", "Tôrre, Ana e Rui."),
-    pytest.param("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: a vocative after a colon reads as the preposition")),
-    pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: a first word before a comma and a list reads as the verb")),
+    # A preposition never stands before a comma (#219).
+    ("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!"),
+    ("Olá. Para, Rui!", "Olá. Pára, Rui!"),
+    ("Para, todos!", "Pára, todos!"),
+    ("Esperou dois dias para, depois, sair.", "Esperou dois dias para, depois, sair."),
+    # A capitalised first word before a comma and a name is a name (#219).
+    ("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro."),
+    ("Porto, Portugal.", "Pôrto, Portugal."),
+    ("Corte, Madrid.", "Côrte, Madrid."),
     ("PARA TODOS", "PARA TODOS"),
     ("PELO PAÍS", "PELO PAÍS"),
     # Frames.
@@ -47,10 +52,18 @@ ROWS = [
     ("Ganhei peso este ano.", "Ganhei pêso este ano."),
     ("Que jogo jogas?", "Que jôgo jogas?"),
     ("Almoço, jantar e ceia.", "Almôço, jantar e ceia."),
-    pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: the noun acordo after quando reads as the verb")),
-    pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#219: the second Pelo of a name-like pair gets the Pêlo mark")),
+    ("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra."),
+    ("Pelo Sim Pelo Não", "Pelo Sim Pelo Não"),
+    # Interrogative and exclamative "que" + a noun (#219).
+    ("Que jogo vês?", "Que jôgo vês?"),
+    ("Que almoço há hoje?", "Que almôço há hoje?"),
+    ("Que jogo!", "Que jôgo!"),
+    ("Que jogo, perguntas?", "Que jógo, perguntas?"),
+    # A first noun of a list (#219).
+    ("Almoço ou jantar?", "Almôço ou jantar?"),
+    ("Acordo, tratado e lei.", "Acôrdo, tratado e lei."),
+    # A demonstrative subject before "para" + a determiner (#219).
+    ("Isto para todos os relógios.", "Isto pára todos os relógios."),
     # One token: the roster default reading.
     ("peso", "pêso"),
     ("erro", "êrro"),
