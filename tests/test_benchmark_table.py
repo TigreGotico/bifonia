@@ -40,10 +40,10 @@ def test_every_gold_and_wild_table_says_in_sample():
         assert "in-sample" in RESULTS["tables"][name]["note"].lower(), name
 
 
-SUPPORT_LABELS = ["pt-PT", "pt-BR", "pt-UY", "pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL, pt-MO",
-                  "es-CO", "fr-FR", "it-IT", "de-DE", "nl-NL", "da-DK", "kab", "hi-IN", "bn-IN", "mwr"]
-FALLBACK_LECTS = SUPPORT_LABELS[3].split(", ")
-UNSUPPORTED = SUPPORT_LABELS[4:]
+SUPPORT_LABELS = ["pt-PT", "pt-BR", "es-CO", "fr-FR", "it-IT", "de-DE", "nl-NL", "da-DK", "kab", "hi-IN",
+                  "bn-IN", "mwr", "pt-UY", "pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL, pt-MO"]
+FALLBACK_LECTS = SUPPORT_LABELS[-1].split(", ")
+UNSUPPORTED = SUPPORT_LABELS[2:12]
 
 
 def _support_rows():
@@ -71,7 +71,7 @@ def test_support_rows_for_pt_lects_match_the_code():
         assert lect_overrides(lect) == {} and context_free_marks(lect) == {}, lect
         assert bifonia.add_extra_diacritics("Ele soma os números.", lang=lect) == \
             bifonia.add_extra_diacritics("Ele soma os números.", lang="pt-PT"), lect
-    assert "fallback" in rows[SUPPORT_LABELS[3]]["scores"][0]
+    assert "fallback" in rows[SUPPORT_LABELS[-1]]["scores"][0]
 
 
 def test_unsupported_support_rows_raise():
