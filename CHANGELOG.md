@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.14a1](https://github.com/TigreGotico/bifonia/tree/0.9.14a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.13a1...0.9.14a1)
+
+**Merged pull requests:**
+
+- fix: a first word before a comma and a name keeps the verb reading [\#220](https://github.com/TigreGotico/bifonia/pull/220) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.13a1](https://github.com/TigreGotico/bifonia/tree/0.9.13a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.12a1...0.9.13a1)
@@ -390,10 +398,6 @@
 ## [0.5.5a4](https://github.com/TigreGotico/bifonia/tree/0.5.5a4) (2026-11-24)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.5.5a3...0.5.5a4)
-
-**Merged pull requests:**
-
-- refactor: make bifonia's rule engine and docs shorter to read [\#86](https://github.com/TigreGotico/bifonia/pull/86) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.5a3](https://github.com/TigreGotico/bifonia/tree/0.5.5a3) (2026-11-22)
 
