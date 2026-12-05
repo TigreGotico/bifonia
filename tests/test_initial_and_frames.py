@@ -54,7 +54,7 @@ ROWS = [
     ("Que jogo jogas?", "Que jôgo jogas?"),
     ("Almoço, jantar e ceia.", "Almôço, jantar e ceia."),
     pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=_I219),
-    pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=_I219),
+    ("Pelo Sim Pelo Não", "Pelo Sim Pelo Não"),
     # Interrogative and exclamative "que" + a noun (#219).
     ("Que jogo vês?", "Que jôgo vês?"),
     ("Que almoço há hoje?", "Que almôço há hoje?"),

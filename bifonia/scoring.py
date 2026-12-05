@@ -1004,8 +1004,9 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
-    # A first word before a name is the preposition: "Pelo Pedro", "Para Maria".
-    if tail != "," and proper and idx == 0 and word in ADP_IPA:
+    # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
+    # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
+    if tail != "," and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
         return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
