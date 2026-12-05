@@ -1009,21 +1009,24 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     "Cerro Corá"): it adds a strong NOUN bias unless an enclitic after it marks
     a verb host. When no POS scores above 0, or several tie, the word's
     DEFAULT_POS wins. *tail* is the punctuation that the caller stripped off
-    the target; a preposition never takes a comma.
+    the target.
     """
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
+    # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
+    # clause a parenthesis can follow it ("dias para, então, ser usado").
+    no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
-    if tail != "," and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
+    if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
         return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
     scores = {}
-    if tail != "," and word in ADP_IPA:
+    if not no_adp and word in ADP_IPA:
         scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
         scores["NOUN"] = score_noun(words, idx, tail) + bias.get("NOUN", 0)
@@ -1043,7 +1046,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     best_score = max(scores.values())
     if best_score <= 0:
         default = DEFAULT_POS.get(word, "NOUN")
-        return default if default != "ADP" or tail != "," else max(scores, key=scores.get)
+        return default if default != "ADP" or not no_adp else max(scores, key=scores.get)
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:

@@ -40,6 +40,7 @@ ROWS = [
     ("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!"),
     ("Olá. Para, Rui!", "Olá. Pára, Rui!"),
     ("Para, todos!", "Pára, todos!"),
+    ("Esperou dois dias para, depois, sair.", "Esperou dois dias para, depois, sair."),
     # A capitalised first word before a comma and a name is a name (#219).
     ("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro."),
     ("Porto, Portugal.", "Pôrto, Portugal."),

@@ -447,9 +447,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     # The sense cues read the raw tokens: a comma on the target breaks a frame.
     if pos is not None:
         return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
-    # A preposition never stands before a comma: "Para, todos!", "gritou: Para, Rui!".
+    # A clause-initial preposition never takes a comma: "Para, todos!", "gritou: Para, Rui!".
     tail = raw[len(raw.rstrip(".,;:!?")):]
-    if tail == "," and base in ADP_IPA:
+    if tail == "," and base in ADP_IPA and (idx == 0 or words[idx - 1][-1:] in ".!?:"):
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
     # A first word, then a name between commas and a clause, is a verb with a
     # vocative ("Acordo, Rui, e saio."); "Porto, Portugal." is a place.
