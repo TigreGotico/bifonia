@@ -39,9 +39,9 @@ ROWS = [
     ("Porto, Lisboa e Faro.", "Pôrto, Lisboa e Faro."),
     ("Torre, Ana e Rui.", "Tôrre, Ana e Rui."),
     # A preposition never stands before a comma (#219).
-    pytest.param("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!", marks=_I219),
-    pytest.param("Olá. Para, Rui!", "Olá. Pára, Rui!", marks=_I219),
-    pytest.param("Para, todos!", "Pára, todos!", marks=_I219),
+    ("Ele gritou: Para, Rui!", "Ele gritou: Pára, Rui!"),
+    ("Olá. Para, Rui!", "Olá. Pára, Rui!"),
+    ("Para, todos!", "Pára, todos!"),
     # A capitalised first word before a comma and a name is a name (#219).
     pytest.param("Porto, Lisboa, Faro.", "Pôrto, Lisboa, Faro.", marks=_I219),
     pytest.param("Porto, Portugal.", "Pôrto, Portugal.", marks=_I219),

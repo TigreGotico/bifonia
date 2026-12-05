@@ -21,7 +21,7 @@ import re
 from functools import lru_cache as _lru_cache
 
 from bifonia.data import (
-    AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
+    ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
     lect_overrides,
 )
 from bifonia.scoring import (
@@ -447,6 +447,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     # The sense cues read the raw tokens: a comma on the target breaks a frame.
     if pos is not None:
         return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
+    # A preposition never stands before a comma: "Para, todos!", "gritou: Para, Rui!".
+    if raw.endswith(",") and base in ADP_IPA:
+        return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, adp=False))
     # A first word, a comma, then one name closing a clause ("Para, Rui!") is a vocative.
     vocative = idx == 0 and raw.endswith(",") and len(words) > 1 and words[1][-1:] in ",.!?"
     # A first word heading a list of nouns ("Almoço, jantar e ceia.") is a noun.

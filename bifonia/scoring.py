@@ -983,26 +983,26 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
-def guess_pos(words: list, idx: int, proper: bool = False) -> str:
+def guess_pos(words: list, idx: int, proper: bool = False, adp: bool = True) -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
     *proper* marks a mid-sentence capitalised word (a likely proper noun, as in
     "Cerro Corá"): it adds a strong NOUN bias unless an enclitic after it marks
     a verb host. When no POS scores above 0, or several tie, the word's
-    DEFAULT_POS wins.
+    DEFAULT_POS wins. *adp* False drops the preposition reading.
     """
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria".
-    if proper and idx == 0 and word in ADP_IPA:
+    if adp and proper and idx == 0 and word in ADP_IPA:
         return "ADP"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
     scores = {}
-    if word in ADP_IPA:
+    if adp and word in ADP_IPA:
         scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
         scores["NOUN"] = score_noun(words, idx) + bias.get("NOUN", 0)
@@ -1021,7 +1021,8 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str:
 
     best_score = max(scores.values())
     if best_score <= 0:
-        return DEFAULT_POS.get(word, "NOUN")
+        default = DEFAULT_POS.get(word, "NOUN")
+        return default if adp or default != "ADP" else max(scores, key=scores.get)
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:
