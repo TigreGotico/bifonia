@@ -8,7 +8,7 @@ Generate for senses that need more sentences:
     python corpus_gen.py --word sede --sense thirst # one sense
     python corpus_gen.py --word sobre               # all senses of a word
 
-Output is written to staged/<word>__<sense>.txt for human review, then:
+Output is written to staged/<word>__<sense>.txt for staging, then:
     python corpus_gen.py --merge staged/<word>__<sense>.txt
 
 The bucket key is `sense` (a meaning slug); `pos` and `ipa` for each record are
@@ -382,7 +382,7 @@ def merge_staged(staged_file: Path):
     if ipa is None:
         print(f"  unknown (word, sense) = ({word}, {sense}); not in CSV")
         return
-    # A staged line is admitted only if the rule engine independently reads it as
+    # A staged line is admitted only if the rule engine reads it as
     # the claimed sense — token-presence alone would let mislabelled sentences in.
     from bifonia import tokenize, disambiguate, _DIACRITIZED_TO_BASE
 

@@ -51,22 +51,27 @@ closed vowel), so `sense`, not `pos`, is the label a model should predict.
 
 ## Splits
 
-- `train`: 80% (124,519 sentences), `test`: 20% (30,987 sentences)
+- `train`: 80% (124,459 sentences), `test`: 20% (30,968 sentences)
 - shuffled and stratified per `(word, sense)` with a fixed seed, so each bucket
   is represented i.i.d. in both splits (no tail/ordering skew).
 
 ## Construction & validation
 
-Sentences were generated with an LLM and then **validated for semantics and
-grammaticality by a stronger independent model** plus rule-based audits against
-[infopédia](https://www.infopedia.pt). Pronunciation labels were verified against
-the dictionary's open/closed-vowel marks. Sentences whose homograph was in the
-wrong reading, ungrammatical, or not European Portuguese were removed. Figurative
-and idiomatic uses of the same reading (same pronunciation) are kept.
+Coding-agent CLIs generated the sentences, one intended sense per sentence
+(`scripts/corpus_gen.py`). The bifonia rule engine filters admission: a sentence
+enters the corpus only when the rule engine reads the target word as the intended
+sense. Language-model agents reviewed flagged lines (see `docs/data_quality.md`).
+No person verified each label. The Naive-Bayes and perceptron models of the
+package train on these rule-filtered labels, so any score on this corpus is
+in-sample. Figurative and idiomatic uses of the same reading (same
+pronunciation) are kept.
+
+The pronunciations in the reading table come from Infopédia (271 of 300 rows),
+Priberam only (21 rows) or a native-speaker ruling only (8 rows).
 
 ## Words
 
-The 132 words and their 299 readings are in
+The 132 words and their 300 readings are in
 [`bifonia/data/heterophonic_homographs.csv`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/heterophonic_homographs.csv),
 and [`docs/word_references.md`](https://github.com/TigreGotico/bifonia/blob/dev/docs/word_references.md)
 describes each one.

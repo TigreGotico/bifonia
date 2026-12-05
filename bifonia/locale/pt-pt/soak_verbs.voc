@@ -1,13 +1,12 @@
 # soak_verbs.voc
 #
-# WHAT: verbs that put «molho» into the «de molho» = SOAKING idiom (open ɔ «mólho»,
-#       the same open reading as bundle / the verb «molhar»), distinguishing it from
+# WHAT: verbs that put «molho» into the «de molho» = SOAKING idiom (closed o «môlho»,
+#       the same vowel as the sauce, per Priberam and Aulete), distinguishing it from
 #       «gosto de molho» / «prato com molho» = sauce (closed o «môlho»).
 #       «deixei o grão de molho» (soaking) vs «gosto de molho picante» (sauce).
-# WHERE USED: bifonia/scoring.py → score_verb(), pattern «… de molho» with one of
-#       these verbs in the ±4-token left window.
-# EFFECT: presence flips «de molho» to the open soaking reading; without it «de molho»
-#       defaults to the sauce reading.
+# WHERE USED: bifonia/cues.py FEATURE_CUES → features.py (CUE:soak).
+# EFFECT: feeds the model feature CUE:soak (features.py). The rule resolver does not read
+#       it: «de molho» defaults to the sauce reading, which is closed too.
 # HOW TO EXTEND: add verbs that take «de molho» = leave/put to soak. One per line.
 # deixar
 deixar

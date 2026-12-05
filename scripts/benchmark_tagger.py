@@ -32,7 +32,8 @@ warnings.filterwarnings("ignore")
 
 from bifonia import tokenize, guess_sense
 from bifonia.data import POS_SENSES
-from bifonia.scoring import guess_pos as _rule_pos, resolve_sense as _rule_resolve
+from bifonia.scoring import guess_pos as _rule_pos
+from bifonia.senses import resolve_sense as _rule_resolve
 from bifonia.model import SenseModel, NB_PATH, PERCEPTRON_PATH
 
 ROOT = pathlib.Path(__file__).parent.parent
@@ -124,6 +125,7 @@ def main():
         idx = _locate(toks, r["word"])
         if idx is None:
             return None
+        toks[idx] = r["word"]
         return _rule_resolve(r["word"], toks, idx, _rule_pos(toks, idx))
 
     nb = SenseModel.load(str(NB_PATH)) if NB_PATH.exists() else None
@@ -134,6 +136,7 @@ def main():
         idx = _locate(toks, r["word"])
         if not model or idx is None or not model.has(r["word"]):
             return None
+        toks[idx] = r["word"]
         return model.predict(r["word"], toks, idx)
 
     def ensemble(r):  # production guess_sense: per-word model routing + rule fallback

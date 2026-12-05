@@ -1,0 +1,39 @@
+# sede_motion_verbs.voc — Motion verbs before 'para a sede' ('voltaram para a
+# sede'). Only with one of them does 'para a sede' signal the SEAT reading;
+# 'água para a sede' is thirst → _resolve_sede seat +2.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+voltar
+volta
+voltam
+voltou
+voltaram
+voltava
+voltavam
+volte
+voltem
+ir
+vai
+vão
+foi
+foram
+ia
+iam
+vou
+vamos
+seguir
+segue
+seguem
+seguiu
+seguiram
+mudar
+muda
+mudam
+mudou
+mudaram
+regressar
+regressa
+regressam
+regressou
+regressaram

@@ -1,0 +1,99 @@
+"""Every reading in the roster names its source and a source status."""
+import collections
+import csv
+import pathlib
+
+import pytest
+
+import bifonia.data
+
+ROSTER = pathlib.Path(bifonia.data.__file__).parent / "data" / "heterophonic_homographs.csv"
+PAPERS = pathlib.Path.home() / "Vault" / "TigreGotico" / "Papers"
+STATUSES = {"sourced", "scraped", "rule", "unsourced"}
+DATASET = "infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/"
+PRIBERAM = "Languages/Portuguese/Orthography and Dictionaries/priberam_"
+RULING = "Miro (native speaker) ruling"
+VARIABLE = "variable ó/ô"
+SEP = " ; "
+
+
+def _rows():
+    with ROSTER.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def test_header_keeps_the_column_order():
+    with ROSTER.open(encoding="utf-8") as fh:
+        assert next(csv.reader(fh)) == ["word", "sense", "pos", "ipa", "source", "status"]
+
+
+def test_every_row_has_a_source_and_a_known_status():
+    bad = [(r["word"], r["sense"]) for r in _rows()
+           if not r["source"] or r["status"] not in STATUSES]
+    assert bad == []
+
+
+def test_status_matches_the_source_kind():
+    for r in _rows():
+        src, status = r["source"], r["status"]
+        if status == "scraped":
+            assert src.startswith("https://www.infopedia.pt/"), r
+        elif status == "sourced":
+            assert_sourced(src)
+        elif status == "unsourced":
+            assert src == "none", r
+
+
+def assert_sourced(src):
+    parts = src.split(SEP)
+    if VARIABLE in parts:
+        assert any(p.startswith(PRIBERAM) for p in parts), src
+    for part in parts:
+        if part.startswith(PRIBERAM):
+            path, _, quote = part.partition("|")
+            assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), src
+        else:
+            assert part.startswith(DATASET) or part in (RULING, VARIABLE), src
+
+
+def test_variable_alone_is_not_a_source():
+    with pytest.raises(AssertionError):
+        assert_sourced(VARIABLE)
+    with pytest.raises(AssertionError):
+        assert_sourced(VARIABLE + SEP + RULING)
+
+
+def test_status_counts(capsys):
+    counts = collections.Counter(r["status"] for r in _rows())
+    with capsys.disabled():
+        print("\nroster status counts:", dict(sorted(counts.items())))
+    assert counts == {"sourced": 300}
+    assert counts["unsourced"] == 0
+
+
+@pytest.mark.skipif(not PAPERS.is_dir(), reason="the Papers library is local to the maintainers")
+def test_sourced_quote_is_in_the_saved_file():
+    for r in _rows():
+        if r["status"] != "sourced":
+            continue
+        for part in r["source"].split(SEP):
+            if part.startswith(PRIBERAM):
+                path, _, quote = part.partition("|")
+                text = (PAPERS / path).read_text(encoding="utf-8")
+                assert "|" + quote in text, r
+
+
+DATASET_URLS = pathlib.Path(__file__).parent / "fixtures" / "infopedia_pt_heterophones_urls.csv"
+
+
+def test_bundled_infopedia_urls_equal_the_pinned_dataset():
+    # Snapshot of word, ipa and url of infopedia-pt-heterophones at the pinned sha.
+    with DATASET_URLS.open(encoding="utf-8") as fh:
+        pinned = {(r["word"], r["ipa"]): r["url"] for r in csv.DictReader(fh)}
+    bundled = ROSTER.parent / "infopedia_pt.csv"
+    with bundled.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    key = lambda r: (r["word"], r["ipa"].replace("g", "ɡ"))
+    matched = [r for r in rows if key(r) in pinned]
+    assert len(matched) == 275
+    assert [(r["word"], r["ipa"], r["url"]) for r in matched if r["url"] != pinned[key(r)]] == []

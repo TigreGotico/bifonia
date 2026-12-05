@@ -1,11 +1,13 @@
 """
-Out-of-distribution benchmark: evaluate every disambiguation approach on real
+Wild-set benchmark: evaluate every disambiguation approach on real
 Portuguese sentences, not synthetic ones.
 
-The OOD set is the public Hugging Face dataset
+The wild set is the public Hugging Face dataset
 ``TigreGotico/bifonia-pt-homographs-wild`` (real Wikipedia + web sentences, one
 meaning labelled per sentence). It is downloaded on demand, so no third-party text
-lives in this repository. This is the honest generalisation number — synthetic
+lives in this repository. Language-model agents labelled it, and the rules were
+developed on these sentences, so the score measures regression, not
+generalisation. Synthetic
 benchmarks (``benchmark_tagger.py``) run several points higher because their train
 and test sentences share phrasing.
 
@@ -24,18 +26,20 @@ from collections import Counter, defaultdict
 
 from bifonia import tokenize, guess_sense, proper_flags
 from bifonia.data import POS_SENSES
-from bifonia.scoring import guess_pos as _rule_pos, resolve_sense as _rule_resolve
+from bifonia.scoring import guess_pos as _rule_pos
+from bifonia.senses import resolve_sense as _rule_resolve
 from bifonia.model import SenseModel, NB_PATH, PERCEPTRON_PATH
 
 ROOT = pathlib.Path(__file__).parent.parent
 TRAIN = ROOT / "hf" / "train.jsonl"
 HF_REPO = "TigreGotico/bifonia-pt-homographs-wild"
+HF_REVISION = "7792f26f5fccfce49e87b8d0e0ff0ddd6bf19553"
 TAG_CACHE = ROOT / "scratch" / "ood_tagger_cache.json"
 
 
 def _load_ood():
     from huggingface_hub import hf_hub_download
-    path = hf_hub_download(HF_REPO, "test.jsonl", repo_type="dataset")
+    path = hf_hub_download(HF_REPO, "test.jsonl", repo_type="dataset", revision=HF_REVISION)
     return [json.loads(l) for l in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
@@ -107,7 +111,7 @@ def main():
             return sorted(cands, key=lambda s: -freq[word][s])[0]
         return most_common.get(word)
 
-    print("tagging OOD sentences (spaCy + Stanza)…")
+    print("tagging wild-set sentences (spaCy + Stanza)…")
     tags = _tag(recs)
 
     nb = SenseModel.load(str(NB_PATH))
@@ -147,7 +151,7 @@ def main():
         "ensemble": ensemble,
     }
 
-    print(f"OOD set: {len(recs)} real sentences, {len({r['word'] for r in recs})} words\n")
+    print(f"wild set: {len(recs)} real sentences, {len({r['word'] for r in recs})} words\n")
     print(f"{'approach':<14} accuracy")
     for name, fn in appr.items():
         ok = sum(1 for r in recs if fn(r) == r["sense"])
