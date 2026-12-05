@@ -21,11 +21,12 @@ import re
 from functools import lru_cache as _lru_cache
 
 from bifonia.data import (
-    AMBIGUOUS_WORDS, HOMOGRAPHS, POS_SENSES, SENSE_POS, context_free_marks,
+    AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
     lect_overrides,
 )
 from bifonia.scoring import (
     guess_pos as _scoring_guess_pos,
+    list_head as _scoring_list_head,
     resolve_sense as _resolve_sense,
 )
 from bifonia.version import VERSION_STR
@@ -448,6 +449,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
         return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
     # A first word, a comma, then one name closing a clause ("Para, Rui!") is a vocative.
     vocative = idx == 0 and raw.endswith(",") and len(words) > 1 and words[1][-1:] in ",.!?"
+    # A first word heading a list of nouns ("Almoço, jantar e ceia.") is a noun.
+    if base in NOUNS_IPA and idx == 0 and _scoring_list_head(words):
+        return _resolve_sense(base, words, idx, "NOUN")
     if proper and not vocative:
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, proper=True))
     model = _sense_model()
