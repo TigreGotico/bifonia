@@ -16,6 +16,14 @@ ROWS = [
     ("Para Maria é fácil.", "Para Maria é fácil."),
     ("Pelo caminho encontrei o João.", "Pelo caminho encontrei o João."),
     ("Pelo menos tentou.", "Pelo menos tentou."),
+    # A first word followed by a comma is an imperative with a vocative: the verb.
+    ("Para, Rui!", "Pára, Rui!"),
+    ("Para, Ana.", "Pára, Ana."),
+    ("Para, Pedro, chega!", "Pára, Pedro, chega!"),
+    ("Para, João, estás a magoar-me.", "Pára, João, estás a magoar-me."),
+    ("Para, por favor.", "Pára, por favor."),
+    ("Pára, Maria!", "Pára, Maria!"),
+    ("Para o Pedro foi fácil.", "Para o Pedro foi fácil."),
     pytest.param("PARA TODOS", "PARA TODOS", marks=pytest.mark.xfail(
         strict=True, raises=AssertionError, reason="#214: sentence-initial para before todos reads as the verb")),
     ("PELO PAÍS", "PELO PAÍS"),
@@ -26,6 +34,10 @@ ROWS = [
         strict=True, raises=AssertionError, reason="#216: a noun after interrogative que reads as the verb")),
     pytest.param("Almoço, jantar e ceia.", "Almôço, jantar e ceia.", marks=pytest.mark.xfail(
         strict=True, raises=AssertionError, reason="#217: a list-initial noun reads as the verb")),
+    pytest.param("Quando acordo não há, há guerra.", "Quando acôrdo não há, há guerra.", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#219: the noun acordo after quando reads as the verb")),
+    pytest.param("Pelo Sim Pelo Não", "Pelo Sim Pelo Não", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#219: the second Pelo of a name-like pair gets the Pêlo mark")),
     # One token: the roster default reading.
     ("peso", "pêso"),
     ("erro", "êrro"),

@@ -446,7 +446,8 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     # The sense cues read the raw tokens: a comma on the target breaks a frame.
     if pos is not None:
         return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
-    if proper:
+    # The scorer receives the word without its comma: a comma after a first word is a vocative.
+    if proper and not raw.endswith(","):
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, proper=True))
     model = _sense_model()
     if (model.has(base) and model.route(base) == "model"
