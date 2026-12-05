@@ -7,7 +7,7 @@ erro error is ˈeʁu (êrro).
 """
 import pytest
 
-from bifonia import add_extra_diacritics
+from bifonia import add_extra_diacritics, guess_sense
 
 ROWS = [
     # A first word with a preposition reading before a name stays the preposition.
@@ -63,3 +63,11 @@ ROWS = [
 @pytest.mark.parametrize("sentence,expected", ROWS)
 def test_marks(sentence, expected):
     assert add_extra_diacritics(sentence) == expected
+
+
+@pytest.mark.parametrize("words,expected", [
+    (["para,", ""], "stop"),
+    (["jogo,", ""], "play"),
+])
+def test_empty_second_token(words, expected):
+    assert guess_sense(words, 0) == expected
