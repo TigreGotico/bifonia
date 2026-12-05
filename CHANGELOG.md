@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.16a1](https://github.com/TigreGotico/bifonia/tree/0.9.16a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.15a1...0.9.16a1)
+
+**Merged pull requests:**
+
+- fix: comma, que, list-head and correlative frames for the \#219 rows [\#225](https://github.com/TigreGotico/bifonia/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.15a1](https://github.com/TigreGotico/bifonia/tree/0.9.15a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.9.14a1...0.9.15a1)
@@ -385,7 +393,6 @@
 **Merged pull requests:**
 
 - chore: pin linguatag\>=0.4.5a1 [\#93](https://github.com/TigreGotico/bifonia/pull/93) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: keep the README short and move the details into docs/ [\#90](https://github.com/TigreGotico/bifonia/pull/90) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.6.0a1](https://github.com/TigreGotico/bifonia/tree/0.6.0a1) (2026-11-25)
 
