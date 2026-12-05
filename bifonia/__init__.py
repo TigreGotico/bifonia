@@ -559,7 +559,7 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     replacements = {}
     for i, word in enumerate(words):
         base = _strip_edge(word)
-        if not is_ambiguous(base):
+        if base not in AMBIGUOUS_WORDS:
             diacritized = marks.get(base)
         elif base in overrides:
             diacritized = overrides[base]

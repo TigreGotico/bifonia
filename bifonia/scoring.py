@@ -147,6 +147,29 @@ _GOZO_EXCL_PREV = DET | QUANT | _PREP_GOVERNING
 _FUNC_WORDS = DET | QUANT | PRON | AUX_VERBS | _FUNC_EXTRA
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
 
+# Unions the scorers test against, built once.
+# Adverbs that may stand between a clause-initial "molho" and its object.
+_MOLHO_BRIDGE = (_ADV_BRIDGE | _NEG_ADV | _POST_VERB_ADVERBS | _DEFERRAL_ADV
+                | _INTENSIFIERS | {"mais"})
+_DET_QUANT_PRON_FUNC = DET | QUANT | PRON | _FUNC_EXTRA
+_DET_QUANT_PREP_TRANS = DET | QUANT | _COMPLEMENT_PREPS | _TRANS_VERB
+_DET_QUANT_PRON_ADVERBIAL_DE = PRON | DET | QUANT | _ADVERBIAL_DE
+_DET_QUANT_PRENOMINAL = DET | QUANT | _PRENOMINAL_ADJ
+_DET_QUANT_EXCL = DET | QUANT | _EXCL_DET
+_DET_QUANT_PRON = DET | QUANT | PRON
+_PRON_NEG_TEMPORAL = PRON | _NEG_ADV | _TEMPORAL_CONJ
+_COPULA_AUX = _COPULA | _PASSIVE_AUX | _PERFECT_AUX
+_COMPLEMENT_PREPS_PARA = _COMPLEMENT_PREPS | {"para", "a", "ao", "à"}
+_ARTICLES_UM = _ARTICLES | {"um", "uma"}
+_FUNC_PREP = _FUNC_WORDS | _PREP_GOVERNING
+_SUBJ_PRON = PRON | _DEMONSTRATIVE_SUBJ
+_DET_POR = DET | _POR_CONTRACTIONS
+_ARTICLES_QUANT = _ARTICLES | QUANT
+_TER_COPULA = _TER | _COPULA
+_LIST_NEXT_COORD = _COORDINATION - {"como"}
+_DET_QUANT = DET | QUANT
+_DET_PRON = DET | PRON
+
 
 def _prev(words: list, idx: int) -> str:
     return _strip(words[idx - 1]) if idx > 0 else ""
@@ -263,11 +286,11 @@ def score_adp(words: list, idx: int) -> int:
         if prev_word in _SOBRE_ADP_QUANT:
             score += 5
         # "sobre o/este/ela": reinforces AFTER_PREP to beat the verb's DET-2-back cue.
-        if next_word in DET | PRON:
+        if next_word in _DET_PRON:
             score += 3
         # Mid-sentence "sobre" is almost always the preposition, except after a
         # pronoun, a negation or frequency adverb, or a temporal conjunction.
-        if idx > 0 and prev_word not in PRON | _NEG_ADV | _TEMPORAL_CONJ:
+        if idx > 0 and prev_word not in _PRON_NEG_TEMPORAL:
             score += 2
 
     return score
@@ -285,8 +308,6 @@ def _molho_takes_object(words: list, idx: int) -> bool:
     evaluative noun after "um"/"uma" ("Molho uma delícia!") and a hyphenated
     compound ("Molho todo-o-terreno") are not objects.
     """
-    adverbs = (_ADV_BRIDGE | _NEG_ADV | _POST_VERB_ADVERBS | _DEFERRAL_ADV
-               | _INTENSIFIERS | {"mais"})
     if _next(words, idx).startswith("-"):
         return True
     j = idx + 1
@@ -313,7 +334,7 @@ def _molho_takes_object(words: list, idx: int) -> bool:
             j += 1                            # "de manhã", "duas vezes", "um pouco"
         elif tok in _OBJECT_PRONOUNS or tok in _OBJECT_DET:
             return True
-        elif tok not in adverbs:
+        elif tok not in _MOLHO_BRIDGE:
             return False
         if words[j][-1:] in ".!?;:,":
             return False
@@ -377,7 +398,7 @@ def _fora_is_verb(words: list, idx: int) -> bool:
     clause_start = idx == 2 or (idx > 2 and words[idx - 3][-1:] in ".,;:!?")
     return (clause_start and _prev2(words, idx) in _ARTICLES
             and words[idx - 1][-1:] not in ".,;:!?"
-            and prev_word not in DET | QUANT | PRON | _FUNC_EXTRA)
+            and prev_word not in _DET_QUANT_PRON_FUNC)
 
 
 def score_noun(words: list, idx: int, tail: str = "") -> int:
@@ -388,14 +409,14 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # The noun "pelo" (hair) is masculine singular, so a feminine or plural word
     # before it ("ambos pelo", "guerra fria pelo") is no determiner or adjective
     # of it. A bare "a" is also the preposition of "montar a pelo" (bareback).
-    if word == "pelo" and prev_word in DET | QUANT | _PRENOMINAL_ADJ and prev_word != "cada" \
+    if word == "pelo" and prev_word in _DET_QUANT_PRENOMINAL and prev_word != "cada" \
             and (prev_word in _FEM_DET or prev_word.endswith(("a", "s"))) \
             and (prev_word != "a" or next_word == "menos"):
         return 0
     score = 0
     # An intensifier before "sobre" is an adverb ("sabe muito sobre X"), and
     # "a/uma tola" fits the noun and the substantive adjective equally.
-    if prev_word in DET | QUANT and not (word == "sobre" and prev_word in _SOBRE_INTENS) \
+    if prev_word in _DET_QUANT and not (word == "sobre" and prev_word in _SOBRE_INTENS) \
             and word != "tola":
         score += 5
         # After a determiner "sobre" can only be the noun (the sail).
@@ -420,7 +441,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     if (next_word == "de" and word not in _DE_GOVERNING_VERBS
             and word not in POS_AMBIGUOUS
             and next2 and not _is_infinitive(next2)
-            and next2 not in PRON | DET | QUANT | _ADVERBIAL_DE
+            and next2 not in _DET_QUANT_PRON_ADVERBIAL_DE
             and (word in _DE_STATE_HEADS
                  or (next2 not in _DE_STATE_NOUNS and not next2.endswith(_ABSTRACT_SUFFIXES)))):
         score += 4
@@ -518,14 +539,13 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        next2 = _next2(words, idx)
         toks = [_strip(w) for w in words]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.
-        lead = _prev2(words, idx) if prev_word in _ARTICLES | {"um", "uma"} else prev_word
+        lead = _prev2(words, idx) if prev_word in _ARTICLES_UM else prev_word
         shape = (prev_word in _FORMA_SHAPE_PREV
-                 or lead in _TER | _COPULA
+                 or lead in _TER_COPULA
                  or next_word == "como"
                  or (next_word == "de" and _is_infinitive(next2))
                  or next2 in _FORMA_SHAPE_NEXT)
@@ -552,8 +572,8 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     #   - elsewhere, "de" + a noun after it ("molho de tomate"), but not an
     #     adverbial locution ("molho de manhã as plantas").
     if word == "molho":
-        no_object = next_word not in _ARTICLES | QUANT and not next_word.startswith("-")
-        relative = _prev2(words, idx) in DET | _POR_CONTRACTIONS
+        no_object = next_word not in _ARTICLES_QUANT and not next_word.startswith("-")
+        relative = _prev2(words, idx) in _DET_POR
         if prev_word in ("qual", "quais") and not relative:
             score += 12
         elif prev_word in _MOLHO_NOUN_PREV and no_object:
@@ -561,7 +581,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
         if idx == 0 or words[idx - 1][-1:] in ",;:":
             if not _molho_takes_object(words, idx):
                 score += 8
-        elif next_word == "de" and _next2(words, idx) not in _ADVERBIAL_DE:
+        elif next_word == "de" and next2 not in _ADVERBIAL_DE:
             score += 4
     return score
 
@@ -638,8 +658,8 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # complement preposition before it is a verb: the noun needs a determiner
     # ("o choro"), and "tem choro fácil" or "de peso" are noun objects.
     if (idx > 0
-            and prev_word not in DET | QUANT
-            and prev2_word not in DET | QUANT
+            and prev_word not in _DET_QUANT
+            and prev2_word not in _DET_QUANT
             and prev_word not in _TRANS_VERB
             and prev_word not in _COMPLEMENT_PREPS):
         if word in _FIRST_PERSON_NOUNS:
@@ -648,9 +668,9 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # A 1sg form + a complement preposition + a pronoun ("gosto de ti", "olho
     # para ti", "rio de mim").
     if (word in _FIRST_PERSON_NOUNS
-            and next_word in _COMPLEMENT_PREPS | {"para", "a", "ao", "à"}
+            and next_word in _COMPLEMENT_PREPS_PARA
             and next2_word in PRON
-            and prev_word not in DET | QUANT | _COMPLEMENT_PREPS | _TRANS_VERB):
+            and prev_word not in _DET_QUANT_PREP_TRANS):
         score += 5
 
     # An enclitic hyphenated onto it ("torno-me", "fá-lo") marks a finite verb.
@@ -665,7 +685,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # "posto a [infinitive]", the participle of "pôr" with an infinitive, where
     # "a" is no article ("começo a [inf]" is still a verb + object).
     posto_inf = word == "posto" and next_word == "a" and _is_infinitive(next2_raw)
-    if (word != "para" and next_word in DET | QUANT and next_word not in _CONTRACTED_DET
+    if (word != "para" and next_word in _DET_QUANT and next_word not in _CONTRACTED_DET
             and next_word not in _POSTPOSED_QUANT and not posto_inf):
         score += 3
     elif idx == 0 and next_word in _DE_CONTRACTIONS:
@@ -694,7 +714,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
             not next_word and tail in ("?", "!")
             or words[-1][-1:] in "?!" and (
                 next_word == "há"
-                or next_word not in _FUNC_WORDS | _PREP_GOVERNING
+                or next_word not in _FUNC_PREP
                 and (_is_verb_form(next_word)
                      or next_word.endswith(("as", "es", "ês", "ens", "am", "em", "mos", "ste"))))):
         score -= 9
@@ -721,7 +741,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
         # "pára o/a [STOPPABLE]"; after a clause-initial subject also "Isto pára
         # todos os relógios" ("Dei isto para todos os carros" is the preposition).
         obj = _right(words, idx, 3)
-        if obj[:1] in (["todos"], ["todas"]) and prev_word in PRON | _DEMONSTRATIVE_SUBJ \
+        if obj[:1] in (["todos"], ["todas"]) and prev_word in _SUBJ_PRON \
                 and (idx == 1 or words[idx - 2][-1:] in ".,;:!?"):
             obj = obj[1:]
         if len(obj) > 1 and obj[0] in _ARTICLES \
@@ -744,10 +764,10 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
 
     # The word itself is an infinitive, unless a determiner makes it a noun
     # ("a colher", the spoon).
-    if _is_infinitive(word) and prev_word not in DET | QUANT:
+    if _is_infinitive(word) and prev_word not in _DET_QUANT:
         score += 5
     # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
-    if word == "colher" and prev_word == "a" and next_word in DET | QUANT \
+    if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET:
         score += 6
     # A control verb 2 to 4 tokens before "a colher" ("começou a colher"), unless
@@ -809,7 +829,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
 
     # A short adverb between the verb and its object: "seco primeiro as mãos".
     # Prepositions such as "debaixo/antes/depois" are not in the list.
-    if next_word in _ADV_BRIDGE and next2_word in DET | QUANT:
+    if next_word in _ADV_BRIDGE and next2_word in _DET_QUANT:
         score += 1
 
     # "gozo de X" without a determiner or preposition before it is 3sg «gozar de»;
@@ -818,7 +838,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
         score += 5
 
     # "sempre sobre um/uma": the verb sobrar (to be left over).
-    if word == "sobre" and prev_word == "sempre" and next_word in DET | QUANT:
+    if word == "sobre" and prev_word == "sempre" and next_word in _DET_QUANT:
         score += 8
 
     if word == "sobre":
@@ -853,7 +873,7 @@ def score_adj(words: list, idx: int) -> int:
     # The 1sg ("eu solto o cão", "fico calado e solto um suspiro") is open: an
     # enclitic after it, or an object after "PART e", marks the verb.
     if words[idx] in ("solto", "posto") and not next_word.startswith("-"):
-        if prev_word in _COPULA | _PASSIVE_AUX | _PERFECT_AUX \
+        if prev_word in _COPULA_AUX \
                 or prev_word.startswith("-") and prev2_word in _PERFECT_AUX:
             score += 10
         elif prev_word == "e" and _is_participle(prev2_word) and next_word not in _OBJECT_START:
@@ -879,13 +899,13 @@ def score_adj(words: list, idx: int) -> int:
     # Attributive "DET NOUN ADJ", "Que ideia tola", "nenhum produto seco", in one
     # clause ("Depois do banho, seco" is two).
     across_boundary = prev_word == "" or (prev_raw and prev_raw[-1] in ".,;:!?")
-    if prev2_word in DET | QUANT | _EXCL_DET \
-            and prev_word not in DET | QUANT | _EXCL_DET \
+    if prev2_word in _DET_QUANT_EXCL \
+            and prev_word not in _DET_QUANT_EXCL \
             and not across_boundary:
         score += 4
 
     # A bare determiner before it (a noun phrase head; less common for ADJ).
-    if prev_word in DET | QUANT | PRON:
+    if prev_word in _DET_QUANT_PRON:
         score += 3
 
     # Postpositive "NOUN ADJ": a content word right before it, in the same clause.
@@ -898,7 +918,7 @@ def score_adj(words: list, idx: int) -> int:
     if (prev_word and len(prev_word) > 2
             and prev_raw[-1] not in ".,;:!?"
             and prev_word not in _FUNC_WORDS
-            and next_word not in DET | QUANT
+            and next_word not in _DET_QUANT
             and not prev_looks_verb):
         score += 3
 
@@ -949,7 +969,7 @@ def _finite_1sg(words: list, j: int) -> bool:
         return True
     return (w.endswith("o") and not w.endswith(("ão", "ndo")) and w not in _FUNC_WORDS
             and not _has_participle_ending(w)
-            and (j == 0 or _strip(words[j - 1]) not in DET | QUANT))
+            and (j == 0 or _strip(words[j - 1]) not in _DET_QUANT))
 
 
 def _list_item(words: list, idx: int) -> bool:
@@ -961,7 +981,7 @@ def _list_item(words: list, idx: int) -> bool:
     if idx == 0 or words[idx - 1][-1] not in ",;" and words[idx - 1] not in _LIST_COORD:
         return False
     next_raw = words[idx + 1] if idx + 1 < len(words) else ""
-    if next_raw and next_raw[-1] not in ",;" and next_raw not in _COORDINATION - {"como"}:
+    if next_raw and next_raw[-1] not in ",;" and next_raw not in _LIST_NEXT_COORD:
         return False
     if any(_strip(w) in _SPEAKER_MARKERS for w in words):
         return False
