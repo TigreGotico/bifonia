@@ -179,11 +179,6 @@ def _is_infinitive(word: str) -> bool:
     return w.endswith(("ar", "er", "ir"))
 
 
-def _is_object_infinitive(word: str) -> bool:
-    """An infinitive that is not a control verb ("usar" in "aprendeu a usar a colher")."""
-    return _is_infinitive(word) and word not in _COLHER_CTRL
-
-
 def _is_numeric(word: str) -> bool:
     """A digit string, optionally negative ("5", "-5"), or a cardinal number word.
 
@@ -758,7 +753,8 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # A control verb 2 to 4 tokens before "a colher" ("começou a colher"), unless
     # an infinitive sits between them ("aprendeu a usar a colher").
     left4 = _left(words, idx, 4)
-    control_a = word == "colher" and prev_word == "a" and not _is_object_infinitive(prev2_word) \
+    control_a = word == "colher" and prev_word == "a" \
+        and not (_is_infinitive(prev2_word) and prev2_word not in _COLHER_CTRL) \
         and any(w in _COLHER_CTRL for w in left4[1:])
     if control_a:
         score += 6
@@ -1120,17 +1116,6 @@ def _resolve_molho(words: list, idx: int) -> str:
     return "sauce"
 
 
-def _resolve_tola(words: list, idx: int) -> str:
-    """Return "head" for "tola" once its POS guess is NOUN.
-
-    The colloquial head and the tola hardwood (both open ˈtɔlɐ) share the slug.
-    The POS scorer sends the foolish adjective (closed ˈtolɐ) to ADJ, even when
-    it stands as a noun; ``foolish`` carries ``ADJ|NOUN`` only so an external
-    NOUN tag defers to the rules.
-    """
-    return "head"
-
-
 def _resolve_by_cues(word: str, words: list, idx: int) -> str:
     """Return the sense of *word* whose :data:`bifonia.cues.SENSE_CUES` cue list
     scores highest with :func:`cue_score`, or the rule's default when none scores.
@@ -1158,7 +1143,10 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
 
 
 # Same-POS words whose resolution needs more than a cue competition.
-_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "tola": _resolve_tola}
+# The NOUN of "tola" is the head or the tola hardwood, one slug; the foolish
+# adjective carries NOUN too, but the POS scorer sends it to ADJ.
+_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho,
+                    "tola": lambda words, idx: "head"}
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:

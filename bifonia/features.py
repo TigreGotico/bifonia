@@ -23,7 +23,6 @@ Feature families (sparse, value 1.0 unless noted):
 Pure stdlib (no numpy), so it is safe on the zero-dependency inference path.
 """
 import functools
-import pathlib
 
 from bifonia.cues import FEATURE_CUES
 from bifonia.text import (
@@ -48,26 +47,12 @@ STRUCTURAL_VOCS = (
 _INF_SFX = ("ar", "er", "ir")
 
 
-def _read_voc(path: pathlib.Path) -> frozenset:
-    """Return the lowercased terms of a .voc file (one term per line, '#' comments)."""
-    terms = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            terms.add(line.lower())
-    return frozenset(terms)
-
-
 @functools.lru_cache(maxsize=None)
 def load_structural_vocs(lang: str = "pt-pt") -> dict:
     """Return the STRUCTURAL_VOCS sets of *lang* by name; a missing file is skipped."""
     lang_dir = _lang_dir(lang)
-    vocs = {}
-    for name in STRUCTURAL_VOCS:
-        path = lang_dir / f"{name}.voc"
-        if path.exists():
-            vocs[name] = _read_voc(path)
-    return vocs
+    return {name: _voc(name, lang) for name in STRUCTURAL_VOCS
+            if (lang_dir / f"{name}.voc").exists()}
 
 
 def _tok(words: list, i: int) -> str:

@@ -18,12 +18,12 @@ Quick start::
 """
 
 import re
-from functools import lru_cache as _lru_cache
 
 from bifonia.data import (
     ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
     lect_overrides,
 )
+from bifonia.model import SenseModel
 from bifonia.scoring import (
     guess_pos as _scoring_guess_pos,
     list_head as _scoring_list_head,
@@ -401,12 +401,6 @@ _DIACRITIZED_TO_SENSES: dict = {
 }
 
 
-@_lru_cache(maxsize=1)
-def _sense_model():
-    from bifonia.model import SenseModel
-    return SenseModel.load()
-
-
 _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
 
 
@@ -460,7 +454,7 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
         return _resolve_sense(base, words, idx, "NOUN")
     if proper and not vocative:
         return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, proper=True))
-    model = _sense_model()
+    model = SenseModel.load()
     if (model.has(base) and model.route(base) == "model"
             and model.margin(base, normalised, idx) >= model.margin_tau(base)):
         return model.predict(base, normalised, idx)
