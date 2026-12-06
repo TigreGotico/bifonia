@@ -18,6 +18,7 @@ Quick start::
 """
 
 import re
+from functools import cache
 
 from bifonia.data import (
     ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
@@ -399,6 +400,7 @@ _DIACRITIZED_TO_SENSES: dict = {
 }
 
 
+_DEFAULT_ENGINE = "rules"
 _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
 
 
@@ -525,7 +527,34 @@ def proper_flags(text: str) -> list:
     return flags
 
 
-def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True) -> str:
+@cache
+def _default_tagger():
+    """Return a ``tugatagger.TugaTagger``, or None when the ``tagger`` extra is absent."""
+    try:
+        from tugatagger import TugaTagger
+    except ImportError:
+        return None
+    return TugaTagger(engine=_DEFAULT_ENGINE)
+
+
+def _postags(sentence: str, tagger) -> list:
+    """Return one UPOS tag per ``\\w+`` word of *sentence*, in :func:`tokenize` order.
+
+    *tagger* is any object whose ``tag(sentence)`` returns ``(token, UPOS)`` pairs.
+    A word gets the tag of the tagger token that covers exactly its characters;
+    a word that the tagger splits or merges gets None.
+    """
+    spans, cursor = {}, 0
+    for token, upos in tagger.tag(sentence):
+        start = sentence.find(token, cursor)
+        if start >= 0:
+            spans[(start, start + len(token))] = upos
+            cursor = start + len(token)
+    return [spans.get(m.span()) for m in _WORD.finditer(sentence)]
+
+
+def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True,
+                         tagger=None) -> str:
     """Return *sentence* with non-AO1990 diacritics on its heterophonic homographs.
 
     The marks make a rule-based G2P say the right vowel: acute (ó/é) is open
@@ -549,11 +578,23 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     and ``pt`` mean ``pt-PT``; other lects get none of these marks.
     The table follows what orthography2ipa reads, so a caller with another G2P
     can pass ``context_free=False`` to write the homograph marks only.
+
+    *tagger* supplies a POS tag for each homograph as the *postag* hint of
+    :func:`guess_sense`; the sentence is tagged once. ``None`` or ``False`` means
+    no tagging. ``True`` uses the ``rules`` engine of tugatagger
+    (``bifonia[tagger]``), and without that extra it means no tagging. Any
+    object whose ``tag(sentence)`` returns ``(token, UPOS)`` pairs also works.
+    docs/usage.md gives the measured effect.
     """
     overrides = lect_overrides(lang)
     marks = context_free_marks(lang) if context_free else {}
     words = tokenize(sentence)
     caps = proper_flags(sentence)
+    if tagger is True:
+        tagger = _default_tagger()
+    postags = [None] * len(words)
+    if tagger and any(_strip_edge(w) in AMBIGUOUS_WORDS for w in words):
+        postags = _postags(sentence, tagger)
     replacements = {}
     for i, word in enumerate(words):
         base = _strip_edge(word)
@@ -562,7 +603,7 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
         elif base in overrides:
             diacritized = overrides[base]
         else:
-            diacritized = _DIACRITIZED.get((base, guess_sense(words, i, proper=caps[i])))
+            diacritized = _DIACRITIZED.get((base, guess_sense(words, i, proper=caps[i], postag=postags[i])))
         if diacritized:
             replacements[i] = diacritized
     if not replacements:

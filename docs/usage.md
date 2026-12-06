@@ -17,7 +17,7 @@ uv pip install --prerelease=allow bifonia    # latest alpha from PyPI
 uv pip install --prerelease=allow -e ".[test]"   # from a clone, with pytest
 ```
 
-bifonia has no runtime dependencies. bifonia publishes alpha releases from the `dev` branch, so `--prerelease=allow` gives the API that these pages describe.
+bifonia has no runtime dependencies. The optional extra `tagger` installs TugaTagger (see [Part-of-speech hint](#take-the-hint-from-tugatagger)). bifonia publishes alpha releases from the `dev` branch, so `--prerelease=allow` gives the API that these pages describe.
 
 ## Quick start
 
@@ -94,7 +94,7 @@ print(add_extra_diacritics(sentence))           # Resolveu o problema desta fór
 ### `AMBIGUOUS_WORDS` and `HOMOGRAPHS`
 `AMBIGUOUS_WORDS` is the set of the 132 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
 
-### `add_extra_diacritics(sentence, lang="pt-PT", *, context_free=True) → str`
+### `add_extra_diacritics(sentence, lang="pt-PT", *, context_free=True, tagger=None) → str`
 Returns the sentence with non-canonical diacritics inserted on ambiguous words, to force correct downstream G2P output. *lang* selects the lect, and `None` means the default. bifonia reads Portuguese only. It reads a tag case-insensitively, with `_` read as `-`: `pt`, `pt_PT` and `PT-pt` give `pt-PT`, and `pt_br` gives `pt-BR`. A tag without a region gives `pt-PT`. A tag of another language, such as `en` or `es-ES`, raises `ValueError`. `pt-BR`, `pt-UY` and their sub-lects apply the rows in `bifonia/data/lect_overrides.csv`; every other Portuguese tag keeps the European marks. See [Lects](lects.md).
 
 After the homographs, the function writes the marks that need no context from `bifonia/data/context_free_marks.csv`, such as *pêra* for pt-PT and *assembléia* for pt-BR. Each row names the pt-PT and pt-BR lect codes where it passed, and a tag takes the rows of its longest matching code. `None` and a bare `pt` mean `pt-PT`. See [Marks that need no context](context_free_marks.md). The table follows the readings of orthography2ipa. A caller with another G2P can pass `context_free=False`, and the function then writes the homograph marks only:
@@ -140,37 +140,45 @@ A wrong tag gives a wrong sense. With `postag="NOUN"`, the same three calls retu
 
 The hint does not help a word whose senses share one part of speech. Both senses of `sede` are nouns, so the rules decide for every tag.
 
-### Take the hint from a tagger
+### Take the hint from TugaTagger
 
-Any tagger that gives a UPOS tag for the word can supply the hint. This example uses TugaTagger as one caller. bifonia does not depend on it, and you must install it yourself:
+`add_extra_diacritics` can take the hint from a tagger. Install the extra:
 
-```python
-from bifonia import tokenize, guess_sense
-from tugatagger import TugaTagger
-tagger = TugaTagger(engine="rules")
-def sense(sentence, word):
-    upos = next(s.upos for s in tagger.analyze(sentence) if s.text.lower() == word)
-    words = [w.strip(".,;:!?") for w in tokenize(sentence)]
-    return upos, guess_sense(words, words.index(word), postag=upos)
-print(sense("Eu acordo.", "acordo"))
-print(sense("À noite jogo xadrez.", "jogo"))
-print(sense("Quando acordo, tomo café.", "acordo"))
-print(sense("À noite gosto de ler.", "gosto"))
-# ('VERB', 'wake')
-# ('NOUN', 'game')
-# ('NOUN', 'agreement')
-# ('NOUN', 'taste')
+```bash
+uv pip install --prerelease=allow "bifonia[tagger]"
 ```
 
-The `rules` engine of TugaTagger tags `acordo` in the first sentence as a verb, and the hint gives `wake`. The rules of bifonia give the same reading without a hint.
+The extra installs `tugatagger`. It is never a required dependency. The `tagger` argument of `add_extra_diacritics` controls the hint:
 
-In the other three sentences it tags a verb as a noun. The hint then repeats the wrong reading of the rules. Check a tagger on your own text before you rely on its tags.
+| `tagger` | Effect |
+|---|---|
+| `None` or `False` (default) | No tagging. The output is the same with and without the extra. |
+| `True` | The `rules` engine of TugaTagger tags the sentence. Without the extra this means no tagging, and no warning appears. |
+| an object | Its `tag(sentence)` method must return `(token, UPOS)` pairs, as `TugaTagger(engine=...).tag` does. |
+
+The function tags the sentence once, and only when it holds a homograph. It gives each homograph the tag of the tagger token that covers exactly the characters of the word. A word that the tagger splits or merges gets no hint.
+
+```python
+from bifonia import add_extra_diacritics
+print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras."))
+print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras.", tagger=True))
+# Tórre: movimenta-se em direção reta pelas colunas ou fileiras.
+# Tôrre: movimenta-se em direção reta pelas colunas ou fileiras.
+```
 
 ### Measured effect
 
-`scripts/benchmark_ood.py` scores the tags of spaCy and Stanza. It has no option for another tagger, so this page gives no score for the hint from TugaTagger.
+`scripts/benchmark_extra_tagger.py` scores `guess_sense` with the tag of each TugaTagger engine and without a tag. The score is the share of records whose sense matches the gold sense. The tugatagger version is 3.1.0a1. The engines `auto` and `brill` give the same tags here, because no ONNX model loads.
 
-The recorded scores of the hybrid with spaCy are in [Benchmarks](benchmarks.md#results-without-a-reproduction-command). Those sets are in-sample and LLM-labelled.
+| Set | Records | No tag | `rules` | `brill` | `auto` |
+|---|---|---|---|---|---|
+| `hf/test.jsonl` | 30,968 | 97.74% | 59.87% | 59.33% | 59.33% |
+| `tests/test_sentences.jsonl` | 1,984 | 98.94% | 65.93% | 66.48% | 66.48% |
+| wild set (real sentences) | 6,640 | 92.92% | 93.69% | 91.51% | 91.51% |
+
+On the two bundled sets, every engine is worse than no tag. Most of those records are short sentences that start with a verb or follow a subject noun (*Acordo ao primeiro toque*, *O comboio para em todas as estações*). The tagger reads such a verb as a noun or as a preposition, and the hint then overrides the rules. On the wild set, only the `rules` engine helps, by 0.77 points. The wild set is in-sample for the rules and LLM-labelled.
+
+For this reason the hint is off by default, and `tagger=True` uses the `rules` engine, the best of the engines measured. Check a tagger on your own text before you rely on its tags.
 
 ## Word coverage
 
