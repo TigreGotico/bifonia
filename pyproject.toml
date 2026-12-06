@@ -21,7 +21,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "orthography2ipa>=7.144.1a2"]
+test = ["pytest", "orthography2ipa>=7.144.1a2", "tugatagger>=3.1.0a1"]
+tagger = ["tugatagger>=3.1.0a1"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/bifonia"
