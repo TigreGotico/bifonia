@@ -53,6 +53,13 @@ def _time_phrase(words: list, idx: int) -> bool:
     return _prev(words, idx) in _TIME_UNITS and _prev2(words, idx) in {"toda", "todo", "todas", "todos", "cada"}
 
 
+def _opens_clause(words: list, j: int) -> bool:
+    """Return True when the adverb phrase that starts at *j* opens the clause."""
+    while j > 0 and words[j - 1][-1] not in PUNCT and _strip(words[j - 1]) in {"às", "quase", "nem"}:
+        j -= 1
+    return j <= 0 or words[j - 1][-1] in PUNCT or _strip(words[j - 1]) in {"eu", "e", "mas", "que", "porque", "quando", "se"}
+
+
 def adverb_cue(words: list, idx: int, tail: str = "") -> bool:
     """Return True when a pre-verbal adverb, a negative or a time phrase stands right
     before the word and a verb complement follows it: "Sempre bolo uma solução",
@@ -64,12 +71,16 @@ def adverb_cue(words: list, idx: int, tail: str = "") -> bool:
     if prev_word in _STRONG:
         if _prev2(words, idx) in _NP_BLOCK:
             return False
+        if not _opens_clause(words, idx - 1):
+            return False
         if prev_word in _ARTICLE_ONLY:
             after = _next2(words, idx)
+            # "um ano depois": the article starts a time phrase, not an object
             return _next(words, idx) in (_ARTICLES_ONLY | _CLITICS) - {"a"} and not after.endswith(_INFINITIVE_END) \
+                and not (_next(words, idx) in {"um", "uma", "uns", "umas"} and after in _TIME_UNITS) \
                 and complement_follows(words, idx, "strict", tail)
         return complement_follows(words, idx, "loose" if prev_word == "não" else "strict", tail)
-    return _time_phrase(words, idx) and complement_follows(words, idx, "strict", tail)
+    return _time_phrase(words, idx) and _opens_clause(words, idx - 2) and complement_follows(words, idx, "strict", tail)
 
 
 def first_person_eu(words: list, idx: int) -> bool:

@@ -236,9 +236,89 @@ ROWS = [
      'Primeiro emprêgo a tempo inteiro aos trinta anos.'),
     ('Às vezes acordo entre partidos demora.',
      'Às vezes acôrdo entre partidos demora.'),
+    ('Tem sempre bolo na casa da avó.',
+     'Tem sempre bolo na casa da avó.'),
+    ('Há sempre bolo para o lanche.',
+     'Há sempre bolo para o lanche.'),
+    ('Há normalmente bolo no fim da festa.',
+     'Há normalmente bolo no fim da festa.'),
+    ('Ela é sempre modelo para os outros.',
+     'Ela é sempre modelo para os outros.'),
+    ('A cidade foi sempre modelo para o país.',
+     'A cidade foi sempre modelo para o país.'),
+    ('É geralmente modelo para as outras cidades.',
+     'É geralmente modelo para as outras cidades.'),
+    ('Há sempre esgoto a céu aberto nesse bairro.',
+     'Há sempre esgoto a céu aberto nesse bairro.'),
+    ('Há sempre namoro no ar nesta turma.',
+     'Há sempre namoro no ar nesta turma.'),
+    ('O time tem sempre tropeço no fim do campeonato.',
+     'O time tem sempre tropeço no fim do campeonato.'),
+    ('Há sempre apoio para quem precisa.',
+     'Há sempre apoio para quem precisa.'),
+    ('Existe sempre apoio a nível local.',
+     'Existe sempre apoio a nível local.'),
+    ('Não há nunca apoio para estas famílias.',
+     'Não há nunca apoio para estas famílias.'),
+    ('Dá às vezes erro no sistema.',
+     'Dá às vezes êrro no sistema.'),
+    ('Há às vezes erro nas contas.',
+     'Há às vezes êrro nas contas.'),
+    ('Tem às vezes jogo no sábado.',
+     'Tem às vezes jôgo no sábado.'),
+    ('Há às vezes gelo na estrada.',
+     'Há às vezes gêlo na estrada.'),
+    ('Faço às vezes almoço para os colegas.',
+     'Faço às vezes almôço para os colegas.'),
+    ('Tem toda semana jogo no Maracanã.',
+     'Tem toda semana jôgo no Maracanã.'),
+    ('Há todo dia erro no sistema.',
+     'Há todo dia êrro no sistema.'),
+    ('Há todo ano acordo com os sindicatos.',
+     'Há todo ano acôrdo com os sindicatos.'),
+    ('Tem todo dia bolo na padaria.',
+     'Tem todo dia bolo na padaria.'),
+    ('Primeiro jogo um ano depois da lesão.',
+     'Primeiro jôgo um ano depois da lesão.'),
+    ('Primeiro jogo uma semana depois da cirurgia.',
+     'Primeiro jôgo uma semana depois da cirurgia.'),
+    ('Primeiro emprego um ano depois do curso.',
+     'Primeiro emprêgo um ano depois do curso.'),
 ]
 
 
-@pytest.mark.parametrize("sentence,expected", ROWS)
+# A clause-initial adverb, a bare noun subject and a preposition read as the verb: the verb is
+# the far more frequent reading of "Nunca jogo aos domingos".
+KNOWN_LIMIT = [
+    ('Nunca apoio a refugiados foi tão baixo.',
+     'Nunca apoio a refugiados foi tão baixo.'),
+    ('Geralmente apoio a vítimas é gratuito.',
+     'Geralmente apoio a vítimas é gratuito.'),
+    ('Raramente apoio para a cultura chega a tempo.',
+     'Raramente apoio para a cultura chega a tempo.'),
+    ('Às vezes bolo com café é tudo o que preciso.',
+     'Às vezes bolo com café é tudo o que preciso.'),
+    ('Frequentemente esgoto a céu aberto causa doenças.',
+     'Frequentemente esgoto a céu aberto causa doenças.'),
+    ('Sempre modelo em Paris, ela desfila amanhã.',
+     'Sempre modelo em Paris, ela desfila amanhã.'),
+    ('Sempre bolo na mesa, sempre café quente.',
+     'Sempre bolo na mesa, sempre café quente.'),
+    ('Toda semana bolo na casa da avó.',
+     'Toda semana bolo na casa da avó.'),
+    ('Todo domingo jogo no estádio da Luz.',
+     'Todo domingo jôgo no estádio da Luz.'),
+]
+
+
+@pytest.mark.parametrize("sentence,expected", ROWS + [
+    pytest.param(a, b, marks=pytest.mark.xfail(
+        strict=True, reason="known limit: clause-initial adverb, bare noun subject and preposition"))
+    for a, b in KNOWN_LIMIT])
 def test_dev_reading_kept(sentence, expected):
     assert add_extra_diacritics(sentence, "pt-BR") == expected
+
+
+def test_primeiro_verb_with_a_counted_object_keeps_its_mark():
+    assert add_extra_diacritics("Primeiro jogo uma partida e depois descanso.", "pt-BR") \
+        == "Primeiro jógo uma partida e depois descanso."
