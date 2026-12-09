@@ -593,7 +593,7 @@ The adverb cue also applies to these noun words in the POS scorer: *choro*, *con
 
 *interesse* is the subjunctive when a subject pronoun (*isso*, *tudo*, *ele* and similar) or a clitic (*me*, *te*, *lhe*, *se* and similar) stands right before it, after *que*, *talvez*, *oxalá*, *embora*, *caso*, *se* or *tomara*, or after another subject pronoun (*que isso lhe interesse*, *talvez te interesse*), and with a hyphenated clitic after it. After an article (*se o seu interesse é aprender*) the word stays the noun.
 
-Known limit: a clause-initial adverb or time phrase, a bare noun subject and a governed preposition read as the verb, because the verb is the more frequent reading of that frame (*Nunca jogo aos domingos*). A headline such as *Nunca apoio a refugiados foi tão baixo* reads wrong.
+Known limit: after a strong adverb or a time phrase that opens the clause (*nunca*, *sempre*, *às vezes*, *toda semana*, *cada dia*), the word reads as the verb when an article, a quantifier, a clitic, a governed preposition or *que* follows it. The verb is the more frequent reading of that frame (*Nunca jogo aos domingos*). The same frame is a noun phrase in a headline or in a sentence with no verb, and the noun then reads wrong: *Nunca apoio a refugiados foi tão baixo*, and *Toda semana jogo na televisão* when it means a game each week.
 
 For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* stays the closed adverb.
 
