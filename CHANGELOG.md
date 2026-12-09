@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a1](https://github.com/TigreGotico/bifonia/tree/1.0.2a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.1a1...1.0.2a1)
+
+**Merged pull requests:**
+
+- fix: pt-BR verb readings after adverbs, nine new homographs and a regression set [\#238](https://github.com/TigreGotico/bifonia/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.1a1](https://github.com/TigreGotico/bifonia/tree/1.0.1a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a2...1.0.1a1)
@@ -393,10 +401,6 @@
 ## [0.7.1a1](https://github.com/TigreGotico/bifonia/tree/0.7.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.0a1...0.7.1a1)
-
-**Merged pull requests:**
-
-- fix: drop the trema where orthography2ipa reads the glide unmarked [\#100](https://github.com/TigreGotico/bifonia/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.0a1](https://github.com/TigreGotico/bifonia/tree/0.7.0a1) (2026-11-25)
 
