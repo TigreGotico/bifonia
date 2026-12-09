@@ -32,7 +32,7 @@ CASES = [
     ('Quando faço bolo, sobra sempre.', 'Quando faço bolo, sobra sempre.', 'Quando faço bolo, sobra sempre.'),
     ('Eu o apoio em tudo.', 'Eu o apóio em tudo.', 'Eu o apoio em tudo.'),
     ('Peço apoio, e apoio quem precisa.', 'Peço apoio, e apoio quem precisa.', 'Peço apoio, e apoio quem precisa.'),
-    ('Tropeço na cadeira e caio.', 'Tropéço na cadeira e caio.', 'Tropéço na cadeira e caio.'),
+    ('Tropeço na cadeira e caio.', 'Tropeço na cadeira e caio.', 'Tropeço na cadeira e caio.'),
     ('Cerca de um mês depois, o pedido chegou.', 'Cerca de um mês depois, o pedido chegou.', 'Cerca de um mês depois, o pedido chegou.'),
     ('Estima-se que cerca de metade dos casos seja evitável.', 'Estima-se que cerca de metade dos casos seja evitável.', 'Estima-se que cerca de metade dos casos seja evitável.'),
     ('Acho que cerca de dez pessoas vêm.', 'Acho que cerca de dez pessoas vêm.', 'Acho que cerca de dez pessoas vêm.'),
@@ -50,11 +50,11 @@ CASES = [
     ('Quanto a este, de nada serve.', 'Quanto a este, de nada serve.', 'Quanto a este, de nada serve.'),
     ('Dei o livro a este de quem te falei.', 'Dei o livro a este de quem te falei.', 'Dei o livro a este de quem te falei.'),
     ('Giro o boião com as duas mãos e rodo a tampa.', 'Giro o boião com as duas mãos e rodo a tampa.', 'Giro o boião com as duas mãos e rodo a tampa.'),
-    ('Norte e este são pontos.', 'Norte e éste são pontos.', 'Norte e éste são pontos.'),
+    ('Norte e este são pontos.', 'Norte e este são pontos.', 'Norte e este são pontos.'),
     ('Este e oeste são pontos cardeais.', 'Éste e oeste são pontos cardeais.', 'Éste e oeste são pontos cardeais.'),
     ('A zona este da cidade é mais pobre.', 'A zona éste da cidade é mais pobre.', 'A zona éste da cidade é mais pobre.'),
     ('Vivo no este de França.', 'Vivo no éste de França.', 'Vivo no éste de França.'),
-    ('Ele vive a este de Paris.', 'Ele vive a éste de Paris.', 'Ele vive a éste de Paris.'),
+    ('Ele vive a este de Paris.', 'Ele vive a este de Paris.', 'Ele vive a este de Paris.'),
     ('Vou ao este do país.', 'Vou ao éste do país.', 'Vou ao éste do país.'),
     ('Fica na zona este.', 'Fica na zona éste.', 'Fica na zona éste.'),
     ('preciso de uma forma redonda para fazer este cheesecake.', 'preciso de uma fôrma redonda para fazer este cheesecake.', 'preciso de uma fôrma redonda para fazer este cheesecake.'),
@@ -68,7 +68,7 @@ CASES = [
     ('Eu apoio a sua decisão.', 'Eu apóio a sua decisão.', 'Eu apoio a sua decisão.'),
     ('Eu apoio vocês e agradeço o apoio.', 'Eu apóio vocês e agradeço o apoio.', 'Eu apoio vocês e agradeço o apoio.'),
     ('Apoio o governo.', 'Apóio o govêrno.', 'Apoio o govêrno.'),
-    ('Não apoio essa ideia.', 'Não apóio essa ideia.', 'Não apoio essa ideia.'),
+    ('Não apoio essa ideia.', 'Não apoio essa ideia.', 'Não apoio essa ideia.'),
     ('Eu me apoio na parede.', 'Eu me apóio na parede.', 'Eu me apoio na parede.'),
     ('Eu apoio-me na bengala.', 'Eu apóio-me na bengala.', 'Eu apoio-me na bengala.'),
     ('Eu tropeço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.'),
@@ -105,6 +105,44 @@ CASES = [
     ('O problema é o cerca.', 'O problema é o cerca.', 'O problema é o cerca.'),
     ('Oxalá sobre fruta para o bolo-rei.', 'Oxalá sóbre fruta para o bolo-rei.', 'Oxalá sóbre fruta para o bolo-rei.'),
     ('Sópro o balão até ele ganhar forma redonda.', 'Sópro o balão até ele ganhar fórma redonda.', 'Sópro o balão até ele ganhar fórma redonda.'),
+    ('O produto tem uma forma redonda.', 'O produto tem uma fórma redonda.', 'O produto tem uma fórma redonda.'),
+    ('O relógio tem uma forma redonda.', 'O relógio tem uma fórma redonda.', 'O relógio tem uma fórma redonda.'),
+    ('A pizza tem uma forma redonda.', 'A pizza tem uma fórma redonda.', 'A pizza tem uma fórma redonda.'),
+    ('A mesa tem uma forma redonda.', 'A mesa tem uma fórma redonda.', 'A mesa tem uma fórma redonda.'),
+    ('O rosto dela tem uma forma redonda.', 'O rosto dela tem uma fórma redonda.', 'O rosto dela tem uma fórma redonda.'),
+    ('A embalagem tem uma forma redonda para facilitar o transporte.', 'A embalagem tem uma fórma redonda para facilitar o transporte.', 'A embalagem tem uma fórma redonda para facilitar o transporte.'),
+    ('É uma forma redonda de dizer as coisas.', 'É uma fórma redonda de dizer as coisas.', 'É uma fórma redonda de dizer as coisas.'),
+    ('A forma redonda é a melhor para este bolo.', 'A fórma redonda é a melhor para este bolo.', 'A fórma redonda é a melhor para este bolo.'),
+    ('Estou com sede na sede.', 'Estou com sêde na séde.', 'Estou com sêde na séde.'),
+    ('Na nossa região este é o produto mais vendido.', 'Na nossa região este é o produto mais vendido.', 'Na nossa região este é o produto mais vendido.'),
+    ('Na minha zona este é o melhor restaurante.', 'Na minha zona este é o melhor restaurante.', 'Na minha zona este é o melhor restaurante.'),
+    ('No setor este é o melhor preço.', 'No setor este é o melhor preço.', 'No setor este é o melhor preço.'),
+    ('No litoral este é o destino mais procurado.', 'No litoral este é o destino mais procurado.', 'No litoral este é o destino mais procurado.'),
+    ('Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.'),
+    ('Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.'),
+    ('A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.'),
+    ('Olha para este de aqui.', 'Olha para este de aqui.', 'Olha para este de aqui.'),
+    ('Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.'),
+    ('Passa a bola para este de azul.', 'Passa a bóla para este de azul.', 'Passa a bóla para este de azul.'),
+    ('Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.'),
+    ('Sou eu o tropeço dele.', 'Sou eu o tropeço dele.', 'Sou eu o tropeço dele.'),
+    ('Eu até bolo fiz para ele!', 'Eu até bolo fiz para ele!', 'Eu até bolo fiz para ele!'),
+    ('Bolo todos os dias engorda.', 'Bolo todos os dias engorda.', 'Bolo todos os dias engorda.'),
+    ('Bolo esse eu não como.', 'Bolo esse eu não como.', 'Bolo esse eu não como.'),
+    ('Tropeço no clássico custa a liderança ao time.', 'Tropeço no clássico custa a liderança ao time.', 'Tropeço no clássico custa a liderança ao time.'),
+    ('Tropeço na estreia preocupa a torcida.', 'Tropeço na estreia preocupa a torcida.', 'Tropeço na estreia preocupa a torcida.'),
+    ('A casa tem cerca a toda a volta.', 'A casa tem cerca a toda a volta.', 'A casa tem cerca a toda a volta.'),
+    ('Havia cerca a toda a volta do terreno.', 'Havia cerca a toda a volta do terreno.', 'Havia cerca a toda a volta do terreno.'),
+    ('Fiz uma pequena cerca a toda a volta.', 'Fiz uma pequena cerca a toda a volta.', 'Fiz uma pequena cerca a toda a volta.'),
+    ('Dei a este de presente um relógio.', 'Dei a este de presente um relógio.', 'Dei a este de presente um relógio.'),
+    ('Leva este para leste.', 'Leva este para leste.', 'Leva este para leste.'),
+    ('Ficamos a este de Lisboa.', 'Ficamos a este de Lisboa.', 'Ficamos a este de Lisboa.'),
+    ('Bolo de chocolate é bom.', 'Bolo de chocolate é bom.', 'Bolo de chocolate é bom.'),
+    ('Eu sempre bolo de chocolate peço.', 'Eu sempre bolo de chocolate peço.', 'Eu sempre bolo de chocolate peço.'),
+    ('Um tropeço na estreia.', 'Um tropeço na estreia.', 'Um tropeço na estreia.'),
+    ('Eu nunca tropeço.', 'Eu nunca tropéço.', 'Eu nunca tropéço.'),
+    ('Quem os cerca?', 'Quem os cérca?', 'Quem os cérca?'),
+    ('O cão cerca as ovelhas.', 'O cão cérca as ovelhas.', 'O cão cérca as ovelhas.'),
 ]
 
 
@@ -136,3 +174,10 @@ def test_este_demonstrative_takes_the_determiner_pos():
     words = tokenize("Este livro é meu.")
     assert guess_sense(words, 0, postag="DET") == "this"
     assert guess_sense(words, 0, postag="NOUN") == "east"
+
+
+def test_guess_pos_agrees_with_the_sense():
+    from bifonia import guess_pos, tokenize
+    assert guess_pos(tokenize("Este livro é meu."), 0) == "DET"
+    assert guess_pos(tokenize("Eu apoio a decisão."), 1) == "VERB"
+    assert guess_pos(tokenize("O apoio dela."), 1) == "NOUN"

@@ -26,7 +26,7 @@ from bifonia.data import (
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos
-from bifonia.senses import resolve_sense as _resolve_sense
+from bifonia.senses import _CUE_ONLY, resolve_sense as _resolve_sense
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -485,7 +485,7 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
     base = _DIACRITIZED_TO_BASE.get(token, token)
     if base not in AMBIGUOUS_WORDS:
         return None
-    if token in _DIACRITIZED_TO_SENSES:
+    if token in _DIACRITIZED_TO_SENSES or base in _CUE_ONLY:
         return SENSE_POS[base][guess_sense(words, idx, proper=proper)]
     if base != raw:
         normalised = list(words)
