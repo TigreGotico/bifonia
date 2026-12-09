@@ -1,0 +1,11 @@
+# verb_adverbs_weak.voc — Adverbs that can also modify a noun ("só apoio moral", "também apoio financeiro").
+# They give a verb cue only when a verb complement follows (an article, a clitic, a preposition, "que").
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+já
+só
+também
+ainda
+até
+mesmo

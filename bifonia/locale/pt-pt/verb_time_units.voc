@@ -1,0 +1,14 @@
+# verb_time_units.voc — Nouns of a time phrase before a verb: "toda semana rodo", "cada dia rolo".
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+semana
+noite
+dia
+manhã
+tarde
+mês
+ano
+sábado
+domingo
+vez

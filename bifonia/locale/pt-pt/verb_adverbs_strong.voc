@@ -1,0 +1,19 @@
+# verb_adverbs_strong.voc — Adverbs and negatives that stand right before a finite verb and rarely before a
+# bare noun: "não aposto", "sempre bolo", "às vezes choro". A bare noun may follow them.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+não
+nunca
+jamais
+sempre
+raramente
+dificilmente
+devagar
+primeiro
+sinceramente
+geralmente
+normalmente
+frequentemente
+lentamente
+vezes

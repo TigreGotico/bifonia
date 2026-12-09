@@ -1,0 +1,25 @@
+# verb_complement_pronouns.voc — Pronouns and conjunctions that start the complement of a verb.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+que
+quem
+isso
+isto
+aquilo
+tudo
+nada
+ninguém
+você
+vocês
+me
+te
+se
+lhe
+lhes
+nos
+vos
+o
+a
+os
+as

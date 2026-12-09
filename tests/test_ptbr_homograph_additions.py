@@ -68,7 +68,7 @@ CASES = [
     ('Eu apoio a sua decisão.', 'Eu apóio a sua decisão.', 'Eu apoio a sua decisão.'),
     ('Eu apoio vocês e agradeço o apoio.', 'Eu apóio vocês e agradeço o apoio.', 'Eu apoio vocês e agradeço o apoio.'),
     ('Apoio o governo.', 'Apóio o govêrno.', 'Apoio o govêrno.'),
-    ('Não apoio essa ideia.', 'Não apoio essa ideia.', 'Não apoio essa ideia.'),
+    ('Não apoio essa ideia.', 'Não apóio essa ideia.', 'Não apoio essa ideia.'),
     ('Eu me apoio na parede.', 'Eu me apóio na parede.', 'Eu me apoio na parede.'),
     ('Eu apoio-me na bengala.', 'Eu apóio-me na bengala.', 'Eu apoio-me na bengala.'),
     ('Eu tropeço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.'),
