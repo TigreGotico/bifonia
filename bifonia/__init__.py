@@ -198,7 +198,6 @@ _DIACRITIZED: dict = {
     ("rodo",       "turn"):       "ródo",
     ("aposto",     "bet"):        "apósto",
     ("boto",       "put"):        "bóto",
-    ("cedo",       "yield"):      "cédo",
     ("esgoto",     "drain"):      "esgóto",
     ("esposo",     "espouse"):    "espóso",
     ("interesse",  "concern"):    "interésse",

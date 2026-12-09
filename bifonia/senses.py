@@ -7,8 +7,8 @@ from bifonia.text import (
 )
 from bifonia.vocab import voc
 from bifonia.noun_rules import _TER_COPULA
-from bifonia.verb_cue import enclitic_after, first_person, first_person_eu
-from bifonia.context import _ARTICLES, _COPULA, _ENCLITICS, _left, _next, _next2, _prev, _prev2
+from bifonia.verb_cue import enclitic_after, first_person
+from bifonia.context import _ARTICLES, _COPULA, _left, _next, _next2, _prev, _prev2
 
 
 # meaning cues of the two noun senses of "sede"
@@ -125,9 +125,6 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
                                           "entre", "a", "ao", "que"}
 
 
-_CEDER_PREPS = {"a", "ao", "à", "aos", "às", "diante", "perante", "para", "ante"}
-
-
 def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
                          noun_next: frozenset = frozenset(), extra_start: frozenset = frozenset()):
     """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise."""
@@ -170,15 +167,17 @@ _SUBJECT_PRONOUNS = {"isso", "isto", "aquilo", "tudo", "nada", "ele", "ela", "el
 
 def _resolve_interesse(words: list, idx: int) -> str:
     """Return "concern" (the subjunctive of interessar, open ɛ) after a trigger and a bare
-    subject: "que isso lhe interesse", "talvez isso interesse a você", "que o assunto
-    interesse". "interesse" after a determiner, a verb or a preposition stays the noun."""
+    subject: "que isso lhe interesse", "talvez isso interesse a você". After an article and
+    one word the verb needs "a/à/ao/aos/às" or the clause end after it ("que o assunto
+    interesse à turma"); "se o seu interesse é" is the noun. A trigger with punctuation
+    ("Neste caso, o seu interesse") opens no frame."""
     if enclitic_after(words, idx):
         return "concern"
     start = idx
-    while start > 0 and _strip(words[start - 1]) not in _SUBJUNCTIVE_TRIGGERS \
-            and words[start - 1][-1] not in ".,;:!?" and idx - start < 4:
+    while start > 0 and words[start - 1][-1] not in ".,;:!?" and idx - start < 4 \
+            and words[start - 1] not in _SUBJUNCTIVE_TRIGGERS:
         start -= 1
-    if start == 0 or _strip(words[start - 1]) not in _SUBJUNCTIVE_TRIGGERS:
+    if start == 0 or words[start - 1] not in _SUBJUNCTIVE_TRIGGERS:
         return "interest"
     subject = [_strip(w) for w in words[start:idx]]
     clitics = {"me", "te", "lhe", "nos", "vos", "lhes", "se"}
@@ -186,21 +185,11 @@ def _resolve_interesse(words: list, idx: int) -> str:
         subject = subject[:-1]
     if len(subject) == 1 and subject[0] in _SUBJECT_PRONOUNS:
         return "concern"
-    if len(subject) == 2 and subject[0] in _ARTICLES and subject[1] not in _TER_COPULA:
+    ends = words[idx][-1] in ".,;:!?" or idx + 1 == len(words)
+    if len(subject) == 2 and subject[0] in _ARTICLES and subject[1] not in _TER_COPULA \
+            and (ends or _next(words, idx) in {"a", "à", "ao", "aos", "às"}):
         return "concern"
     return "interest"
-
-
-def _resolve_cedo(words: list, idx: int) -> str:
-    """Return "yield" (ceder, open ɛ) after "eu", or after a negative and before a
-    preposition that ceder governs ("Nunca cedo diante de pressão"). The adverb "cedo"
-    (early) is the reading in nearly all text."""
-    if first_person_eu(words, idx):
-        return "yield"
-    if _prev(words, idx) in {"não", "nunca", "jamais"} and _next(words, idx) in _CEDER_PREPS \
-            and words[idx - 1][-1] not in ".,;:!?":
-        return "yield"
-    return "early"
 
 
 def _resolve_forma_round(words: list, idx: int) -> bool:
@@ -271,14 +260,13 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True,
                                                  extra_start=frozenset({"que", "tudo"})),
                     "interesse": _resolve_interesse,
-                    "cedo": _resolve_cedo,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
 
 
 # Words whose sense comes from the context alone: the POS scorer reads a bare noun as a
 # 1sg verb in a sentence with a speaker word.
-_CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto", "cedo",
+_CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto",
                        "esgoto", "esposo", "interesse", "modelo", "namoro", "nego"})
 
 

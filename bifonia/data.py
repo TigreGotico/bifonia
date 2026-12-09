@@ -285,9 +285,9 @@ DEFAULT_POS: dict = {
     "fora": "ADV",
     # east and the demonstrative are both NOUN rows; cues pick the sense (cues.py).
     "este": "NOUN",
-    # the noun is closed and the 1sg verb (or the subjunctive of interesse) open, except
-    # the adverb cedo; the verb needs a direct cue (senses.py)
-    "aposto": "NOUN", "boto": "NOUN", "cedo": "ADV", "esgoto": "NOUN", "esposo": "NOUN",
+    # the noun is closed and the 1sg verb (or the subjunctive of interesse) open;
+    # the verb needs a direct cue (senses.py)
+    "aposto": "NOUN", "boto": "NOUN", "esgoto": "NOUN", "esposo": "NOUN",
     "interesse": "NOUN", "modelo": "NOUN", "namoro": "NOUN", "nego": "NOUN",
 }
 assert set(DEFAULT_POS) == AMBIGUOUS_WORDS, (

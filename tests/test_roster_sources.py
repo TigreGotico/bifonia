@@ -68,7 +68,7 @@ def test_status_counts(capsys):
     counts = collections.Counter(r["status"] for r in _rows())
     with capsys.disabled():
         print("\nroster status counts:", dict(sorted(counts.items())))
-    assert counts == {"sourced": 330}
+    assert counts == {"sourced": 328}
     assert counts["unsourced"] == 0
 
 

@@ -19,9 +19,14 @@ _WEAK = voc("verb_adverbs_weak")
 _TIME_UNITS = voc("verb_time_units")
 _COMPLEMENT = voc("verb_complement_preps") | voc("verb_complement_pronouns") | DET | QUANT
 _CLITICS = {"me", "te", "se", "o", "a", "os", "as", "lhe", "lhes", "nos", "vos"}
-_NP_BLOCK = (DET | QUANT | {"de", "em", "por", "para", "com", "sem", "até", "desde", "entre"}) - {"às", "à"}
+_NP_BLOCK = (DET | QUANT | {"de", "em", "por", "para", "com", "sem", "até", "desde", "entre",
+                            "pelo", "pela", "pelos", "pelas"}) - {"às", "à"}
+# "primeiro" is also an ordinal before a noun ("Primeiro jogo"): only an article or a clitic after the word is a cue
+_ARTICLE_ONLY = {"primeiro"}
+_ARTICLES_ONLY = {"o", "a", "os", "as", "um", "uma", "uns", "umas"}
 _NOT_COMPLEMENT = DE_FORMS | {"e", "ou", "mas", "porque", "pois", "mais", "menos", "muito"} | _COPULA | AUX_VERBS
 _SUBJECT_OPENERS = {"o", "a", "os", "as", "um", "uma", "uns", "umas"}
+_ADVERBIAL_STARTS = {"a", "à", "ao", "aos", "às", "no", "na", "nos", "nas", "num", "numa"}
 _CLAUSE_OPENERS = {"antes", "depois", "após"}
 
 
@@ -51,7 +56,8 @@ def _time_phrase(words: list, idx: int) -> bool:
     if _prev(words, idx) in _TIME_UNITS and _prev2(words, idx) in {"toda", "todo", "todas", "todos", "cada"}:
         return True
     return idx >= 3 and _prev2(words, idx) in DE_FORMS | {"ao", "à"} \
-        and _strip(words[idx - 3]) in _CLAUSE_OPENERS and (idx == 3 or words[idx - 4][-1] in PUNCT)
+        and _strip(words[idx - 3]) in _CLAUSE_OPENERS and (idx == 3 or words[idx - 4][-1] in PUNCT) \
+        and _prev(words, idx) not in DET | QUANT
 
 
 def adverb_cue(words: list, idx: int, tail: str = "") -> bool:
@@ -65,6 +71,11 @@ def adverb_cue(words: list, idx: int, tail: str = "") -> bool:
     if prev_word in _STRONG or prev_word in _WEAK:
         if _prev2(words, idx) in _NP_BLOCK:
             return False
+        # after a finite verb a weak adverb stands before a noun ("Teve até bolo")
+        if prev_word in _WEAK and idx > 1 and words[idx - 2][-1] not in PUNCT:
+            return False
+        if prev_word in _ARTICLE_ONLY:
+            return _next(words, idx) in _ARTICLES_ONLY | _CLITICS and complement_follows(words, idx, True, tail)
         return complement_follows(words, idx, prev_word in _WEAK, tail)
     return _time_phrase(words, idx) and complement_follows(words, idx, False, tail)
 
@@ -100,7 +111,8 @@ def third_person(words: list, idx: int) -> bool:
     subject = [_strip(w) for w in words[start:idx]]
     return start < idx and idx - start <= 3 and subject[0] in _SUBJECT_OPENERS and prev_word not in _NP_BLOCK \
         and not any(w in _TER_COPULA | AUX_VERBS | DE_FORMS or _is_verb_form(w) for w in subject) \
-        and _next(words, idx) in (DET | QUANT) - DE_FORMS and words[idx][-1] not in PUNCT
+        and _next(words, idx) in (DET | QUANT) - DE_FORMS - _ADVERBIAL_STARTS \
+        and words[idx][-1] not in PUNCT
 
 
 def first_person(words: list, idx: int, clause_initial: bool, extra_start: frozenset = frozenset()) -> bool:

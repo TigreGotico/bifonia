@@ -274,7 +274,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
             scores["NOUN"] += 12
 
     # "pelo" is the verb only before an article ("Primeiro pelo o tomate"): "pelo fim" is por + o.
-    if "VERB" in scores and (word in _ADVERB_VERB_WORDS and adverb_cue(words, idx, tail)
+    if "VERB" in scores and not proper and (word in _ADVERB_VERB_WORDS and adverb_cue(words, idx, tail)
                              and (word != "pelo" or _next(words, idx) in _ARTICLES)
                              or word in _THIRD_PERSON_WORDS and third_person(words, idx)):
         return "VERB"

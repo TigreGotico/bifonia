@@ -1,7 +1,7 @@
 # bifonia: word references
 
 <!-- agent-hint
-covers: the IPA, senses and cues of each of the 147 roster words
+covers: the IPA, senses and cues of each of the 146 roster words
 source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
 verify: python -m pytest -q tests/test_infopedia.py
@@ -12,7 +12,7 @@ Per-word reference for European-Portuguese (pt-PT) heterophonic homographs: word
 
 The disambiguation key is the **meaning** (`sense`), the `pos` column is the descriptive grammatical reading of that sense and may repeat (both senses of `sede` are nouns).
 
-The page lists all 147 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives the last 15. The IPA on this page is the Infopédia transcription, except for those 15 words.
+The page lists all 146 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives the last 14. The IPA on this page is the Infopédia transcription, except for those 14 words.
 
 ## Diacritic convention
 
@@ -561,7 +561,7 @@ The vocabulary does not settle eight words:
 
 ## Wiktionary-sourced pairs
 
-Infopédia has no heterophone entry for these 15 words. Their readings come from the pt-BR and pt-PT lines of the Wiktionary (en) entry, and from the Priberam marks where the saved page shows them. Each pair has a noun with a closed vowel and a homographic verb form with an open vowel, except *este*.
+Infopédia has no heterophone entry for these 14 words. Their readings come from the pt-BR and pt-PT lines of the Wiktionary (en) entry, and from the Priberam marks where the saved page shows them. Each pair has a noun with a closed vowel and a homographic verb form with an open vowel, except *este*.
 
 | Word | Senses | IPA contrast | Source |
 |------|--------|--------------|--------|
@@ -573,7 +573,6 @@ Infopédia has no heterophone entry for these 15 words. Their readings come from
 | este | east (noun) / this (demonstrative) | ˈɛʃtɨ (open) vs ˈeʃtɨ (closed) | [este](https://en.wiktionary.org/wiki/este#Portuguese) |
 | aposto | apposition (noun) / bet (verb) | ɐˈpoʃtu (closed) vs ɐˈpɔʃtu (open) | [aposto](https://en.wiktionary.org/wiki/aposto#Portuguese) |
 | boto | dolphin (noun) / put (verb) | ˈbotu (closed) vs ˈbɔtu (open) | [boto](https://en.wiktionary.org/wiki/boto#Portuguese) |
-| cedo | early (adverb) / yield (verb) | ˈsedu (closed) vs ˈsɛdu (open) | [cedo](https://en.wiktionary.org/wiki/cedo#Portuguese) |
 | esgoto | sewer (noun) / drain (verb) | (i)ʒˈɡotu (closed) vs (i)ʒˈɡɔtu (open) | [esgoto](https://en.wiktionary.org/wiki/esgoto#Portuguese) |
 | esposo | spouse (noun) / espouse (verb) | (i)ʃˈpozu (closed) vs (i)ʃˈpɔzu (open) | [esposo](https://en.wiktionary.org/wiki/esposo#Portuguese) |
 | interesse | interest (noun) / concern (subjunctive of *interessar*) | ĩtɨˈɾesɨ (closed) vs ĩtɨˈɾɛsɨ (open) | [interesse](https://en.wiktionary.org/wiki/interesse#Portuguese) |
@@ -581,19 +580,19 @@ Infopédia has no heterophone entry for these 15 words. Their readings come from
 | namoro | courtship (noun) / date (verb) | nɐˈmoɾu (closed) vs nɐˈmɔɾu (open) | [namoro](https://en.wiktionary.org/wiki/namoro#Portuguese) |
 | nego | guy (noun, Brazilian) / deny (verb) | ˈneɡu (closed) vs ˈnɛɡu (open) | [nego](https://en.wiktionary.org/wiki/nego#Portuguese) |
 
-The noun (for *cedo*, the adverb) is the default of every pair except *este*, and it stays unmarked, because tugaphone reads it closed. The verb gets the open mark only on a direct cue. Each cue is in `bifonia/verb_cue.py` and `bifonia/senses.py`:
+The noun is the default of every pair except *este*, and it stays unmarked, because tugaphone reads it closed. The verb gets the open mark only on a direct cue. Each cue is in `bifonia/verb_cue.py` and `bifonia/senses.py`:
 
 - *eu* stands before the word, with only clitics and adverbs between. A copula before *eu* (*Fui eu o apoio*) cancels the cue. The adverbs *já*, *só*, *também*, *ainda*, *até* and *mesmo* between *eu* and the word count only when a verb complement follows (*Eu já apoio essa causa*, but *Eu até bolo fiz* is the noun).
 - A hyphenated clitic follows the word (*apoio-as*). *bolo-rei* is a compound, not a cue.
-- A pre-verbal adverb or negative stands right before the word, and a verb complement follows it: *não*, *nunca*, *jamais*, *sempre*, *raramente*, *dificilmente*, *devagar*, *primeiro*, *sinceramente*, *geralmente*, *normalmente*, *frequentemente*, *lentamente*, *às vezes*, or one of the weak adverbs above (*Sempre bolo uma solução*, *Não aposto dinheiro*). No article, quantifier or preposition may stand before the adverb (*o primeiro apoio*, *para sempre*). The complement is an article, a quantifier, a clitic, a governed preposition (not *de*), *que* or another word that is no copula, auxiliary or *de*-form. After a weak adverb it must be an article, a quantifier, a clitic, a governed preposition, *que*, or a plural noun.
-- A time phrase stands before the word: *toda/todo/todas/todos/cada* and a time unit (*Toda semana rodo vários testes*), or a clause-opening *antes/depois/após* with a *de*-form or *ao* and one word (*Antes de dormir sopro a vela*), and a complement follows.
+- A pre-verbal adverb or negative stands right before the word, and a verb complement follows it: *não*, *nunca*, *jamais*, *sempre*, *raramente*, *dificilmente*, *devagar*, *primeiro*, *sinceramente*, *geralmente*, *normalmente*, *frequentemente*, *lentamente*, *às vezes* (*Sempre bolo uma solução*, *Não aposto dinheiro*). No article, quantifier or preposition, and not *pelo/pela/pelos/pelas*, may stand before the adverb (*o primeiro apoio*, *para sempre*, *pelo primeiro governo*). After *primeiro* only an article, a quantifier or a clitic is a complement, because *primeiro* is also an ordinal (*Primeiro jogo na casa* is the noun). A capitalised word inside a sentence is a name and has no cue. The complement is an article, a quantifier, a clitic, a governed preposition (not *de*), *que* or another word that is no copula, auxiliary or *de*-form. The weak adverbs *já*, *só*, *também*, *ainda*, *até* and *mesmo* count only when they open the clause (*Também conserto bicicletas*), because after a finite verb a noun follows them (*Teve até bolo na festa*). A complement after a weak adverb must be an article, a quantifier, a clitic, a governed preposition, *que*, or a plural noun.
+- A time phrase stands before the word: *toda/todo/todas/todos/cada* and a time unit (*Toda semana rodo vários testes*), or a clause-opening *antes/depois/após* with a *de*-form or *ao* and one word that is no article or quantifier (*Antes de dormir sopro a vela*, but *Depois de um jogo sofrido* gives no cue), and a complement follows.
 - The word starts the clause and an object word follows it (*Apoio o plano*): for *apoio* and *rodo*; for *aposto* and *nego* also *que* (*Aposto que ele chega atrasado*); for *nego* also *tudo*.
 
 The adverb cue also applies to these noun words in the POS scorer: *choro*, *conserto*, *desprezo*, *encosto*, *logro*, *molho*, *pelo*, *relevo*, *rolo*, *seco*, *soco*, *sopro*, and the other roster nouns that have a verb form (*Às vezes choro sem motivo*). *pelo* is the verb only before an article (*Primeiro pelo o tomate*).
 
-*força* is the 3sg verb when an article opens the clause, at most two more words stand before it, none of them a preposition or a verb form, and an article or quantifier follows it (*O vento forte força as janelas*).
+*força* is the 3sg verb when an article opens the clause, at most two more words stand before it, none of them a preposition or a verb form, and an article or quantifier follows it, but not *a*, *ao*, *no* or *na*, which start an adverbial (*O vento forte força as janelas*, but *A proposta ganha força a cada dia*).
 
-*cedo* has two more cues for *ceder*: *eu* before it, or *não*, *nunca* or *jamais* right before it and *a*, *ao*, *à*, *diante*, *perante*, *para* or *ante* after it. *interesse* is the subjunctive when *que*, *talvez*, *oxalá*, *embora*, *caso*, *se* or *tomara* comes first, then a bare subject (*isso*, *tudo*, *ele* and similar, or an article and a noun), with an optional clitic before the word (*que isso lhe interesse*). *interesse* after a determiner, a verb or a preposition stays the noun.
+*interesse* is the subjunctive when *que*, *talvez*, *oxalá*, *embora*, *caso*, *se* or *tomara* comes first, with no punctuation on it, then a bare subject (*isso*, *tudo*, *ele* and similar) and an optional clitic before the word (*que isso lhe interesse*). After an article and one word the verb needs *a*, *à*, *ao*, *aos* or *às*, or the clause end, after it (*que o assunto interesse à turma*). *Se o seu interesse é aprender* stays the noun.
 
 For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* stays the closed adverb.
 

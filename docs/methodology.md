@@ -10,7 +10,7 @@ see: `docs/benchmarks.md`, `docs/dataset.md`
 
 ## Overview
 
-The `bifonia` package disambiguates 147 Portuguese heterophonic homographs: words spelled identically but pronounced differently depending on their **meaning** (`sense`). Disambiguation is served by **two interchangeable engines**, both pure Python with no heavy runtime dependency:
+The `bifonia` package disambiguates 146 Portuguese heterophonic homographs: words spelled identically but pronounced differently depending on their **meaning** (`sense`). Disambiguation is served by **two interchangeable engines**, both pure Python with no heavy runtime dependency:
 
 1. **A rule engine** (`bifonia/scoring.py`) that predicts the `sense` from the local ±4-word context using hand-written rules and `.voc` wordlists. It needs no corpus, so it is the zero-resource baseline.
 2. **Learned per-word models** (`bifonia/model.py`, trained by `scripts/train.py`): a Naive-Bayes log-odds classifier and an averaged perceptron, fit from the labelled corpus over the features in `bifonia/features.py`.
@@ -41,7 +41,7 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 | Train / test split (`hf/`) | 124,459 / 30,968 |
 | Words covered | 132 |
 
-The corpus has no sentence for the 15 words that the roster adds from Wiktionary (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, cedo, esgoto, esposo, interesse, modelo, namoro, nego), so the roster has 147 words. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
+The corpus has no sentence for the 14 words that the roster adds from Wiktionary (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego), so the roster has 146 words. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
 
 ---
 
@@ -173,7 +173,7 @@ python scripts/benchmark_ood.py                    # wild real-text set (downloa
 
 ## Why this approach is tractable for Portuguese
 
-The rule engine works because Portuguese has a small set of heterophonic homographs that matter for TTS. This package covers 147 words. [`word_references.md`](word_references.md) gives the phonological conditions that make a spelling pair heterophonic, and the pairs that fail them.
+The rule engine works because Portuguese has a small set of heterophonic homographs that matter for TTS. This package covers 146 words. [`word_references.md`](word_references.md) gives the phonological conditions that make a spelling pair heterophonic, and the pairs that fail them.
 
 For most words the disambiguation reduces to a few clear grammatical contrasts (NOUN vs VERB, ADP vs VERB) reliably signalled by the ±4-word context: determiners, pronouns, infinitive markers, passive auxiliaries, copular verbs. Where two senses share a POS (`sede`), a meaning resolver reads sense-specific cues from the same window. The scorer does **not** attempt to tag full sentences. It only resolves the meaning of one pre-identified ambiguous token, which is a much easier problem than full POS tagging.
 
