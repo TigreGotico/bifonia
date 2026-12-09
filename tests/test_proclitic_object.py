@@ -208,7 +208,7 @@ NOUN = [
     ("Só o jogo interessa.", "Só o jôgo interessa."),
     ("Também o acordo foi assinado.", "Também o acôrdo foi assinado."),
     ("Ainda o governo não decidiu.", "Ainda o govêrno não decidiu."),
-    ("Sempre o apoio dos pais ajudou.", "Sempre o apôio dos pais ajudou."),
+    ("Sempre o apoio dos pais ajudou.", "Sempre o apoio dos pais ajudou."),
     ("Eu já o jogo conhecia bem.", "Eu já o jôgo conhecia bem."),
     ("Ela também o governo critica.", "Ela também o govêrno critica."),
     ("Hoje também o jogo foi bom.", "Hoje também o jôgo foi bom."),

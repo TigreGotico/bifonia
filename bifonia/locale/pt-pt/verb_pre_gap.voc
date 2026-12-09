@@ -1,0 +1,26 @@
+# verb_pre_gap.voc — Clitics and adverbs that may stand between "eu" (or the clause start) and a 1sg
+# verb: "eu o apoio", "eu sempre tropeço", "não rodo". A noun is never preceded by them alone.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+me
+te
+se
+o
+a
+os
+as
+lhe
+lhes
+nos
+vos
+não
+nunca
+já
+sempre
+também
+ainda
+só
+logo
+mesmo
+até

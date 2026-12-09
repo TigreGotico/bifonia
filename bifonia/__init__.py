@@ -193,15 +193,11 @@ _DIACRITIZED: dict = {
     ("entorno",    "spill"):      "entórno",
     ("almoço",     "lunch"):      "almôço",
     ("almoço",     "dine"):       "almóço",
-    ("apoio",      "support"):    "apôio",
-    ("apoio",      "back"):       "apôio",    # open ɔ in Brazil only: lect_sense_marks.csv
-    ("rodo",       "squeegee"):   "rôdo",
+    # The noun reading (closed) and the apoio verb (open in Brazil only,
+    # lect_sense_marks.csv) stay unmarked: tugaphone reads them right bare.
     ("rodo",       "turn"):       "ródo",
-    ("bolo",       "cake"):       "bôlo",
     ("bolo",       "devise"):     "bólo",
-    ("cerca",      "fence"):      "cêrca",
     ("cerca",      "enclose"):    "cérca",
-    ("tropeço",    "stumble"):    "tropêço",
     ("tropeço",    "trip"):       "tropéço",
     ("este",       "east"):       "éste",
     ("rolo",       "roll"):       "rôlo",

@@ -39,9 +39,9 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 |---|---|
 | Total sentences (`corpus.jsonl`) | 155,427 |
 | Train / test split (`hf/`) | 124,459 / 30,968 |
-| Words covered | 138 |
+| Words covered | 132 |
 
-The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
+The corpus has no sentence for the 6 words that the roster adds from Wiktionary (apoio, rodo, bolo, cerca, tropeço, este), so the roster has 138 words. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
 
 ---
 

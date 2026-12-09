@@ -30,7 +30,7 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 |--------|-------|
 | Total sentences (`bifonia/data/corpus.jsonl`) | 155,427 |
 | Train / test split (`hf/`) | 124,459 / 30,968 |
-| Ambiguous words | 138 |
+| Ambiguous words | 132 |
 | Senses with sentences | 288 of the 312 in `heterophonic_homographs.csv` |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Language | European Portuguese (pt-PT) |
