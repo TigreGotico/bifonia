@@ -16,6 +16,7 @@ from bifonia.vocab import portuguese_tag, voc
 _CSV = pathlib.Path(__file__).parent / "data" / "heterophonic_homographs.csv"
 _LECT_CSV = pathlib.Path(__file__).parent / "data" / "lect_overrides.csv"
 _MARKS_CSV = pathlib.Path(__file__).parent / "data" / "context_free_marks.csv"
+_SENSE_MARKS_CSV = pathlib.Path(__file__).parent / "data" / "lect_sense_marks.csv"
 
 # Each reading of a word is a meaning slug with the parts of speech it takes at
 # that pronunciation. A slug carries several when a noun and a homographic verb
@@ -73,6 +74,15 @@ with _LECT_CSV.open(encoding="utf-8") as fh:
         form = _form(_LECT_CSV, reader.line_num, word, row["form"])
         LECT_OVERRIDES.setdefault(row["lang"], {})[word] = form
 
+# Per-lect marks of one sense: lect tag → {(word, sense): form}. They replace the
+# European mark of that sense only, for a word whose senses differ between lects.
+LECT_SENSE_MARKS: dict = {}
+with _SENSE_MARKS_CSV.open(encoding="utf-8") as fh:
+    reader = csv.DictReader(fh)
+    for row in reader:
+        form = _form(_SENSE_MARKS_CSV, reader.line_num, row["word"], row["form"])
+        LECT_SENSE_MARKS.setdefault(row["lang"], {})[(row["word"], row["sense"])] = form
+
 # Marks that need no context: lect code → {word: form}. Each row names the
 # orthography2ipa lect codes where it passed the checks of
 # docs/context_free_marks.md ("pt-BR|pt-BR-x-cuiaba|...") and records the
@@ -111,6 +121,12 @@ def lect_overrides(lang: str) -> dict:
     raises ``ValueError``.
     """
     return _for_lect(LECT_OVERRIDES, lang) if lang else {}
+
+
+def lect_sense_marks(lang: str) -> dict:
+    """Return the {(word, sense): form} marks for the lect tag *lang*, read as in
+    :func:`lect_overrides`."""
+    return _for_lect(LECT_SENSE_MARKS, lang) if lang else {}
 
 
 def context_free_marks(lang: str) -> dict:
@@ -183,6 +199,8 @@ DEFAULT_POS: dict = {
     "choco": "ADJ",
     # deverbal noun (closed) vs 1sg -ar/-er verb (open) — IPA from infopedia.
     "almoço": "NOUN", "rolo": "NOUN", "soco": "NOUN",
+    # noun closed, 1sg verb open (Wiktionary, Brazil and Portugal lines)
+    "rodo": "NOUN", "bolo": "NOUN", "cerca": "NOUN", "tropeço": "NOUN", "apoio": "NOUN",
     "esforço": "NOUN", "conforto": "NOUN", "aborto": "NOUN", "adorno": "NOUN",
     "reforço": "NOUN", "soldo": "NOUN", "esboço": "NOUN",
     "governo": "NOUN", "emprego": "NOUN", "selo": "NOUN", "gelo": "NOUN",
@@ -265,6 +283,8 @@ DEFAULT_POS: dict = {
     # adverb (open) vs the pluperfect of ser/ir (closed). The adverb is the
     # frequent reading, and only a cue of the verb overrides it (scoring.py).
     "fora": "ADV",
+    # east and the demonstrative are both NOUN rows; cues pick the sense (cues.py).
+    "este": "NOUN",
 }
 assert set(DEFAULT_POS) == AMBIGUOUS_WORDS, (
     f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(DEFAULT_POS)}"

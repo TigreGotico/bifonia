@@ -31,7 +31,7 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 | Total sentences (`bifonia/data/corpus.jsonl`) | 155,427 |
 | Train / test split (`hf/`) | 124,459 / 30,968 |
 | Ambiguous words | 132 |
-| Senses with sentences | 288 of the 300 in `heterophonic_homographs.csv` |
+| Senses with sentences | 288 of the 312 in `heterophonic_homographs.csv` |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Language | European Portuguese (pt-PT) |
 | License | Apache-2.0 |
@@ -78,7 +78,7 @@ This dataset supports:
 
 1. **Sense disambiguation**: predict the `sense` of an ambiguous word given its sentence context. Input: `(sentence, word, word_index)`. Output: `sense` (or `ipa`).
 2. **TTS pronunciation prediction**: given a sentence, predict the IPA of each ambiguous word. `bifonia` ships both a corpus-free rule engine and corpus-trained learned models (Naive-Bayes and an averaged perceptron) trained from this corpus. See `docs/methodology.md` for the accuracy comparison on a synthetic split and on a real-text wild set.
-3. **Portuguese sense disambiguation**: a targeted sub-task for the 132 homograph types in the roster.
+3. **Portuguese sense disambiguation**: a targeted sub-task for the 138 homograph types in the roster.
 
 ---
 

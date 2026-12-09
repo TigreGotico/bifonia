@@ -1,12 +1,13 @@
 """Narrow a guessed POS to one meaning slug."""
 
 from bifonia.cues import SENSE_CUES
-from bifonia.data import DEFAULT_POS, DET, POS_SENSES
+from bifonia.data import AUX_VERBS, DEFAULT_POS, DET, POS_SENSES
 from bifonia.text import (
     cue_score as _cue_score, fold as _fold, folded as _folded, strip_punct as _strip,
 )
 from bifonia.vocab import voc
-from bifonia.context import _ARTICLES, _left, _next, _next2, _prev, _prev2
+from bifonia.noun_rules import _TER_COPULA
+from bifonia.context import _ARTICLES, _COPULA, _ENCLITICS, _left, _next, _next2, _prev, _prev2
 
 
 # meaning cues of the two noun senses of "sede"
@@ -18,6 +19,9 @@ _MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
 _BUNDLE_VERBS  = voc("bundle_verbs")        # pick/buy/tie/hold → resolves the greens
+_EAST_HEADS = voc("este_east_heads")        # "zona este", "lado este"
+_SEDE_SPEAKER_STATE = voc("sede_speaker_state")
+_SEDE_PLACE_PREPS = {"em", "no", "na", "nos", "nas"}
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
 
 
@@ -46,6 +50,12 @@ def _resolve_sede(words: list, idx: int) -> str:
             seat += 2
     if prev_word == "de":                       # "morto de sede", "queixou-se de sede"
         thirst += 3
+    # "Estou com sede na sede": a speaker's state, even before a place word.
+    # "com sede em São Paulo" and "com sede nova" stay seats, unless a later "sede" is the seat.
+    if prev_word == "com" and _prev2(words, idx) in _SEDE_SPEAKER_STATE \
+            and next_word not in _SEDE_SEAT \
+            and (next_word not in _SEDE_PLACE_PREPS or any(_strip(w) == "sede" for w in words[idx + 1:])):
+        thirst += 6
     if prev_word == "em" and next_word == "de":  # the legal locution "em sede de recurso"
         seat += 6
     if prev_word == "como":                     # "tem como sede a cidade" = HQ
@@ -70,6 +80,113 @@ def _resolve_sede(words: list, idx: int) -> str:
     if thirst > seat:
         return "thirst"
     return "thirst"
+
+
+_DE_FORMS = {"de", "do", "da", "dos", "das"}
+_PUNCT_END = ".,;:!?"
+_CARDINALS = {"norte", "sul", "oeste", "leste"}
+_EAST_PREPS = {"ao", "do", "no", "pelo", "num"}
+
+
+def _resolve_este(words: list, idx: int) -> str:
+    """Return EAST (open ɛ) or THIS (the demonstrative, closed e, the default).
+
+    East needs one frame: a region noun right before it with no comma between
+    and no nominal after it ("a zona este da cidade"); "ao/do/no/pelo/num este"
+    before "de", a conjunction or the clause end; or a coordinated cardinal point
+    ("norte e este", "de este a oeste"). A verb, a conjunction or a nominal after a
+    region noun ("na zona este é", "região este ano") leaves the demonstrative.
+    """
+    prev_word, next_word, next2 = _prev(words, idx), _next(words, idx), _next2(words, idx)
+    here_ends = words[idx][-1] in _PUNCT_END
+    clause_end = here_ends or idx + 1 == len(words)
+    prev_open = idx > 0 and words[idx - 1][-1] not in _PUNCT_END
+    closes = clause_end or next_word in _DE_FORMS | {"e", "ou"}
+    if prev_open and prev_word in _EAST_HEADS and (clause_end or next_word in _DE_FORMS):
+        return "east"
+    if prev_open and prev_word in _EAST_PREPS and closes:
+        return "east"
+    # "de este a oeste", "este e oeste", "norte e este" (before a clause end or "de")
+    if prev_word in {"e", "ou"} and _prev2(words, idx) in _CARDINALS and closes:
+        return "east"
+    if not here_ends and next2 in _CARDINALS and (next_word in {"e", "ou"}
+                                                  or prev_word == "de" and next_word in {"a", "para"}):
+        return "east"
+    return "this"
+
+
+# Verb forms that need a first-person cue: the noun is the dominant reading and stays
+# unmarked, because a speaker word elsewhere in the sentence does not make a verb.
+_PRE_VERB_GAP = voc("verb_pre_gap")
+_OBJECT_START = voc("verb_object_start")
+_CLITIC_BEFORE_VERB = {"o", "os", "nos", "vos", "lhe", "lhes", "se", "me", "te"}
+_NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem", "até", "sobre",
+                                          "entre", "a", "ao", "que"}
+
+
+def _enclitic_after(words: list, idx: int) -> bool:
+    """Return True when a hyphenated clitic follows ("apoio-as"); "bolo-rei" is a compound."""
+    return _next(words, idx).startswith("-") and _next(words, idx)[1:] in _ENCLITICS
+
+
+def _first_person(words: list, idx: int, clause_initial: bool) -> bool:
+    """Return True for the 1sg verb: "eu" before the word with only clitics and
+    adverbs between ("Fui eu o apoio" is a noun), an enclitic after it, or, when
+    *clause_initial* is set, a clause-initial word that an object follows."""
+    if _enclitic_after(words, idx):
+        return True
+    j = idx - 1
+    while j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in _PRE_VERB_GAP:
+        j -= 1
+    if j >= 0 and _strip(words[j]) == "eu" and words[j][-1] not in _PUNCT_END:
+        return _prev(words, j) not in _COPULA
+    starts = j < 0 or words[j][-1] in ".!?:;"
+    return clause_initial and starts and _next(words, idx) in _OBJECT_START
+
+
+def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
+                         noun_next: frozenset = frozenset()):
+    """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise."""
+    return lambda words, idx: verb if _first_person(words, idx, clause_initial) \
+        and _next(words, idx) not in noun_next else noun
+
+
+def _subject_phrase(words: list, idx: int) -> bool:
+    """Return True when a determiner opens the clause and no verb stands before *idx*:
+    "O mar cerca a ilha", but not "A casa tem cerca a toda a volta"."""
+    start = idx
+    while start > 0 and words[start - 1][-1] not in ".!?:;":
+        start -= 1
+    return start < idx and _strip(words[start]) in _ARTICLES | {"um", "uma", "uns", "umas"} \
+        and not any(_strip(w) in _TER_COPULA | AUX_VERBS for w in words[start:idx])
+
+
+def _resolve_cerca(words: list, idx: int) -> str:
+    """Return "enclose" (3sg verb, open ɛ) with a clitic before it, an enclitic
+    after it, or a subject before it and an object after it. "cerca de" and "a
+    cerca" stay "fence" (the noun and the adverb, closed e)."""
+    prev_word, next_word = _prev(words, idx), _next(words, idx)
+    if next_word in _DE_FORMS:
+        return "fence"
+    if _enclitic_after(words, idx):
+        return "enclose"
+    # After a copula "o" is the article of a quoted word: "é o 'cerca'".
+    if prev_word in _CLITIC_BEFORE_VERB and _prev2(words, idx) not in _COPULA:
+        return "enclose"
+    if not prev_word or prev_word in _NOT_BEFORE_VERB:
+        return "fence"
+    if next_word in {"a", "as"}:
+        return "enclose" if _subject_phrase(words, idx) else "fence"
+    return "enclose" if next_word in _OBJECT_START else "fence"
+
+
+def _resolve_forma_round(words: list, idx: int) -> bool:
+    """Return True for "uma forma redonda de/para ..." or at the clause end: a
+    round baking tin. "A forma do produto é redonda" is the shape."""
+    return (_prev(words, idx) in {"uma", "numa", "outra", "duma"} and _next(words, idx) == "redonda"
+            and _prev2(words, idx) not in _TER_COPULA
+            and (_next2(words, idx) in {"de", "para"} or idx + 2 == len(words)
+                 or words[idx + 1][-1] in ".!?"))
 
 
 def _resolve_molho(words: list, idx: int) -> str:
@@ -116,8 +233,18 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
 # Same-POS words whose resolution needs more than a cue competition.
 # The NOUN of "tola" is the head or the tola hardwood, one slug; the foolish
 # adjective carries NOUN too, but the POS scorer sends it to ADJ.
-_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho,
+_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _resolve_este,
+                    "apoio": _resolve_noun_or_1sg("support", "back", clause_initial=True),
+                    "rodo": _resolve_noun_or_1sg("squeegee", "turn", clause_initial=True),
+                    "bolo": _resolve_noun_or_1sg("cake", "devise", noun_next=frozenset(_DE_FORMS)),
+                    "tropeço": _resolve_noun_or_1sg("stumble", "trip"),
+                    "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
+
+
+# Words whose sense comes from the context alone: the POS scorer reads a bare noun as a
+# 1sg verb in a sentence with a speaker word.
+_CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este"})
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
@@ -127,6 +254,10 @@ def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
     back to its DEFAULT_POS, then to the senses of its first POS. Several senses
     go to the SENSE_CUES competition, a hand-written resolver, or the first sense.
     """
+    if word in _CUE_ONLY:
+        return _SENSE_RESOLVERS[word](words, idx)
+    if word == "forma" and _resolve_forma_round(words, idx):
+        return "mould"
     senses = POS_SENSES.get(word, {}).get(pos)
     if not senses:
         senses = POS_SENSES.get(word, {}).get(DEFAULT_POS.get(word, ""))

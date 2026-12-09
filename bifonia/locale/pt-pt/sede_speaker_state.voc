@@ -1,0 +1,17 @@
+# sede_speaker_state.voc — First- and second-person forms of estar, ficar and andar.
+# "estou com sede" is thirst even when a place word follows ("com sede na sede do clube");
+# "a empresa está com sede em Lisboa" is a seat, so third-person forms stay out.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+estou
+estás
+estamos
+estais
+estávamos
+fico
+ficas
+ficamos
+fiquei
+andamos
+ando

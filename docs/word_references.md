@@ -1,7 +1,7 @@
 # bifonia: word references
 
 <!-- agent-hint
-covers: the IPA, senses and cues of each of the 132 roster words
+covers: the IPA, senses and cues of each of the 138 roster words
 source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
 verify: python -m pytest -q tests/test_infopedia.py
@@ -12,7 +12,7 @@ Per-word reference for European-Portuguese (pt-PT) heterophonic homographs: word
 
 The disambiguation key is the **meaning** (`sense`), the `pos` column is the descriptive grammatical reading of that sense and may repeat (both senses of `sede` are nouns).
 
-The page lists all 132 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives the last 7. The IPA on this page is the Infopédia transcription.
+The page lists all 138 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives the last 6. The IPA on this page is the Infopédia transcription, except for those 6 words.
 
 ## Diacritic convention
 
@@ -558,6 +558,32 @@ The vocabulary does not settle eight words:
 - *bola*: the vocabulary has no *bôla*. Infopédia prints both readings, ball /ˈbɔlɐ/ and the bread /ˈbolɐ/ (`bifonia/data/infopedia_pt.csv` holds the definitions of both).
 - *abono, aceno, desempeno, domo, empeno, soma*: the vocabulary gives the noun with no circumflex and the verb with no cross-reference, so it records no contrast. Infopédia prints the closed vowel of the noun. The open vowel of the verb form has no source here yet.
 - *entorno*: the vocabulary does not list the noun. Infopédia prints the closed vowel of the noun, and the open vowel of the verb form has no source here yet.
+
+## Wiktionary-sourced pairs
+
+Infopédia has no heterophone entry for these six words. Their readings come from the pt-BR and pt-PT lines of the Wiktionary (en) entry, and from the Priberam marks where the saved page shows them. Each pair has a noun with a closed vowel and a homographic verb form with an open vowel, except *este*.
+
+| Word | Senses | IPA contrast | Source |
+|------|--------|--------------|--------|
+| apoio | support (noun) / back (verb) | ɐˈpoju for both in Portugal; aˈpoju (noun) vs aˈpɔju (verb) in Brazil | [apoio](https://en.wiktionary.org/wiki/apoio#Portuguese) |
+| rodo | squeegee (noun) / turn (verb) | ˈʁodu (closed) vs ˈʁɔdu (open) | [rodo](https://en.wiktionary.org/wiki/rodo#Portuguese) |
+| bolo | cake (noun) / devise (verb) | ˈbolu (closed) vs ˈbɔlu (open) | [bolo](https://en.wiktionary.org/wiki/bolo#Portuguese) |
+| cerca | fence, *cerca de* (noun) / enclose (verb) | ˈseɾkɐ (closed) vs ˈsɛɾkɐ (open) | [cerca](https://en.wiktionary.org/wiki/cerca#Portuguese) |
+| tropeço | stumble (noun) / trip (verb) | tɾuˈpesu (closed) vs tɾuˈpɛsu (open) | [tropeço](https://en.wiktionary.org/wiki/tropeço#Portuguese) |
+| este | east (noun) / this (demonstrative) | ˈɛʃtɨ (open) vs ˈeʃtɨ (closed) | [este](https://en.wiktionary.org/wiki/este#Portuguese) |
+
+The noun is the default of the first five words, and it stays unmarked, because tugaphone reads it closed. The verb gets the open mark only on a direct cue: *eu* before it with only clitics or adverbs between, or an enclitic after it. *apoio* and *rodo* have one more cue: the word starts the clause and an object word follows it (*Apoio o plano*). For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* stays the closed adverb.
+
+For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. East, written *éste*, needs one of these frames:
+
+- A region noun stands right before it with no comma. The clause end or *de/do/da/dos/das* then follows (*zona este da cidade*).
+- *ao/do/no/pelo/num este* stands before *de*, a conjunction or the clause end.
+- A cardinal point is coordinated before it, and *de*, a conjunction or the clause end follows (*a norte e este*).
+- A cardinal point is coordinated after it (*este e oeste*, *de este a oeste*).
+
+In all other text, *a este de Paris* included, the word stays unmarked.
+
+In Portugal the verb *apoio* is closed, so only pt-BR and pt-UY write *apóio* (`bifonia/data/lect_sense_marks.csv`).
 
 ---
 [← Lects](lects.md) · [Index](index.md)
