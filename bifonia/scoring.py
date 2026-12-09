@@ -23,7 +23,7 @@ from bifonia.context import (
     _right,
 )
 from bifonia.noun_rules import score_noun
-from bifonia.verb_cue import adverb_cue, third_person
+from bifonia.verb_cue import adverb_cue
 from bifonia.verb_rules import _after_opening_time_adverb, score_verb
 
 
@@ -209,7 +209,6 @@ _ADVERB_VERB_WORDS = frozenset(
     w for w, pos in DEFAULT_POS.items()
     if pos in ("NOUN", "ADJ") and w in VERBS_IPA and w in NOUNS_IPA | ADJ_IPA
     and w not in {"posto", "solto", "sede", "corte", "tola", "colher"}) | {"pelo"}
-_THIRD_PERSON_WORDS = frozenset({"força"})
 _PRIOR_WORDS = frozenset(
     w for w, pos in DEFAULT_POS.items()
     if pos == "NOUN" and not _is_infinitive(w)
@@ -275,8 +274,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
 
     # "pelo" is the verb only before an article ("Primeiro pelo o tomate"): "pelo fim" is por + o.
     if "VERB" in scores and not proper and (word in _ADVERB_VERB_WORDS and adverb_cue(words, idx, tail)
-                             and (word != "pelo" or _next(words, idx) in _ARTICLES)
-                             or word in _THIRD_PERSON_WORDS and third_person(words, idx)):
+                             and (word != "pelo" or _next(words, idx) in _ARTICLES)):
         return "VERB"
 
     best_score = max(scores.values())

@@ -1,5 +1,5 @@
 # verb_complement_preps.voc — Prepositions that a verb governs right after itself ("tropeço nos cadarços",
-# "cedo diante de"). The preposition "de" and its contractions are not here: a noun takes "de".
+# "apoio em"). The preposition "de" and its contractions are not here: a noun takes "de".
 #
 # Format: one term per line, lowercase; '#' starts a comment.
 
@@ -24,9 +24,5 @@ ao
 aos
 às
 até
-contra
 diante
 perante
-sobre
-desde
-entre

@@ -162,32 +162,19 @@ def _resolve_cerca(words: list, idx: int) -> str:
 
 
 _SUBJUNCTIVE_TRIGGERS = {"que", "talvez", "oxalá", "embora", "caso", "se", "tomara"}
+_OBJECT_CLITICS = {"me", "te", "lhe", "nos", "vos", "lhes", "se"}
 _SUBJECT_PRONOUNS = {"isso", "isto", "aquilo", "tudo", "nada", "ele", "ela", "eles", "elas", "ninguém"}
 
 
 def _resolve_interesse(words: list, idx: int) -> str:
-    """Return "concern" (the subjunctive of interessar, open ɛ) after a trigger and a bare
-    subject: "que isso lhe interesse", "talvez isso interesse a você". After an article and
-    one word the verb needs "a/à/ao/aos/às" or the clause end after it ("que o assunto
-    interesse à turma"); "se o seu interesse é" is the noun. A trigger with punctuation
-    ("Neste caso, o seu interesse") opens no frame."""
+    """Return "concern" (the subjunctive of interessar, open ɛ) after a trigger and a subject
+    pronoun or a clitic: "que isso interesse", "que lhe interesse", "talvez te interesse", or
+    with an enclitic. After an article ("se o seu interesse é") the word is the noun."""
     if enclitic_after(words, idx):
         return "concern"
-    start = idx
-    while start > 0 and words[start - 1][-1] not in ".,;:!?" and idx - start < 4 \
-            and words[start - 1] not in _SUBJUNCTIVE_TRIGGERS:
-        start -= 1
-    if start == 0 or words[start - 1] not in _SUBJUNCTIVE_TRIGGERS:
-        return "interest"
-    subject = [_strip(w) for w in words[start:idx]]
-    clitics = {"me", "te", "lhe", "nos", "vos", "lhes", "se"}
-    if subject and subject[-1] in clitics:
-        subject = subject[:-1]
-    if len(subject) == 1 and subject[0] in _SUBJECT_PRONOUNS:
-        return "concern"
-    ends = words[idx][-1] in ".,;:!?" or idx + 1 == len(words)
-    if len(subject) == 2 and subject[0] in _ARTICLES and subject[1] not in _TER_COPULA \
-            and (ends or _next(words, idx) in {"a", "à", "ao", "aos", "às"}):
+    prev_word = words[idx - 1] if idx else ""
+    before = words[idx - 2] if idx > 1 else ""
+    if prev_word in _SUBJECT_PRONOUNS | _OBJECT_CLITICS and before in _SUBJUNCTIVE_TRIGGERS | _SUBJECT_PRONOUNS:
         return "concern"
     return "interest"
 
@@ -257,8 +244,7 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "esposo": _resolve_noun_or_1sg("spouse", "espouse"),
                     "modelo": _resolve_noun_or_1sg("model", "mould"),
                     "namoro": _resolve_noun_or_1sg("courtship", "date"),
-                    "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True,
-                                                 extra_start=frozenset({"que", "tudo"})),
+                    "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True),
                     "interesse": _resolve_interesse,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
