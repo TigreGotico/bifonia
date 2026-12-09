@@ -18,6 +18,7 @@ _STRONG = voc("verb_adverbs_strong")
 _EU_ADVERBS = voc("verb_eu_adverbs")
 _PRE_GAP = voc("verb_pre_gap")
 _TIME_UNITS = voc("verb_time_units")
+_NEGATED_BARE_OBJECT = voc("verb_negated_bare_object")
 _STRICT = voc("verb_complement_preps") | voc("verb_complement_pronouns") | DET | QUANT
 _ARTICLES_ONLY = {"o", "a", "os", "as", "um", "uma", "uns", "umas"}
 _CLITICS = {"me", "te", "se", "o", "a", "os", "as", "lhe", "lhes", "nos", "vos"}
@@ -79,7 +80,8 @@ def adverb_cue(words: list, idx: int, tail: str = "") -> bool:
             return _next(words, idx) in (_ARTICLES_ONLY | _CLITICS) - {"a"} and not after.endswith(_INFINITIVE_END) \
                 and not (_next(words, idx) in {"um", "uma", "uns", "umas"} and after in _TIME_UNITS) \
                 and complement_follows(words, idx, "strict", tail)
-        return complement_follows(words, idx, "loose" if prev_word == "não" else "strict", tail)
+        loose = prev_word == "não" and _strip(words[idx]).lower() in _NEGATED_BARE_OBJECT
+        return complement_follows(words, idx, "loose" if loose else "strict", tail)
     return _time_phrase(words, idx) and _opens_clause(words, idx - 2) and complement_follows(words, idx, "strict", tail)
 
 
