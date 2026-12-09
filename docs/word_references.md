@@ -574,7 +574,14 @@ Infopédia has no heterophone entry for these six words. Their readings come fro
 
 The noun is the default of the first five words, and it stays unmarked, because tugaphone reads it closed. The verb gets the open mark only on a direct cue: *eu* before it with only clitics or adverbs between, or an enclitic after it. *apoio* and *rodo* have one more cue: the word starts the clause and an object word follows it (*Apoio o plano*). For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* stays the closed adverb.
 
-For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. East, written *éste*, needs one of these frames. A region noun stands right before it with no comma. The clause end or *de/do/da/dos/das* then follows (*zona este da cidade*). *ao/do/no/pelo/num este* stands before *de*, a conjunction or the clause end. A cardinal point is coordinated before it, and *de*, a conjunction or the clause end follows (*a norte e este*). A cardinal point is coordinated after it (*este e oeste*, *de este a oeste*). In all other text, *a este de Paris* included, the word stays unmarked.
+For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. East, written *éste*, needs one of these frames:
+
+- A region noun stands right before it with no comma. The clause end or *de/do/da/dos/das* then follows (*zona este da cidade*).
+- *ao/do/no/pelo/num este* stands before *de*, a conjunction or the clause end.
+- A cardinal point is coordinated before it, and *de*, a conjunction or the clause end follows (*a norte e este*).
+- A cardinal point is coordinated after it (*este e oeste*, *de este a oeste*).
+
+In all other text, *a este de Paris* included, the word stays unmarked.
 
 In Portugal the verb *apoio* is closed, so only pt-BR and pt-UY write *apóio* (`bifonia/data/lect_sense_marks.csv`).
 
