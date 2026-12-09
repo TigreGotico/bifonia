@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a1](https://github.com/TigreGotico/bifonia/tree/1.0.1a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a2...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: forma, sede and six noun/verb homographs \(apoio, rodo, bolo, cerca, tropeço, este\) [\#236](https://github.com/TigreGotico/bifonia/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a2](https://github.com/TigreGotico/bifonia/tree/1.0.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a1...1.0.0a2)
@@ -393,10 +401,6 @@
 ## [0.7.0a1](https://github.com/TigreGotico/bifonia/tree/0.7.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.6.0a3...0.7.0a1)
-
-**Merged pull requests:**
-
-- feat: write the trema for the pt-PT lects where Infopédia says \[ɡw\] or \[kw\] [\#96](https://github.com/TigreGotico/bifonia/pull/96) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.6.0a3](https://github.com/TigreGotico/bifonia/tree/0.6.0a3) (2026-11-25)
 
