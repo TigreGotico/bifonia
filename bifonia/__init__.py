@@ -21,7 +21,7 @@ import re
 
 from bifonia.data import (
     ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
-    lect_overrides,
+    lect_overrides, lect_sense_marks,
 )
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
@@ -119,8 +119,8 @@ def disambiguate(words: list, idx: int, pos: str = None, sense: str = None,
 # ── diacritics lookup ─────────────────────────────────────────────────────────
 # Non-canonical, non-AO1990 forms that force the correct vowel quality in a
 # downstream rule-based G2P (convention: acute = open, circumflex = closed).
-# Words with no meaningful diacritic change (ADP para/pelo) are omitted so
-# add_extra_diacritics returns them unchanged.
+# Words with no meaningful diacritic change (ADP para/pelo, the demonstrative
+# este) are omitted so add_extra_diacritics returns them unchanged.
 _DIACRITIZED: dict = {
     ("acordo",     "agreement"):  "acôrdo",
     ("acordo",     "wake"):       "acórdo",
@@ -193,6 +193,17 @@ _DIACRITIZED: dict = {
     ("entorno",    "spill"):      "entórno",
     ("almoço",     "lunch"):      "almôço",
     ("almoço",     "dine"):       "almóço",
+    ("apoio",      "support"):    "apôio",
+    ("apoio",      "back"):       "apôio",    # open ɔ in Brazil only: lect_sense_marks.csv
+    ("rodo",       "squeegee"):   "rôdo",
+    ("rodo",       "turn"):       "ródo",
+    ("bolo",       "cake"):       "bôlo",
+    ("bolo",       "devise"):     "bólo",
+    ("cerca",      "fence"):      "cêrca",
+    ("cerca",      "enclose"):    "cérca",
+    ("tropeço",    "stumble"):    "tropêço",
+    ("tropeço",    "trip"):       "tropéço",
+    ("este",       "east"):       "éste",
     ("rolo",       "roll"):       "rôlo",
     ("rolo",       "tumble"):     "rólo",
     ("soco",       "punch"):      "sôco",
@@ -540,6 +551,8 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     *abono*, *aceno*, *domo*, *empeno* and *desempeno* stay unmarked, and *soma*
     is always *sôma*. This is an inference, not a sourced rule; the README gives
     the evidence.
+    ``data/lect_sense_marks.csv`` holds marks of one sense of a word (*apóio*, the
+    Brazilian verb).
 
     Words outside the homograph table take the context-free marks of
     ``data/context_free_marks.csv``: a mark an older spelling norm wrote and the
@@ -551,6 +564,7 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     can pass ``context_free=False`` to write the homograph marks only.
     """
     overrides = lect_overrides(lang)
+    sense_marks = lect_sense_marks(lang)
     marks = context_free_marks(lang) if context_free else {}
     words = tokenize(sentence)
     caps = proper_flags(sentence)
@@ -562,7 +576,8 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
         elif base in overrides:
             diacritized = overrides[base]
         else:
-            diacritized = _DIACRITIZED.get((base, guess_sense(words, i, proper=caps[i])))
+            key = (base, guess_sense(words, i, proper=caps[i]))
+            diacritized = sense_marks.get(key, _DIACRITIZED.get(key))
         if diacritized:
             replacements[i] = diacritized
     if not replacements:

@@ -18,6 +18,9 @@ _MOTION_ADV = {"logo", "depois", "ontem", "hoje", "já", "todos", "todas"}
 _BUNDLE_THINGS = voc("bundle_things")       # unambiguous bundles: "molho de chaves"
 _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gathering verb
 _BUNDLE_VERBS  = voc("bundle_verbs")        # pick/buy/tie/hold → resolves the greens
+_EAST_HEADS = voc("este_east_heads")        # "zona este", "lado este"
+_EAST_CUES  = voc("este_east_cues")         # cardinal points: "este e oeste"
+_SEDE_SPEAKER_STATE = voc("sede_speaker_state")
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
 
 
@@ -46,6 +49,9 @@ def _resolve_sede(words: list, idx: int) -> str:
             seat += 2
     if prev_word == "de":                       # "morto de sede", "queixou-se de sede"
         thirst += 3
+    # "Estou com sede na sede": a speaker's state, even before a place word.
+    if prev_word == "com" and _prev2(words, idx) in _SEDE_SPEAKER_STATE:
+        thirst += 6
     if prev_word == "em" and next_word == "de":  # the legal locution "em sede de recurso"
         seat += 6
     if prev_word == "como":                     # "tem como sede a cidade" = HQ
@@ -70,6 +76,20 @@ def _resolve_sede(words: list, idx: int) -> str:
     if thirst > seat:
         return "thirst"
     return "thirst"
+
+
+def _resolve_este(words: list, idx: int) -> str:
+    """Return EAST (open ɛ, "a zona este", "no este do país") or THIS (the
+    demonstrative, closed e). A demonstrative is the default: only a head noun
+    before it, a "no/ao/do/pelo" before it, "a este de" or a cardinal point
+    nearby gives east.
+    """
+    prev_word = _prev(words, idx)
+    if prev_word in _EAST_HEADS or prev_word in {"no", "ao", "do", "pelo", "num"} \
+            or prev_word == "a" and _next(words, idx) == "de":
+        return "east"
+    window = (_strip(w) for i, w in enumerate(words) if abs(i - idx) <= 3 and i != idx)
+    return "east" if any(w in _EAST_CUES for w in window) else "this"
 
 
 def _resolve_molho(words: list, idx: int) -> str:
@@ -116,7 +136,7 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
 # Same-POS words whose resolution needs more than a cue competition.
 # The NOUN of "tola" is the head or the tola hardwood, one slug; the foolish
 # adjective carries NOUN too, but the POS scorer sends it to ADJ.
-_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho,
+_SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _resolve_este,
                     "tola": lambda words, idx: "head"}
 
 
