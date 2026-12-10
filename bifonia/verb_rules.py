@@ -14,6 +14,7 @@ advérbio"; Infopédia (https://www.infopedia.pt/dicionarios/lingua-portuguesa/f
 from bifonia.data import AUX_VERBS, DET, NUMERIC, PRON, QUANT, STOPPABLE_THINGS
 from bifonia.text import looks_verb as _looks_verb, strip_punct as _strip
 from bifonia.vocab import voc
+from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COPULA, _DET_QUANT,
     _DE_CONTRACTIONS, _ENCLITICS, _EVALUATIVE_ADJ, _FUNC_EXTRA, _FUNC_WORDS, _NEG_ADV,
@@ -160,7 +161,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     score = 0
 
     # Sentence-initial, so no article before it: likely a 1st-person verb.
-    if idx == 0 or _after_opening_time_adverb(words, idx):
+    if idx == 0 and not initial_noun_head(words, idx) or _after_opening_time_adverb(words, idx):
         score += 3
 
     if prev_word in PRON:
@@ -202,7 +203,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if (word != "para" and next_word in _DET_QUANT and next_word not in _CONTRACTED_DET
             and next_word not in _POSTPOSED_QUANT and not posto_inf):
         score += 3
-    elif idx == 0 and next_word in _DE_CONTRACTIONS:
+    elif idx == 0 and next_word in _DE_CONTRACTIONS and not initial_noun_head(words, idx):
         score += 1
 
     # The verb bucket of "corte" is the cut (a masculine noun) and the

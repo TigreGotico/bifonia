@@ -17,6 +17,7 @@ from bifonia.text import (
 )
 from bifonia.vocab import voc
 from bifonia.context import (
+    _finite_1sg, _is_verb_form,
     _ARTICLES, _COPULA, _DEFERRAL_ADV, _DET_QUANT, _ENCLITICS, _FUNC_WORDS, _INTENSIFIERS,
     _NEG_ADV, _PASSIVE_AUX, _SPEAKER_MARKERS, _TEMPORAL_CONJ, _has_participle_ending,
     _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _prev, _prev2,
@@ -44,7 +45,7 @@ _DET_QUANT_EXCL = DET | QUANT | _EXCL_DET
 _DET_QUANT_PRON = DET | QUANT | PRON
 _PRON_NEG_TEMPORAL = PRON | _NEG_ADV | _TEMPORAL_CONJ
 _COPULA_AUX = _COPULA | _PASSIVE_AUX | _PERFECT_AUX
-_DET_PRON = DET | PRON
+_DET_PRON = DET | PRON | {"ambos", "ambas"}
 
 
 def score_adp(words: list, idx: int) -> int:
@@ -231,6 +232,33 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
+# "Tem jogo com X, jogo para Y": the verb opens a list of nouns
+_EXISTENTIAL = {"tem", "têm", "há", "existe", "existem", "havia", "tinha", "tinham"}
+_LIST_ITEM_PREPS = {"para", "de", "do", "da", "dos", "das", "com", "em", "no", "na", "nos", "nas", "sem", "por"}
+# a word that opens a clause, so what follows is no item of the list ("Tem dias que acordo, jogo com eles")
+_CLAUSE_OPENERS = {"que", "quem", "quando", "onde", "se", "eu", "porque", "como"}
+
+
+def _repeated_list_noun(words: list, idx: int) -> bool:
+    """Return True for an item of a list that repeats one noun at least three times: the word
+    stands right after "tem" or "há" and before a preposition, each later occurrence follows a
+    comma or "e" and stands before a preposition, and no clause opens in the list or goes on
+    after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    word = words[idx]
+    stripped = [_strip(w) for w in words]
+    places = [k for k, w in enumerate(stripped) if w == word]
+    if len(places) < 3 or idx == places[0] or places[0] == 0 or stripped[places[0] - 1] not in _EXISTENTIAL:
+        return False
+    if any(_next(words, k) not in _LIST_ITEM_PREPS for k in places) \
+            or any(words[k - 1][-1] != "," and words[k - 1] != "e" for k in places[1:]):
+        return False
+    span = range(places[0], places[-1])
+    if _CLAUSE_OPENERS & {stripped[k] for k in span} or any(words[k][-1] in ".!?:;" for k in span):
+        return False
+    return not any(stripped[j - 1] == "e" and stripped[j] != word
+                   and (_is_verb_form(stripped[j]) or _finite_1sg(words, j)) for j in range(places[0] + 2, len(words)))
+
+
 def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
@@ -251,6 +279,8 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
     if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
         return "ADP"
+    if word in NOUNS_IPA and word in VERBS_IPA and _repeated_list_noun(words, idx):
+        return "NOUN"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
