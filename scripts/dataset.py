@@ -8,6 +8,8 @@ dataset.json         — same as JSON array
 hf/train.jsonl       — 80% split, stratified per (word, sense), for HF upload
 hf/test.jsonl        — 20% split
 
+A sentence that the split files in ``<out>/hf/`` already hold keeps its side.
+
 The bucket key is MEANING (`sense`); `pos` is a descriptive attribute. The
 `diacritized*` columns carry the disambiguating diacritic (acute = open vowel,
 circumflex = closed) restored on the homograph — the target for a
@@ -59,26 +61,41 @@ def build_records() -> list[dict]:
     return records
 
 
-def stratified_split(records: list[dict], test_frac: float = 0.2,
-                     seed: int = 42) -> tuple[list[dict], list[dict]]:
-    """Stratified, shuffled 80/20 split per (word, sense) so every bucket is
-    represented i.i.d. in both splits."""
+def stratified_split(records: list[dict], test_frac: float = 0.2, seed: int = 42,
+                     committed: dict[str, str] | None = None) -> tuple[list[dict], list[dict]]:
+    """An 80/20 split per (word, sense). A sentence of *committed*, which maps a sentence to
+    ``"train"`` or ``"test"``, stays on that side, so a new sentence never moves an old one
+    across the split. The other sentences of a class are shuffled with a seed of their class."""
+    committed = committed or {}
+    sides: dict[str, list[dict]] = {"train": [], "test": []}
     by_class: dict = defaultdict(list)
     for r in records:
-        by_class[(r["word"], r["sense"])].append(r)
+        if r["sentence"] in committed:
+            sides[committed[r["sentence"]]].append(r)
+        else:
+            by_class[(r["word"], r["sense"])].append(r)
+    in_test = {(r["word"], r["sense"]) for r in sides["test"]}
 
-    train, test = [], []
     for key, group in sorted(by_class.items()):
-        random.Random(f"{seed}:{key[0]}:{key[1]}").shuffle(group)   # a new word never moves another word's split
-        n_test = max(1, int(len(group) * test_frac))
-        test.extend(group[:n_test])
-        train.extend(group[n_test:])
+        random.Random(f"{seed}:{key[0]}:{key[1]}").shuffle(group)
+        n_test = int(len(group) * test_frac) or (key not in in_test)
+        sides["test"].extend(group[:n_test])
+        sides["train"].extend(group[n_test:])
+    train, test = sides["train"], sides["test"]
     rng = random.Random(seed)
-    rng.shuffle(train)
-    rng.shuffle(test)
+    for side in (train, test):
+        side.sort(key=lambda r: (r["word"], r["sense"], r["sentence"]))   # the order of a rerun is the same
+        rng.shuffle(side)
     overlap = {r["sentence"] for r in train} & {r["sentence"] for r in test}
     assert not overlap, f"train/test leakage: {len(overlap)} shared sentences"
     return train, test
+
+
+def committed_split(hf_dir: pathlib.Path) -> dict[str, str]:
+    """The side of each sentence in the split files of *hf_dir*."""
+    return {json.loads(line)["sentence"]: side for side in ("train", "test")
+            if (path := hf_dir / f"{side}.jsonl").exists()
+            for line in path.read_text(encoding="utf-8").splitlines()}
 
 
 def write_jsonl(records: list[dict], path: pathlib.Path) -> None:
@@ -115,7 +132,11 @@ def main():
     if args.hf:
         hf_dir = out / "hf"
         hf_dir.mkdir(exist_ok=True)
-        train, test = stratified_split(records, seed=args.seed)
+        committed = committed_split(hf_dir)
+        train, test = stratified_split(records, seed=args.seed, committed=committed)
+        moved = sum(committed.get(r["sentence"]) == "test" for r in train) \
+            + sum(committed.get(r["sentence"]) == "train" for r in test)
+        print(f"{len(committed)} sentences in the committed split, {moved} moved to the other side")
         write_jsonl(train, hf_dir / "train.jsonl")
         write_jsonl(test, hf_dir / "test.jsonl")
         print(f"HF splits → {hf_dir}/  (train={len(train)}, test={len(test)})")

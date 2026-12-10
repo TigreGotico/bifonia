@@ -93,7 +93,7 @@ hf/
   test.jsonl    # 20% per (word, sense) stratum
 ```
 
-Sentences are shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. This property matters for downstream consumers such as a BiLSTM sense classifier.
+Sentences are shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. A sentence that the committed split holds keeps its side when the corpus grows, so a model trained on an earlier train set never sees a test sentence of a later release. This property matters for downstream consumers such as a BiLSTM sense classifier.
 
 ---
 

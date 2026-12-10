@@ -207,7 +207,7 @@ Run the test suite as a sanity check:
 python -m pytest tests/test_disambiguate.py -v
 ```
 
-The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
+The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. A sentence that the committed split holds keeps its side when the corpus grows, so a model trained on an earlier train set never sees a test sentence of a later release. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
 
 Key metrics: sense accuracy, precision/recall per `sense`, and the per-bucket breakdown that isolates the minority shared-POS senses (`sede`, `forma`, `molho`), the hardest cases.
 
