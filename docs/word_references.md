@@ -500,6 +500,16 @@ These are written identically once the distinguishing accent is dropped in infor
 
 `bola`/`bôla` is the canonical example of the class.
 
+## Sentence-initial nouns, list items and *sobre*
+
+These rules keep a noun or a preposition closed where the scorer would read a verb. Each rule is in code and has a test row in `tests/test_sentence_initial_noun.py`.
+
+- *sobre ambos/ambas*: *ambos* and *ambas* after *sobre* count as a determiner, so *sobre ambas as pernas* is the preposition (no mark).
+- A sentence-initial roster word before *do*, *da*, *dos* or *das* is the noun when it is in `initial_nouns.voc`: *jogo*, *conforto*, *reforço*, *governo*, *emprego*, *erro*, *esforço*, *peso*, *almoço*, *abono*, *desemprego*, *desconforto* (*Jogo do Flamengo*, *Reforço do policiamento*). Any other word keeps the verb reading (*Apelo da sentença*, *Arroto da beleza*). Before *de* the noun rules decide.
+- A sentence-initial roster word before *e* is the noun when the phrase after *e* is a noun: *mais*, *muito*, *muita*, *muitos* or *muitas* stands before the next word, or that word ends in *-dade*, *-ção*, *-são*, *-mento*, *-agem*, *-eza*, *-ismo*, *-ência*, *-ância*, *-ura* or *-ez*, and it is no verb form (*Conforto e mais praticidade*, *Gosto e qualidade em cada detalhe*). *Jogo e ganho sempre* and *Acordo e tomo café* stay verbs.
+- A list item is the noun when it follows a comma or *e*, a preposition follows it, and either the sentence starts with *tem*, *têm*, *há*, *existe*, *existem*, *havia*, *tinha* or *tinham*, or the scorer reads an earlier occurrence of the same word as the noun (*Tem jogo com X, jogo para Y e jogo para Z*). *Chego cedo, jogo para ganhar e volto* stays a verb.
+- *sede* is thirst after a form of *ter*, *sentir* or *passar* (`sede_have_verbs.voc`) with no article, no seat noun within three words, and no *em*, *no*, *na*, *da* or *do* after it (*tenho sede de vencer*). *A empresa tem sede em Lisboa* and *a organização tem sede de operações em Paris* keep the seat reading.
+
 ## What makes a spelling pair heterophonic
 
 A *noun (closed) / verb (open)* spelling pair is genuinely **heterophonic** when both of these phonological conditions hold.

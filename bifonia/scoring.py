@@ -44,7 +44,7 @@ _DET_QUANT_EXCL = DET | QUANT | _EXCL_DET
 _DET_QUANT_PRON = DET | QUANT | PRON
 _PRON_NEG_TEMPORAL = PRON | _NEG_ADV | _TEMPORAL_CONJ
 _COPULA_AUX = _COPULA | _PASSIVE_AUX | _PERFECT_AUX
-_DET_PRON = DET | PRON
+_DET_PRON = DET | PRON | {"ambos", "ambas"}
 
 
 def score_adp(words: list, idx: int) -> int:
@@ -231,6 +231,30 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
+# "Tem bolo, jogo para as crianças e música": the verb opens a list of nouns
+_EXISTENTIAL = {"tem", "têm", "há", "existe", "existem", "havia", "tinha", "tinham"}
+_LIST_ITEM_PREPS = {"para", "de", "do", "da", "dos", "das", "com", "em", "no", "na", "nos", "nas", "sem", "por"}
+
+
+def _repeated_list_noun(words: list, idx: int) -> bool:
+    """Return True for a list item that repeats an earlier noun of the sentence: the word
+    follows a comma or "e", a preposition follows it, and an existential verb or the scorer's
+    NOUN reading of an earlier occurrence opens the list ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    word = words[idx]
+    if idx == 0 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
+            or _next(words, idx) not in _LIST_ITEM_PREPS:
+        return False
+    for k in range(idx):
+        if k == 0 and _strip(words[0]) in _EXISTENTIAL and not any(w[-1] in ".!?:;" for w in words[:idx]):
+            return True
+        if _strip(words[k]) == word:
+            earlier = list(words)
+            earlier[k] = word
+            if guess_pos(earlier, k, tail=words[k][len(word):]) == "NOUN":
+                return True
+    return False
+
+
 def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
     """Return the most likely UDEP POS tag for the ambiguous word at *idx*.
 
@@ -251,6 +275,8 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
     if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
         return "ADP"
+    if word in NOUNS_IPA and word in VERBS_IPA and _repeated_list_noun(words, idx):
+        return "NOUN"
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 

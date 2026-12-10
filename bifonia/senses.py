@@ -22,6 +22,7 @@ _BUNDLE_AMBIG  = voc("bundle_ambiguous")    # greens, bundle only with a gatheri
 _BUNDLE_VERBS  = voc("bundle_verbs")        # pick/buy/tie/hold → resolves the greens
 _EAST_HEADS = voc("este_east_heads")        # "zona este", "lado este"
 _SEDE_SPEAKER_STATE = voc("sede_speaker_state")
+_SEDE_HAVE = voc("sede_have_verbs")
 _SEDE_PLACE_PREPS = {"em", "no", "na", "nos", "nas"}
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
 
@@ -73,8 +74,15 @@ def _resolve_sede(words: list, idx: int) -> str:
         seat += 3
     window = [_strip(words[i]) for i in range(max(0, idx - 3), min(len(words), idx + 4))
               if i != idx]
-    seat += sum(w in _SEDE_SEAT for w in window)
+    seat_cues = sum(w in _SEDE_SEAT for w in window)
+    seat += seat_cues
     thirst += sum(w in _SEDE_THIRST for w in window)
+    # "tenho sede de vencer", "sente sede": thirst, unless a seat noun or an owner stands near
+    # ("a empresa tem sede de operações em Paris", "tem sede em Lisboa", "tem sede da empresa").
+    if prev_word in _SEDE_HAVE and not seat_cues \
+            and next_word not in _SEDE_PLACE_PREPS | {"da", "do", "das", "dos"} \
+            and not (next_word == "de" and next2 in DET):
+        thirst += 6
 
     if seat > thirst:
         return "seat"

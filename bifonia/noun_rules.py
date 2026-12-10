@@ -3,6 +3,7 @@
 from bifonia.data import DET, NUMERIC, POS_AMBIGUOUS, PRON, QUANT
 from bifonia.text import fold as _fold, strip_punct as _strip
 from bifonia.vocab import voc
+from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COORDINATION, _COPULA,
     _DEFERRAL_ADV, _DET_QUANT, _DE_CONTRACTIONS, _EVALUATIVE_ADJ, _INTENSIFIERS, _NEG_ADV,
@@ -116,7 +117,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
             and (prev_word in _FEM_DET or prev_word.endswith(("a", "s"))) \
             and (prev_word != "a" or next_word == "menos"):
         return 0
-    score = 0
+    score = 3 if initial_noun_head(words, idx) else 0
     # An intensifier before "sobre" is an adverb ("sabe muito sobre X"), and
     # "a/uma tola" fits the noun and the substantive adjective equally.
     if prev_word in _DET_QUANT and not (word == "sobre" and prev_word in _SOBRE_INTENS) \
