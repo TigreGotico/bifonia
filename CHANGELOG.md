@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a1](https://github.com/TigreGotico/bifonia/tree/1.0.3a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.2a1...1.0.3a1)
+
+**Merged pull requests:**
+
+- fix: sentence-initial nouns, repeated list items, sobre ambas and tenho sede de [\#240](https://github.com/TigreGotico/bifonia/pull/240) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a1](https://github.com/TigreGotico/bifonia/tree/1.0.2a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.1a1...1.0.2a1)
@@ -393,10 +401,6 @@
 ## [0.7.1a2](https://github.com/TigreGotico/bifonia/tree/0.7.1a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a1...0.7.1a2)
-
-**Merged pull requests:**
-
-- docs: benchmark table from committed results, scope line [\#102](https://github.com/TigreGotico/bifonia/pull/102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.1a1](https://github.com/TigreGotico/bifonia/tree/0.7.1a1) (2026-11-26)
 
