@@ -25,6 +25,13 @@ def _read(sentence):
     "Para nós, é igual.",
     "Para a Maria, tudo bem.",
     "Para quem não sabe, eu explico.",
+    "Para sempre teu.",
+    "Para quando é a entrega?",
+    "Para lá de bom.",
+    "Para hoje, é tudo.",
+    "Para além disso, há mais.",
+    "Para clientes novos, há desconto.",
+    "Não, para já não.",
 ])
 def test_clause_initial_para_is_the_preposition(sentence):
     assert _read(sentence) == PREP
@@ -37,9 +44,19 @@ def test_clause_initial_para_is_the_preposition(sentence):
     "Para tudo.",
     "Para agora mesmo!",
     "Para imediatamente!",
+    "Para e pensa.",
+    "Para ou eu grito.",
+    "Para por favor.",
+    "Para senão cais.",
+    "Para quieto!",
     "Ele para sempre aqui.",
     "O carro para.",
     "O autocarro para em frente à escola.",
 ])
 def test_verb_cue_keeps_parar(sentence):
     assert _read(sentence) == VERB
+
+
+@pytest.mark.xfail(strict=True, reason="'para já' is the fixed phrase 'for now', so a verb before 'já' reads the preposition")
+def test_the_verb_before_ja_reads_the_preposition():
+    assert _read("Para já com isso!") == VERB

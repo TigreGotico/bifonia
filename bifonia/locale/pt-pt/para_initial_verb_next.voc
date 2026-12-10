@@ -1,6 +1,6 @@
 # para_initial_verb_next.voc — Words after a clause-initial 'para' that keep the verb parar
-# ('Para de chorar', 'Para com isso', 'Para aí', 'Para agora'). Any other word after it reads
-# the preposition ('Para mais informações', 'Para já').
+# ('Para de chorar', 'Para com isso', 'Para aí', 'Para e pensa', 'Para quieto'). Any other word
+# after it reads the preposition ('Para mais informações', 'Para já', 'Para sempre', 'Para quando').
 #
 # Format: one term per line, lowercase; '#' starts a comment.
 
@@ -10,10 +10,15 @@ aqui
 ali
 com
 de
+e
 enquanto
 imediatamente
-lá
-logo
-quando
-sempre
+mas
+ou
+por
+quieta
+quietas
+quieto
+quietos
+senão
 tudo

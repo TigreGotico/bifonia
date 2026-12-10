@@ -109,7 +109,7 @@ The scorer inspects a **±4-word window**. Representative signals:
 - Copular verb before (é, está, ficou) → ADJ (+5)
 - `DET NOUN ADJ` attributive pattern (DET at −2) → ADJ (+4), guarded at clause boundaries
 - Control verb (aprendeu, começou, and others) in prev2–prev4 before `a colher` → VERB (+6)
-- `para` that opens a clause (first word, or after `.,;:!?`), with no punctuation on it and a next word that is neither an `AFTER_PREP` word nor in `para_initial_verb_next.voc` → ADP (+4). The words `de`, `com`, `aí`, `aqui`, `ali`, `lá`, `agora`, `imediatamente`, `sempre`, `logo`, `tudo`, `quando` and `enquanto` keep the verb *parar*. Any other word reads the preposition (`Para mais informações`, `Para já`, `Para 821 mil`).
+- `para` that opens a clause (first word, or after `.,;:!?`), with no punctuation on it and a next word that is neither an `AFTER_PREP` word nor in `para_initial_verb_next.voc` → ADP (+4). The words `de`, `com`, `aí`, `aqui`, `ali`, `agora`, `imediatamente`, `tudo`, `enquanto`, `e`, `ou`, `mas`, `senão`, `por` and `quieto` keep the verb *parar*. Any other word reads the preposition (`Para mais informações`, `Para já`, `Para sempre`, `Para quando`, `Para 821 mil`). Known limits: `Para já com isso!` reads the preposition, and `Para aqui chegar, demorei.` and `Para com ele, fui sincero.` read the verb.
 
 ### Where it struggles
 
