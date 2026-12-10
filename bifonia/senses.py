@@ -189,6 +189,31 @@ def _resolve_interesse(words: list, idx: int) -> str:
     return "interest"
 
 
+_DEMOS_SKIP = {"nós", "não", "nunca", "também", "sempre"}
+_DEMOS_DIRECT = voc("demos_subjunctive_direct")
+_DEMOS_BEFORE_QUE = voc("demos_subjunctive_before_que")
+
+
+def _resolve_demos(words: list, idx: int) -> str:
+    """Return "give_subj" (closed e) when a subjunctive trigger governs "demos": a word of
+    `demos_subjunctive_direct.voc` ("talvez demos"), or "que" after a word of
+    `demos_subjunctive_before_que.voc` ("para que demos"). Nós, não and a few adverbs may stand
+    between. Any other "demos" is the preterite (open e): "ontem demos", "disse que demos"."""
+    j = idx - 1
+    while j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in _DEMOS_SKIP:
+        j -= 1
+    if j < 0 or words[j][-1] in _PUNCT_END:
+        return "gave"
+    trigger = _strip(words[j])
+    if trigger in _DEMOS_DIRECT:
+        return "give_subj"
+    if trigger != "que" or j == 0:
+        return "gave"
+    before = _strip(words[j - 1])
+    pair = f"{_strip(words[j - 2])} {before}" if j > 1 else ""
+    return "give_subj" if before in _DEMOS_BEFORE_QUE or pair in _DEMOS_BEFORE_QUE else "gave"
+
+
 def _resolve_forma_round(words: list, idx: int) -> bool:
     """Return True for "uma forma redonda de/para ..." or at the clause end: a
     round baking tin. "A forma do produto é redonda" is the shape."""
@@ -256,6 +281,7 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "namoro": _resolve_noun_or_1sg("courtship", "date"),
                     "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True),
                     "interesse": _resolve_interesse,
+                    "demos": _resolve_demos,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
 

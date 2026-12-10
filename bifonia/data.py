@@ -289,6 +289,13 @@ DEFAULT_POS: dict = {
     # the verb needs a direct cue (senses.py)
     "aposto": "NOUN", "boto": "NOUN", "esgoto": "NOUN", "esposo": "NOUN",
     "interesse": "NOUN", "modelo": "NOUN", "namoro": "NOUN", "nego": "NOUN",
+    # noun with a closed vowel, verb with an open one: the generic noun and verb rules decide
+    "controlo": "NOUN", "reembolso": "NOUN", "concerto": "NOUN", "endereço": "NOUN",
+    "segredo": "NOUN",
+    # "confesso que ...": the verb is the common reading, the adjective needs a noun before it
+    "confesso": "VERB",
+    # both senses are verbs (preterite and present subjunctive); a resolver decides (senses.py)
+    "demos": "VERB",
 }
 assert set(DEFAULT_POS) == AMBIGUOUS_WORDS, (
     f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(DEFAULT_POS)}"

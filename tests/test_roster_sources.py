@@ -13,6 +13,8 @@ STATUSES = {"sourced", "scraped", "rule", "unsourced"}
 DATASET = "infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: https://www.infopedia.pt/"
 PRIBERAM = "Languages/Portuguese/Orthography and Dictionaries/priberam_"
 WIKTIONARY = "Wiktionary (en) "
+LEXICON = "portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba: https://"
+GRAMMAR = "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. "
 RULING = "Miro (native speaker) ruling"
 VARIABLE = "variable ó/ô"
 SEP = " ; "
@@ -54,7 +56,7 @@ def assert_sourced(src):
             path, _, quote = part.partition("|")
             assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), src
         else:
-            assert part.startswith((DATASET, WIKTIONARY)) or part in (RULING, VARIABLE), src
+            assert part.startswith((DATASET, WIKTIONARY, LEXICON, GRAMMAR)) or part in (RULING, VARIABLE), src
 
 
 def test_variable_alone_is_not_a_source():
@@ -68,7 +70,7 @@ def test_status_counts(capsys):
     counts = collections.Counter(r["status"] for r in _rows())
     with capsys.disabled():
         print("\nroster status counts:", dict(sorted(counts.items())))
-    assert counts == {"sourced": 328}
+    assert counts == {"sourced": 342}
     assert counts["unsourced"] == 0
 
 

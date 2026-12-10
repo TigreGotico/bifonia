@@ -1,7 +1,7 @@
 # bifonia: word references
 
 <!-- agent-hint
-covers: the IPA, senses and cues of each of the 146 roster words
+covers: the IPA, senses and cues of each of the 153 roster words
 source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
 verify: python -m pytest -q tests/test_infopedia.py
@@ -12,7 +12,7 @@ Per-word reference for European-Portuguese (pt-PT) heterophonic homographs: word
 
 The disambiguation key is the **meaning** (`sense`), the `pos` column is the descriptive grammatical reading of that sense and may repeat (both senses of `sede` are nouns).
 
-The page lists all 146 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives the last 14. The IPA on this page is the Infopédia transcription, except for those 14 words.
+The page lists all 153 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives 14 more, and [Lexicon-sourced pairs](#lexicon-sourced-pairs) gives the last 7. The IPA on this page is the Infopédia transcription, except for those 21 words.
 
 ## Diacritic convention
 
@@ -617,6 +617,24 @@ For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. 
 In all other text, *a este de Paris* included, the word stays unmarked.
 
 In Portugal the verb *apoio* is closed, so only pt-BR and pt-UY write *apóio* (`bifonia/data/lect_sense_marks.csv`).
+
+## Lexicon-sourced pairs
+
+Infopédia has no heterophone entry for these seven words. The noun or adjective reading is the pt-PT row of the [unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) at revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba, which cites the Infopédia entry (and, for *confesso*, the pt.wiktionary entry of the verb). A first-conjugation verb form with a stem *e* or *o* before no nasal or palatal has an open vowel in the stem-stressed present (Cunha & Cintra, *Nova Gramática do Português Contemporâneo*, p. 429: *levo*, *levas*, *leva* with open [ɛ]; *rogo*, *rogas* with open [ɔ]; p. 431: the models *levar* and *lograr*). *demos* is Cunha & Cintra p. 85, obs. 3: in Portugal the vowel is closed [e] in the present subjunctive and open [ɛ] in the preterite.
+
+| Word | Senses | IPA contrast | Source |
+|------|--------|--------------|--------|
+| controlo | control (noun) / oversee (verb, *controlar*) | kõˈtɾolu (closed) vs kõˈtɾɔlu (open) | Infopédia *controlo*; model *lograr* |
+| reembolso | refund (noun) / reimburse (verb, *reembolsar*) | ʀjẽˈboɫsu (closed) vs ʀjẽˈbɔɫsu (open) | Infopédia *reembolso*; model *lograr* |
+| concerto | concert (noun) / arrange (verb, *concertar*) | kõˈseɾtu (closed) vs kõˈsɛɾtu (open) | Infopédia *concerto*; model *levar* |
+| endereço | address (noun) / direct (verb, *endereçar*) | ẽdɨˈɾesu (closed) vs ẽdɨˈɾɛsu (open) | Infopédia *endereço*; model *levar* |
+| segredo | secret (noun) / whisper (verb, *segredar*) | sɨˈɡɾedu (closed) vs sɨˈɡɾɛdu (open) | Infopédia *segredo*; model *levar* |
+| confesso | confess (verb, *confessar*) / confessed (adjective, *réu confesso*) | kõˈfɛsu (open) vs kõˈfesu (closed) | pt.wiktionary *confesso*; Infopédia *confesso*; model *levar* |
+| demos | gave (preterite of *dar*) / that we give (present subjunctive) | ˈdɛmuʃ (open) vs ˈdemuʃ (closed) | Cunha & Cintra p. 85 |
+
+The noun is the default of *controlo*, *reembolso*, *concerto*, *endereço* and *segredo*, and the verb is the default of *confesso*. The generic noun and verb rules choose the sense (`bifonia/scoring.py`, `bifonia/noun_rules.py`, `bifonia/verb_rules.py`): a determiner before the word gives the noun, *eu* before it or an enclitic after it gives the verb, and a noun before *confesso* gives the adjective. The sentence *Não há segredo nenhum* reads as the verb, because the generic rules read *nenhum* after the word as an object.
+
+*demos* has two verb senses, so a resolver reads the clause (`bifonia/senses.py`). The present subjunctive needs a trigger: a word of `demos_subjunctive_direct.voc` right before it (*talvez demos*, *embora demos*), or *que* after a word of `demos_subjunctive_before_que.voc` (*para que demos*, *é preciso que demos*, *a fim de que demos*). *nós*, *não*, *nunca*, *também* and *sempre* may stand between. Every other *demos* is the preterite (*ontem demos*, *disse que demos*). The hortative *Demos graças* and *Não demos importância* read as the preterite, because nothing in the sentence tells them from it.
 
 ---
 [← Lects](lects.md) · [Index](index.md)

@@ -222,10 +222,10 @@ def test_a_full_stop_after_a_closing_quote_or_bracket_ends_a_sentence(sentence, 
      [False, False, True, False, False, False]),
     # Choro IV is the title of a piece of music: the noun "weeping".
     ("Ouvi o concerto. Choro IV é a minha peça preferida.",
-     "Ouvi o concerto. Chôro IV é a minha peça preferida.",
+     "Ouvi o concêrto. Chôro IV é a minha peça preferida.",
      [False, False, False, True, False, False, False, False, False, False]),
     ("Ouvi o concerto. Choro n.º 13 é a minha peça preferida.",
-     "Ouvi o concerto. Chôro n.º 13 é a minha peça preferida.",
+     "Ouvi o concêrto. Chôro n.º 13 é a minha peça preferida.",
      [False, False, False, True, False, False, False, False, False, False, False, False]),
 ])
 def test_the_first_word_of_every_sentence_can_start_a_name(sentence, expected, flags):

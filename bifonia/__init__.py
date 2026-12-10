@@ -432,6 +432,20 @@ _DIACRITIZED: dict = {
     ("força", "go_ahead"): "fôrça",
     ("fora",       "outside"):    "fóra",     # adverb     = open ɔ
     ("fora",       "had_been"):   "fôra",     # ser/ir     = closed o
+    ("controlo", "control"): "contrôlo",
+    ("controlo", "oversee"): "contrólo",
+    ("reembolso", "refund"): "reembôlso",
+    ("reembolso", "reimburse"): "reembólso",
+    ("concerto", "concert"): "concêrto",
+    ("concerto", "arrange"): "concérto",
+    ("endereço", "address"): "enderêço",
+    ("endereço", "direct"): "enderéço",
+    ("segredo", "secret"): "segrêdo",
+    ("segredo", "whisper"): "segrédo",
+    ("confesso", "confess"): "confésso",
+    ("confesso", "confessed"): "confêsso",
+    ("demos", "gave"): "démos",
+    ("demos", "give_subj"): "dêmos",
 }
 
 
