@@ -135,13 +135,28 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
                                           "entre", "a", "ao", "que"}
 
 
+_SUBORDINATORS = voc("clause_subordinators")
+
+
+def _subordinate_clause_before(words: list, idx: int) -> bool:
+    """Return True when the comma clause before the word opens with a subordinator."""
+    start = idx - 1
+    while start > 0 and words[start - 1][-1] not in ".,;:!?":
+        start -= 1
+    pair = " ".join(_strip(w) for w in words[start:start + 2])
+    return _strip(words[start]) in _SUBORDINATORS or pair in _SUBORDINATORS
+
+
 def _comma_clause_object(words: list, idx: int) -> bool:
     """Return True when a comma stands right before the word, no punctuation follows it and an
-    object word follows it ("X a X" is a noun)."""
+    object word follows it. A bare "a" is an object only after a subordinate clause: after
+    "Bem," or "Sim," it is a preposition ("segredo a dois")."""
     next_word = _next(words, idx)
-    return (idx > 0 and words[idx - 1][-1] == "," and words[idx][-1] not in _PUNCT_END
-            and next_word in _OBJECT_START | _ARTICLES
-            and not (next_word == "a" and _next2(words, idx) == _strip(words[idx])))
+    if idx == 0 or words[idx - 1][-1] != "," or words[idx][-1] in _PUNCT_END:
+        return False
+    if next_word == "a":
+        return _subordinate_clause_before(words, idx) and _next2(words, idx) != _strip(words[idx])
+    return next_word in _OBJECT_START | _ARTICLES
 
 
 def _after_neg(words: list, idx: int) -> bool:

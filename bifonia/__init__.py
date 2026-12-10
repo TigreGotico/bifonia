@@ -44,16 +44,18 @@ __all__ = [
 
 # A word and the punctuation after it. That punctuation can follow the closing
 # quotes » ” ’ › " ' or the closing brackets ) ] ("Jogo»." or "(Jogo)."); the
-# closer itself is not kept. A spaced dash after "não" counts as a comma.
+# closer itself is not kept.
 _TOKEN = re.compile(r"(-?\w+)(?:[»”’›\"')\]]*([.,;:!?…]+|\s+[—–](?=\s)))?")
 _WORD = re.compile(r"\w+")
+# "não" before an opening quote or bracket ends its clause like a comma ('Não "concerto" mas outra').
+_NAO_BEFORE_OPENING = re.compile(r"\b(não)(?=\s+[\"“«'‘(\[])", re.I)
 
 
 def _tokens(text: str) -> list:
     """Split *text* into the tokens of :func:`tokenize`, in their original case,
-    with ``…`` written ``...`` and a spaced dash after "não" written ``,``."""
+    with ``…`` written ``...`` and a spaced dash, quote or bracket after "não" written ``,``."""
     tokens = []
-    for word, punct in _TOKEN.findall(text):
+    for word, punct in _TOKEN.findall(_NAO_BEFORE_OPENING.sub(r"\1,", text)):
         if punct.strip() in ("—", "–"):
             punct = "," if word.lower() == "não" else ""
         tokens.append((word + punct).replace("…", "..."))

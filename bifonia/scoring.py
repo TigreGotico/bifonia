@@ -129,7 +129,7 @@ def score_adp(words: list, idx: int) -> int:
 
 
 _SOLTA_OBJECT_DET = {"um", "uma", "uns", "umas", "o", "os", "as", "a"}
-_SOLTA_SUBORDINATORS = {"quando", "que", "se", "enquanto", "porque", "mal", "caso", "embora"}
+_SOLTA_SUBORDINATORS = voc("clause_subordinators")
 _SOLTA_PROCLITICS = {"se", "me", "te", "lhe", "nos", "vos"}
 _PUNCT_MARKS = ".,;:!?"
 _NOT_OBJECT = voc("prep_governing") | voc("ambiguous_preps") | voc("time_adverbs") | voc("adv_bridge") | voc("conj_subjunctive") | {"antes", "sem", "entre", "durante", "perante", "sobre", "após", "contra"}
