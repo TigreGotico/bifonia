@@ -9,7 +9,7 @@ from bifonia.text import (
 from bifonia.vocab import voc
 from bifonia.noun_rules import _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
-from bifonia.context import _ARTICLES, _COPULA, _left, _next, _next2, _prev, _prev2
+from bifonia.context import _ARTICLES, _COPULA, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2
 
 
 # meaning cues of the two noun senses of "sede"
@@ -135,16 +135,25 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
                                           "entre", "a", "ao", "que"}
 
 
+# Words whose verb needs a cue: the noun is the default.
+NOUN_DEFAULT_WORDS = ("controlo", "reembolso", "concerto", "endereço", "segredo")
 _SUBORDINATORS = voc("clause_subordinators")
 
 
 def _subordinate_clause_before(words: list, idx: int) -> bool:
-    """Return True when the comma clause before the word opens with a subordinator."""
+    """Return True when the comma clause before the word opens with a subordinator and holds
+    a finite verb form after it."""
     start = idx - 1
     while start > 0 and words[start - 1][-1] not in ".,;:!?":
         start -= 1
     pair = " ".join(_strip(w) for w in words[start:start + 2])
-    return _strip(words[start]) in _SUBORDINATORS or pair in _SUBORDINATORS
+    if pair in _SUBORDINATORS:
+        first = start + 2
+    elif _strip(words[start]) in _SUBORDINATORS:
+        first = start + 1
+    else:
+        return False
+    return any(_is_verb_form(_strip(words[j])) or _finite_1sg(words, j) for j in range(first, idx))
 
 
 def _comma_clause_object(words: list, idx: int) -> bool:

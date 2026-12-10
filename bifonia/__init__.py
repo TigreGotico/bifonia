@@ -26,7 +26,7 @@ from bifonia.data import (
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos
-from bifonia.senses import _CUE_ONLY, resolve_sense as _resolve_sense
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, resolve_sense as _resolve_sense
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -45,17 +45,17 @@ __all__ = [
 # A word and the punctuation after it. That punctuation can follow the closing
 # quotes » ” ’ › " ' or the closing brackets ) ] ("Jogo»." or "(Jogo)."); the
 # closer itself is not kept.
-_TOKEN = re.compile(r"(-?\w+)(?:[»”’›\"')\]]*([.,;:!?…]+|\s+[—–](?=\s)))?")
+_NOUN_DEFAULT_PATTERN = "(?:" + "|".join(NOUN_DEFAULT_WORDS) + ")"
+_TOKEN = re.compile(r"(-?\w+)(?:[»”’›\"')\]]*([.,;:!?…]+|\s+[—–](?=\s+" + _NOUN_DEFAULT_PATTERN + r"\b)))?")
 _WORD = re.compile(r"\w+")
-# "não" before an opening quote or bracket ends its clause like a comma ('Não "concerto" mas outra').
-_NAO_BEFORE_OPENING = re.compile(r"\b(não)(?=\s+[\"“«'‘(\[])", re.I)
 
 
 def _tokens(text: str) -> list:
     """Split *text* into the tokens of :func:`tokenize`, in their original case,
-    with ``…`` written ``...`` and a spaced dash, quote or bracket after "não" written ``,``."""
+    with ``…`` written ``...``. A spaced dash after "não" and before one of the
+    five noun-default words (``Não — segredo nenhum``) is written ``,``."""
     tokens = []
-    for word, punct in _TOKEN.findall(_NAO_BEFORE_OPENING.sub(r"\1,", text)):
+    for word, punct in _TOKEN.findall(text):
         if punct.strip() in ("—", "–"):
             punct = "," if word.lower() == "não" else ""
         tokens.append((word + punct).replace("…", "..."))
