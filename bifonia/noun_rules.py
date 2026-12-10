@@ -27,6 +27,7 @@ _FORMA_SHAPE_NEXT = voc("forma_shape_next")
 _FORMA_LIGHT_VERBS = voc("forma_light_verbs")
 _MOULD_FORMA_HEADS = {"pão", "pães"}
 _FORMA_MANNER_COMPLEMENTS = {"alguma", "nenhuma", "geral", "que", "tal"}
+_CLAUSE_MOULD_CUES = {"asse", "unte"}
 _ADJ_OBJECT_DET = {"os", "as", "um", "uma", "uns", "umas", "este", "esta", "esse",
                    "essa", "aquele", "aquela"}
 _SING_ARTICLES = voc("sing_articles")
@@ -276,7 +277,10 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        toks = [_strip(w) for w in _clause(words, idx)]
+        # The imperatives count in their own clause only: "Asse o bolo; a forma dele
+        # ficou perfeita" is the shape. Every other cue reads the whole text.
+        clause = {_strip(w) for w in _clause(words, idx)}
+        toks = [t for t in map(_strip, words) if t not in _CLAUSE_MOULD_CUES or t in clause]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.
