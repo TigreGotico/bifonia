@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2a1](https://github.com/TigreGotico/bifonia/tree/1.1.2a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.1a1...1.1.2a1)
+
+**Merged pull requests:**
+
+- fix: read a clause-initial para as the preposition unless a verb cue follows [\#252](https://github.com/TigreGotico/bifonia/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.1a1](https://github.com/TigreGotico/bifonia/tree/1.1.1a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.0a1...1.1.1a1)
@@ -393,10 +401,6 @@
 ## [0.7.2a2](https://github.com/TigreGotico/bifonia/tree/0.7.2a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.2a1...0.7.2a2)
-
-**Merged pull requests:**
-
-- docs: the support table gives the measured rules accuracy [\#117](https://github.com/TigreGotico/bifonia/pull/117) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.2a1](https://github.com/TigreGotico/bifonia/tree/0.7.2a1) (2026-11-28)
 
