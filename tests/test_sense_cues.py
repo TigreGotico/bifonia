@@ -307,3 +307,36 @@ def test_colher_after_a_preposition_is_the_clitic_and_the_harvest(sentence):
 ])
 def test_colher_after_a_governor_or_a_time_span_before_a_list_is_the_harvest(sentence):
     assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Pus a colher, a faca e o garfo na mesa.",
+    "Põe a colher, a faca e o garfo na mesa.",
+    "Ponho a colher, a faca e o garfo na gaveta.",
+    "Meti a colher, o garfo e a faca na gaveta.",
+    "Mete a colher, o garfo e a faca na gaveta.",
+    "Ele meteu a colher, a faca e o garfo no bolso.",
+    "Mandei a colher, o prato e o copo para a cozinha.",
+    "Manda a colher, o prato e o copo para a cozinha.",
+    "Mandei-lhe a colher, a faca e o garfo.",
+    "Pus-lhe a colher, a faca e o garfo ao lado.",
+    "Pus na mesa a colher, a faca e o garfo.",
+    "Mete na gaveta a colher, o garfo e a faca.",
+    "Todo o dia a colher, o garfo e a faca ficaram na mesa.",
+    "A tarde a colher, a faca e o garfo ficaram ali.",
+    "Pôs a colher, a faca e o garfo na mesa.",
+    "Ela pôs a colher, a faca e o garfo na mesa.",
+])
+def test_colher_as_the_object_of_a_verb_without_clitic_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Pôs-se a colher, a uva e o figo.",
+    "Mandou-os a colher, a uva e o figo.",
+    "Meteram-se a colher, as uvas e os figos.",
+    "Limitei-me a colher, a fruta e a uva.",
+    "Ela se pôs a colher, a azeitona e a uva.",
+])
+def test_colher_after_a_verb_with_a_reflexive_or_object_clitic_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"

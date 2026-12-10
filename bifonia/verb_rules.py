@@ -30,6 +30,10 @@ _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
 _COLHER_ASPECT = voc("colher_aspect_verbs")
 _COLHER_TIME_SPANS = voc("colher_time_spans")
+_COLHER_CLITIC_GOVERNORS = voc("colher_clitic_governors")
+_ACC_ENCLITICS = {"-me", "-te", "-se", "-nos", "-vos", "-o", "-a", "-os", "-as", "-lo", "-la",
+                  "-los", "-las", "-no", "-na", "-nas"}
+_PROCLITICS = {"me", "te", "se", "nos", "vos", "o", "a", "os", "as"}
 _PARA_VERB_NEXT = voc("para_verb_next")
 _OPTATIVE_ADV = voc("optative_adv")     # talvez/oxalá/tomara → present subjunctive
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
@@ -148,11 +152,31 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
 _CLITIC_PREPS = {"de", "para", "sem", "até", "por", "após", "ao"}
 
 
-def _left_verbs(words: list, idx: int) -> list:
-    """Return the 3 stripped tokens before the word before *idx*, nearest first,
-    without enclitic tokens ("ensinou", "-lhe", "o", "pai", "a" gives "pai", "o",
-    "ensinou")."""
-    return [w for w in _left(words, idx, 7)[1:] if not w.startswith("-")][:3]
+def _governed_by_a_verb(words: list, idx: int) -> bool:
+    """Return True when one of the 3 words before the "a" of "a colher" governs
+    "a" + infinitive. Enclitic tokens ("-lhe") do not count as words. A verb of
+    the clitic list governs only with an accusative or reflexive clitic."""
+    pos = [i for i in range(idx - 2, max(idx - 8, -1), -1) if not words[i].startswith("-")][:3]
+    for i in pos:
+        w = _strip(words[i])
+        if w in _COLHER_ASPECT:
+            return True
+        if w in _COLHER_CLITIC_GOVERNORS and (
+                i + 1 < len(words) and _strip(words[i + 1]) in _ACC_ENCLITICS
+                or i > 0 and _strip(words[i - 1]) in _PROCLITICS):
+            return True
+    return False
+
+
+def _inside_time_span(words: list, idx: int) -> bool:
+    """Return True when the word before "a colher" ends a time span that is not
+    the first constituent ("passaram a tarde a colher"; not "a tarde a colher")."""
+    if idx < 2 or _strip(words[idx - 2]) not in _COLHER_TIME_SPANS:
+        return False
+    i = idx - 2
+    while i > 0 and (_strip(words[i - 1]) in _DET_QUANT or _strip(words[i - 1]) in _COLHER_TIME_SPANS):
+        i -= 1
+    return i > 0
 
 
 def _noun_list_after(words: list, idx: int) -> bool:
@@ -314,14 +338,14 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if control_a:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
-        and any(w in _COLHER_ASPECT for w in _left_verbs(words, idx))
+        and _governed_by_a_verb(words, idx)
     # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
     # A verb that takes "a" + infinitive before it keeps the harvest. Ungoverned,
     # "a colher" is the spoon before a comma that opens a noun list ("Não a
     # colher, a casa", "Dá-me a colher, a faca e o garfo") and before "muito"
     # plus an adjective or a verb that ends its clause with a comma ("Nunca a
     # colher muito grande", "Quando a colher muito cresce, paro").
-    clitic_or_span = prev2_word in _CLITIC_PREPS or prev2_word in _COLHER_TIME_SPANS
+    clitic_or_span = prev2_word in _CLITIC_PREPS or _inside_time_span(words, idx)
     no_object = not clitic_or_span and (
         tail == "," and _noun_list_after(words, idx)
         or next_word == "muito" and (
