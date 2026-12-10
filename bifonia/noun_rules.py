@@ -111,11 +111,24 @@ def _molho_takes_object(words: list, idx: int) -> bool:
 def forma_is_shape_construction(words: list, idx: int) -> bool:
     """Return True for "forma" in a fixed shape construction, before any mould cue:
     a bare "forma" after a form of dar, ganhar, tomar or perder ("dá forma"), and
-    "de forma" as manner ("de forma lenta"), except "pão de forma"."""
+    "de forma" as manner ("de forma lenta"), except "pão de forma". A bare "forma"
+    after a comma, or with a mould cue after it, is the object of the verb."""
     prev_word = _prev(words, idx)
     if prev_word in _FORMA_LIGHT_VERBS:
-        return True
+        # "Ganhei forma de silicone", "Toma, forma de bolo para ti": the mould as an object.
+        after = _next2(words, idx) if _next(words, idx) == "de" else _next(words, idx)
+        return after not in _MOULD_CUES and words[idx - 1][-1:] != ","
     return prev_word == "de" and not forma_is_mould_compound(words, idx)
+
+
+def _clause(words: list, idx: int) -> list:
+    """The tokens of the clause of *idx*: a token that ends in . ; ! or ? closes a clause."""
+    start, end = idx, idx
+    while start > 0 and words[start - 1][-1:] not in ".;!?":
+        start -= 1
+    while end < len(words) - 1 and words[end][-1:] not in ".;!?":
+        end += 1
+    return words[start:end + 1]
 
 
 def forma_is_mould_compound(words: list, idx: int) -> bool:
@@ -263,7 +276,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        toks = [_strip(w) for w in words]
+        toks = [_strip(w) for w in _clause(words, idx)]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.

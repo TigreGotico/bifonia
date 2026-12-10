@@ -76,16 +76,35 @@ REJECTED = [
     ("Bebi água porque tinha sede e fui à sede da empresa, mas a sede continuava.", "sede",
      [("thirst", "sêde"), ("seat", "séde"), ("thirst", "sêde")]),
     ("Fui à sede da empresa com muita sede.", "sede", [("seat", "séde"), ("thirst", "sêde")]),
+    ("Asse o bolo; a forma dele ficou perfeita.", "forma", [("shape", "fórma")]),
+    ("Asse e coma; a forma do bolo é bonita.", "forma", [("shape", "fórma")]),
+    ("Unte a forma; a forma física dele não importa.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
+    ("Unte a forma. Depois a forma do bolo fica bonita.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
+    ("A avó deu forma antiaderente à neta.", "forma", [("mould", "fôrma")]),
+    ("Ganhei forma de silicone no sorteio.", "forma", [("mould", "fôrma")]),
+    ("Toma, forma de bolo para ti.", "forma", [("mould", "fôrma")]),
+    ("Ele toma forma de bolo.", "forma", [("shape", "fórma")]),
+    ("Dei forma de bolo ao barro.", "forma", [("shape", "fórma")]),
+    ("Comprei pão de forma integral.", "forma", [("mould", "fôrma")]),
+    ("Corte o pão de forma em fatias.", "forma", [("mould", "fôrma")]),
 ]
 
-ROWS = DEFECTS + REJECTED + CONTROLS + REGRESSION + OWN
+#: "pão de forma" reads as the loaf, so the manner reading after "pão" is lost.
+KNOWN_LOSS = [
+    ("Corte o pão de forma uniforme.", "forma", [("shape", "fórma")]),
+]
+
+PASSING = DEFECTS + REJECTED + CONTROLS + REGRESSION + OWN
+ROWS = PASSING + [pytest.param(*row, marks=pytest.mark.xfail(strict=True, reason="pão de forma reads as the loaf"))
+                  for row in KNOWN_LOSS]
+IDS = [row[0] for row in PASSING + KNOWN_LOSS]
 
 
 def _places(tokens, word):
     return [i for i, t in enumerate(tokens) if t.strip(".,;:!?").lower() == word]
 
 
-@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=[r[0] for r in ROWS])
+@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=IDS)
 def test_each_occurrence_takes_its_own_sense(sentence, word, expected):
     tokens = tokenize(sentence)
     places = _places(tokens, word)
@@ -93,7 +112,7 @@ def test_each_occurrence_takes_its_own_sense(sentence, word, expected):
 
 
 @pytest.mark.parametrize("lect", LECTS)
-@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=[r[0] for r in ROWS])
+@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=IDS)
 def test_each_occurrence_gets_the_mark_of_its_sense(sentence, word, expected, lect):
     marked = tokenize(add_extra_diacritics(sentence, lect))
     places = _places(tokenize(sentence), word)
