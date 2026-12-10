@@ -136,8 +136,17 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
 
 
 def _comma_clause_object(words: list, idx: int) -> bool:
-    """Return True when a comma stands right before the word and an object word follows it."""
-    return idx > 0 and words[idx - 1][-1] == "," and _next(words, idx) in _OBJECT_START | _ARTICLES
+    """Return True when a comma stands right before the word, no punctuation follows it and an
+    object word follows it ("X a X" is a noun)."""
+    next_word = _next(words, idx)
+    return (idx > 0 and words[idx - 1][-1] == "," and words[idx][-1] not in _PUNCT_END
+            and next_word in _OBJECT_START | _ARTICLES
+            and not (next_word == "a" and _next2(words, idx) == _strip(words[idx])))
+
+
+def _after_neg(words: list, idx: int) -> bool:
+    """Return True when "não" stands right before the word with no punctuation between."""
+    return idx > 0 and words[idx - 1].lower() == "não"
 
 
 def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
@@ -147,7 +156,7 @@ def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
     *after_neg* set, "não" right before the word and, after a comma, an object after it are cues too ("o que não
     controlo", "Quando tempero os metais, controlo a temperatura")."""
     return lambda words, idx: verb if (first_person(words, idx, clause_initial, extra_start)
-                                       or after_neg and (_prev(words, idx) == "não" or _comma_clause_object(words, idx))) \
+                                       or after_neg and (_after_neg(words, idx) or _comma_clause_object(words, idx))) \
         and _next(words, idx) not in noun_next else noun
 
 
