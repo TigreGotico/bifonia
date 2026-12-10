@@ -10,17 +10,22 @@ see: `docs/context_free_marks.md`, `docs/word_references.md`
 
 ## Brazilian Portuguese
 
-bifonia's pronunciations are European Portuguese, taken from Infopédia. A separate Brazilian table is not needed. For 136 of the 146 words, Brazilian Portuguese keeps the same contrast, with the same sense on the same stressed vowel. Many of these words were checked against the Brazilian transcription in Wiktionary, but the repository keeps no list of the checked words. The others follow the general rule: nouns have a closed vowel and the homographic verb forms have an open one, as in *o gosto* [o] and *eu gosto* [ɔ]. One of the 136 words varies: Brazilian speakers say the noun *esmero* with [e] or [ɛ]. bifonia marks it *esmêro*, which is an accepted Brazilian form. *fora* has the opposite pattern, an open adverb and a closed verb form, and Wiktionary gives the same two vowels for Brazil.
+bifonia's pronunciations are European Portuguese, taken from Infopédia. A separate Brazilian table is not needed. For 148 of the 159 words, Brazilian Portuguese keeps the same contrast, with the same sense on the same stressed vowel. Many of these words were checked against the Brazilian transcription in Wiktionary, but the repository keeps no list of the checked words. The others follow the general rule: nouns have a closed vowel and the homographic verb forms have an open one, as in *o gosto* [o] and *eu gosto* [ɔ]. One of the 148 words varies: Brazilian speakers say the noun *esmero* with [e] or [ɛ]. bifonia marks it *esmêro*, which is an accepted Brazilian form. *fora* has the opposite pattern, an open adverb and a closed verb form, and Wiktionary gives the same two vowels for Brazil.
 
 `add_extra_diacritics` marks the stressed-vowel quality with é/ê/ó/ô. The pt-BR lect of the phonemizer builds the other segments, such as final [ɪ], palatalised *t* and *d*, coda *s* and *r*, and vocalised *l*.
 
-Ten words differ in Brazil:
+Eleven words differ in Brazil:
 
 - *para* has [a] in both senses. bifonia marks the verb *pára* and leaves the preposition unmarked. This is also correct for Brazil.
 - *pelo* has [e] as both contraction and noun. bifonia marks the noun *pêlo* and the verb *pélo* and leaves the contraction unmarked. This is also correct for Brazil.
 - *soma*, *abono*, *aceno*, *domo*, *empeno* and *desempeno* have a closed nasal stressed vowel in both senses. Before *m* or *n*, Brazilian Portuguese for the most part has no open mid vowel.
 - *tola* is closed in Brazil in the colloquial sense 'judgement, head' (Michaelis). bifonia files that sense and the timber under one `head` sense, and no Brazilian source covers the timber. So pt-BR keeps the European marks for *tola*.
 - *apoio*: the 1sg verb has an open [ɔ] in Brazil (Wiktionary /aˈpɔj.u/) and a closed [o] in Portugal (/ɐˈpoj.u/). The noun is closed in both. Only pt-BR writes the verb *apóio*; the row is in `bifonia/data/lect_sense_marks.csv`, which keys a mark on one sense.
+- *demos*: both readings are closed [e] in Brazil, the preterite and the present subjunctive of *dar* (Cunha & Cintra, p. 85, obs. 3). Portugal has an open [ɛ] in the preterite. bifonia marks the preterite *dêmos* in pt-BR and pt-UY (`bifonia/data/lect_sense_marks.csv`) and *démos* in the other lects.
+
+*controlo* is the European spelling of the noun, which Brazilian Portuguese writes *controle* (Michaelis). The verb *controlo* is the same in both. bifonia reads a noun context of *controlo* in a pt-BR text as the noun and marks it closed. The nouns *reembolso*, *concerto*, *endereço* and *segredo* have a closed vowel in Michaelis (*ʁeẽˈbowsu*, *kõˈseɾtu*, *ẽdeˈɾesu*, *seˈɡɾedu*), and the verbs follow the first-conjugation rule of Cunha & Cintra, p. 429 and p. 431, which gives the open vowel in Brazil too. Michaelis has no row for *confesso*; its pt-BR marks are the European ones.
+
+*pesa*, *olha* and *solta* and their plurals have a verb with an open stressed vowel and a noun or adjective with a closed one in both lects. The pt-BR rules of orthography2ipa close a bare stressed *e* or *o*, so the mark of the verb (*pésa*, *ólha*, *sólta*) is what gives pt-BR the open vowel. The Michaelis row of the adjective *solto* has [ˈsowtu]; the verbs have the open vowel by the rule of Cunha & Cintra, p. 429 and p. 431.
 
 Pass `lang="pt-BR"`, or a sub-lect such as `pt-BR-x-rj`, to `add_extra_diacritics` to apply these differences. *abono*, *aceno*, *domo*, *empeno* and *desempeno* then stay unmarked. *soma* is always *sôma*, because an unmarked *soma* gets an open vowel from the tugalex pt-BR lexicons (`rjx` and `spx`). Every lect tag other than pt-BR and pt-UY keeps the European marks, and `None` means the default. The rows are in `bifonia/data/lect_overrides.csv`, each with its source. For *empeno* and *desempeno* the source is the nasal rule and related verb forms, not a dictionary entry.
 

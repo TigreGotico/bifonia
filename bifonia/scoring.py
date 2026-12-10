@@ -20,7 +20,7 @@ from bifonia.context import (
     _finite_1sg, _is_verb_form,
     _ARTICLES, _COPULA, _DEFERRAL_ADV, _DET_QUANT, _ENCLITICS, _FUNC_WORDS, _INTENSIFIERS,
     _NEG_ADV, _PASSIVE_AUX, _SPEAKER_MARKERS, _TEMPORAL_CONJ, _has_participle_ending,
-    _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _prev, _prev2,
+    _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _next2, _prev, _prev2,
     _right,
 )
 from bifonia.noun_rules import forma_is_mould_compound, forma_is_shape_construction, score_noun
@@ -127,7 +127,58 @@ def score_adp(words: list, idx: int) -> int:
     return score
 
 
-def score_adj(words: list, idx: int) -> int:
+
+_SOLTA_OBJECT_DET = {"um", "uma", "uns", "umas", "o", "os", "as", "a"}
+_SOLTA_SUBORDINATORS = voc("clause_subordinators")
+_SOLTA_PROCLITICS = {"se", "me", "te", "lhe", "nos", "vos"}
+_PUNCT_MARKS = ".,;:!?"
+_NOT_OBJECT = voc("prep_governing") | voc("ambiguous_preps") | voc("time_adverbs") | voc("adv_bridge") | voc("conj_subjunctive") | {"antes", "sem", "entre", "durante", "perante", "sobre", "após", "contra"}
+
+
+def _solta_is_verb(words: list, idx: int, tail: str):
+    """Return True when "solta" or "soltas" is the verb, False when it is the adjective for sure (a
+    comma sets it apart: "A menina, solta e feliz, corria"; "soltas" with no "tu"), and None when
+    the adjective rules decide.
+
+    The verb has a proclitic before it ("que se solta"), an object, an article or an enclitic after
+    it ("o gato solta pêlo", "solta a fibra", "solta-se"), or a subject noun after a subordinator
+    ("quando o cavalete solta")."""
+    prev_word, next_word = _prev(words, idx), _next(words, idx)
+    prev_raw = words[idx - 1] if idx else ""
+    if prev_word in _SOLTA_PROCLITICS:
+        return True
+    plural = _strip(words[idx]) == "soltas"
+    if plural and prev_word != "tu" and not next_word.startswith("-"):
+        return False
+    if not tail and (
+            next_word.startswith("-") or next_word in _SOLTA_OBJECT_DET
+            or next_word == "pelo" and words[idx + 1][-1] in _PUNCT_MARKS
+            or _object_like(next_word)):
+        return True
+    if prev_raw[-1:] == "," and (tail == "," or next_word == "e" and _adjective_like(_next2(words, idx))):
+        return False
+    if prev_word in _COPULA or prev_raw[-1:] in tuple(_PUNCT_MARKS):
+        return None
+    left = []
+    for k in range(1, 5):
+        if idx - k < 0 or (k > 1 and words[idx - k][-1] in _PUNCT_MARKS):
+            break
+        left.append(_strip(words[idx - k]))
+    return True if any(w in _SOLTA_SUBORDINATORS for w in left) else None
+
+
+def _object_like(word: str) -> bool:
+    """Return True for a content word that can open an object: no function word, preposition,
+    determiner, time adverb or verb form."""
+    return (word.isalpha() and word not in _FUNC_WORDS and word not in _DET_QUANT
+            and word not in _NOT_OBJECT and not _is_verb_form(word) and not word.endswith(("am", "em")))
+
+
+def _adjective_like(word: str) -> bool:
+    return word.endswith(("z", "o", "l")) and word not in ("faz", "traz", "diz")
+
+
+def score_adj(words: list, idx: int, tail: str = "") -> int:
     prev_word = _prev(words, idx)
     prev2_word = _prev2(words, idx)
     next_word = _next(words, idx)
@@ -166,6 +217,13 @@ def score_adj(words: list, idx: int) -> int:
     # "foi particularmente seco"
     if prev2_word in _COPULA and prev_word.endswith("mente"):
         score += 3
+
+    if _strip(words[idx]) in ("solta", "soltas"):
+        verb = _solta_is_verb(words, idx, tail)
+        if verb:
+            return score
+        if verb is False:
+            return score + 8
 
     # Attributive "DET NOUN ADJ", "Que ideia tola", "nenhum produto seco", in one
     # clause ("Depois do banho, seco" is two).
@@ -302,7 +360,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     if word in VERBS_IPA:
         scores["VERB"] = score_verb(words, idx, tail) + bias.get("VERB", 0)
     if word in ADJ_IPA:
-        scores["ADJ"] = score_adj(words, idx) + bias.get("ADJ", 0)
+        scores["ADJ"] = score_adj(words, idx, tail) + bias.get("ADJ", 0)
 
     if word in _PRIOR_WORDS and "VERB" in scores and _noun_prior_applies(words, idx):
         scores["NOUN"] += NOUN_PRIOR

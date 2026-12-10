@@ -26,7 +26,7 @@ from bifonia.data import (
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos
-from bifonia.senses import _CUE_ONLY, resolve_sense as _resolve_sense
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, resolve_sense as _resolve_sense
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -45,14 +45,21 @@ __all__ = [
 # A word and the punctuation after it. That punctuation can follow the closing
 # quotes » ” ’ › " ' or the closing brackets ) ] ("Jogo»." or "(Jogo)."); the
 # closer itself is not kept.
-_TOKEN = re.compile(r"(-?\w+)(?:[»”’›\"')\]]*([.,;:!?…]+))?")
+_NOUN_DEFAULT_PATTERN = "(?:" + "|".join(NOUN_DEFAULT_WORDS) + ")"
+_TOKEN = re.compile(r"(-?\w+)(?:[»”’›\"')\]]*([.,;:!?…]+|\s+[—–](?=\s+" + _NOUN_DEFAULT_PATTERN + r"\b)))?")
 _WORD = re.compile(r"\w+")
 
 
 def _tokens(text: str) -> list:
     """Split *text* into the tokens of :func:`tokenize`, in their original case,
-    with ``…`` written ``...``."""
-    return [(word + punct).replace("…", "...") for word, punct in _TOKEN.findall(text)]
+    with ``…`` written ``...``. A spaced dash after "não" and before one of the
+    five noun-default words (``Não — segredo nenhum``) is written ``,``."""
+    tokens = []
+    for word, punct in _TOKEN.findall(text):
+        if punct.strip() in ("—", "–"):
+            punct = "," if word.lower() == "não" else ""
+        tokens.append((word + punct).replace("…", "..."))
+    return tokens
 
 
 def tokenize(text: str) -> list:
@@ -432,6 +439,34 @@ _DIACRITIZED: dict = {
     ("força", "go_ahead"): "fôrça",
     ("fora",       "outside"):    "fóra",     # adverb     = open ɔ
     ("fora",       "had_been"):   "fôra",     # ser/ir     = closed o
+    ("controlo", "control"): "contrôlo",
+    ("controlo", "oversee"): "contrólo",
+    ("reembolso", "refund"): "reembôlso",
+    ("reembolso", "reimburse"): "reembólso",
+    ("concerto", "concert"): "concêrto",
+    ("concerto", "arrange"): "concérto",
+    ("endereço", "address"): "enderêço",
+    ("endereço", "direct"): "enderéço",
+    ("segredo", "secret"): "segrêdo",
+    ("segredo", "whisper"): "segrédo",
+    ("confesso", "confess"): "confésso",
+    ("confesso", "confessed"): "confêsso",
+    ("demos", "gave"): "démos",
+    ("demos", "give_subj"): "dêmos",
+    ("pesa", "weighs"): "pésa",
+    ("pesa", "weight"): "pêsa",
+    ("pesas", "weighs"): "pésas",
+    ("pesas", "weights"): "pêsas",
+    ("olha", "looks"): "ólha",
+    ("olha", "stew"): "ôlha",
+    ("olhas", "looks"): "ólhas",
+    ("olhas", "stews"): "ôlhas",
+    ("solta", "lets_go"): "sólta",
+    ("solta", "tether"): "sôlta",
+    ("solta", "loose"): "sôlta",
+    ("soltas", "lets_go"): "sóltas",
+    ("soltas", "tethers"): "sôltas",
+    ("soltas", "loose"): "sôltas",
 }
 
 

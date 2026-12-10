@@ -179,7 +179,7 @@ ROWS = [
     ('Se o seu interesse, como disse, é aprender, comece hoje.',
      'Se o seu interêsse, como disse, é aprender, comece hoje.'),
     ('Embora o meu interesse, confesso, seja pequeno, vou.',
-     'Embora o meu interêsse, confesso, seja pequeno, vou.'),
+     'Embora o meu interêsse, confésso, seja pequeno, vou.'),
     ('Talvez o maior interesse, hoje, esteja no preço.',
      'Talvez o maior interêsse, hoje, esteja no preço.'),
     ('Sei que o seu interesse a longo prazo é outro.',

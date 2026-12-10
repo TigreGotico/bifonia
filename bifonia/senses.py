@@ -9,7 +9,7 @@ from bifonia.text import (
 from bifonia.vocab import voc
 from bifonia.noun_rules import _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
-from bifonia.context import _ARTICLES, _COPULA, _left, _next, _next2, _prev, _prev2
+from bifonia.context import _ARTICLES, _COPULA, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2
 
 
 # meaning cues of the two noun senses of "sede"
@@ -135,10 +135,52 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
                                           "entre", "a", "ao", "que"}
 
 
+# Words whose verb needs a cue: the noun is the default.
+NOUN_DEFAULT_WORDS = ("controlo", "reembolso", "concerto", "endereço", "segredo")
+_SUBORDINATORS = voc("clause_subordinators")
+
+
+def _subordinate_clause_before(words: list, idx: int) -> bool:
+    """Return True when the comma clause before the word opens with a subordinator and holds
+    a finite verb form after it."""
+    start = idx - 1
+    while start > 0 and words[start - 1][-1] not in ".,;:!?":
+        start -= 1
+    pair = " ".join(_strip(w) for w in words[start:start + 2])
+    if pair in _SUBORDINATORS:
+        first = start + 2
+    elif _strip(words[start]) in _SUBORDINATORS:
+        first = start + 1
+    else:
+        return False
+    return any(_is_verb_form(_strip(words[j])) or _finite_1sg(words, j) for j in range(first, idx))
+
+
+def _comma_clause_object(words: list, idx: int) -> bool:
+    """Return True when a comma stands right before the word, no punctuation follows it and an
+    object word follows it. A bare "a" is an object only after a subordinate clause: after
+    "Bem," or "Sim," it is a preposition ("segredo a dois")."""
+    next_word = _next(words, idx)
+    if idx == 0 or words[idx - 1][-1] != "," or words[idx][-1] in _PUNCT_END:
+        return False
+    if next_word == "a":
+        return _subordinate_clause_before(words, idx) and _next2(words, idx) != _strip(words[idx])
+    return next_word in _OBJECT_START | _ARTICLES
+
+
+def _after_neg(words: list, idx: int) -> bool:
+    """Return True when "não" stands right before the word with no punctuation between."""
+    return idx > 0 and words[idx - 1].lower() == "não"
+
+
 def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
-                         noun_next: frozenset = frozenset(), extra_start: frozenset = frozenset()):
-    """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise."""
-    return lambda words, idx: verb if first_person(words, idx, clause_initial, extra_start) \
+                         noun_next: frozenset = frozenset(), extra_start: frozenset = frozenset(),
+                         after_neg: bool = False):
+    """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise. With
+    *after_neg* set, "não" right before the word and, after a comma, an object after it are cues too ("o que não
+    controlo", "Quando tempero os metais, controlo a temperatura")."""
+    return lambda words, idx: verb if (first_person(words, idx, clause_initial, extra_start)
+                                       or after_neg and (_after_neg(words, idx) or _comma_clause_object(words, idx))) \
         and _next(words, idx) not in noun_next else noun
 
 
@@ -187,6 +229,31 @@ def _resolve_interesse(words: list, idx: int) -> str:
     if prev_word in _SUBJECT_PRONOUNS | _OBJECT_CLITICS and before in _SUBJUNCTIVE_TRIGGERS | _SUBJECT_PRONOUNS:
         return "concern"
     return "interest"
+
+
+_DEMOS_SKIP = {"nós", "não", "nunca", "também", "sempre"}
+_DEMOS_DIRECT = voc("demos_subjunctive_direct")
+_DEMOS_BEFORE_QUE = voc("demos_subjunctive_before_que")
+
+
+def _resolve_demos(words: list, idx: int) -> str:
+    """Return "give_subj" (closed e) when a subjunctive trigger governs "demos": a word of
+    `demos_subjunctive_direct.voc` ("talvez demos"), or "que" after a word of
+    `demos_subjunctive_before_que.voc` ("para que demos"). Nós, não and a few adverbs may stand
+    between. Any other "demos" is the preterite (open e): "ontem demos", "disse que demos"."""
+    j = idx - 1
+    while j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in _DEMOS_SKIP:
+        j -= 1
+    if j < 0 or words[j][-1] in _PUNCT_END:
+        return "gave"
+    trigger = _strip(words[j])
+    if trigger in _DEMOS_DIRECT:
+        return "give_subj"
+    if trigger != "que" or j == 0:
+        return "gave"
+    before = _strip(words[j - 1])
+    pair = f"{_strip(words[j - 2])} {before}" if j > 1 else ""
+    return "give_subj" if before in _DEMOS_BEFORE_QUE or pair in _DEMOS_BEFORE_QUE else "gave"
 
 
 def _resolve_forma_round(words: list, idx: int) -> bool:
@@ -256,6 +323,12 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "namoro": _resolve_noun_or_1sg("courtship", "date"),
                     "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True),
                     "interesse": _resolve_interesse,
+                    "controlo": _resolve_noun_or_1sg("control", "oversee", clause_initial=True, after_neg=True),
+                    "reembolso": _resolve_noun_or_1sg("refund", "reimburse", clause_initial=True, after_neg=True),
+                    "concerto": _resolve_noun_or_1sg("concert", "arrange", clause_initial=True, after_neg=True),
+                    "endereço": _resolve_noun_or_1sg("address", "direct", clause_initial=True, after_neg=True),
+                    "segredo": _resolve_noun_or_1sg("secret", "whisper", clause_initial=True, after_neg=True),
+                    "demos": _resolve_demos,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
 
@@ -263,7 +336,8 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
 # Words whose sense comes from the context alone: the POS scorer reads a bare noun as a
 # 1sg verb in a sentence with a speaker word.
 _CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto",
-                       "esgoto", "esposo", "interesse", "modelo", "namoro", "nego"})
+                       "esgoto", "esposo", "interesse", "modelo", "namoro", "nego",
+                       "controlo", "reembolso", "concerto", "endereço", "segredo"})
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:

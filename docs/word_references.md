@@ -1,7 +1,7 @@
 # bifonia: word references
 
 <!-- agent-hint
-covers: the IPA, senses and cues of each of the 146 roster words
+covers: the IPA, senses and cues of each of the 159 roster words
 source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
 verify: python -m pytest -q tests/test_infopedia.py
@@ -12,7 +12,7 @@ Per-word reference for European-Portuguese (pt-PT) heterophonic homographs: word
 
 The disambiguation key is the **meaning** (`sense`), the `pos` column is the descriptive grammatical reading of that sense and may repeat (both senses of `sede` are nouns).
 
-The page lists all 146 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives the last 14. The IPA on this page is the Infopédia transcription, except for those 14 words.
+The page lists all 159 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives 14 more, and [Lexicon-sourced pairs](#lexicon-sourced-pairs) gives the last 13. The IPA on this page is the Infopédia transcription, except for those 27 words.
 
 ## Diacritic convention
 
@@ -617,6 +617,29 @@ For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. 
 In all other text, *a este de Paris* included, the word stays unmarked.
 
 In Portugal the verb *apoio* is closed, so only pt-BR and pt-UY write *apóio* (`bifonia/data/lect_sense_marks.csv`).
+
+## Lexicon-sourced pairs
+
+Infopédia has no heterophone entry for these 13 words. The noun or adjective reading is the pt-PT row of the [unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) at revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba, which cites the Infopédia entry (and, for *confesso*, the pt.wiktionary entry of the verb). A first-conjugation verb form with a stem *e* or *o* before no nasal or palatal has an open vowel in the stem-stressed present (Cunha & Cintra, *Nova Gramática do Português Contemporâneo*, p. 429: *levo*, *levas*, *leva* with open [ɛ]; *rogo*, *rogas* with open [ɔ]; p. 431: the models *levar* and *lograr*). *demos* is Cunha & Cintra p. 85, obs. 3: in Portugal the vowel is closed [e] in the present subjunctive and open [ɛ] in the preterite.
+
+| Word | Senses | IPA contrast | Source |
+|------|--------|--------------|--------|
+| controlo | control (noun) / oversee (verb, *controlar*) | kõˈtɾolu (closed) vs kõˈtɾɔlu (open) | Infopédia *controlo*; model *lograr* |
+| reembolso | refund (noun) / reimburse (verb, *reembolsar*) | ʀjẽˈboɫsu (closed) vs ʀjẽˈbɔɫsu (open) | Infopédia *reembolso*; model *lograr* |
+| concerto | concert (noun) / arrange (verb, *concertar*) | kõˈseɾtu (closed) vs kõˈsɛɾtu (open) | Infopédia *concerto*; model *levar* |
+| endereço | address (noun) / direct (verb, *endereçar*) | ẽdɨˈɾesu (closed) vs ẽdɨˈɾɛsu (open) | Infopédia *endereço*; model *levar* |
+| segredo | secret (noun) / whisper (verb, *segredar*) | sɨˈɡɾedu (closed) vs sɨˈɡɾɛdu (open) | Infopédia *segredo*; model *levar* |
+| confesso | confess (verb, *confessar*) / confessed (adjective, *réu confesso*) | kõˈfɛsu (open) vs kõˈfesu (closed) | pt.wiktionary *confesso*; Infopédia *confesso*; model *levar* |
+| demos | gave (preterite of *dar*) / that we give (present subjunctive) | ˈdɛmuʃ (open) vs ˈdemuʃ (closed) | Cunha & Cintra p. 85 |
+| pesa, pesas | weighs (verb, *pesar*) / a weight (rare noun) | ˈpɛzɐ (open) vs ˈpezɐ (closed) | Infopédia *pesa*; model *levar* |
+| olha, olhas | looks (verb, *olhar*) / a stew (*olha podrida*) | ˈɔʎɐ (open) vs ˈoʎɐ (closed) | Infopédia *olha*; model *lograr* |
+| solta, soltas | lets go (verb, *soltar*) / a tether, *à solta* (noun) / loose (adjective, feminine of *solto*) | ˈsɔɫtɐ (open) vs ˈsoɫtɐ (closed, noun and adjective) | Infopédia *solta* and *solto*; pt.wiktionary *solta*; model *lograr* |
+
+The noun is the default of *controlo*, *reembolso*, *concerto*, *endereço* and *segredo*, in pt-PT and in pt-BR. The verb needs a direct cue (`bifonia/senses.py`, the same resolver as *apoio*): *eu* before the word, *não* right before it with no punctuation between (*Não, segredo nenhum* has an interjection and stays the noun; a spaced dash after *não* counts as punctuation), an enclitic after it (*concerto-o*), a pre-verbal adverb with a complement (*sempre*, *nunca*), a clause-initial word with an object after it, or a comma before the word, no punctuation after it, and an article or object after it (*Hoje, controlo o acesso*). A bare *a* counts as an object only when the clause before the comma opens with a subordinator (`clause_subordinators.voc`) and holds a finite verb form (*Quando chego, controlo a temperatura*), because after *Bem,*, *Sim,* or *Depois,* it is a preposition (*Bem, segredo a dois*). A bare noun at the start of a sentence (*Concerto esgotado*, *Reembolso garantido*, *Endereço IP bloqueado*, *Não há segredo nenhum*) stays the noun. Brazilian Portuguese writes the noun *controle*, but a Brazilian text can quote a Portuguese one, so a bare *controlo* is the noun in pt-BR too: a wrong open vowel on a noun is worse than a close vowel on a rare bare verb. The verb is the default of *confesso*, *pesa*, *olha*, *solta* and their plurals. For *confesso* the generic rules choose the sense: a noun before it gives the adjective. Known limits: a mention in quotes after *não* (*Não "concerto" mas outra coisa*) reads as the verb. A comment clause with a finite verb (*Se bem me lembro, concerto a sério só houve um*, *Que eu saiba, segredo a dois não é segredo*) makes a bare *a* an object. A subordinate clause without a finite verb that the verb test cannot tell from a noun (*Como exemplo, segredo a dois*, *Caso raro, endereço a lápis*) does the same, and *Se puderes, endereço a carta* reads as the noun. A verb that a noun or an adjective and *e* precede and that has no cue (*o envelope pardo e endereço à mãe*) reads as the noun.
+
+*demos* has two verb senses, so a resolver reads the clause (`bifonia/senses.py`). The present subjunctive needs a trigger: a word of `demos_subjunctive_direct.voc` right before it (*talvez demos*, *embora demos*), or *que* after a word of `demos_subjunctive_before_que.voc` (*para que demos*, *é preciso que demos*, *a fim de que demos*). *nós*, *não*, *nunca*, *também* and *sempre* may stand between. Every other *demos* is the preterite (*ontem demos*, *disse que demos*). The hortative *Demos graças* and *Não demos importância* read as the preterite, because nothing in the sentence tells them from it.
+
+For *pesa*, *olha* and *solta* the verb is the default, and the noun or adjective needs a cue: a determiner or an adjective right before it (*a pesa de ferro*, *uma olha podrida*, *à solta*), a copula or *estar*, *ficar* or *andar* before the adjective (*a corda está solta*), or a noun before it (*pedras soltas*). The plural forms *pesas*, *olhas* and *soltas* follow the same pairs, with the plural noun read as the singular. Every reading is marked in both lects: the verb is open (*pésa*, *ólha*, *sólta*) and the noun or adjective is closed (*pêsa*, *ôlha*, *sôlta*). The unmarked rules of orthography2ipa read a bare *pesa* or *solta* closed in pt-BR and open in pt-PT, and a bare *olha* closed in both lects. After a noun, *solta* is the verb when a content word that is no preposition, adverb or verb form, an article (*o*, *os*, *as*, *a*, *um*, *uma*, *uns*, *umas*) or an enclitic follows (*o gato solta pêlo*, *a torre solta uma nuvem*, *solta-se*), when *se*, *me*, *te*, *lhe*, *nos* or *vos* stands before it (*o fio que se solta*), and when a subordinator (*quando*, *que*, *se*, *enquanto*, *porque*, *mal*, *caso*, *embora*) opens the clause with a subject noun before *solta* (*quando a haste solta*). Between commas, or before *e* and an adjective, it is the adjective (*a menina, solta e feliz, corria*). *soltas* is the adjective unless *tu* or a proclitic or enclitic marks the verb. Limit: a subject noun and *solta* with no subordinator before them and a function word after them (*o cavalete solta de vez*) read as the adjective.
 
 ---
 [← Lects](lects.md) · [Index](index.md)
