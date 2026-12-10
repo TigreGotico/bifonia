@@ -25,7 +25,8 @@ _HEAD_STATE   = voc("head_state")
 _FORMA_SHAPE_PREV = voc("forma_shape_prev")
 _FORMA_SHAPE_NEXT = voc("forma_shape_next")
 _FORMA_LIGHT_VERBS = voc("forma_light_verbs")
-_MOULD_FORMA_HEADS = {"pão", "pães", "bolo", "bolos", "queijo", "queijos"}
+_MOULD_FORMA_HEADS = {"pão", "pães"}
+_FORMA_MANNER_COMPLEMENTS = {"alguma", "nenhuma", "geral", "que", "tal"}
 _ADJ_OBJECT_DET = {"os", "as", "um", "uma", "uns", "umas", "este", "esta", "esse",
                    "essa", "aquele", "aquela"}
 _SING_ARTICLES = voc("sing_articles")
@@ -114,7 +115,14 @@ def forma_is_shape_construction(words: list, idx: int) -> bool:
     prev_word = _prev(words, idx)
     if prev_word in _FORMA_LIGHT_VERBS:
         return True
-    return prev_word == "de" and _prev2(words, idx) not in _MOULD_FORMA_HEADS
+    return prev_word == "de" and not forma_is_mould_compound(words, idx)
+
+
+def forma_is_mould_compound(words: list, idx: int) -> bool:
+    """Return True for "forma" in "pão de forma": the loaf takes its name from the
+    mould. "de forma alguma" stays the manner."""
+    return (_prev(words, idx) == "de" and _prev2(words, idx) in _MOULD_FORMA_HEADS
+            and _next(words, idx) not in _FORMA_MANNER_COMPLEMENTS)
 
 
 def score_noun(words: list, idx: int, tail: str = "") -> int:

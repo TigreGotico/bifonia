@@ -7,7 +7,7 @@ from bifonia.text import (
     rivals as _rivals, strip_punct as _strip,
 )
 from bifonia.vocab import voc
-from bifonia.noun_rules import _TER_COPULA
+from bifonia.noun_rules import _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
 from bifonia.context import _ARTICLES, _COPULA, _left, _next, _next2, _prev, _prev2
 
@@ -275,7 +275,7 @@ def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
     """
     if word in _CUE_ONLY:
         return _SENSE_RESOLVERS[word](words, idx)
-    if word == "forma" and _resolve_forma_round(words, idx):
+    if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
         return "mould"
     senses = POS_SENSES.get(word, {}).get(pos)
     if not senses:

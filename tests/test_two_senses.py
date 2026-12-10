@@ -21,6 +21,9 @@ DEFECTS = [
 
 CONTROLS = [
     ("Unte a forma antes de assar a massa.", "forma", [("mould", "fôrma")]),
+    ("Comprei pão de forma.", "forma", [("mould", "fôrma")]),
+    ("O queijo de forma alguma estava estragado.", "forma", [("shape", "fórma")]),
+    ("O pão de forma mantém a forma depois de cortado.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
     ("Cheguei com sede à sede da empresa.", "sede", [("thirst", "sêde"), ("seat", "séde")]),
     ("O pelo do gato cai enquanto pelo as batatas.", "pelo", [("hair", "pêlo"), ("peel", "pélo")]),
 ]

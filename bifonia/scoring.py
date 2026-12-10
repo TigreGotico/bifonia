@@ -23,7 +23,7 @@ from bifonia.context import (
     _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _prev, _prev2,
     _right,
 )
-from bifonia.noun_rules import forma_is_shape_construction, score_noun
+from bifonia.noun_rules import forma_is_mould_compound, forma_is_shape_construction, score_noun
 from bifonia.verb_cue import adverb_cue
 from bifonia.verb_rules import _after_opening_time_adverb, score_verb
 
@@ -275,6 +275,8 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
         return DEFAULT_POS.get(word, "NOUN")
     if word == "forma" and forma_is_shape_construction(words, idx):
         return "VERB"
+    if word == "forma" and forma_is_mould_compound(words, idx):
+        return "NOUN"
     # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
     # clause a parenthesis can follow it ("dias para, então, ser usado").
     no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
