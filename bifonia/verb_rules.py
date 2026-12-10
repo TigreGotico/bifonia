@@ -29,6 +29,7 @@ _MASC_DET     = voc("masc_det")
 _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
 _COLHER_ASPECT = voc("colher_aspect_verbs")
+_COLHER_TIME_SPANS = voc("colher_time_spans")
 _PARA_VERB_NEXT = voc("para_verb_next")
 _OPTATIVE_ADV = voc("optative_adv")     # talvez/oxalá/tomara → present subjunctive
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
@@ -145,6 +146,13 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
 
 # After these, "a" is the clitic before the infinitive ("depois de a colher").
 _CLITIC_PREPS = {"de", "para", "sem", "até", "por", "após", "ao"}
+
+
+def _left_verbs(words: list, idx: int) -> list:
+    """Return the 3 stripped tokens before the word before *idx*, nearest first,
+    without enclitic tokens ("ensinou", "-lhe", "o", "pai", "a" gives "pai", "o",
+    "ensinou")."""
+    return [w for w in _left(words, idx, 7)[1:] if not w.startswith("-")][:3]
 
 
 def _noun_list_after(words: list, idx: int) -> bool:
@@ -306,14 +314,15 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if control_a:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
-        and any(w.split("-")[0] in _COLHER_ASPECT for w in left4[1:])
+        and any(w in _COLHER_ASPECT for w in _left_verbs(words, idx))
     # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
     # A verb that takes "a" + infinitive before it keeps the harvest. Ungoverned,
     # "a colher" is the spoon before a comma that opens a noun list ("Não a
     # colher, a casa", "Dá-me a colher, a faca e o garfo") and before "muito"
     # plus an adjective or a verb that ends its clause with a comma ("Nunca a
     # colher muito grande", "Quando a colher muito cresce, paro").
-    no_object = prev2_word not in _CLITIC_PREPS and (
+    clitic_or_span = prev2_word in _CLITIC_PREPS or prev2_word in _COLHER_TIME_SPANS
+    no_object = not clitic_or_span and (
         tail == "," and _noun_list_after(words, idx)
         or next_word == "muito" and (
             next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ

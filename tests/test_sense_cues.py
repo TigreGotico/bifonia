@@ -283,3 +283,27 @@ def test_colher_de_time_after_passar_dar_trazer_is_the_spoon(sentence):
 ])
 def test_colher_after_a_preposition_is_the_clitic_and_the_harvest(sentence):
     assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Passaram a tarde a colher, a uva e o figo.",
+    "As mulheres passaram a manhã a colher, a azeitona e a uva.",
+    "Passaram o dia a colher, a uva e o figo.",
+    "Passámos o dia inteiro a colher, a azeitona e a uva.",
+    "Passei a semana toda a colher, a uva e o figo.",
+    "Passei a tarde a colher, a avó cozinhou.",
+    "Desataram a colher, as uvas e os figos.",
+    "Desataram a colher, a fruta.",
+    "Mandou-os a colher, a uva e o figo.",
+    "Tornou o povo a colher, a uva e o figo.",
+    "Meteram-se os homens a colher, a fruta.",
+    "Obrigaram-no a colher, as maçãs e as peras.",
+    "Convidou-os a colher, a uva e o figo.",
+    "Habituou-se cedo a colher, a azeitona e a uva.",
+    "Dedicaram-se ao campo a colher, a fruta.",
+    "Limitou-se a colher, a uva e o figo.",
+    "Atreveu-se a colher, a fruta.",
+    "Ensinou-lhe o pai a colher, a fruta.",
+])
+def test_colher_after_a_governor_or_a_time_span_before_a_list_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
