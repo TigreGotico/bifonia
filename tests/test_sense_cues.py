@@ -131,6 +131,15 @@ def test_colher_de_time_after_determiner_is_the_spoon(sentence):
 
 
 @pytest.mark.parametrize("sentence", [
+        "Não a colher, a casa.",
+    "Nunca a colher muito grande.",
+    "Quando a colher muito cresce, paro.",
+])
+def test_colher_before_comma_adjective_or_finite_verb_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
     "Começam a colher de manhã.",
     "Começámos a colher de madrugada.",
     "Vou começar a colher de manhã.",
