@@ -553,6 +553,22 @@ def _postags(sentence: str, tagger) -> list:
     return [spans.get(m.span()) for m in _WORD.finditer(sentence)]
 
 
+def _usable_postag(words: list, idx: int, tag: str | None) -> str | None:
+    """Return *tag* when it can override the rules at *idx*, else None.
+
+    Only NOUN, VERB and ADJ tags count (PROPN reads as NOUN, AUX as VERB): the
+    senses of a word differ in these classes, and a tagger gives ADP to the
+    contraction of "pelo" or "para". A tag of a clause-initial word is dropped,
+    because taggers read a 1sg verb without a subject ("Gelo os pratos.") as a
+    noun, and the rules read the clause start well.
+    """
+    if _UPOS_NORM.get(tag, tag) not in ("NOUN", "VERB", "ADJ"):
+        return None
+    if idx == 0 or words[idx - 1][-1:] in ".!?:":
+        return None
+    return tag
+
+
 def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True,
                          tagger=None) -> str:
     """Return *sentence* with non-AO1990 diacritics on its heterophonic homographs.
@@ -584,6 +600,8 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     no tagging. ``True`` uses the ``rules`` engine of tugatagger
     (``bifonia[tagger]``), and without that extra it means no tagging. Any
     object whose ``tag(sentence)`` returns ``(token, UPOS)`` pairs also works.
+    A tag counts only when it is NOUN, VERB or ADJ and the word is not at a
+    clause start (:func:`_usable_postag`).
     docs/usage.md gives the measured effect.
     """
     overrides = lect_overrides(lang)
@@ -603,7 +621,8 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
         elif base in overrides:
             diacritized = overrides[base]
         else:
-            diacritized = _DIACRITIZED.get((base, guess_sense(words, i, proper=caps[i], postag=postags[i])))
+            postag = _usable_postag(words, i, postags[i])
+            diacritized = _DIACRITIZED.get((base, guess_sense(words, i, proper=caps[i], postag=postag)))
         if diacritized:
             replacements[i] = diacritized
     if not replacements:

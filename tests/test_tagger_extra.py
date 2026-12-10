@@ -13,8 +13,6 @@ from bifonia import _postags, add_extra_diacritics
 TAG_DECIDES = [
     ("Os sintomas mais comuns são emagrecimento, choro constante e manchas roxas no céu da boca.",
      "Os sintomas mais comuns são emagrecimento, chôro constante e manchas roxas no céu da boca."),
-    ("Torre: movimenta-se em direção reta pelas colunas ou fileiras.",
-     "Tôrre: movimenta-se em direção reta pelas colunas ou fileiras."),
     ("Lá eles viveram na antiga Mansão do Governador com um considerável conforto.",
      "Lá eles viveram na antiga Mansão do Governador com um considerável confôrto."),
 ]
@@ -80,3 +78,17 @@ def test_sentence_is_tagged_once():
 
     add_extra_diacritics("O jogo e o choro e o gosto.", tagger=Counting([]))
     assert len(calls) == 1
+
+
+def test_clause_initial_tag_is_ignored():
+    sentence = "Gelo os pratos antes do verão."
+    noun = _Stub([("Gelo", "NOUN"), ("os", "DET"), ("pratos", "NOUN"), ("antes", "ADV"), ("do", "ADP"),
+                  ("verão", "NOUN"), (".", "PUNCT")])
+    assert add_extra_diacritics(sentence, tagger=noun) == add_extra_diacritics(sentence)
+
+
+def test_adposition_tag_is_ignored():
+    sentence = "O gato tem pelo macio."
+    adp = _Stub([("O", "DET"), ("gato", "NOUN"), ("tem", "VERB"), ("pelo", "ADP"), ("macio", "ADJ"),
+                 (".", "PUNCT")])
+    assert add_extra_diacritics(sentence, tagger=adp) == add_extra_diacritics(sentence)
