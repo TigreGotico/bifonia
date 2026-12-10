@@ -189,7 +189,7 @@ def test_colher_infinitive_before_comma_or_muito_object_is_the_harvest(sentence)
     "Vieram a colher, os vizinhos também.",
     "Vamos a colher, a uva está pronta.",
     "Ele foi a colher, os filhos ficaram em casa.",
-    "Aprendi a colher, a tigela.",
+    "Aprendi a colher as azeitonas com o meu avô.",
     "A criança a colher muito sente frio.",
 ])
 def test_colher_after_a_motion_or_help_verb_before_a_clause_is_the_harvest(sentence):
@@ -199,6 +199,8 @@ def test_colher_after_a_motion_or_help_verb_before_a_clause_is_the_harvest(sente
 @pytest.mark.parametrize("sentence", [
     "Comprei a colher, as uvas e as maçãs.",
     "Perdi a colher, a tigela.",
+    "Comeu com a colher, a faca e o garfo.",
+    "Não encontro a colher, a tigela nem o prato.",
 ])
 def test_colher_after_a_transitive_verb_before_a_noun_list_is_the_spoon(sentence):
     assert _sense(sentence, "colher") == "spoon"
@@ -271,3 +273,13 @@ def test_colher_object_after_aspect_verb_is_the_verb(sentence):
 ])
 def test_colher_de_time_after_passar_dar_trazer_is_the_spoon(sentence):
     assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Acabei de a colher, a fruta.",
+    "Depois de a colher, a Maria e o João saíram.",
+    "Para a colher, o João e a Ana vieram.",
+    "Ao a colher, a fruta e a folha caíram.",
+])
+def test_colher_after_a_preposition_is_the_clitic_and_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"

@@ -143,16 +143,20 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
     return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
 
 
+# After these, "a" is the clitic before the infinitive ("depois de a colher").
+_CLITIC_PREPS = {"de", "para", "sem", "até", "por", "após", "ao"}
+
+
 def _noun_list_after(words: list, idx: int) -> bool:
     """Return True when "DET NOUN" after *idx* is a list item: the noun ends the
-    sentence or a list item, or "e"/"ou" follows it. A word after the noun
+    sentence or a list item, or "e", "ou" or "nem" follows it. A word after the noun
     ("a avó cozinhou") makes it the subject of a new clause."""
     j = idx + 2
     if j < len(words) and _strip(words[j]) in _DET_QUANT:
         j += 1
     if j >= len(words) or _is_infinitive(_strip(words[j])):
         return False
-    return j + 1 == len(words) or words[j][-1:] in ".,;:!?" or _strip(words[j + 1]) in ("e", "ou")
+    return j + 1 == len(words) or words[j][-1:] in ".,;:!?" or _strip(words[j + 1]) in ("e", "ou", "nem")
 
 
 def score_verb(words: list, idx: int, tail: str = "") -> int:
@@ -309,11 +313,12 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # colher, a casa", "Dá-me a colher, a faca e o garfo") and before "muito"
     # plus an adjective or a verb that ends its clause with a comma ("Nunca a
     # colher muito grande", "Quando a colher muito cresce, paro").
-    no_object = tail == "," and _noun_list_after(words, idx) \
+    no_object = prev2_word not in _CLITIC_PREPS and (
+        tail == "," and _noun_list_after(words, idx)
         or next_word == "muito" and (
             next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
             or _is_verb_form(next2_word)
-            or next2_word.endswith(("e", "es")) and words[idx + 2][-1:] == ",")
+            or next2_word.endswith(("e", "es")) and words[idx + 2][-1:] == ","))
     if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET \
             and (control_a or aspect_a or not no_object):
