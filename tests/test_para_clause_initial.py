@@ -52,11 +52,25 @@ def test_clause_initial_para_is_the_preposition(sentence):
     "Ele para sempre aqui.",
     "O carro para.",
     "O autocarro para em frente à escola.",
+    "O motor arranca, para, volta a arrancar.",
+    "Para o carro!",
+    "Para a música!",
+    "O comboio para pouco tempo.",
+    "A máquina para sozinha.",
+    "O coração para durante segundos.",
+    "O robot para quando deteta um obstáculo.",
+    "A fotocopiadora para sempre que a resma de papel fica vazia.",
 ])
 def test_verb_cue_keeps_parar(sentence):
     assert _read(sentence) == VERB
 
 
-@pytest.mark.xfail(strict=True, reason="'para já' is the fixed phrase 'for now', so a verb before 'já' reads the preposition")
-def test_the_verb_before_ja_reads_the_preposition():
-    assert _read("Para já com isso!") == VERB
+@pytest.mark.xfail(strict=True, reason="the next word of an order to stop is no verb cue, so the rule reads the preposition")
+@pytest.mark.parametrize("sentence", [
+    "Para já com isso!",
+    "Para isso!",
+    "Para lá com isso!",
+    "Para logo que puderes.",
+])
+def test_orders_that_read_the_preposition(sentence):
+    assert _read(sentence) == VERB
