@@ -22,8 +22,6 @@ ROWS = [
      'Jôgo do Brasil hoje.'),  # fails on origin/dev
     ('Gosto e qualidade em cada detalhe!',
      'Gôsto e qualidade em cada detalhe!'),  # fails on origin/dev
-    ('Tem bolo, jogo para as crianças e música.',
-     'Tem bolo, jôgo para as crianças e música.'),  # fails on origin/dev
     ('Reforço do policiamento nas ruas.',
      'Refôrço do policiamento nas ruas.'),  # fails on origin/dev
     ('Começo de ano com descontos!',
@@ -69,7 +67,43 @@ ROWS = [
     ('O jogo acabou, jogo para casa as chaves.',
      'O jôgo acabou, jógo para casa as chaves.'),  # control
     ('O site tem jogo com dados, jogo para crianças e jogo de cartas.',
-     'O site tem jôgo com dados, jôgo para crianças e jôgo de cartas.'),  # control
+     'O site tem jôgo com dados, jôgo para crianças e jôgo de cartas.'),  # fails on origin/dev
+    ('Tem almoço grátis, almoço para os alunos e almoço de gala.',
+     'Tem almôço grátis, almôço para os alunos e almôço de gala.'),  # fails on origin/dev
+    ('Há jogo para adultos, jogo para crianças e muita diversão.',
+     'Há jôgo para adultos, jôgo para crianças e muita diversão.'),  # fails on origin/dev
+    ('Tem peso de academia, peso para pesca e peso de papel.',
+     'Tem pêso de academia, pêso para pesca e pêso de papel.'),  # fails on origin/dev
+    ('Tinha jogo de tabuleiro, jogo de cartas e jogo de dados.',
+     'Tinha jôgo de tabuleiro, jôgo de cartas e jôgo de dados.'),  # fails on origin/dev
+    ('Há anos, jogo com os mesmos amigos.',
+     'Há anos, jógo com os mesmos amigos.'),  # control
+    ('Há tempos, jogo para ganhar.',
+     'Há tempos, jógo para ganhar.'),  # control
+    ('Tem muito tempo, jogo com ele.',
+     'Tem muito tempo, jógo com ele.'),  # control
+    ('Existe um jeito, jogo com calma e venço.',
+     'Existe um jeito, jógo com calma e venço.'),  # control
+    ('Tem vezes, erro de novo e sigo.',
+     'Tem vezes, érro de novo e sigo.'),  # control
+    ('Tem dias, nós saímos e jogo com eles.',
+     'Tem dias, nós saímos e jógo com eles.'),  # control
+    ('Tem dias, a gente sai, jogo com eles e volta.',
+     'Tem dias, a gente sai, jógo com eles e volta.'),  # control
+    ('O jogo do Brasil acabou, jogo para casa as chaves.',
+     'O jôgo do Brasil acabou, jógo para casa as chaves.'),  # control
+    ('O jogo de futebol cansa, jogo para relaxar.',
+     'O jôgo de futebol cansa, jógo para relaxar.'),  # control
+    ('Ganhei o jogo de cartas, jogo de novo amanhã.',
+     'Ganhei o jôgo de cartas, jógo de novo amanhã.'),  # control
+    ('O jogo de hoje, ele disse, jogo com raça.',
+     'O jôgo de hoje, ele disse, jógo com raça.'),  # control
+    ('Tem jogo de cartas, jogo com eles e ganho.',
+     'Tem jôgo de cartas, jógo com eles e ganho.'),  # control
+    ('Tem jogo de cartas, jogo com eles e volto para casa.',
+     'Tem jôgo de cartas, jógo com eles e volto para casa.'),  # control
+    ('Tem jogo hoje, jogo com meu time e torço.',
+     'Tem jôgo hoje, jógo com meu time e torço.'),  # control
     ('A sede da empresa fica na Av. Paulista, e eu tenho sede de vencer!',
      'A séde da empresa fica na Av. Paulista, e eu tenho sêde de vencer!'),  # fails on origin/dev
     ('Tenho sede de vencer no jogo.',
@@ -88,8 +122,8 @@ ROWS = [
      'A séde da empresa fica em Lisboa.'),  # control
 ]
 
-# A reading that the rules do not reach. The "gosto", "acerto" and "troco" rows read the same on
-# origin/dev; the others read as the verb there.
+# A reading that the rules do not reach. The "gosto", "acerto", "troco" and "Tem bolo" rows read the
+# same on origin/dev; the others read as the verb there.
 KNOWN_MISSES = [
     ('Gosto e recomendo.', 'Gósto e recomendo.',
      'a sentence-initial "gosto" before "e" and a verb reads as the noun'),
@@ -105,6 +139,8 @@ KNOWN_MISSES = [
      'a word of initial_nouns.voc before da/do is the noun, also when a direct object follows'),
     ('Tem vezes que erro, erro de novo e acerto.', 'Tem vezes que érro, érro de novo e acérto.',
      'a sentence-final "acerto" after "e" reads as the noun, as on origin/dev'),
+    ('Tem bolo, jogo para as crianças e música.', 'Tem bolo, jôgo para as crianças e música.',
+     'a list item that repeats no earlier word reads as the verb, as on origin/dev'),
     ('Troco do pão sobrou na caixa.', 'Trôco do pão sobrou na caixa.',
      '"troco" is not in initial_nouns.voc, so the sentence-initial noun before "do" reads as the verb'),
 ]

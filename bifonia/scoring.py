@@ -17,6 +17,7 @@ from bifonia.text import (
 )
 from bifonia.vocab import voc
 from bifonia.context import (
+    _finite_1sg, _is_verb_form,
     _ARTICLES, _COPULA, _DEFERRAL_ADV, _DET_QUANT, _ENCLITICS, _FUNC_WORDS, _INTENSIFIERS,
     _NEG_ADV, _PASSIVE_AUX, _SPEAKER_MARKERS, _TEMPORAL_CONJ, _has_participle_ending,
     _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _prev, _prev2,
@@ -231,7 +232,7 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
     return not any(_strip(w) in _SPEAKER_MARKERS for i, w in enumerate(words) if i != idx)
 
 
-# "Tem bolo, jogo para as crianças e música": the verb opens a list of nouns
+# "Tem jogo com X, jogo para Y": the verb opens a list of nouns
 _EXISTENTIAL = {"tem", "têm", "há", "existe", "existem", "havia", "tinha", "tinham"}
 _LIST_ITEM_PREPS = {"para", "de", "do", "da", "dos", "das", "com", "em", "no", "na", "nos", "nas", "sem", "por"}
 # a word that opens a clause, so what follows is no item of the list ("Tem dias que acordo, jogo com eles")
@@ -239,25 +240,22 @@ _CLAUSE_OPENERS = {"que", "quem", "quando", "onde", "se", "eu", "porque", "como"
 
 
 def _repeated_list_noun(words: list, idx: int) -> bool:
-    """Return True for a list item that repeats the shape of an earlier noun: the word follows a
-    comma or "e", a preposition follows it, no clause opens before it, and the list starts at an
-    existential verb or at an earlier occurrence that the scorer reads as a noun before a
-    preposition ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    """Return True for a list item that repeats the head of an existential list: the same word
+    stands right after "tem" or "há", before a preposition or as one of three occurrences, the
+    item follows a comma or "e" and a preposition follows it, and no clause opens between them
+    or goes on after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
     word = words[idx]
-    if idx == 0 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
+    if idx < 3 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
             or _next(words, idx) not in _LIST_ITEM_PREPS:
         return False
     before = [_strip(w) for w in words[:idx]]
-    if before[0] in _EXISTENTIAL:
-        return not (_CLAUSE_OPENERS & set(before) or any(w[-1] in ".!?:;" for w in words[:idx]))
-    for k in range(1, idx):
-        if before[k] == word and _next(words, k) in _LIST_ITEM_PREPS \
-                and not _CLAUSE_OPENERS & set(before[k:]):
-            earlier = list(words)
-            earlier[k] = word
-            if guess_pos(earlier, k, tail=words[k][len(word):]) == "NOUN":
-                return True
-    return False
+    if any(_strip(words[j - 1]) == "e" and _strip(words[j]) != word
+           and (_is_verb_form(_strip(words[j])) or _finite_1sg(words, j)) for j in range(idx + 2, len(words))):
+        return False
+    thrice = sum(_strip(w) == word for w in words) > 2
+    return any(before[k] == word and before[k - 1] in _EXISTENTIAL and (thrice or _next(words, k) in _LIST_ITEM_PREPS)
+               and not _CLAUSE_OPENERS & set(before[k:]) and not any(w[-1] in ".!?:;" for w in words[k:idx])
+               for k in range(1, idx))
 
 
 def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
