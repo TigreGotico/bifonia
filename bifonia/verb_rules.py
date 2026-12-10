@@ -19,7 +19,7 @@ from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COPULA, _DET_QUANT,
     _DE_CONTRACTIONS, _ENCLITICS, _EVALUATIVE_ADJ, _FUNC_EXTRA, _FUNC_WORDS, _NEG_ADV,
     _PASSIVE_AUX, _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TEMPORAL_CONJ,
-    _TRANS_VERB, _finite_1sg, _is_infinitive, _is_participle, _is_verb_form, _left,
+    _TRANS_VERB, _is_infinitive, _is_participle, _is_verb_form, _left,
     _list_item, _next, _next2, _prev, _prev2, _right,
 )
 
@@ -141,6 +141,18 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
         return True
     # A present-tense verb and then an adverb: "jogo começa cedo".
     return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
+
+
+def _noun_list_after(words: list, idx: int) -> bool:
+    """Return True when "DET NOUN" after *idx* is a list item: the noun ends the
+    sentence or a list item, or "e"/"ou" follows it. A word after the noun
+    ("a avó cozinhou") makes it the subject of a new clause."""
+    j = idx + 2
+    if j < len(words) and _strip(words[j]) in _DET_QUANT:
+        j += 1
+    if j >= len(words) or _is_infinitive(_strip(words[j])):
+        return False
+    return j + 1 == len(words) or words[j][-1:] in ".,;:!?" or _strip(words[j + 1]) in ("e", "ou")
 
 
 def score_verb(words: list, idx: int, tail: str = "") -> int:
@@ -290,20 +302,18 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if control_a:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
-        and any(w in _COLHER_ASPECT for w in left4[1:])
+        and any(w.split("-")[0] in _COLHER_ASPECT for w in left4[1:])
     # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
-    # Ungoverned, "a colher" before a comma, an adjective phrase or a finite
-    # verb is the spoon instead: the determiner after it opens a new phrase,
-    # and "muito" is an adverb on what follows, not a quantifier over an
-    # object ("Não a colher, a casa", "Nunca a colher muito grande",
-    # "Quando a colher muito cresce, paro").
-    # A comma before a list of infinitives keeps the harvest ("Foram a colher,
-    # a apanhar e a secar o milho").
-    no_object = tail == "," and not _is_infinitive(next2_word) or next_word == "muito" and (
-        next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
-        or _is_verb_form(next2_word)
-        or next2_word.endswith(("e", "es")) and idx + 3 < len(words)
-        and _finite_1sg(words, idx + 3))
+    # A verb that takes "a" + infinitive before it keeps the harvest. Ungoverned,
+    # "a colher" is the spoon before a comma that opens a noun list ("Não a
+    # colher, a casa", "Dá-me a colher, a faca e o garfo") and before "muito"
+    # plus an adjective or a verb that ends its clause with a comma ("Nunca a
+    # colher muito grande", "Quando a colher muito cresce, paro").
+    no_object = tail == "," and _noun_list_after(words, idx) \
+        or next_word == "muito" and (
+            next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
+            or _is_verb_form(next2_word)
+            or next2_word.endswith(("e", "es")) and words[idx + 2][-1:] == ",")
     if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET \
             and (control_a or aspect_a or not no_object):

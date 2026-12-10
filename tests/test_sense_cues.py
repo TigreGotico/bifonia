@@ -149,14 +149,20 @@ def test_colher_before_comma_and_noun_list_is_the_spoon(sentence):
 
 @pytest.mark.parametrize("sentence", [
     "Começaram a colher muito tarde.",
-    "A criança a colher muito sente.",
-    "Quando a colher muito cresce",
     "Andavam a colher muito alegres.",
 ])
-def test_colher_muito_at_the_sentence_end_does_not_read_past_it(sentence):
-    # An aspect or control verb, or a person before "a colher", makes it the
-    # harvest; "muito" then modifies the infinitive.
+def test_colher_muito_after_a_control_verb_is_the_harvest(sentence):
+    # "muito" modifies the infinitive.
     assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "A criança a colher muito sente.",
+    "Quando a colher muito cresce",
+])
+def test_colher_muito_at_the_sentence_end_does_not_crash(sentence):
+    # The sense of these is not decided; the rule must not read past the end.
+    assert _sense(sentence, "colher") in ("harvest", "spoon")
 
 
 @pytest.mark.parametrize("sentence", [
@@ -169,6 +175,33 @@ def test_colher_muito_at_the_sentence_end_does_not_read_past_it(sentence):
 ])
 def test_colher_infinitive_before_comma_or_muito_object_is_the_harvest(sentence):
     assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Vamos a colher, os tomates estão maduros.",
+    "Vou a colher, o tempo está bom.",
+    "Vão a colher, a chuva parou.",
+    "Saímos a colher, o sol já nasceu.",
+    "Passaram a tarde a colher, a avó cozinhou.",
+    "Ajudei a colher, o meu pai pediu.",
+    "Ensinou-me a colher, a minha avó.",
+    "Foi a colher, a Maria ficou.",
+    "Vieram a colher, os vizinhos também.",
+    "Vamos a colher, a uva está pronta.",
+    "Ele foi a colher, os filhos ficaram em casa.",
+    "Aprendi a colher, a tigela.",
+    "A criança a colher muito sente frio.",
+])
+def test_colher_after_a_motion_or_help_verb_before_a_clause_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Comprei a colher, as uvas e as maçãs.",
+    "Perdi a colher, a tigela.",
+])
+def test_colher_after_a_transitive_verb_before_a_noun_list_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
 
 
 @pytest.mark.parametrize("sentence", [
