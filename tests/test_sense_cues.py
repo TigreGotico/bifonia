@@ -327,3 +327,19 @@ def test_colher_after_a_listed_governor_before_a_list_is_the_harvest(sentence):
 ])
 def test_colher_as_the_object_of_a_verb_without_a_governor_is_the_spoon(sentence):
     assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Essa foi a colher de cima.",
+    "Foi a colher de cima que caiu.",
+    "O que partiu foi a colher de cima.",
+    "Foram a colher de cima e o garfo que caíram.",
+    "Foi a colher de leve que ela pousou.",
+    "Sai primeiro a colher de cima.",
+    "Vai a colher de cima para a gaveta.",
+    "Vem a colher de cima na caixa.",
+    "Ajuda a colher de cima a não cair.",
+])
+def test_colher_de_after_a_motion_form_or_noun_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+

@@ -29,6 +29,7 @@ _MASC_DET     = voc("masc_det")
 _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
 _COLHER_ASPECT = voc("colher_aspect_verbs")
+_COLHER_LIST_GOVERNORS = _COLHER_ASPECT | voc("colher_list_governors")
 _PARA_VERB_NEXT = voc("para_verb_next")
 _OPTATIVE_ADV = voc("optative_adv")     # talvez/oxalá/tomara → present subjunctive
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
@@ -151,7 +152,7 @@ def _governed_by_a_verb(words: list, idx: int) -> bool:
     """Return True when one of the 3 words before the "a" of "a colher" governs
     "a" + infinitive. Enclitic tokens ("-lhe") do not count as words."""
     pos = [i for i in range(idx - 2, max(idx - 8, -1), -1) if not words[i].startswith("-")][:3]
-    return any(_strip(words[i]) in _COLHER_ASPECT for i in pos)
+    return any(_strip(words[i]) in _COLHER_LIST_GOVERNORS for i in pos)
 
 
 def _noun_list_after(words: list, idx: int) -> bool:
@@ -313,7 +314,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if control_a:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
-        and _governed_by_a_verb(words, idx)
+        and any(w in _COLHER_ASPECT for w in left4[1:])
     # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
     # A verb that takes "a" + infinitive before it keeps the harvest. Ungoverned,
     # "a colher" is the spoon before a comma that opens a noun list ("Não a
@@ -328,7 +329,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
             or next2_word.endswith(("e", "es")) and words[idx + 2][-1:] == ","))
     if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET \
-            and (control_a or aspect_a or not no_object):
+            and (control_a or aspect_a or not no_object or _governed_by_a_verb(words, idx)):
         score += 6
     # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
     # hangs on the infinitive. A determiner before "colher" marks the spoon
