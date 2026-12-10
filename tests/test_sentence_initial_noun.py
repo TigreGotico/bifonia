@@ -68,8 +68,12 @@ ROWS = [
      'O jôgo acabou, jógo para casa as chaves.'),  # control
     ('O site tem jogo com dados, jogo para crianças e jogo de cartas.',
      'O site tem jôgo com dados, jôgo para crianças e jôgo de cartas.'),  # fails on origin/dev
-    ('Tem almoço grátis, almoço para os alunos e almoço de gala.',
-     'Tem almôço grátis, almôço para os alunos e almôço de gala.'),  # fails on origin/dev
+    ('Tem jogo hoje, jogo com meu time, jogo com raça.',
+     'Tem jôgo hoje, jógo com meu time, jógo com raça.'),  # control
+    ('Tem jogo hoje, jogo com raça, jogo para ganhar.',
+     'Tem jôgo hoje, jógo com raça, jógo para ganhar.'),  # control
+    ('Tem jogo de futebol, jogo para ganhar.',
+     'Tem jôgo de futebol, jógo para ganhar.'),  # control
     ('Há jogo para adultos, jogo para crianças e muita diversão.',
      'Há jôgo para adultos, jôgo para crianças e muita diversão.'),  # fails on origin/dev
     ('Tem peso de academia, peso para pesca e peso de papel.',
@@ -122,7 +126,7 @@ ROWS = [
      'A séde da empresa fica em Lisboa.'),  # control
 ]
 
-# A reading that the rules do not reach. The "gosto", "acerto", "troco" and "Tem bolo" rows read the
+# A reading that the rules do not reach. The "gosto", "acerto", "troco" and "Tem ..." rows read the
 # same on origin/dev; the others read as the verb there.
 KNOWN_MISSES = [
     ('Gosto e recomendo.', 'Gósto e recomendo.',
@@ -141,6 +145,11 @@ KNOWN_MISSES = [
      'a sentence-final "acerto" after "e" reads as the noun, as on origin/dev'),
     ('Tem bolo, jogo para as crianças e música.', 'Tem bolo, jôgo para as crianças e música.',
      'a list item that repeats no earlier word reads as the verb, as on origin/dev'),
+    ('Tem almoço grátis, almoço para os alunos e almoço de gala.',
+     'Tem almôço grátis, almôço para os alunos e almôço de gala.',
+     'a list whose first item has no preposition after it reads the second item as the verb, as on origin/dev'),
+    ('Tem jogo de cartas, jogo de dados e bolo.', 'Tem jôgo de cartas, jôgo de dados e bolo.',
+     'a noun in -o after "e" counts as a verb and stops the list rule, as on origin/dev'),
     ('Troco do pão sobrou na caixa.', 'Trôco do pão sobrou na caixa.',
      '"troco" is not in initial_nouns.voc, so the sentence-initial noun before "do" reads as the verb'),
 ]

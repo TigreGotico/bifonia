@@ -241,9 +241,9 @@ _CLAUSE_OPENERS = {"que", "quem", "quando", "onde", "se", "eu", "porque", "como"
 
 def _repeated_list_noun(words: list, idx: int) -> bool:
     """Return True for a list item that repeats the head of an existential list: the same word
-    stands right after "tem" or "há", before a preposition or as one of three occurrences, the
-    item follows a comma or "e" and a preposition follows it, and no clause opens between them
-    or goes on after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    stands right after "tem" or "há" and before a preposition, the item follows a comma or "e"
+    and a preposition follows it, "e" closes the list, and no clause opens between them or goes
+    on after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
     word = words[idx]
     if idx < 3 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
             or _next(words, idx) not in _LIST_ITEM_PREPS:
@@ -252,8 +252,9 @@ def _repeated_list_noun(words: list, idx: int) -> bool:
     if any(_strip(words[j - 1]) == "e" and _strip(words[j]) != word
            and (_is_verb_form(_strip(words[j])) or _finite_1sg(words, j)) for j in range(idx + 2, len(words))):
         return False
-    thrice = sum(_strip(w) == word for w in words) > 2
-    return any(before[k] == word and before[k - 1] in _EXISTENTIAL and (thrice or _next(words, k) in _LIST_ITEM_PREPS)
+    if words[idx - 1] != "e" and "e" not in words[idx + 1:]:
+        return False  # "Tem jogo de futebol, jogo para ganhar": no "e" closes a list
+    return any(before[k] == word and before[k - 1] in _EXISTENTIAL and _next(words, k) in _LIST_ITEM_PREPS
                and not _CLAUSE_OPENERS & set(before[k:]) and not any(w[-1] in ".!?:;" for w in words[k:idx])
                for k in range(1, idx))
 
