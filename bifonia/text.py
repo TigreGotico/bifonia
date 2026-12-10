@@ -41,6 +41,19 @@ def folded(cues: frozenset[str]) -> frozenset[str]:
     return frozenset(fold(c) for c in cues)
 
 
+def rivals(words: list[str], idx: int) -> list[int]:
+    """Return the places of the other occurrences of the word at *idx*."""
+    word = strip_punct(words[idx])
+    return [k for k, w in enumerate(words) if k != idx and strip_punct(w) == word]
+
+
+def is_own(idx: int, j: int, rivals: list[int]) -> bool:
+    """Return True when the token at *j* is no nearer to another occurrence of the
+    word at *idx* than to *idx*: in "Cheguei na sede da empresa com muita sede",
+    "empresa" is a cue of the first "sede" only."""
+    return all(abs(j - idx) <= abs(j - k) for k in rivals)
+
+
 def cue_score(words: list[str], idx: int, cues: frozenset[str], near: int = 4) -> int:
     """Return the proximity-weighted count of *cues* in *words*, the target at *idx* excluded.
 

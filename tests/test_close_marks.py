@@ -72,7 +72,7 @@ def test_a_close_noun_sense_is_written_with_a_circumflex(sentence, expected):
 
 @pytest.mark.parametrize("sentence, expected", [
     ("Eu modelo o barro.", "Eu modélo o barro."),
-    ("Eu cerca o quintal com rede.", "Eu cérca o quintal com rede."),
+    ("Ele cerca o quintal com rede.", "Ele cérca o quintal com rede."),
     ("Espero que isto lhe interesse.", "Espero que isto lhe interésse."),
     ("Eu aposto dez euros.", "Eu apósto dez euros."),
     ("Eu boto o livro na mesa.", "Eu bóto o livro na mesa."),

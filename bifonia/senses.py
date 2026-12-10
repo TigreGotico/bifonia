@@ -3,10 +3,11 @@
 from bifonia.cues import SENSE_CUES
 from bifonia.data import AUX_VERBS, DEFAULT_POS, DET, POS_SENSES
 from bifonia.text import (
-    cue_score as _cue_score, fold as _fold, folded as _folded, strip_punct as _strip,
+    cue_score as _cue_score, fold as _fold, folded as _folded, is_own as _is_own,
+    rivals as _rivals, strip_punct as _strip,
 )
 from bifonia.vocab import voc
-from bifonia.noun_rules import _TER_COPULA
+from bifonia.noun_rules import _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
 from bifonia.context import _ARTICLES, _COPULA, _left, _next, _next2, _prev, _prev2
 
@@ -72,8 +73,9 @@ def _resolve_sede(words: list, idx: int) -> str:
         seat += 2
     if next_word in {"no", "na", "nos", "nas", "em"}:      # "sede no Porto" = HQ at a place
         seat += 3
+    rivals = _rivals(words, idx)
     window = [_strip(words[i]) for i in range(max(0, idx - 3), min(len(words), idx + 4))
-              if i != idx]
+              if i != idx and _is_own(idx, i, rivals)]
     seat_cues = sum(w in _SEDE_SEAT for w in window)
     seat += seat_cues
     thirst += sum(w in _SEDE_THIRST for w in window)
@@ -273,7 +275,7 @@ def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
     """
     if word in _CUE_ONLY:
         return _SENSE_RESOLVERS[word](words, idx)
-    if word == "forma" and _resolve_forma_round(words, idx):
+    if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
         return "mould"
     senses = POS_SENSES.get(word, {}).get(pos)
     if not senses:
