@@ -337,6 +337,7 @@ def test_colher_as_the_object_of_a_verb_without_clitic_is_the_spoon(sentence):
     "Meteram-se a colher, as uvas e os figos.",
     "Limitei-me a colher, a fruta e a uva.",
     "Ela se pôs a colher, a azeitona e a uva.",
+    "Pô-los a colher, a uva e o figo.",
 ])
 def test_colher_after_a_verb_with_a_reflexive_or_object_clitic_is_the_harvest(sentence):
     assert _sense(sentence, "colher") == "harvest"
