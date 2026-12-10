@@ -1,0 +1,1974 @@
+{
+  "none": {
+    "system": "none",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 97.74
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 98.94
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 92.92
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 95.45
+      }
+    },
+    "size_mb": 0
+  },
+  "rules": {
+    "system": "rules",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 59.87,
+        "sense_acc_filtered": 88.03,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 51.09,
+        "tag_only_n": 26010,
+        "tag_only_acc": 53.66
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 65.93,
+        "sense_acc_filtered": 93.09,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 51.74,
+        "tag_only_n": 1441,
+        "tag_only_acc": 54.13
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.69,
+        "sense_acc_filtered": 93.06,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 93.87,
+        "tag_only_n": 5459,
+        "tag_only_acc": 97.05
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 73.3,
+        "sense_acc_filtered": 74.43
+      }
+    },
+    "revision": null,
+    "size_mb": null,
+    "sent_per_s": 473.04
+  },
+  "bertimbau-base-ud-bosque-int8": {
+    "system": "bertimbau-base-ud-bosque-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 91.64,
+        "sense_acc_filtered": 97.99,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 87.79,
+        "tag_only_n": 27038,
+        "tag_only_acc": 92.19
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 90.62,
+        "sense_acc_filtered": 98.94,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 84.92,
+        "tag_only_n": 1602,
+        "tag_only_acc": 88.39
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.97,
+        "sense_acc_filtered": 94.23,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.81,
+        "tag_only_n": 5563,
+        "tag_only_acc": 98.51
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 180.0,
+    "sent_per_s": 71.74
+  },
+  "brill": {
+    "system": "brill",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 59.45,
+        "sense_acc_filtered": 86.41,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 49.42,
+        "tag_only_n": 25382,
+        "tag_only_acc": 52.49
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 66.53,
+        "sense_acc_filtered": 93.2,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 49.12,
+        "tag_only_n": 1366,
+        "tag_only_acc": 51.98
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.58,
+        "sense_acc_filtered": 92.95,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 92.9,
+        "tag_only_n": 5392,
+        "tag_only_acc": 97.11
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 63.64,
+        "sense_acc_filtered": 65.91
+      }
+    },
+    "revision": null,
+    "size_mb": null,
+    "sent_per_s": 7020.77
+  },
+  "bilstm-morph-v1-ud-int8": {
+    "system": "bilstm-morph-v1-ud-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 83.97,
+        "sense_acc_filtered": 97.0,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 79.92,
+        "tag_only_n": 27028,
+        "tag_only_acc": 83.43
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 81.2,
+        "sense_acc_filtered": 97.78,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 73.02,
+        "tag_only_n": 1573,
+        "tag_only_acc": 76.29
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.95,
+        "sense_acc_filtered": 93.27,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 95.54,
+        "tag_only_n": 5548,
+        "tag_only_acc": 97.42
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 36.6,
+    "sent_per_s": 424.53
+  },
+  "linearsvc-window-v1-full-int16": {
+    "system": "linearsvc-window-v1-full-int16",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 74.95,
+        "sense_acc_filtered": 95.39,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 68.59,
+        "tag_only_n": 26643,
+        "tag_only_acc": 72.27
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 74.6,
+        "sense_acc_filtered": 96.82,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 63.52,
+        "tag_only_n": 1511,
+        "tag_only_acc": 66.64
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.76,
+        "sense_acc_filtered": 94.17,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.31,
+        "tag_only_n": 5600,
+        "tag_only_acc": 98.34
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 87.5,
+        "sense_acc_filtered": 89.77
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 8.9,
+    "sent_per_s": 7959.65
+  },
+  "linearsvc-morph-v1-clean-int8": {
+    "system": "linearsvc-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 71.78,
+        "sense_acc_filtered": 93.94,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 66.39,
+        "tag_only_n": 27160,
+        "tag_only_acc": 69.01
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 73.49,
+        "sense_acc_filtered": 96.17,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 63.97,
+        "tag_only_n": 1541,
+        "tag_only_acc": 65.87
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.85,
+        "sense_acc_filtered": 94.25,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.41,
+        "tag_only_n": 5599,
+        "tag_only_acc": 98.46
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 82.39,
+        "sense_acc_filtered": 84.66
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 4.5,
+    "sent_per_s": 641.95
+  },
+  "linearsvc-morph-v1-clean": {
+    "system": "linearsvc-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 71.9,
+        "sense_acc_filtered": 93.87,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 66.61,
+        "tag_only_n": 27191,
+        "tag_only_acc": 69.18
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 73.39,
+        "sense_acc_filtered": 96.17,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 64.14,
+        "tag_only_n": 1546,
+        "tag_only_acc": 65.85
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.85,
+        "sense_acc_filtered": 94.23,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.46,
+        "tag_only_n": 5602,
+        "tag_only_acc": 98.46
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 81.82,
+        "sense_acc_filtered": 84.09
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 17.8,
+    "sent_per_s": 619.21
+  },
+  "linearsvc-morph-v1-clean-2e16-int16": {
+    "system": "linearsvc-morph-v1-clean-2e16-int16",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 74.07,
+        "sense_acc_filtered": 94.24,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 68.73,
+        "tag_only_n": 27051,
+        "tag_only_acc": 71.61
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 74.95,
+        "sense_acc_filtered": 96.57,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 65.68,
+        "tag_only_n": 1533,
+        "tag_only_acc": 67.97
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.68,
+        "sense_acc_filtered": 94.17,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.1,
+        "tag_only_n": 5589,
+        "tag_only_acc": 98.3
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 84.66,
+        "sense_acc_filtered": 86.93
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 2.2,
+    "sent_per_s": 540.18
+  },
+  "linearsvc-window-v1-clean-2e16-int16": {
+    "system": "linearsvc-window-v1-clean-2e16-int16",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 75.11,
+        "sense_acc_filtered": 94.82,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 68.9,
+        "tag_only_n": 26760,
+        "tag_only_acc": 72.53
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 75.05,
+        "sense_acc_filtered": 96.62,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 64.88,
+        "tag_only_n": 1510,
+        "tag_only_acc": 67.48
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.22,
+        "sense_acc_filtered": 93.72,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.46,
+        "tag_only_n": 5576,
+        "tag_only_acc": 97.83
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 84.09,
+        "sense_acc_filtered": 86.36
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 2.2,
+    "sent_per_s": 7501.58
+  },
+  "linearsvc-lex-v1-full-int16": {
+    "system": "linearsvc-lex-v1-full-int16",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 69.37,
+        "sense_acc_filtered": 93.5,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 63.74,
+        "tag_only_n": 26924,
+        "tag_only_acc": 66.09
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 74.7,
+        "sense_acc_filtered": 96.32,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 65.11,
+        "tag_only_n": 1547,
+        "tag_only_acc": 67.68
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 95.08,
+        "sense_acc_filtered": 94.35,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.75,
+        "tag_only_n": 5605,
+        "tag_only_acc": 98.73
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 85.23,
+        "sense_acc_filtered": 87.5
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 8.9,
+    "sent_per_s": 603.08
+  },
+  "nupyml-hashed-linear-morph-v1-clean-int8": {
+    "system": "nupyml-hashed-linear-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 78.86,
+        "sense_acc_filtered": 96.48,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 72.3,
+        "tag_only_n": 26330,
+        "tag_only_acc": 76.96
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.47,
+        "sense_acc_filtered": 98.03,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 65.17,
+        "tag_only_n": 1457,
+        "tag_only_acc": 69.32
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.12,
+        "sense_acc_filtered": 92.68,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 93.82,
+        "tag_only_n": 5493,
+        "tag_only_acc": 96.52
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 91.48,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 4.5,
+    "sent_per_s": 616.77
+  },
+  "nupyml-hmm-morph-v1-clean-int8": {
+    "system": "nupyml-hmm-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 70.09,
+        "sense_acc_filtered": 91.99,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 60.61,
+        "tag_only_n": 25959,
+        "tag_only_acc": 65.5
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 71.52,
+        "sense_acc_filtered": 96.37,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 59.76,
+        "tag_only_n": 1483,
+        "tag_only_acc": 61.9
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.31,
+        "sense_acc_filtered": 93.7,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.17,
+        "tag_only_n": 5559,
+        "tag_only_acc": 97.93
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 81.25,
+        "sense_acc_filtered": 83.52
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 9.2,
+    "sent_per_s": 670.03
+  },
+  "nupyml-memm-morph-v1-clean-int8": {
+    "system": "nupyml-memm-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 86.24,
+        "sense_acc_filtered": 96.99,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 80.44,
+        "tag_only_n": 26499,
+        "tag_only_acc": 85.75
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 81.35,
+        "sense_acc_filtered": 98.44,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 69.32,
+        "tag_only_n": 1472,
+        "tag_only_acc": 74.86
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.3,
+        "sense_acc_filtered": 93.04,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 94.25,
+        "tag_only_n": 5503,
+        "tag_only_acc": 96.86
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 92.05,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 4.5,
+    "sent_per_s": 594.0
+  },
+  "nupyml-perceptron-morph-v1-clean-int8": {
+    "system": "nupyml-perceptron-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 79.75,
+        "sense_acc_filtered": 96.46,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 74.73,
+        "tag_only_n": 27036,
+        "tag_only_acc": 78.18
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.47,
+        "sense_acc_filtered": 97.98,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 68.53,
+        "tag_only_n": 1533,
+        "tag_only_acc": 71.23
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.47,
+        "sense_acc_filtered": 93.93,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.69,
+        "tag_only_n": 5590,
+        "tag_only_acc": 97.98
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 91.48,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 4.5,
+    "sent_per_s": 646.3
+  },
+  "nupyml-hashed-linear-morph-v1-clean": {
+    "system": "nupyml-hashed-linear-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 79.14,
+        "sense_acc_filtered": 96.45,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 72.56,
+        "tag_only_n": 26318,
+        "tag_only_acc": 77.29
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.72,
+        "sense_acc_filtered": 98.03,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 65.45,
+        "tag_only_n": 1457,
+        "tag_only_acc": 69.66
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.22,
+        "sense_acc_filtered": 92.79,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 93.89,
+        "tag_only_n": 5491,
+        "tag_only_acc": 96.63
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 91.48,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 17.8,
+    "sent_per_s": 753.53
+  },
+  "nupyml-hmm-morph-v1-clean": {
+    "system": "nupyml-hmm-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 70.12,
+        "sense_acc_filtered": 91.98,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 60.72,
+        "tag_only_n": 25984,
+        "tag_only_acc": 65.56
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 71.57,
+        "sense_acc_filtered": 96.42,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 59.76,
+        "tag_only_n": 1482,
+        "tag_only_acc": 61.94
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.34,
+        "sense_acc_filtered": 93.72,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.2,
+        "tag_only_n": 5559,
+        "tag_only_acc": 97.97
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 81.25,
+        "sense_acc_filtered": 83.52
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 35.9,
+    "sent_per_s": 646.65
+  },
+  "nupyml-memm-morph-v1-clean": {
+    "system": "nupyml-memm-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 86.26,
+        "sense_acc_filtered": 96.99,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 80.66,
+        "tag_only_n": 26557,
+        "tag_only_acc": 85.8
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 81.15,
+        "sense_acc_filtered": 98.44,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 69.38,
+        "tag_only_n": 1476,
+        "tag_only_acc": 74.66
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.39,
+        "sense_acc_filtered": 93.13,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 94.33,
+        "tag_only_n": 5503,
+        "tag_only_acc": 96.95
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 92.05,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 17.8,
+    "sent_per_s": 579.26
+  },
+  "nupyml-perceptron-morph-v1-clean": {
+    "system": "nupyml-perceptron-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 80.09,
+        "sense_acc_filtered": 96.38,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 75.06,
+        "tag_only_n": 27037,
+        "tag_only_acc": 78.57
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.57,
+        "sense_acc_filtered": 97.93,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 68.58,
+        "tag_only_n": 1533,
+        "tag_only_acc": 71.36
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.5,
+        "sense_acc_filtered": 94.01,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.72,
+        "tag_only_n": 5590,
+        "tag_only_acc": 98.01
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 91.48,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 17.8,
+    "sent_per_s": 648.41
+  },
+  "bilstm-morph-v1-clean-int8": {
+    "system": "bilstm-morph-v1-clean-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 80.51,
+        "sense_acc_filtered": 96.62,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 75.84,
+        "tag_only_n": 27151,
+        "tag_only_acc": 79.08
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.57,
+        "sense_acc_filtered": 97.83,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 68.75,
+        "tag_only_n": 1548,
+        "tag_only_acc": 71.25
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.56,
+        "sense_acc_filtered": 93.96,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.48,
+        "tag_only_n": 5570,
+        "tag_only_acc": 98.06
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 92.05,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 36.6,
+    "sent_per_s": 447.0
+  },
+  "bilstm-morph-v1-ud-wd-int8": {
+    "system": "bilstm-morph-v1-ud-wd-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 87.84,
+        "sense_acc_filtered": 97.05,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 84.68,
+        "tag_only_n": 27273,
+        "tag_only_acc": 87.95
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 82.36,
+        "sense_acc_filtered": 97.73,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 74.79,
+        "tag_only_n": 1572,
+        "tag_only_acc": 77.74
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.83,
+        "sense_acc_filtered": 93.3,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 95.78,
+        "tag_only_n": 5569,
+        "tag_only_acc": 97.31
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 36.6,
+    "sent_per_s": 380.57
+  },
+  "bertimbau-base-ud-int8": {
+    "system": "bertimbau-base-ud-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 92.55,
+        "sense_acc_filtered": 97.99,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 88.71,
+        "tag_only_n": 27035,
+        "tag_only_acc": 93.23
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 91.03,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 84.63,
+        "tag_only_n": 1589,
+        "tag_only_acc": 88.8
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.95,
+        "sense_acc_filtered": 94.2,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.43,
+        "tag_only_n": 5605,
+        "tag_only_acc": 98.47
+      },
+      "positivo": {
+        "n": 176,
+        "rows": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 110.2,
+    "sent_per_s": 76.92
+  },
+  "bertimbau-base-bosque-int8": {
+    "system": "bertimbau-base-bosque-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 93.38,
+        "sense_acc_filtered": 97.94,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 90.1,
+        "tag_only_n": 27197,
+        "tag_only_acc": 94.22
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 92.49,
+        "sense_acc_filtered": 99.09,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 87.59,
+        "tag_only_n": 1612,
+        "tag_only_acc": 90.76
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.74,
+        "sense_acc_filtered": 94.04,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.38,
+        "tag_only_n": 5551,
+        "tag_only_acc": 98.25
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 180.0,
+    "sent_per_s": 64.31
+  },
+  "bertimbau-base-full-int8": {
+    "system": "bertimbau-base-full-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 89.85,
+        "sense_acc_filtered": 97.72,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 85.84,
+        "tag_only_n": 27008,
+        "tag_only_acc": 90.11
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 87.3,
+        "sense_acc_filtered": 98.99,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 80.54,
+        "tag_only_n": 1591,
+        "tag_only_acc": 84.16
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.73,
+        "sense_acc_filtered": 94.02,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.95,
+        "tag_only_n": 5591,
+        "tag_only_acc": 98.21
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 110.2,
+    "sent_per_s": 68.69
+  },
+  "bertimbau-base-pt-br-int8": {
+    "system": "bertimbau-base-pt-br-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 87.87,
+        "sense_acc_filtered": 97.44,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 84.0,
+        "tag_only_n": 27061,
+        "tag_only_acc": 87.91
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 87.7,
+        "sense_acc_filtered": 98.84,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 81.39,
+        "tag_only_n": 1601,
+        "tag_only_acc": 84.76
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.73,
+        "sense_acc_filtered": 94.04,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.9,
+        "tag_only_n": 5584,
+        "tag_only_acc": 98.24
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.05,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 110.2,
+    "sent_per_s": 58.66
+  },
+  "bertimbau-base-pt-pt-int8": {
+    "system": "bertimbau-base-pt-pt-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 92.17,
+        "sense_acc_filtered": 97.98,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 88.01,
+        "tag_only_n": 26943,
+        "tag_only_acc": 92.76
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 89.82,
+        "sense_acc_filtered": 98.99,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 82.19,
+        "tag_only_n": 1570,
+        "tag_only_acc": 87.13
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.86,
+        "sense_acc_filtered": 94.13,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.58,
+        "tag_only_n": 5552,
+        "tag_only_acc": 98.47
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 110.2,
+    "sent_per_s": 60.1
+  },
+  "bertimbau-base-ud-equal-int8": {
+    "system": "bertimbau-base-ud-equal-int8",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 30968,
+        "sense_acc": 92.55,
+        "sense_acc_filtered": 98.03,
+        "tag_n": 30254,
+        "tag_missing": 918,
+        "tag_acc": 89.05,
+        "tag_only_n": 27141,
+        "tag_only_acc": 93.25
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 91.33,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 86.28,
+        "tag_only_n": 1612,
+        "tag_only_acc": 89.33
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.95,
+        "sense_acc_filtered": 94.22,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.41,
+        "tag_only_n": 5600,
+        "tag_only_acc": 98.52
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 110.2,
+    "sent_per_s": 65.11
+  },
+  "bilstm-morph-v1-clean": {
+    "system": "bilstm-morph-v1-clean",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 80.26,
+        "sense_acc_filtered": 96.82,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 75.74,
+        "tag_only_n": 4408,
+        "tag_only_acc": 78.74,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 77.27,
+        "sense_acc_filtered": 97.73,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 68.3,
+        "tag_only_n": 1545,
+        "tag_only_acc": 70.81
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.62,
+        "sense_acc_filtered": 94.02,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.55,
+        "tag_only_n": 5569,
+        "tag_only_acc": 98.15
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.05,
+        "sense_acc_filtered": 93.75
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 146.1,
+    "sent_per_s": 247.07
+  },
+  "bilstm-morph-v1-ud": {
+    "system": "bilstm-morph-v1-ud",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 84.1,
+        "sense_acc_filtered": 97.1,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 80.16,
+        "tag_only_n": 4386,
+        "tag_only_acc": 83.52,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 81.1,
+        "sense_acc_filtered": 97.78,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 72.85,
+        "tag_only_n": 1572,
+        "tag_only_acc": 76.15
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.99,
+        "sense_acc_filtered": 93.31,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 95.6,
+        "tag_only_n": 5549,
+        "tag_only_acc": 97.48
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 146.1,
+    "sent_per_s": 214.7
+  },
+  "bilstm-morph-v1-ud-wd": {
+    "system": "bilstm-morph-v1-ud-wd",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 88.12,
+        "sense_acc_filtered": 97.26,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 84.9,
+        "tag_only_n": 4419,
+        "tag_only_acc": 88.14,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 82.31,
+        "sense_acc_filtered": 97.78,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 74.67,
+        "tag_only_n": 1571,
+        "tag_only_acc": 77.66
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 93.81,
+        "sense_acc_filtered": 93.28,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 95.73,
+        "tag_only_n": 5568,
+        "tag_only_acc": 97.29
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 146.1,
+    "sent_per_s": 220.78
+  },
+  "bertimbau-base-ud-bosque": {
+    "system": "bertimbau-base-ud-bosque",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 91.42,
+        "sense_acc_filtered": 98.02,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 87.4,
+        "tag_only_n": 4374,
+        "tag_only_acc": 91.84,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 90.52,
+        "sense_acc_filtered": 98.99,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 84.69,
+        "tag_only_n": 1600,
+        "tag_only_acc": 88.25
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 95.03,
+        "sense_acc_filtered": 94.28,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.81,
+        "tag_only_n": 5559,
+        "tag_only_acc": 98.58
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 434.3,
+    "sent_per_s": 25.92
+  },
+  "bertimbau-base-ud": {
+    "system": "bertimbau-base-ud",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 92.96,
+        "sense_acc_filtered": 98.12,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 89.03,
+        "tag_only_n": 4379,
+        "tag_only_acc": 93.56,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 91.33,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 84.69,
+        "tag_only_n": 1584,
+        "tag_only_acc": 89.14
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 95.02,
+        "sense_acc_filtered": 94.26,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.47,
+        "tag_only_n": 5601,
+        "tag_only_acc": 98.57
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 434.3,
+    "sent_per_s": 26.26
+  },
+  "bertimbau-base-bosque": {
+    "system": "bertimbau-base-bosque",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 93.5,
+        "sense_acc_filtered": 98.04,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 90.51,
+        "tag_only_n": 4424,
+        "tag_only_acc": 94.24,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 92.54,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 87.71,
+        "tag_only_n": 1613,
+        "tag_only_acc": 90.82
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.79,
+        "sense_acc_filtered": 94.08,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.46,
+        "tag_only_n": 5553,
+        "tag_only_acc": 98.31
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 434.3,
+    "sent_per_s": 29.64
+  },
+  "bertimbau-base-full": {
+    "system": "bertimbau-base-full",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 90.44,
+        "sense_acc_filtered": 97.96,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 86.66,
+        "tag_only_n": 4391,
+        "tag_only_acc": 90.69,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 87.95,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 80.82,
+        "tag_only_n": 1584,
+        "tag_only_acc": 84.91
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.73,
+        "sense_acc_filtered": 94.02,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.95,
+        "tag_only_n": 5591,
+        "tag_only_acc": 98.23
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 867.8,
+    "sent_per_s": 30.22
+  },
+  "bertimbau-base-pt-br": {
+    "system": "bertimbau-base-pt-br",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 86.98,
+        "sense_acc_filtered": 97.5,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 83.41,
+        "tag_only_n": 4402,
+        "tag_only_acc": 86.82,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 87.2,
+        "sense_acc_filtered": 98.84,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 80.99,
+        "tag_only_n": 1603,
+        "tag_only_acc": 84.15
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.77,
+        "sense_acc_filtered": 94.08,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.81,
+        "tag_only_n": 5575,
+        "tag_only_acc": 98.3
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 92.61,
+        "sense_acc_filtered": 94.32
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 867.7,
+    "sent_per_s": 29.73
+  },
+  "bertimbau-base-pt-pt": {
+    "system": "bertimbau-base-pt-pt",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 92.04,
+        "sense_acc_filtered": 98.18,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 87.95,
+        "tag_only_n": 4373,
+        "tag_only_acc": 92.48,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 89.52,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 81.96,
+        "tag_only_n": 1572,
+        "tag_only_acc": 86.77
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.8,
+        "sense_acc_filtered": 94.07,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 96.46,
+        "tag_only_n": 5549,
+        "tag_only_acc": 98.4
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 867.7,
+    "sent_per_s": 29.36
+  },
+  "bertimbau-base-ud-equal": {
+    "system": "bertimbau-base-ud-equal",
+    "versions": {
+      "bifonia": "1.0.0a2",
+      "tugatagger": "3.15.0a1",
+      "tugaphone": "4.1.0a1",
+      "orthography2ipa": "9.1.7a2",
+      "o2i-lexicons": "0.8.2a1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0rc1"
+    },
+    "threads": 1,
+    "sets": {
+      "test": {
+        "n": 5000,
+        "sense_acc": 92.58,
+        "sense_acc_filtered": 98.12,
+        "tag_n": 4888,
+        "tag_missing": 132,
+        "tag_acc": 89.05,
+        "tag_only_n": 4398,
+        "tag_only_acc": 93.18,
+        "sample_seed0": 5000
+      },
+      "sentences": {
+        "n": 1984,
+        "sense_acc": 91.68,
+        "sense_acc_filtered": 99.04,
+        "tag_n": 1757,
+        "tag_missing": 36,
+        "tag_acc": 86.51,
+        "tag_only_n": 1609,
+        "tag_only_acc": 89.75
+      },
+      "wild": {
+        "n": 6640,
+        "sense_acc": 94.97,
+        "sense_acc_filtered": 94.22,
+        "tag_n": 6137,
+        "tag_missing": 54,
+        "tag_acc": 97.43,
+        "tag_only_n": 5601,
+        "tag_only_acc": 98.52
+      },
+      "positivo": {
+        "n": 176,
+        "sense_acc": 93.75,
+        "sense_acc_filtered": 94.89
+      }
+    },
+    "revision": "d1f0aba2e4d9768f4ce200368f1f0ae8b88eacc1",
+    "size_mb": 434.3,
+    "sent_per_s": 28.78
+  }
+}

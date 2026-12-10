@@ -21,6 +21,7 @@ Read the pages in this order:
 7. [Marks that need no context](context_free_marks.md): the marks that a lookup restores, and the checks a row passes.
 8. [Lects](lects.md): Brazilian, Uruguayan, African and Asian Portuguese.
 9. [Word references](word_references.md): the IPA, senses and diacritized forms of each word.
+10. [Tagger models](tagger_models.md): the accuracy of the POS hint for each tugatagger system.
 
 The runnable scripts are in [examples/](../examples/).
 

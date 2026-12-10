@@ -160,25 +160,18 @@ The function tags the sentence once, and only when it holds a homograph. It give
 
 ```python
 from bifonia import add_extra_diacritics
-print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras."))
-print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras.", tagger=True))
-# Tórre: movimenta-se em direção reta pelas colunas ou fileiras.
-# Tôrre: movimenta-se em direção reta pelas colunas ou fileiras.
+s = "Os sintomas mais comuns são emagrecimento, choro constante e manchas roxas no céu da boca."
+print(add_extra_diacritics(s))
+print(add_extra_diacritics(s, tagger=True))
+# Os sintomas mais comuns são emagrecimento, chóro constante e manchas roxas no céu da boca.
+# Os sintomas mais comuns são emagrecimento, chôro constante e manchas roxas no céu da boca.
 ```
+
+A tag counts only when it is NOUN, VERB or ADJ (PROPN reads as NOUN, AUX as VERB) and the word is not the first word of a clause. Taggers read a verb in the first person without a subject ("Gelo os pratos antes do verão.") as a noun, and they give ADP to the contraction in "pelo" or "para" whatever the sense. In those two cases the rules decide.
 
 ### Measured effect
 
-`scripts/benchmark_extra_tagger.py` scores `guess_sense` with the tag of each TugaTagger engine and without a tag. The score is the share of records whose sense matches the gold sense. The tugatagger version is 3.1.0a1. The engines `auto` and `brill` give the same tags here, because no ONNX model loads.
-
-| Set | Records | No tag | `rules` | `brill` | `auto` |
-|---|---|---|---|---|---|
-| `hf/test.jsonl` | 30,968 | 97.74% | 59.87% | 59.33% | 59.33% |
-| `tests/test_sentences.jsonl` | 1,984 | 98.94% | 65.93% | 66.48% | 66.48% |
-| wild set (real sentences) | 6,640 | 92.92% | 93.69% | 91.51% | 91.51% |
-
-On the two bundled sets, every engine is worse than no tag. Most of those records are short sentences that start with a verb or follow a subject noun (*Acordo ao primeiro toque*, *O comboio para em todas as estações*). The tagger reads such a verb as a noun or as a preposition, and the hint then overrides the rules. On the wild set, only the `rules` engine helps, by 0.77 points. The wild set is in-sample for the rules and LLM-labelled.
-
-For this reason the hint is off by default, and `tagger=True` uses the `rules` engine, the best of the engines measured. Check a tagger on your own text before you rely on its tags.
+[Tagger models](tagger_models.md) gives the sense accuracy of the hint for `rules`, `brill` and every ONNX model of `TigreGotico/tugatagger-models`, on `hf/test.jsonl`, `tests/test_sentences.jsonl`, the wild set and a set of real pt-BR sentences, with and without the filter above. The hint is off by default. Check a tagger on your own text before you rely on its tags.
 
 ## Word coverage
 
