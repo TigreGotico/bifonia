@@ -590,7 +590,7 @@ Infopédia has no heterophone entry for these 14 words. Their readings come from
 | namoro | courtship (noun) / date (verb) | nɐˈmoɾu (closed) vs nɐˈmɔɾu (open) | [namoro](https://en.wiktionary.org/wiki/namoro#Portuguese) |
 | nego | guy (noun, Brazilian) / deny (verb) | ˈneɡu (closed) vs ˈnɛɡu (open) | [nego](https://en.wiktionary.org/wiki/nego#Portuguese) |
 
-The noun is the default of every pair except *este*, and it stays unmarked, because tugaphone reads it closed. The verb gets the open mark only on a direct cue. A frame that cannot tell a noun from a verb gives no cue, and the word stays bare. Each cue is in `bifonia/verb_cue.py` and `bifonia/senses.py`:
+The noun is the default of every pair except *este*. It gets the circumflex (*modêlo*, *cêrca*, *interêsse*), because the rules of orthography2ipa read a bare stressed *e* or *o* open. *apoio* and *bolo* stay unmarked, because tugaphone reads them closed. The verb gets the open mark only on a direct cue. A frame that cannot tell a noun from a verb gives no cue, and the word stays bare. Each cue is in `bifonia/verb_cue.py` and `bifonia/senses.py`:
 
 - *eu* stands before the word, with only clitics and the adverbs *não*, *nunca*, *sempre*, *também*, *ainda* and *logo* between (*Eu também apoio*). A copula before *eu* (*Fui eu o apoio*) cancels the cue. The adverbs *já*, *só*, *até* and *mesmo* between *eu* and the word count only when an article, a quantifier, a clitic, a governed preposition or *que* follows the word (*Eu já apoio essa causa*, but *Eu até bolo fiz* is the noun).
 - A hyphenated clitic follows the word (*apoio-as*). *bolo-rei* is a compound, not a cue.
@@ -605,7 +605,7 @@ The adverb cue also applies to these noun words in the POS scorer: *choro*, *con
 
 Known limit: after a strong adverb or a time phrase that opens the clause (*nunca*, *sempre*, *às vezes*, *toda semana*, *cada dia*), the word reads as the verb when an article, a quantifier, a clitic, a governed preposition or *que* follows it. The verb is the more frequent reading of that frame (*Nunca jogo aos domingos*). The same frame is a noun phrase in a headline, in a sentence with no verb, and after *e*, *mas*, *que* or a comma in a sentence that has its verb before, and the noun then reads wrong: *Nunca apoio a refugiados foi tão baixo*, *Havia festa e sempre bolo na mesa*, and *Toda semana jogo na televisão* when it means a game each week. The time nouns after *primeiro* and in a time phrase are a closed list (`verb_time_units.voc`): *Primeiro jogo um século depois da fundação* reads as the verb.
 
-For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* stays the closed adverb.
+For *cerca*, the cue is a clitic before it, an enclitic after it, or a subject before it and an object after it; *cerca de* is the closed adverb and is written *cêrca de*.
 
 For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. East, written *éste*, needs one of these frames:
 

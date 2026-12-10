@@ -140,6 +140,8 @@ _DIACRITIZED: dict = {
     ("coro",       "blush"):      "córo",
     ("corte",      "court"):      "côrte",
     ("corte",      "cut"):        "córte",
+    ("corte", "court_of_law"): "côrte",
+    ("corte", "court_martial"): "côrte",
     ("forma",      "mould"):      "fôrma",
     ("forma",      "shape"):      "fórma",
     ("gosto",      "taste"):      "gôsto",
@@ -150,6 +152,7 @@ _DIACRITIZED: dict = {
     ("jogo",       "play"):       "jógo",
     ("molho",      "sauce"):      "môlho",
     ("molho",      "bundle"):     "mólho",
+    ("molho", "soaking"): "môlho",
     ("olho",       "eye"):        "ôlho",
     ("olho",       "look"):       "ólho",
     ("para",       "stop"):       "pára",
@@ -157,6 +160,9 @@ _DIACRITIZED: dict = {
     ("pelo",       "peel"):       "pélo",
     ("peso",       "weight"):     "pêso",
     ("peso",       "weigh"):      "péso",
+    ("peso", "burden"): "pêso",
+    ("peso", "importance"): "pêso",
+    ("peso", "currency"): "pêso",
     ("porto",      "harbour"):    "pôrto",
     ("porto",      "carry"):      "pórto",
     ("posto",      "station"):    "pôsto",
@@ -164,6 +170,7 @@ _DIACRITIZED: dict = {
     ("posto",      "placed"):     "pôsto",
     ("rego",       "furrow"):     "rêgo",
     ("rego",       "water"):      "régo",
+    ("rego", "crack"): "rêgo",
     ("seco",       "dry"):        "sêco",
     ("seco",       "dry_vb"):     "séco",
     ("sede",       "seat"):       "séde",     # seat (HQ) = open ɛ
@@ -178,6 +185,7 @@ _DIACRITIZED: dict = {
     ("transtorno", "upset"):      "transtórno",
     ("torno",      "lathe"):      "tôrno",
     ("torno",      "turn"):       "tórno",
+    ("torno", "around"): "tôrno",
     ("troco",      "change"):     "trôco",
     ("troco",      "exchange"):   "tróco",
     ("toco",       "stump"):      "tôco",
@@ -193,20 +201,31 @@ _DIACRITIZED: dict = {
     ("entorno",    "spill"):      "entórno",
     ("almoço",     "lunch"):      "almôço",
     ("almoço",     "dine"):       "almóço",
-    # The noun reading (closed) and the apoio verb (open in Brazil only,
-    # lect_sense_marks.csv) stay unmarked: tugaphone reads them right bare.
+    # apoio has no entry: both senses are closed in Portugal, and the pt-BR verb
+    # mark is in lect_sense_marks.csv. Every other sense that the roster lists
+    # has an entry here, because the rules read a bare stressed e or o open
+    # (tests/test_close_marks.py).
     ("rodo",       "turn"):       "ródo",
+    ("rodo", "squeegee"): "rôdo",
     ("aposto",     "bet"):        "apósto",
+    ("aposto", "apposition"): "apôsto",
     ("boto",       "put"):        "bóto",
+    ("boto", "dolphin"): "bôto",
     ("esgoto",     "drain"):      "esgóto",
+    ("esgoto", "sewer"): "esgôto",
     ("esposo",     "espouse"):    "espóso",
     ("interesse",  "concern"):    "interésse",
+    ("interesse", "interest"): "interêsse",
     ("modelo",     "mould"):      "modélo",
+    ("modelo", "model"): "modêlo",
     ("namoro",     "date"):       "namóro",
     ("nego",       "deny"):       "négo",
+    ("nego", "guy"): "nêgo",
     ("bolo",       "devise"):     "bólo",
     ("cerca",      "enclose"):    "cérca",
+    ("cerca", "fence"): "cêrca",
     ("tropeço",    "trip"):       "tropéço",
+    ("tropeço", "stumble"): "tropêço",
     ("este",       "east"):       "éste",
     ("rolo",       "roll"):       "rôlo",
     ("rolo",       "tumble"):     "rólo",
@@ -232,6 +251,10 @@ _DIACRITIZED: dict = {
     ("emprego",    "employ"):     "emprégo",
     ("selo",       "stamp"):      "sêlo",
     ("selo",       "seal"):       "sélo",
+    ("selo", "wax_seal"): "sêlo",
+    ("selo", "seal_mark"): "sêlo",
+    ("selo", "hallmark"): "sêlo",
+    ("selo", "record_label"): "sêlo",
     ("gelo",       "ice"):        "gêlo",
     ("gelo",       "freeze"):     "gélo",
     ("zelo",       "zeal"):       "zêlo",
@@ -288,6 +311,7 @@ _DIACRITIZED: dict = {
     ("decoro", "memorize"): "decóro",
     ("estofo", "stuffing"): "estôfo",
     ("estofo", "upholster"): "estófo",
+    ("estofo", "mettle"): "estôfo",
     ("destroço", "wreckage"): "destrôço",
     ("destroço", "wreck"): "destróço",
     ("desafogo", "relief"): "desafôgo",
@@ -350,6 +374,7 @@ _DIACRITIZED: dict = {
     ("desmantelo", "dismantle"): "desmantélo",
     ("atropelo", "trampling"): "atropêlo",
     ("atropelo", "run_over"): "atropélo",
+    ("atropelo", "running_over"): "atropêlo",
     ("degelo", "thaw"): "degêlo",
     ("degelo", "thaw_out"): "degélo",
     ("desgelo", "defrosting"): "desgêlo",
@@ -392,6 +417,8 @@ _DIACRITIZED: dict = {
     ("cor",        "colour"):     "côr",      # colour     = closed o
     ("lobo",       "lobe"):       "lóbo",     # lobe       = open ɔ
     ("lobo",       "wolf"):       "lôbo",     # wolf       = closed o
+    ("lobo", "sea_dog"): "lôbo",
+    ("lobo", "fur_seal"): "lôbo",
     ("polo",       "pole"):       "pólo",     # pole/sport = open ɔ
     ("polo",       "fledgling"):  "pôlo",     # young bird = closed o
     ("renovo",     "renew"):      "renóvo",   # I renew    = open ɔ
@@ -400,6 +427,9 @@ _DIACRITIZED: dict = {
     ("soma",       "sum"):        "sôma",     # sum/noun   = closed o
     ("força",      "force"):      "fórça",    # force/verb = open ɔ
     ("força",      "strength"):   "fôrça",    # strength   = closed o
+    ("força", "by_force"): "fôrça",
+    ("força", "encouragement"): "fôrça",
+    ("força", "go_ahead"): "fôrça",
     ("fora",       "outside"):    "fóra",     # adverb     = open ɔ
     ("fora",       "had_been"):   "fôra",     # ser/ir     = closed o
 }
