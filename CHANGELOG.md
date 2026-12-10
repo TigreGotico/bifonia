@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4a1](https://github.com/TigreGotico/bifonia/tree/1.0.4a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.3a1...1.0.4a1)
+
+**Merged pull requests:**
+
+- fix: write the mark of a close noun reading that the rules read open [\#242](https://github.com/TigreGotico/bifonia/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a1](https://github.com/TigreGotico/bifonia/tree/1.0.3a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.2a1...1.0.3a1)
@@ -393,10 +401,6 @@
 ## [0.7.1a3](https://github.com/TigreGotico/bifonia/tree/0.7.1a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a2...0.7.1a3)
-
-**Merged pull requests:**
-
-- refactor: round 1 [\#106](https://github.com/TigreGotico/bifonia/pull/106) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.1a2](https://github.com/TigreGotico/bifonia/tree/0.7.1a2) (2026-11-27)
 
