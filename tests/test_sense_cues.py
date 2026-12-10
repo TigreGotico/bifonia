@@ -131,7 +131,7 @@ def test_colher_de_time_after_determiner_is_the_spoon(sentence):
 
 
 @pytest.mark.parametrize("sentence", [
-        "Não a colher, a casa.",
+    "Não a colher, a casa.",
     "Nunca a colher muito grande.",
     "Quando a colher muito cresce, paro.",
 ])

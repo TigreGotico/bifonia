@@ -19,7 +19,7 @@ from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COPULA, _DET_QUANT,
     _DE_CONTRACTIONS, _ENCLITICS, _EVALUATIVE_ADJ, _FUNC_EXTRA, _FUNC_WORDS, _NEG_ADV,
     _PASSIVE_AUX, _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TEMPORAL_CONJ,
-    _TRANS_VERB, _finite_1sg, _is_infinitive, _is_participle, _is_verb_form, _left, 
+    _TRANS_VERB, _finite_1sg, _is_infinitive, _is_participle, _is_verb_form, _left,
     _list_item, _next, _next2, _prev, _prev2, _right,
 )
 
@@ -291,20 +291,20 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
         and any(w in _COLHER_ASPECT for w in left4[1:])
-        # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
-        # Ungoverned, "a colher" before a comma, an adjective phrase or a finite
-        # verb is the spoon instead: the determiner after it opens a new phrase,
-        # and "muito" is an adverb on what follows, not a quantifier over an
-        # object ("Não a colher, a casa", "Nunca a colher muito grande",
-        # "Quando a colher muito cresce, paro").
-        no_object = tail == "," or next_word == "muito" and (
-                    next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
-            or _is_verb_form(next2_word)
-            or next2_word.endswith(("e", "es")) and _finite_1sg(words, idx + 3))
+    # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
+    # Ungoverned, "a colher" before a comma, an adjective phrase or a finite
+    # verb is the spoon instead: the determiner after it opens a new phrase,
+    # and "muito" is an adverb on what follows, not a quantifier over an
+    # object ("Não a colher, a casa", "Nunca a colher muito grande",
+    # "Quando a colher muito cresce, paro").
+    no_object = tail == "," or next_word == "muito" and (
+        next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
+        or _is_verb_form(next2_word)
+        or next2_word.endswith(("e", "es")) and _finite_1sg(words, idx + 3))
     if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET \
             and (control_a or aspect_a or not no_object):
-                score += 6
+        score += 6
     # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
     # hangs on the infinitive. A determiner before "colher" marks the spoon
     # noun, unless that "a" is the infinitive marker after a control verb.
