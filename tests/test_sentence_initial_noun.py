@@ -68,14 +68,50 @@ ROWS = [
      'O jôgo acabou, jógo para casa as chaves.'),  # control
     ('O site tem jogo com dados, jogo para crianças e jogo de cartas.',
      'O site tem jôgo com dados, jôgo para crianças e jôgo de cartas.'),  # fails on origin/dev
+    ('Tem jogo de cartas, jogo com eles e depois saio.',
+     'Tem jôgo de cartas, jógo com eles e depois saio.'),  # control
+    ('Tem jogo de cartas, jogo com eles e ela ganha.',
+     'Tem jôgo de cartas, jógo com eles e ela ganha.'),  # control
+    ('Tem jogo de cartas, jogo com eles e não perco.',
+     'Tem jôgo de cartas, jógo com eles e não perco.'),  # control
+    ('Tem jogo de cartas, jogo com eles e a gente ri.',
+     'Tem jôgo de cartas, jógo com eles e a gente ri.'),  # control
+    ('Tem jogo de cartas, jogo com eles e saímos juntos.',
+     'Tem jôgo de cartas, jógo com eles e saímos juntos.'),  # control
+    ('Tem jogo de cartas, jogo com eles e às vezes ganho.',
+     'Tem jôgo de cartas, jógo com eles e às vezes ganho.'),  # control
+    ('Tem jogo de cartas, jogo com eles e quase sempre perco.',
+     'Tem jôgo de cartas, jógo com eles e quase sempre perco.'),  # control
+    ('Tem jogo de cartas, jogo com eles e o tempo passa.',
+     'Tem jôgo de cartas, jógo com eles e o tempo passa.'),  # control
+    ('Tem jogo de cartas, jogo com eles e com elas.',
+     'Tem jôgo de cartas, jógo com eles e com elas.'),  # control
+    ('Tem jogo de cartas, jogo com eles e também com elas.',
+     'Tem jôgo de cartas, jógo com eles e também com elas.'),  # control
+    ('Tem jogo de cartas, jogo com eles e eles comigo.',
+     'Tem jôgo de cartas, jógo com eles e eles comigo.'),  # control
+    ('Tem jogo de cartas, jogo com os amigos e os primos.',
+     'Tem jôgo de cartas, jógo com os amigos e os primos.'),  # control
+    ('Tem jogo de cartas, e jogo com eles.',
+     'Tem jôgo de cartas, e jógo com eles.'),  # control
+    ('Tem jogo de futebol, jogo para ganhar e sempre ganho.',
+     'Tem jôgo de futebol, jógo para ganhar e sempre ganho.'),  # control
+    ('Tem jogo de futebol, jogo com raça e muita garra.',
+     'Tem jôgo de futebol, jógo com raça e muita garra.'),  # control
+    ('Tem jogo de futebol, jogo com raça e coragem.',
+     'Tem jôgo de futebol, jógo com raça e coragem.'),  # control
+    ('Há jogo de futebol, jogo com raça e garra até o fim.',
+     'Há jôgo de futebol, jógo com raça e garra até o fim.'),  # control
+    ('Tem jogo de cartas, jogo de dados e jogo de tabuleiro.',
+     'Tem jôgo de cartas, jôgo de dados e jôgo de tabuleiro.'),  # fails on origin/dev
+    ('Tem erro de cálculo, erro de digitação e erro de grafia.',
+     'Tem êrro de cálculo, êrro de digitação e êrro de grafia.'),  # fails on origin/dev
     ('Tem jogo hoje, jogo com meu time, jogo com raça.',
      'Tem jôgo hoje, jógo com meu time, jógo com raça.'),  # control
     ('Tem jogo hoje, jogo com raça, jogo para ganhar.',
      'Tem jôgo hoje, jógo com raça, jógo para ganhar.'),  # control
     ('Tem jogo de futebol, jogo para ganhar.',
      'Tem jôgo de futebol, jógo para ganhar.'),  # control
-    ('Há jogo para adultos, jogo para crianças e muita diversão.',
-     'Há jôgo para adultos, jôgo para crianças e muita diversão.'),  # fails on origin/dev
     ('Tem peso de academia, peso para pesca e peso de papel.',
      'Tem pêso de academia, pêso para pesca e pêso de papel.'),  # fails on origin/dev
     ('Tinha jogo de tabuleiro, jogo de cartas e jogo de dados.',
@@ -150,6 +186,12 @@ KNOWN_MISSES = [
      'a list whose first item has no preposition after it reads the second item as the verb, as on origin/dev'),
     ('Tem jogo de cartas, jogo de dados e bolo.', 'Tem jôgo de cartas, jôgo de dados e bolo.',
      'a noun in -o after "e" counts as a verb and stops the list rule, as on origin/dev'),
+    ('Há jogo para adultos, jogo para crianças e muita diversão.',
+     'Há jôgo para adultos, jôgo para crianças e muita diversão.',
+     'a list that repeats the noun only twice reads the second item as the verb, as on origin/dev'),
+    ('Tem jogo de cartas, jogo com eles e jogo com elas também.',
+     'Tem jôgo de cartas, jógo com eles e jógo com elas também.',
+     'three list items of the same word read as nouns, also when the later two are verbs'),
     ('Troco do pão sobrou na caixa.', 'Trôco do pão sobrou na caixa.',
      '"troco" is not in initial_nouns.voc, so the sentence-initial noun before "do" reads as the verb'),
 ]

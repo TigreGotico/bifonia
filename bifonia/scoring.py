@@ -240,23 +240,23 @@ _CLAUSE_OPENERS = {"que", "quem", "quando", "onde", "se", "eu", "porque", "como"
 
 
 def _repeated_list_noun(words: list, idx: int) -> bool:
-    """Return True for a list item that repeats the head of an existential list: the same word
-    stands right after "tem" or "há" and before a preposition, the item follows a comma or "e"
-    and a preposition follows it, "e" closes the list, and no clause opens between them or goes
-    on after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    """Return True for an item of a list that repeats one noun at least three times: the word
+    stands right after "tem" or "há" and before a preposition, each later occurrence follows a
+    comma or "e" and stands before a preposition, and no clause opens in the list or goes on
+    after "e" ("Tem jogo com X, jogo para Y e jogo para Z")."""
     word = words[idx]
-    if idx < 3 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
-            or _next(words, idx) not in _LIST_ITEM_PREPS:
+    stripped = [_strip(w) for w in words]
+    places = [k for k, w in enumerate(stripped) if w == word]
+    if len(places) < 3 or idx == places[0] or places[0] == 0 or stripped[places[0] - 1] not in _EXISTENTIAL:
         return False
-    before = [_strip(w) for w in words[:idx]]
-    if any(_strip(words[j - 1]) == "e" and _strip(words[j]) != word
-           and (_is_verb_form(_strip(words[j])) or _finite_1sg(words, j)) for j in range(idx + 2, len(words))):
+    if any(_next(words, k) not in _LIST_ITEM_PREPS for k in places) \
+            or any(words[k - 1][-1] != "," and words[k - 1] != "e" for k in places[1:]):
         return False
-    if words[idx - 1] != "e" and "e" not in words[idx + 1:]:
-        return False  # "Tem jogo de futebol, jogo para ganhar": no "e" closes a list
-    return any(before[k] == word and before[k - 1] in _EXISTENTIAL and _next(words, k) in _LIST_ITEM_PREPS
-               and not _CLAUSE_OPENERS & set(before[k:]) and not any(w[-1] in ".!?:;" for w in words[k:idx])
-               for k in range(1, idx))
+    span = range(places[0], places[-1])
+    if _CLAUSE_OPENERS & {stripped[k] for k in span} or any(words[k][-1] in ".!?:;" for k in span):
+        return False
+    return not any(stripped[j - 1] == "e" and stripped[j] != word
+                   and (_is_verb_form(stripped[j]) or _finite_1sg(words, j)) for j in range(places[0] + 2, len(words)))
 
 
 def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> str:
