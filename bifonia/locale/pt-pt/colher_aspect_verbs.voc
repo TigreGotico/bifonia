@@ -1,4 +1,4 @@
-# colher_aspect_verbs.voc — Aspect, motion and help verbs (estar, ficar, andar, ir, vir, sair, ajudar, ensinar, desatar, tornar, voltar,
+# colher_aspect_verbs.voc — Aspect, motion and help verbs (estar, ficar, andar, ir, vir, sair, ajudar, ensinar, tentar, aprender, desatar, tornar, voltar,
 # continuar, pôr-se) that take 'a' before an infinitive. 'a colher de' + time word after one
 # reads as the verb, as after a control verb. Unlike colher_control_verbs.voc,
 # the form alone does not score; it only gates the 'colher de <time>' rule and the spoon reading before a comma.
@@ -481,3 +481,5 @@ torneis
 tornem
 tornámos
 tornastes
+pôs
+puseram
