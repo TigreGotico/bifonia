@@ -376,7 +376,7 @@
     {
      "label": "pt-PT",
      "scores": [
-      "full: senses, IPA and diacritics for every roster word; 271 of the 342 reading rows cite Infopédia, 28 cite Wiktionary (en), 7 cite the unified pronunciation lexicon, 7 cite Cunha & Cintra, and the other 29 cite only Priberam (21) or a native-speaker ruling (8)",
+      "full: senses, IPA and diacritics for every roster word; 271 of the 356 reading rows cite Infopédia, 28 cite Wiktionary (en), 15 cite the unified pronunciation lexicon, 13 cite Cunha & Cintra, and the other 29 cite only Priberam (21) or a native-speaker ruling (8)",
       "[`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences)",
       {
        "ref": [

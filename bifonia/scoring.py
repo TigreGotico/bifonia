@@ -127,6 +127,9 @@ def score_adp(words: list, idx: int) -> int:
     return score
 
 
+_SOLTA_OBJECT_DET = {"um", "uma", "uns", "umas", "o", "os", "as"}
+
+
 def score_adj(words: list, idx: int) -> int:
     prev_word = _prev(words, idx)
     prev2_word = _prev2(words, idx)
@@ -166,6 +169,14 @@ def score_adj(words: list, idx: int) -> int:
     # "foi particularmente seco"
     if prev2_word in _COPULA and prev_word.endswith("mente"):
         score += 3
+
+    # "solta" before an object or an enclitic is a verb ("o gato solta pêlo", "solta uma nuvem",
+    # "solta-se"), not an adjective that follows its noun.
+    if words[idx] in ("solta", "soltas") and words[idx][-1] not in ".,;:!?" and (
+            next_word.startswith("-") or next_word in _SOLTA_OBJECT_DET
+            or next_word == "pelo" and words[idx + 1][-1] in ".,;:!?"
+            or next_word.isalpha() and next_word not in _FUNC_WORDS):
+        return score
 
     # Attributive "DET NOUN ADJ", "Que ideia tola", "nenhum produto seco", in one
     # clause ("Depois do banho, seco" is two).

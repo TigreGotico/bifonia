@@ -446,6 +446,20 @@ _DIACRITIZED: dict = {
     ("confesso", "confessed"): "confêsso",
     ("demos", "gave"): "démos",
     ("demos", "give_subj"): "dêmos",
+    ("pesa", "weighs"): "pésa",
+    ("pesa", "weight"): "pêsa",
+    ("pesas", "weighs"): "pésas",
+    ("pesas", "weights"): "pêsas",
+    ("olha", "looks"): "ólha",
+    ("olha", "stew"): "ôlha",
+    ("olhas", "looks"): "ólhas",
+    ("olhas", "stews"): "ôlhas",
+    ("solta", "lets_go"): "sólta",
+    ("solta", "tether"): "sôlta",
+    ("solta", "loose"): "sôlta",
+    ("soltas", "lets_go"): "sóltas",
+    ("soltas", "tethers"): "sôltas",
+    ("soltas", "loose"): "sôltas",
 }
 
 

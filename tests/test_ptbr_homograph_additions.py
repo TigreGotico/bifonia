@@ -121,7 +121,7 @@ CASES = [
     ('Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.'),
     ('Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.'),
     ('A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.'),
-    ('Olha para este de aqui.', 'Olha para este de aqui.', 'Olha para este de aqui.'),
+    ('Olha para este de aqui.', 'Ólha para este de aqui.', 'Ólha para este de aqui.'),
     ('Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.'),
     ('Passa a bola para este de azul.', 'Passa a bóla para este de azul.', 'Passa a bóla para este de azul.'),
     ('Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.'),
