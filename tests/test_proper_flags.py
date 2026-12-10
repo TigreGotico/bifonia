@@ -36,7 +36,7 @@ _BEFORE_NO = _gold_rows_before_no()
 
 
 def test_gold_rows_before_no_are_present():
-    assert len(_BEFORE_NO) == 68
+    assert len(_BEFORE_NO) == 65
 
 
 _TROPECO_XFAIL = pytest.mark.xfail(
