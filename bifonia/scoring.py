@@ -29,6 +29,7 @@ from bifonia.verb_rules import _after_opening_time_adverb, score_verb
 
 
 _AFTER_PREP_WEAK = voc("after_prep_weak")   # time adv/pron: weak ADP credit
+_PARA_INITIAL_VERB_NEXT = voc("para_initial_verb_next")
 # per-word semantic lists
 _PELO_FIXED   = voc("pelo_fixed")
 _PELO_ROUTE   = voc("pelo_route")
@@ -49,7 +50,7 @@ _COPULA_AUX = _COPULA | _PASSIVE_AUX | _PERFECT_AUX
 _DET_PRON = DET | PRON | {"ambos", "ambas"}
 
 
-def score_adp(words: list, idx: int) -> int:
+def score_adp(words: list, idx: int, tail: str = "") -> int:
     word = words[idx]
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
@@ -68,6 +69,12 @@ def score_adp(words: list, idx: int) -> int:
         score += 2
 
     if word == "para":
+        # A clause-initial "para" is the preposition ("Para mais informações", "Para já")
+        # unless a verb cue follows or the AFTER_PREP credit already decides.
+        if (idx == 0 or words[idx - 1][-1] in _PUNCT_MARKS) and next_word and not tail \
+                and next_word not in _PARA_INITIAL_VERB_NEXT \
+                and (next_word not in AFTER_PREP or next_word in _AFTER_PREP_WEAK):
+            score += 4
         # "para não/nunca X" is purpose + a negated infinitive. Frequency adverbs
         # stay out: "pára sempre" is the verb.
         if next_word in _PURE_NEG:
@@ -354,7 +361,7 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
 
     scores = {}
     if not no_adp and word in ADP_IPA:
-        scores["ADP"] = score_adp(words, idx) + bias.get("ADP", 0)
+        scores["ADP"] = score_adp(words, idx, tail) + bias.get("ADP", 0)
     if word in NOUNS_IPA:
         scores["NOUN"] = score_noun(words, idx, tail) + bias.get("NOUN", 0)
     if word in VERBS_IPA:
