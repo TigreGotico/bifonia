@@ -234,20 +234,25 @@ def _noun_prior_applies(words: list, idx: int) -> bool:
 # "Tem bolo, jogo para as crianças e música": the verb opens a list of nouns
 _EXISTENTIAL = {"tem", "têm", "há", "existe", "existem", "havia", "tinha", "tinham"}
 _LIST_ITEM_PREPS = {"para", "de", "do", "da", "dos", "das", "com", "em", "no", "na", "nos", "nas", "sem", "por"}
+# a word that opens a clause, so what follows is no item of the list ("Tem dias que acordo, jogo com eles")
+_CLAUSE_OPENERS = {"que", "quem", "quando", "onde", "se", "eu", "porque", "como"}
 
 
 def _repeated_list_noun(words: list, idx: int) -> bool:
-    """Return True for a list item that repeats an earlier noun of the sentence: the word
-    follows a comma or "e", a preposition follows it, and an existential verb or the scorer's
-    NOUN reading of an earlier occurrence opens the list ("Tem jogo com X, jogo para Y e jogo para Z")."""
+    """Return True for a list item that repeats the shape of an earlier noun: the word follows a
+    comma or "e", a preposition follows it, no clause opens before it, and the list starts at an
+    existential verb or at an earlier occurrence that the scorer reads as a noun before a
+    preposition ("Tem jogo com X, jogo para Y e jogo para Z")."""
     word = words[idx]
     if idx == 0 or not (words[idx - 1][-1] == "," or words[idx - 1] == "e") \
             or _next(words, idx) not in _LIST_ITEM_PREPS:
         return False
-    for k in range(idx):
-        if k == 0 and _strip(words[0]) in _EXISTENTIAL and not any(w[-1] in ".!?:;" for w in words[:idx]):
-            return True
-        if _strip(words[k]) == word:
+    before = [_strip(w) for w in words[:idx]]
+    if before[0] in _EXISTENTIAL:
+        return not (_CLAUSE_OPENERS & set(before) or any(w[-1] in ".!?:;" for w in words[:idx]))
+    for k in range(1, idx):
+        if before[k] == word and _next(words, k) in _LIST_ITEM_PREPS \
+                and not _CLAUSE_OPENERS & set(before[k:]):
             earlier = list(words)
             earlier[k] = word
             if guess_pos(earlier, k, tail=words[k][len(word):]) == "NOUN":
