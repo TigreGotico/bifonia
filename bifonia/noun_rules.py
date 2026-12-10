@@ -1,7 +1,7 @@
 """Context score of the NOUN reading of a homograph."""
 
 from bifonia.data import DET, NUMERIC, POS_AMBIGUOUS, PRON, QUANT
-from bifonia.text import fold as _fold, strip_punct as _strip
+from bifonia.text import fold as _fold, is_own as _is_own, rivals as _rivals, strip_punct as _strip
 from bifonia.vocab import voc
 from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
@@ -243,7 +243,8 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        toks = [_strip(w) for w in words]
+        rivals = _rivals(words, idx)
+        toks = [_strip(w) for j, w in enumerate(words) if _is_own(idx, j, rivals)]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.

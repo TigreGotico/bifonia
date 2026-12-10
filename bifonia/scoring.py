@@ -275,6 +275,9 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
     # clause a parenthesis can follow it ("dias para, então, ser usado").
     no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
+    # "pelo" is por + o and takes a noun phrase: at the clause end it is the noun or the verb.
+    if word == "pelo" and (idx + 1 == len(words) or tail[:1] in (".", "!", "?", ";", ":")):
+        no_adp = True
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
     if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):

@@ -1,0 +1,87 @@
+"""One sentence with the same homograph twice: each occurrence takes the sense of its own context.
+
+The expected senses come from the meaning of each sentence and from the roster
+(`bifonia/data/heterophonic_homographs.csv`), the marks from the mark of each sense
+(acute = open vowel, circumflex = close vowel). Each row is
+(sentence, homograph, [(sense, mark), (sense, mark)]), the occurrences in order.
+"""
+import pytest
+
+from bifonia import add_extra_diacritics, guess_sense, tokenize
+
+LECTS = ["pt-PT", "pt-BR"]
+
+DEFECTS = [
+    ("Unte a forma antes de dar forma ao bolo.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
+    ("Asse o bolo na forma redonda para ele ganhar forma.", "forma",
+     [("mould", "fôrma"), ("shape", "fórma")]),
+    ("Cheguei na sede da empresa com muita sede.", "sede", [("seat", "séde"), ("thirst", "sêde")]),
+    ("Eu pelo as batatas enquanto o gato solta pelo.", "pelo", [("peel", "pélo"), ("hair", "pêlo")]),
+]
+
+CONTROLS = [
+    ("Unte a forma antes de assar a massa.", "forma", [("mould", "fôrma")]),
+    ("Cheguei com sede à sede da empresa.", "sede", [("thirst", "sêde"), ("seat", "séde")]),
+    ("O pelo do gato cai enquanto pelo as batatas.", "pelo", [("hair", "pêlo"), ("peel", "pélo")]),
+]
+
+REGRESSION = [
+    ("A forma de bolo perdeu a forma.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
+    ("Hoje posto o anúncio do posto de gasolina.", "posto", [("post", "pósto"), ("station", "pôsto")]),
+    ("Amanhã conserto a geladeira, e o conserto sai barato.", "conserto",
+     [("mend", "consérto"), ("repair", "consêrto")]),
+    ("Já sei de cor a cor de cada fio.", "cor", [("by_heart", "cór"), ("colour", "côr")]),
+    ("Gosto muito do gosto desse café.", "gosto", [("like", "gósto"), ("taste", "gôsto")]),
+    ("Hoje almoço depois do almoço das crianças.", "almoço", [("dine", "almóço"), ("lunch", "almôço")]),
+    ("Hoje jogo esse jogo de novo.", "jogo", [("play", "jógo"), ("game", "jôgo")]),
+    ("Deixe a colher na pia e venha colher as laranjas.", "colher",
+     [("spoon", "colhér"), ("harvest", "colhêr")]),
+    ("Hoje começo o curso do começo.", "começo", [("begin", "coméço"), ("beginning", "comêço")]),
+    ("Não acordo cedo, mas o acordo foi assinado.", "acordo",
+     [("wake", "acórdo"), ("agreement", "acôrdo")]),
+    ("Olho o mapa com um olho fechado.", "olho", [("look", "ólho"), ("eye", "ôlho")]),
+    ("Vou colher as laranjas com uma colher na mão.", "colher",
+     [("harvest", "colhêr"), ("spoon", "colhér")]),
+]
+
+OWN = [
+    ("A forma do rosto mudou, mas guardei a forma de pão.", "forma",
+     [("shape", "fórma"), ("mould", "fôrma")]),
+    ("A sede do clube fica perto e eu estou com sede.", "sede", [("seat", "séde"), ("thirst", "sêde")]),
+    ("O gosto do café é forte e eu gosto dele.", "gosto", [("taste", "gôsto"), ("like", "gósto")]),
+    ("Ontem vi o jogo e eu jogo bola.", "jogo", [("game", "jôgo"), ("play", "jógo")]),
+    ("Eu jogo bola e vi o jogo de ontem.", "jogo", [("play", "jógo"), ("game", "jôgo")]),
+    ("O conserto do carro custou caro, mas amanhã conserto a janela.", "conserto",
+     [("repair", "consêrto"), ("mend", "consérto")]),
+    ("A cor da blusa é azul e sei de cor a tabuada.", "cor", [("colour", "côr"), ("by_heart", "cór")]),
+    ("O almoço está pronto e eu almoço fora.", "almoço", [("lunch", "almôço"), ("dine", "almóço")]),
+    ("O pelo do cão cai e eu pelo as cenouras.", "pelo", [("hair", "pêlo"), ("peel", "pélo")]),
+]
+
+ROWS = DEFECTS + CONTROLS + REGRESSION + OWN
+
+
+def _places(tokens, word):
+    return [i for i, t in enumerate(tokens) if t.strip(".,;:!?").lower() == word]
+
+
+@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=[r[0] for r in ROWS])
+def test_each_occurrence_takes_its_own_sense(sentence, word, expected):
+    tokens = tokenize(sentence)
+    places = _places(tokens, word)
+    assert [guess_sense(tokens, i) for i in places] == [sense for sense, _ in expected]
+
+
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("sentence, word, expected", ROWS, ids=[r[0] for r in ROWS])
+def test_each_occurrence_gets_the_mark_of_its_sense(sentence, word, expected, lect):
+    marked = tokenize(add_extra_diacritics(sentence, lect))
+    places = _places(tokenize(sentence), word)
+    assert [marked[i].strip(".,;:!?") for i in places] == [mark for _, mark in expected]
+
+
+@pytest.mark.parametrize("lect", LECTS)
+def test_defect_sentences_marked_in_full(lect):
+    assert add_extra_diacritics(DEFECTS[0][0], lect) == "Unte a fôrma antes de dar fórma ao bolo."
+    assert add_extra_diacritics(DEFECTS[2][0], lect) == "Cheguei na séde da empresa com muita sêde."
+    assert add_extra_diacritics(DEFECTS[3][0], lect) == "Eu pélo as batatas enquanto o gato solta pêlo."

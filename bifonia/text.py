@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import functools
 import unicodedata
+from collections.abc import Sequence
 
 # Sentence and clause punctuation and quotation marks only. The enclitic hyphen
 # ("torno-me") stays: the scorers read it as verb evidence.
@@ -41,8 +42,23 @@ def folded(cues: frozenset[str]) -> frozenset[str]:
     return frozenset(fold(c) for c in cues)
 
 
-def cue_score(words: list[str], idx: int, cues: frozenset[str], near: int = 4) -> int:
+def rivals(words: list[str], idx: int) -> list[int]:
+    """Return the places of the other occurrences of the word at *idx*."""
+    word = strip_punct(words[idx])
+    return [k for k, w in enumerate(words) if k != idx and strip_punct(w) == word]
+
+
+def is_own(idx: int, j: int, rivals: list[int]) -> bool:
+    """Return True when the token at *j* is no nearer to another occurrence of the
+    word at *idx* than to *idx*: in "Unte a forma antes de dar forma", "unte" is a
+    cue of the first "forma" only."""
+    return all(abs(j - idx) <= abs(j - k) for k in rivals)
+
+
+def cue_score(words: list[str], idx: int, cues: frozenset[str], near: int = 4,
+              rivals: Sequence[int] = ()) -> int:
     """Return the proximity-weighted count of *cues* in *words*, the target at *idx* excluded.
+    A cue nearer to another occurrence of the target (*rivals*) does not count.
 
     A hit within *near* tokens of *idx* counts 2 and a farther hit counts 1, so a
     near cue beats a distant one while recipe prose can still place its cue far
@@ -50,7 +66,7 @@ def cue_score(words: list[str], idx: int, cues: frozenset[str], near: int = 4) -
     """
     score = 0
     for j, word in enumerate(words):
-        if j != idx and fold(strip_punct(word)) in cues:
+        if j != idx and fold(strip_punct(word)) in cues and is_own(idx, j, rivals):
             score += 2 if abs(j - idx) <= near else 1
     return score
 
