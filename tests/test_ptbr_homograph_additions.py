@@ -121,7 +121,7 @@ CASES = [
     ('Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.', 'Nessa região este e outros problemas são comuns.'),
     ('Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.', 'Choveu no sul e este ano a seca voltou.'),
     ('A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.', 'A zona oeste e este bairro são perigosos.'),
-    ('Olha para este de aqui.', 'Olha para este de aqui.', 'Olha para este de aqui.'),
+    ('Olha para este de aqui.', 'Ólha para este de aqui.', 'Ólha para este de aqui.'),
     ('Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.', 'Prefiro aquele a este da esquerda.'),
     ('Passa a bola para este de azul.', 'Passa a bóla para este de azul.', 'Passa a bóla para este de azul.'),
     ('Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.', 'Fui eu o apoio dela durante anos.'),
@@ -156,12 +156,13 @@ def test_lect_sense_marks_rows_name_a_roster_sense_and_a_source():
     path = Path(bifonia.data.__file__).parent / "data" / "lect_sense_marks.csv"
     with path.open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    assert len(rows) == 2
+    assert len(rows) == 4
     for row in rows:
         assert row["word"] in AMBIGUOUS_WORDS
         assert row["sense"] in HOMOGRAPHS[row["word"]]
         assert row["form"] and row["source"].strip() and row["reason"].strip()
-    assert {r["lang"] for r in rows} == {"pt-BR", "pt-UY"}
+    assert {(r["lang"], r["word"]) for r in rows} == {("pt-BR", "apoio"), ("pt-UY", "apoio"),
+                                                      ("pt-BR", "demos"), ("pt-UY", "demos")}
 
 
 @pytest.mark.parametrize("lang", ["pt-BR", "pt-BR-x-rj", "pt-UY"])

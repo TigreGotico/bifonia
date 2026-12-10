@@ -127,4 +127,4 @@ def test_each_occurrence_gets_the_mark_of_its_sense(sentence, word, expected, le
 def test_defect_sentences_marked_in_full(lect):
     assert add_extra_diacritics(DEFECTS[0][0], lect) == "Unte a fôrma antes de dar fórma ao bolo."
     assert add_extra_diacritics(DEFECTS[2][0], lect) == "Cheguei na séde da empresa com muita sêde."
-    assert add_extra_diacritics(DEFECTS[3][0], lect) == "Eu pélo as batatas enquanto o gato solta pêlo."
+    assert add_extra_diacritics(DEFECTS[3][0], lect) == "Eu pélo as batatas enquanto o gato sólta pêlo."

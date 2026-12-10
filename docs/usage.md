@@ -92,7 +92,7 @@ print(add_extra_diacritics(sentence))           # Resolveu o problema desta fór
 `add_extra_diacritics` rewrites each homograph with a disambiguating diacritic (acute for the open vowel, circumflex for the closed vowel) that a downstream grapheme-to-phoneme stage can read directly.
 
 ### `AMBIGUOUS_WORDS` and `HOMOGRAPHS`
-`AMBIGUOUS_WORDS` is the set of the 146 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
+`AMBIGUOUS_WORDS` is the set of the 159 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
 
 ### `add_extra_diacritics(sentence, lang="pt-PT", *, context_free=True) → str`
 Returns the sentence with non-canonical diacritics inserted on ambiguous words, to force correct downstream G2P output. *lang* selects the lect, and `None` means the default. bifonia reads Portuguese only. It reads a tag case-insensitively, with `_` read as `-`: `pt`, `pt_PT` and `PT-pt` give `pt-PT`, and `pt_br` gives `pt-BR`. A tag without a region gives `pt-PT`. A tag of another language, such as `en` or `es-ES`, raises `ValueError`. `pt-BR`, `pt-UY` and their sub-lects apply the rows in `bifonia/data/lect_overrides.csv`; every other Portuguese tag keeps the European marks. See [Lects](lects.md).
@@ -174,12 +174,12 @@ The recorded scores of the hybrid with spaCy are in [Benchmarks](benchmarks.md#r
 
 ## Word coverage
 
-The roster has 146 words and 328 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
+The roster has 159 words and 356 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
 
 ```python
 from bifonia import HOMOGRAPHS
-len(HOMOGRAPHS)                          # 146
-sum(map(len, HOMOGRAPHS.values()))       # 328
+len(HOMOGRAPHS)                          # 159
+sum(map(len, HOMOGRAPHS.values()))       # 356
 HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
 ```
 
