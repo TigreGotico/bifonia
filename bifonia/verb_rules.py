@@ -297,10 +297,13 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # and "muito" is an adverb on what follows, not a quantifier over an
     # object ("Não a colher, a casa", "Nunca a colher muito grande",
     # "Quando a colher muito cresce, paro").
-    no_object = tail == "," or next_word == "muito" and (
+    # A comma before a list of infinitives keeps the harvest ("Foram a colher,
+    # a apanhar e a secar o milho").
+    no_object = tail == "," and not _is_infinitive(next2_word) or next_word == "muito" and (
         next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
         or _is_verb_form(next2_word)
-        or next2_word.endswith(("e", "es")) and _finite_1sg(words, idx + 3))
+        or next2_word.endswith(("e", "es")) and idx + 3 < len(words)
+        and _finite_1sg(words, idx + 3))
     if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
             and next_word not in _CONTRACTED_DET \
             and (control_a or aspect_a or not no_object):

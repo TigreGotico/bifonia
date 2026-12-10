@@ -140,6 +140,38 @@ def test_colher_before_comma_adjective_or_finite_verb_is_the_spoon(sentence):
 
 
 @pytest.mark.parametrize("sentence", [
+    "Dá-me a colher, a faca e o garfo.",
+    "Lavei a colher, a tigela.",
+])
+def test_colher_before_comma_and_noun_list_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Começaram a colher muito tarde.",
+    "A criança a colher muito sente.",
+    "Quando a colher muito cresce",
+    "Andavam a colher muito alegres.",
+])
+def test_colher_muito_at_the_sentence_end_does_not_read_past_it(sentence):
+    # An aspect or control verb, or a person before "a colher", makes it the
+    # harvest; "muito" then modifies the infinitive.
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Foram a colher, a apanhar e a secar o milho.",
+    "Começou a colher, com cuidado, os tomates.",
+    "Andam a colher muito bons frutos.",
+    "Eles vão a colher muito trigo.",
+    "Ele andava a colher muitos tomates.",
+    "Elas começaram a colher muita fruta.",
+])
+def test_colher_infinitive_before_comma_or_muito_object_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
     "Começam a colher de manhã.",
     "Começámos a colher de madrugada.",
     "Vou começar a colher de manhã.",
