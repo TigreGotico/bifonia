@@ -1,7 +1,7 @@
 """Context score of the NOUN reading of a homograph."""
 
 from bifonia.data import DET, NUMERIC, POS_AMBIGUOUS, PRON, QUANT
-from bifonia.text import fold as _fold, is_own as _is_own, rivals as _rivals, strip_punct as _strip
+from bifonia.text import fold as _fold, strip_punct as _strip
 from bifonia.vocab import voc
 from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
@@ -24,6 +24,8 @@ _MOULD_CUES   = voc("mould_cues")
 _HEAD_STATE   = voc("head_state")
 _FORMA_SHAPE_PREV = voc("forma_shape_prev")
 _FORMA_SHAPE_NEXT = voc("forma_shape_next")
+_FORMA_LIGHT_VERBS = voc("forma_light_verbs")
+_MOULD_FORMA_HEADS = {"pão", "pães", "bolo", "bolos", "queijo", "queijos"}
 _ADJ_OBJECT_DET = {"os", "as", "um", "uma", "uns", "umas", "este", "esta", "esse",
                    "essa", "aquele", "aquela"}
 _SING_ARTICLES = voc("sing_articles")
@@ -103,6 +105,16 @@ def _molho_takes_object(words: list, idx: int) -> bool:
             return False
         j += 1
     return False
+
+
+def forma_is_shape_construction(words: list, idx: int) -> bool:
+    """Return True for "forma" in a fixed shape construction, before any mould cue:
+    a bare "forma" after a form of dar, ganhar, tomar or perder ("dá forma"), and
+    "de forma" as manner ("de forma lenta"), except "pão de forma"."""
+    prev_word = _prev(words, idx)
+    if prev_word in _FORMA_LIGHT_VERBS:
+        return True
+    return prev_word == "de" and _prev2(words, idx) not in _MOULD_FORMA_HEADS
 
 
 def score_noun(words: list, idx: int, tail: str = "") -> int:
@@ -243,8 +255,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        rivals = _rivals(words, idx)
-        toks = [_strip(w) for j, w in enumerate(words) if _is_own(idx, j, rivals)]
+        toks = [_strip(w) for w in words]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.

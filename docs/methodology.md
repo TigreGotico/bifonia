@@ -59,6 +59,8 @@ The scorer then **narrows the winning POS to a `sense`** (`resolve_sense`). For 
 
 A handful of readings are genuinely ambiguous on the local pattern alone and need a wider cue to resolve. `molho` is the clearest: `molho de chaves`/`lenha` is a bundle (open ɔ), `molho de tomate` a sauce (closed o), and an edible green can go either way. `colhi um molho de salsa` (a bunch) versus `o bife tinha molho de salsa` (a sauce) is decided by a gathering verb in the left window; `deixar/pôr de molho` is the soaking idiom, which is closed like the sauce, so the default needs no cue. `gosto de molho` is the sauce genitive. These hooks live in `bundle_things.voc`, `bundle_ambiguous.voc` and `bundle_verbs.voc`. `soak_verbs.voc` feeds only the learned models' `CUE:soak` feature. The remaining cases need full-sentence understanding, which a ±4-word window cannot give.
 
+A word can occur twice in one sentence with two senses. The `sede` resolver reads a cue word for an occurrence only when no other occurrence of the word is nearer to that cue (`rivals` and `is_own` in `bifonia/text.py`). In *Cheguei na sede da empresa com muita sede*, *empresa* is a cue of the first *sede* only, so the second *sede* takes the default, thirst. For `forma`, a fixed construction decides before any cue. A bare *forma* after a form of *dar*, *ganhar*, *tomar* or *perder* is the shape (*dá forma*, `forma_light_verbs.voc`). *de forma* is the manner, except in *pão de forma*, *bolo de forma* and *queijo de forma*. Every other *forma* reads the mould cues of the whole sentence, and a cue counts for each such occurrence.
+
 ### Learned models
 
 `bifonia/model.py` loads per-word classifiers trained by `scripts/train.py` from the labelled corpus:

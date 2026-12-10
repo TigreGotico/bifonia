@@ -23,7 +23,7 @@ from bifonia.context import (
     _is_infinitive, _is_numeric, _is_participle, _left, _list_item, _next, _prev, _prev2,
     _right,
 )
-from bifonia.noun_rules import score_noun
+from bifonia.noun_rules import forma_is_shape_construction, score_noun
 from bifonia.verb_cue import adverb_cue
 from bifonia.verb_rules import _after_opening_time_adverb, score_verb
 
@@ -32,6 +32,7 @@ _AFTER_PREP_WEAK = voc("after_prep_weak")   # time adv/pron: weak ADP credit
 # per-word semantic lists
 _PELO_FIXED   = voc("pelo_fixed")
 _PELO_ROUTE   = voc("pelo_route")
+_PELO_STRANDING_VERBS = voc("pelo_stranding_verbs")
 _COMPARATIVES = voc("comparatives")
 _PURE_NEG     = voc("pure_negation")
 _SOBRE_ADP_QUANT = voc("sobre_adp_quant")
@@ -272,11 +273,15 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
         return DEFAULT_POS.get(word, "NOUN")
+    if word == "forma" and forma_is_shape_construction(words, idx):
+        return "VERB"
     # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
     # clause a parenthesis can follow it ("dias para, então, ser usado").
     no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
-    # "pelo" is por + o and takes a noun phrase: at the clause end it is the noun or the verb.
-    if word == "pelo" and (idx + 1 == len(words) or tail[:1] in (".", "!", "?", ";", ":")):
+    # "pelo" is por + o and takes a noun phrase: at the clause end it is the noun or the verb,
+    # unless the noun phrase was left out ("Votou pelo sim, e não pelo.").
+    if word == "pelo" and (idx + 1 == len(words) or tail[:1] in (".", "!", "?", ";", ":")) \
+            and _prev(words, idx) != "não" and _prev(words, idx) not in _PELO_STRANDING_VERBS:
         no_adp = True
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".

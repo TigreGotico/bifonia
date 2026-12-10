@@ -58,7 +58,24 @@ OWN = [
     ("O pelo do cão cai e eu pelo as cenouras.", "pelo", [("hair", "pêlo"), ("peel", "pélo")]),
 ]
 
-ROWS = DEFECTS + CONTROLS + REGRESSION + OWN
+REJECTED = [
+    ("Asse a carne de forma lenta.", "forma", [("shape", "fórma")]),
+    ("Unte de forma uniforme a assadeira.", "forma", [("shape", "fórma")]),
+    ("Asse o frango de forma que fique dourado.", "forma", [("shape", "fórma")]),
+    ("Unte bem, de forma generosa, a forma.", "forma", [("shape", "fórma"), ("mould", "fôrma")]),
+    ("A forma redonda dá forma à massa no forno.", "forma", [("mould", "fôrma"), ("shape", "fórma")]),
+    ("Ponha a forma no forno e dê forma à massa com a forma.", "forma",
+     [("mould", "fôrma"), ("shape", "fórma"), ("mould", "fôrma")]),
+    ("Dei forma à massa, unte a forma.", "forma", [("shape", "fórma"), ("mould", "fôrma")]),
+    ('Ele disse "foi pelo".', "pelo", [("by_the", "pelo")]),
+    ("Votou pelo sim, e não pelo.", "pelo", [("by_the", "pelo"), ("by_the", "pelo")]),
+    ("O gato solta pelo.", "pelo", [("hair", "pêlo")]),
+    ("Bebi água porque tinha sede e fui à sede da empresa, mas a sede continuava.", "sede",
+     [("thirst", "sêde"), ("seat", "séde"), ("thirst", "sêde")]),
+    ("Fui à sede da empresa com muita sede.", "sede", [("seat", "séde"), ("thirst", "sêde")]),
+]
+
+ROWS = DEFECTS + REJECTED + CONTROLS + REGRESSION + OWN
 
 
 def _places(tokens, word):

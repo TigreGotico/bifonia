@@ -233,7 +233,7 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
                    and _fold(_next2(words, idx)) in _folded(voc(cue.voc)))
             score = 2 if hit else 0
         else:
-            score = _cue_score(words, idx, _folded(voc(cue.voc)), rivals=_rivals(words, idx))
+            score = _cue_score(words, idx, _folded(voc(cue.voc)))
         if score > best_score:
             best, best_score = cue.sense, score
     return best
