@@ -47,6 +47,16 @@ CASES = [
     ("As cordas estão soltas.", "As cordas estão sôltas."),
     ("Ficou com a mão solta.", "Ficou com a mão sôlta."),
     ("O burro ficou à solta no campo.", "O burro ficou à sôlta no campo."),
+    ("Eu conserto os óculos quando a haste solta.", "Eu consérto os óculos quando a haste sólta."),
+    ("Conserto o cravo quando uma cravelha solta.", "Consérto o cravo quando uma cravelha sólta."),
+    ("Conserto a mesa quando o cavalete solta.", "Consérto a mesa quando o cavalete sólta."),
+    ("O colmo de linho solta a fibra macia.", "O côlmo de linho sólta a fibra macia."),
+    ("Eu arremedo as exclamações que a minha irmã solta nos filmes.", "Eu arremédo as exclamações que a minha irmã sólta nos filmes."),
+    ("Aperto o fio que se solta da jaqueta.", "Apérto o fio que se sólta da jaqueta."),
+    ("A menina, solta e feliz, corria.", "A menina, sôlta e feliz, corria."),
+    ("A menina, solta, corria.", "A menina, sôlta, corria."),
+    ("A minha avó olha de lado.", "A minha avó ólha de lado."),
+    ("O gato olha de cima.", "O gato ólha de cima."),
 ]
 
 

@@ -109,9 +109,42 @@ CASES = [
     ("Peço que demos o contributo.", ["give_subj"]),
     ("Para que demos o exemplo, vamos agir.", ["give_subj"]),
     ("Disse que demos o exemplo.", ["gave"]),
+    # a bare noun at the start of a sentence or a clause stays the noun
+    ("Concerto esgotado.", ["concert"]),
+    ("Concerto começa às nove.", ["concert"]),
+    ("Concerto para piano e orquestra.", ["concert"]),
+    ("Controlo de qualidade é essencial.", ["control"]),
+    ("Controlo parental está ativo.", ["control"]),
+    ("Controlo remoto avariado.", ["control"]),
+    ("Reembolso garantido.", ["refund"]),
+    ("Reembolso aprovado pela empresa.", ["refund"]),
+    ("Reembolso parcial disponível.", ["refund"]),
+    ("Reembolso total ou parcial?", ["refund"]),
+    ("Endereço incorreto.", ["address"]),
+    ("Endereço fiscal obrigatório.", ["address"]),
+    ("Endereço atualizado com sucesso.", ["address"]),
+    ("Endereço completo, por favor.", ["address"]),
+    ("Endereço errado atrasa entrega.", ["address"]),
+    ("Endereço IP bloqueado.", ["address"]),
+    ("Segredo bem guardado.", ["secret"]),
+    ("Segredo profissional obrigatório.", ["secret"]),
+    ("Segredo revelado hoje.", ["secret"]),
+    ("É segredo meu.", ["secret"]),
+    ("Não há segredo nenhum.", ["secret"]),
+    ("Não há segredo nenhum nesta receita.", ["secret"]),
+    # the verb needs a cue: eu, não, nunca, an enclitic
+    ("Eu controlo a máquina.", ["oversee"]),
+    ("Eu reembolso o cliente amanhã.", ["reimburse"]),
+    ("Eu concerto o telhado.", ["arrange"]),
+    ("Eu endereço a carta.", ["direct"]),
+    ("Eu segredo ao ouvido dela.", ["whisper"]),
+    ("Não controlo isso.", ["oversee"]),
+    ("Eu já endereço a carta.", ["direct"]),
+    ("Concerto-o amanhã.", ["arrange"]),
+    ("Segredo-lhe a resposta.", ["whisper"]),
+    ("Não reembolso o valor.", ["reimburse"]),
+    ("Nunca segredo nada.", ["whisper"]),
 ]
-# The generic verb rules read "nenhum" after the word as the object of a verb.
-XFAIL_CASES = [("Não há segredo nenhum nesta receita.", ["secret"])]
 TARGETS = {w for w, _ in MARK}
 
 
@@ -143,9 +176,3 @@ def test_marked_sentence(sentence, senses, lang):
         expected = expected.replace("démos", "dêmos")
     assert add_extra_diacritics(sentence, lang=lang) == expected
 
-
-@pytest.mark.xfail(strict=True, reason="'segredo nenhum' after 'há': the quantifier after the word reads as an object")
-@pytest.mark.parametrize("sentence, senses", XFAIL_CASES)
-def test_known_misreading(sentence, senses):
-    words = tokenize(sentence)
-    assert [guess_sense(words, i) for i, w in enumerate(words) if w in TARGETS] == senses

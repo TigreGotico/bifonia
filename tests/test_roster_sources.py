@@ -15,6 +15,8 @@ PRIBERAM = "Languages/Portuguese/Orthography and Dictionaries/priberam_"
 WIKTIONARY = "Wiktionary (en) "
 LEXICON = "portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba: https://"
 GRAMMAR = "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. "
+NGPC = (PAPERS / "Languages" / "Portuguese" / "number-words"
+        / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt")
 RULING = "Miro (native speaker) ruling"
 VARIABLE = "variable ó/ô"
 SEP = " ; "
@@ -49,14 +51,18 @@ def test_status_matches_the_source_kind():
 
 def assert_sourced(src):
     parts = src.split(SEP)
+    for part in parts:
+        if part.startswith(GRAMMAR):
+            page, _, quote = part.removeprefix(GRAMMAR).partition("|")
+            assert page.isdigit() and len(quote) > 1 and quote.endswith("|"), src
     if VARIABLE in parts:
         assert any(p.startswith(PRIBERAM) for p in parts), src
     for part in parts:
         if part.startswith(PRIBERAM):
             path, _, quote = part.partition("|")
             assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), src
-        else:
-            assert part.startswith((DATASET, WIKTIONARY, LEXICON, GRAMMAR)) or part in (RULING, VARIABLE), src
+        elif not part.startswith(GRAMMAR):
+            assert part.startswith((DATASET, WIKTIONARY, LEXICON)) or part in (RULING, VARIABLE), src
 
 
 def test_variable_alone_is_not_a_source():
@@ -64,6 +70,14 @@ def test_variable_alone_is_not_a_source():
         assert_sourced(VARIABLE)
     with pytest.raises(AssertionError):
         assert_sourced(VARIABLE + SEP + RULING)
+
+
+def test_grammar_source_needs_a_page_and_a_quote():
+    with pytest.raises(AssertionError):
+        assert_sourced(GRAMMAR + "429: the verb is open")
+    with pytest.raises(AssertionError):
+        assert_sourced(GRAMMAR + "x|quote|")
+    assert_sourced(GRAMMAR + "429|levo , levas|")
 
 
 def test_status_counts(capsys):
@@ -84,6 +98,9 @@ def test_sourced_quote_is_in_the_saved_file():
                 path, _, quote = part.partition("|")
                 text = (PAPERS / path).read_text(encoding="utf-8")
                 assert "|" + quote in text, r
+            elif part.startswith(GRAMMAR):
+                quote = part.removeprefix(GRAMMAR).partition("|")[2].removesuffix("|")
+                assert quote in " ".join(NGPC.read_text(encoding="utf-8").split()), r
 
 
 DATASET_URLS = pathlib.Path(__file__).parent / "fixtures" / "infopedia_pt_heterophones_urls.csv"

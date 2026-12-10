@@ -135,10 +135,19 @@ _NOT_BEFORE_VERB = voc("determiners") | {"de", "em", "por", "para", "com", "sem"
                                           "entre", "a", "ao", "que"}
 
 
+def _comma_clause_object(words: list, idx: int) -> bool:
+    """Return True when a comma stands right before the word and an object word follows it."""
+    return idx > 0 and words[idx - 1][-1] == "," and _next(words, idx) in _OBJECT_START | _ARTICLES
+
+
 def _resolve_noun_or_1sg(noun: str, verb: str, clause_initial: bool = False,
-                         noun_next: frozenset = frozenset(), extra_start: frozenset = frozenset()):
-    """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise."""
-    return lambda words, idx: verb if first_person(words, idx, clause_initial, extra_start) \
+                         noun_next: frozenset = frozenset(), extra_start: frozenset = frozenset(),
+                         after_neg: bool = False):
+    """Return a resolver that gives *verb* on a first-person cue and *noun* otherwise. With
+    *after_neg* set, "não" right before the word and, after a comma, an object after it are cues too ("o que não
+    controlo", "Quando tempero os metais, controlo a temperatura")."""
+    return lambda words, idx: verb if (first_person(words, idx, clause_initial, extra_start)
+                                       or after_neg and (_prev(words, idx) == "não" or _comma_clause_object(words, idx))) \
         and _next(words, idx) not in noun_next else noun
 
 
@@ -281,6 +290,11 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "namoro": _resolve_noun_or_1sg("courtship", "date"),
                     "nego": _resolve_noun_or_1sg("guy", "deny", clause_initial=True),
                     "interesse": _resolve_interesse,
+                    "controlo": _resolve_noun_or_1sg("control", "oversee", clause_initial=True, after_neg=True),
+                    "reembolso": _resolve_noun_or_1sg("refund", "reimburse", clause_initial=True, after_neg=True),
+                    "concerto": _resolve_noun_or_1sg("concert", "arrange", clause_initial=True, after_neg=True),
+                    "endereço": _resolve_noun_or_1sg("address", "direct", clause_initial=True, after_neg=True),
+                    "segredo": _resolve_noun_or_1sg("secret", "whisper", clause_initial=True, after_neg=True),
                     "demos": _resolve_demos,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
@@ -289,7 +303,8 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
 # Words whose sense comes from the context alone: the POS scorer reads a bare noun as a
 # 1sg verb in a sentence with a speaker word.
 _CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto",
-                       "esgoto", "esposo", "interesse", "modelo", "namoro", "nego"})
+                       "esgoto", "esposo", "interesse", "modelo", "namoro", "nego",
+                       "controlo", "reembolso", "concerto", "endereço", "segredo"})
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
