@@ -208,10 +208,10 @@ _DIACRITIZED: dict = {
     ("entorno",    "spill"):      "entórno",
     ("almoço",     "lunch"):      "almôço",
     ("almoço",     "dine"):       "almóço",
-    # apoio has no entry: both senses are closed in Portugal, and the pt-BR verb
-    # mark is in lect_sense_marks.csv. Every other sense that the roster lists
-    # has an entry here, because the rules read a bare stressed e or o open
-    # (tests/test_close_marks.py).
+    # apoio (noun) has no entry: the rules read it closed. Every other sense that
+    # the roster lists has an entry here, because the rules read a bare stressed
+    # e or o open (tests/test_close_marks.py).
+    ("apoio",      "back"):       "apóio",
     ("rodo",       "turn"):       "ródo",
     ("rodo", "squeegee"): "rôdo",
     ("aposto",     "bet"):        "apósto",

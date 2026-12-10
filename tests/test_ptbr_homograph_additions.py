@@ -30,7 +30,7 @@ CASES = [
     ('Nós servimos bolo e café.', 'Nós servimos bolo e café.', 'Nós servimos bolo e café.'),
     ('Que bolo bonito!', 'Que bolo bonito!', 'Que bolo bonito!'),
     ('Quando faço bolo, sobra sempre.', 'Quando faço bolo, sobra sempre.', 'Quando faço bolo, sobra sempre.'),
-    ('Eu o apoio em tudo.', 'Eu o apóio em tudo.', 'Eu o apoio em tudo.'),
+    ('Eu o apoio em tudo.', 'Eu o apóio em tudo.', 'Eu o apóio em tudo.'),
     ('Peço apoio, e apoio quem precisa.', 'Peço apoio, e apoio quem precisa.', 'Peço apoio, e apoio quem precisa.'),
     ('Tropeço na cadeira e caio.', 'Tropêço na cadeira e caio.', 'Tropêço na cadeira e caio.'),
     ('Cerca de um mês depois, o pedido chegou.', 'Cêrca de um mês depois, o pedido chegou.', 'Cêrca de um mês depois, o pedido chegou.'),
@@ -65,12 +65,12 @@ CASES = [
     ('Estamos com sede nova na Avenida Paulista.', 'Estamos com séde nova na Avenida Paulista.', 'Estamos com séde nova na Avenida Paulista.'),
     ('Estou com sede na sede do clube.', 'Estou com sêde na séde do clube.', 'Estou com sêde na séde do clube.'),
     ('Estamos com sede perto da sede da empresa.', 'Estamos com sêde perto da séde da empresa.', 'Estamos com sêde perto da séde da empresa.'),
-    ('Eu apoio a sua decisão.', 'Eu apóio a sua decisão.', 'Eu apoio a sua decisão.'),
-    ('Eu apoio vocês e agradeço o apoio.', 'Eu apóio vocês e agradeço o apoio.', 'Eu apoio vocês e agradeço o apoio.'),
-    ('Apoio o governo.', 'Apóio o govêrno.', 'Apoio o govêrno.'),
-    ('Não apoio essa ideia.', 'Não apóio essa ideia.', 'Não apoio essa ideia.'),
-    ('Eu me apoio na parede.', 'Eu me apóio na parede.', 'Eu me apoio na parede.'),
-    ('Eu apoio-me na bengala.', 'Eu apóio-me na bengala.', 'Eu apoio-me na bengala.'),
+    ('Eu apoio a sua decisão.', 'Eu apóio a sua decisão.', 'Eu apóio a sua decisão.'),
+    ('Eu apoio vocês e agradeço o apoio.', 'Eu apóio vocês e agradeço o apoio.', 'Eu apóio vocês e agradeço o apoio.'),
+    ('Apoio o governo.', 'Apóio o govêrno.', 'Apóio o govêrno.'),
+    ('Não apoio essa ideia.', 'Não apóio essa ideia.', 'Não apóio essa ideia.'),
+    ('Eu me apoio na parede.', 'Eu me apóio na parede.', 'Eu me apóio na parede.'),
+    ('Eu apoio-me na bengala.', 'Eu apóio-me na bengala.', 'Eu apóio-me na bengala.'),
     ('Eu tropeço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.', 'Eu tropéço sempre nesse degrau.'),
     ('Eu rodo o programa de novo.', 'Eu ródo o programa de novo.', 'Eu ródo o programa de novo.'),
     ('Eu bolo um plano melhor.', 'Eu bólo um plano melhor.', 'Eu bólo um plano melhor.'),
@@ -78,7 +78,7 @@ CASES = [
     ('A cerca do quintal é de madeira.', 'A cêrca do quintal é de madeira.', 'A cêrca do quintal é de madeira.'),
     ('Pulei a cerca.', 'Pulei a cêrca.', 'Pulei a cêrca.'),
     ('Ele comprou o bolo e eu comprei o pão.', 'Ele comprou o bolo e eu comprei o pão.', 'Ele comprou o bolo e eu comprei o pão.'),
-    ('Eu apoio o projeto.', 'Eu apóio o projeto.', 'Eu apoio o projeto.'),
+    ('Eu apoio o projeto.', 'Eu apóio o projeto.', 'Eu apóio o projeto.'),
     ('O apoio dos pais é importante.', 'O apoio dos pais é importante.', 'O apoio dos pais é importante.'),
     ('Passe o rodo no box.', 'Passe o rôdo no box.', 'Passe o rôdo no box.'),
     ('O bolo de chocolate acabou.', 'O bolo de chocolate acabou.', 'O bolo de chocolate acabou.'),
@@ -97,7 +97,7 @@ CASES = [
     ('Esta forma de bolo é de alumínio.', 'Esta fôrma de bolo é de alumínio.', 'Esta fôrma de bolo é de alumínio.'),
     ('Ele mudou a forma de pensar.', 'Ele mudou a fórma de pensar.', 'Ele mudou a fórma de pensar.'),
     ('O almoço de Ano Novo tem bolo-rei e café.', 'O almôço de Ano Novo tem bolo-rei e café.', 'O almôço de Ano Novo tem bolo-rei e café.'),
-    ('Tópo a tua sugestão e apoio-a sem reservas.', 'Tópo a tua sugestão e apóio-a sem reservas.', 'Tópo a tua sugestão e apoio-a sem reservas.'),
+    ('Tópo a tua sugestão e apoio-a sem reservas.', 'Tópo a tua sugestão e apóio-a sem reservas.', 'Tópo a tua sugestão e apóio-a sem reservas.'),
     ('Vai de este a oeste.', 'Vai de éste a oeste.', 'Vai de éste a oeste.'),
     ('Ele cerca-se de bons amigos.', 'Ele cérca-se de bons amigos.', 'Ele cérca-se de bons amigos.'),
     ('Um entorno modesto cerca a antiga fábrica têxtil.', 'Um entôrno modesto cérca a antiga fábrica têxtil.', 'Um entôrno modesto cérca a antiga fábrica têxtil.'),
@@ -156,17 +156,16 @@ def test_lect_sense_marks_rows_name_a_roster_sense_and_a_source():
     path = Path(bifonia.data.__file__).parent / "data" / "lect_sense_marks.csv"
     with path.open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    assert len(rows) == 4
+    assert len(rows) == 2
     for row in rows:
         assert row["word"] in AMBIGUOUS_WORDS
         assert row["sense"] in HOMOGRAPHS[row["word"]]
         assert row["form"] and row["source"].strip() and row["reason"].strip()
-    assert {(r["lang"], r["word"]) for r in rows} == {("pt-BR", "apoio"), ("pt-UY", "apoio"),
-                                                      ("pt-BR", "demos"), ("pt-UY", "demos")}
+    assert {(r["lang"], r["word"]) for r in rows} == {("pt-BR", "demos"), ("pt-UY", "demos")}
 
 
 @pytest.mark.parametrize("lang", ["pt-BR", "pt-BR-x-rj", "pt-UY"])
-def test_apoio_verb_open_in_brazil_and_uruguay(lang):
+def test_apoio_verb_open_in_every_lect(lang):
     assert add_extra_diacritics("Eu apoio a sua decisão.", lang) == "Eu apóio a sua decisão."
 
 

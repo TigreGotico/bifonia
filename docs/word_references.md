@@ -575,7 +575,7 @@ Infopédia has no heterophone entry for these 14 words. Their readings come from
 
 | Word | Senses | IPA contrast | Source |
 |------|--------|--------------|--------|
-| apoio | support (noun) / back (verb) | ɐˈpoju for both in Portugal; aˈpoju (noun) vs aˈpɔju (verb) in Brazil | [apoio](https://en.wiktionary.org/wiki/apoio#Portuguese) |
+| apoio | support (noun) / back (verb) | ɐˈpoju (noun) vs ɐˈpɔju (verb) in Portugal; aˈpoju (noun) vs aˈpɔju (verb) in Brazil | [apoio](https://en.wiktionary.org/wiki/apoio#Portuguese) |
 | rodo | squeegee (noun) / turn (verb) | ˈʁodu (closed) vs ˈʁɔdu (open) | [rodo](https://en.wiktionary.org/wiki/rodo#Portuguese) |
 | bolo | cake (noun) / devise (verb) | ˈbolu (closed) vs ˈbɔlu (open) | [bolo](https://en.wiktionary.org/wiki/bolo#Portuguese) |
 | cerca | fence, *cerca de* (noun) / enclose (verb) | ˈseɾkɐ (closed) vs ˈsɛɾkɐ (open) | [cerca](https://en.wiktionary.org/wiki/cerca#Portuguese) |
@@ -616,7 +616,7 @@ For *este* the demonstrative (POS `DET`) is the default, and it stays unmarked. 
 
 In all other text, *a este de Paris* included, the word stays unmarked.
 
-In Portugal the verb *apoio* is closed, so only pt-BR and pt-UY write *apóio* (`bifonia/data/lect_sense_marks.csv`).
+The verb *apoio* is open in every lect, so the verb takes the mark *apóio* in the default table of `bifonia/__init__.py`.
 
 ## Lexicon-sourced pairs
 
