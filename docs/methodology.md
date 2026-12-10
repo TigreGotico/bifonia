@@ -17,7 +17,7 @@ The `bifonia` package disambiguates 159 Portuguese heterophonic homographs: word
 
 `guess_sense` combines them as a **per-word ensemble**: a word goes to the model only when the model passes the route gate described below, and the rule engine serves every other word.
 
-Both engines rest on a labelled corpus of 155,427 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
+Both engines rest on a labelled corpus of 193,481 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
 
 The bucket key is the **meaning**, not part of speech: two senses can share a POS. `sede` *thirst* (closed /ˈsedɨ/) and *seat/HQ* (open /ˈsɛdɨ/) are both nouns, separated only by vowel quality. `pos` is a descriptive attribute (the dominant grammatical reading of a sense) and may repeat across the senses of a word.
 
@@ -37,11 +37,11 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 
 | Metric | Value |
 |---|---|
-| Total sentences (`corpus.jsonl`) | 155,427 |
-| Train / test split (`hf/`) | 124,459 / 30,968 |
-| Words covered | 132 |
+| Total sentences (`corpus.jsonl`) | 193,481 |
+| Train / test split (`hf/`) | 154,924 / 38,557 |
+| Words covered | 159 |
 
-The corpus has no sentence for the 14 words that the roster adds from Wiktionary (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego) or for the 13 words that it adds from the unified pronunciation lexicon and Cunha & Cintra (controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas), so the roster has 159 words. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
+The sentences of 27 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas) come from a different path. `claude-haiku-5-5` wrote them through the Message Batches API, in five registers and four cue styles. `claude-sonnet-5-5` then read each sentence with the list of senses of its word, in shuffled order and blind to the intended sense. A sentence is in the corpus only when the judge names the intended sense. The rule engine does not filter these sentences, because a corpus that the rules filter cannot measure the rules. `python scripts/corpus_gen.py --merge <file> --no-rules-filter` merges a staged file this way and prints how many sentences the rules read differently. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
 
 ---
 

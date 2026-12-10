@@ -26,7 +26,7 @@ configs:
 
 # bifonia: Portuguese Heterophonic Homograph Disambiguation
 
-Labelled European-Portuguese (pt-PT) sentences for **132 heterophonic homographs**:
+Labelled European-Portuguese (pt-PT) sentences for **159 heterophonic homographs**:
 words with identical spelling whose pronunciation (IPA) depends on part of speech
 or meaning, e.g. `para` (preposition `ˈpɐɾɐ` vs verb `ˈpaɾɐ`), `molho`
 (sauce `ˈmoʎu` vs bundle `ˈmɔʎu`), `corte` (royal court `ˈkoɾtɨ` vs cut `ˈkɔɾtɨ`).
@@ -51,7 +51,7 @@ closed vowel), so `sense`, not `pos`, is the label a model should predict.
 
 ## Splits
 
-- `train`: 80% (124,459 sentences), `test`: 20% (30,968 sentences)
+- `train`: 80% (154,924 sentences), `test`: 20% (38,557 sentences)
 - shuffled and stratified per `(word, sense)` with a fixed seed, so each bucket
   is represented i.i.d. in both splits (no tail/ordering skew).
 
@@ -66,12 +66,19 @@ package train on these rule-filtered labels, so any score on this corpus is
 in-sample. Figurative and idiomatic uses of the same reading (same
 pronunciation) are kept.
 
-The pronunciations in the reading table come from Infopédia (271 of 300 rows),
-Priberam only (21 rows) or a native-speaker ruling only (8 rows).
+The `source` and `status` columns of the reading table name the source of each
+pronunciation and its strength (see `docs/dataset.md`).
+
+For 27 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo,
+interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo,
+confesso, demos, pesa, pesas, olha, olhas, solta and soltas), `claude-haiku-5-5` wrote
+the sentences and `claude-sonnet-5-5` labelled them blind. A sentence is in the corpus only when the
+judge names the intended sense. The rule engine did not filter them, so the rules
+disagree with the label on some of them (`docs/data_quality.md`).
 
 ## Words
 
-The 132 words and their 300 readings are in
+The 159 words and their 356 readings are in
 [`bifonia/data/heterophonic_homographs.csv`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/heterophonic_homographs.csv),
 and [`docs/word_references.md`](https://github.com/TigreGotico/bifonia/blob/dev/docs/word_references.md)
 describes each one.

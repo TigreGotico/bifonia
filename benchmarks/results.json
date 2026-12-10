@@ -72,37 +72,38 @@
     {
      "label": "train",
      "scores": [
-      124459,
-      97.79,
-      52.65,
-      99.45,
-      99.78,
-      97.79
+      154924,
+      93.6,
+      52.59,
+      79.86,
+      80.09,
+      93.67
      ]
     },
     {
      "label": "test",
      "scores": [
-      30968,
-      97.79,
-      52.67,
-      99.13,
-      99.37,
-      97.79
+      38557,
+      93.57,
+      52.61,
+      79.76,
+      80.07,
+      93.65
      ]
     },
     {
      "label": "full",
      "scores": [
-      155427,
-      97.79,
-      52.65,
-      99.39,
-      99.7,
-      97.79
+      193481,
+      93.6,
+      52.59,
+      79.84,
+      80.09,
+      93.67
      ]
     }
-   ]
+   ],
+   "note": "The Naive-Bayes and perceptron models were trained before the corpus gained 27 words, so they have no model for those words and count them as wrong."
   },
   "realgold": {
    "columns": [

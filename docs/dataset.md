@@ -28,10 +28,11 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 
 | Metric | Value |
 |--------|-------|
-| Total sentences (`bifonia/data/corpus.jsonl`) | 155,427 |
-| Train / test split (`hf/`) | 124,459 / 30,968 |
-| Ambiguous words | 132 |
-| Senses with sentences | 288 of the 356 in `heterophonic_homographs.csv` |
+| Total sentences (`bifonia/data/corpus.jsonl`) | 193,481 |
+| Train / test split (`hf/`) | 154,924 / 38,557 |
+| Ambiguous words | 159 |
+| Senses with sentences | 344 of the 356 in `heterophonic_homographs.csv` |
+| Sentences per sense (median / minimum) | 573.5 / 1 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Language | European Portuguese (pt-PT) |
 | License | Apache-2.0 |
@@ -127,7 +128,7 @@ for i, w in enumerate(words):
 
 Three datasets on the Hub. Each record has the fields `word`, `sense`, `pos`, `ipa` and `sentence`:
 
-- [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic split for training and synthetic evaluation. The Hub copy holds 124,519 train and 30,987 test sentences over 132 words. The committed `hf/` split holds 124,459 train and 30,968 test sentences over 132 words. About 10,800 sentences of each split are in one copy and not in the other. The dataset adds the `diacritized` and `diacritized_sentence` fields.
+- [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic split for training and synthetic evaluation. The Hub copy holds 124,519 train and 30,987 test sentences over 132 words. The committed `hf/` split holds 154,924 train and 38,557 test sentences over 159 words. It is a different split. The dataset adds the `diacritized` and `diacritized_sentence` fields.
 - [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real Wikipedia and web sentences over 110 words, labelled by language-model agents, some labels corrected from cited dictionary sources (Priberam, Infopédia). The rules were developed on these sentences, so it is a regression set, not a held-out set. Licensed CC-BY-SA-4.0. `scripts/benchmark_ood.py` evaluates against it.
 - [`TigreGotico/bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 real, sense-balanced sentences over 40 words, with a `source` field. Language-model agents labelled the sentences, and some labels were corrected from cited dictionary sources (Priberam, Infopédia). The rules were developed on these sentences, so it is a regression set, not a held-out set. No script in this repository evaluates against it.
 

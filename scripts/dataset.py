@@ -63,17 +63,17 @@ def stratified_split(records: list[dict], test_frac: float = 0.2,
                      seed: int = 42) -> tuple[list[dict], list[dict]]:
     """Stratified, shuffled 80/20 split per (word, sense) so every bucket is
     represented i.i.d. in both splits."""
-    rng = random.Random(seed)
     by_class: dict = defaultdict(list)
     for r in records:
         by_class[(r["word"], r["sense"])].append(r)
 
     train, test = [], []
     for key, group in sorted(by_class.items()):
-        rng.shuffle(group)
+        random.Random(f"{seed}:{key[0]}:{key[1]}").shuffle(group)   # a new word never moves another word's split
         n_test = max(1, int(len(group) * test_frac))
         test.extend(group[:n_test])
         train.extend(group[n_test:])
+    rng = random.Random(seed)
     rng.shuffle(train)
     rng.shuffle(test)
     overlap = {r["sentence"] for r in train} & {r["sentence"] for r in test}
