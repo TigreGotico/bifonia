@@ -131,6 +131,82 @@ def test_colher_de_time_after_determiner_is_the_spoon(sentence):
 
 
 @pytest.mark.parametrize("sentence", [
+    "Não a colher, a casa.",
+    "Nunca a colher muito grande.",
+    "Quando a colher muito cresce, paro.",
+])
+def test_colher_before_comma_adjective_or_finite_verb_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Dá-me a colher, a faca e o garfo.",
+    "Lavei a colher, a tigela.",
+])
+def test_colher_before_comma_and_noun_list_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Começaram a colher muito tarde.",
+    "Andavam a colher muito alegres.",
+])
+def test_colher_muito_after_a_control_verb_is_the_harvest(sentence):
+    # "muito" modifies the infinitive.
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "A criança a colher muito sente.",
+    "Quando a colher muito cresce",
+])
+def test_colher_muito_at_the_sentence_end_does_not_crash(sentence):
+    # The sense of these is not decided; the rule must not read past the end.
+    assert _sense(sentence, "colher") in ("harvest", "spoon")
+
+
+@pytest.mark.parametrize("sentence", [
+    "Foram a colher, a apanhar e a secar o milho.",
+    "Começou a colher, com cuidado, os tomates.",
+    "Andam a colher muito bons frutos.",
+    "Eles vão a colher muito trigo.",
+    "Ele andava a colher muitos tomates.",
+    "Elas começaram a colher muita fruta.",
+])
+def test_colher_infinitive_before_comma_or_muito_object_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Vamos a colher, os tomates estão maduros.",
+    "Vou a colher, o tempo está bom.",
+    "Vão a colher, a chuva parou.",
+    "Saímos a colher, o sol já nasceu.",
+    "Passaram a tarde a colher, a avó cozinhou.",
+    "Ajudei a colher, o meu pai pediu.",
+    "Ensinou-me a colher, a minha avó.",
+    "Foi a colher, a Maria ficou.",
+    "Vieram a colher, os vizinhos também.",
+    "Vamos a colher, a uva está pronta.",
+    "Ele foi a colher, os filhos ficaram em casa.",
+    "Aprendi a colher as azeitonas com o meu avô.",
+    "A criança a colher muito sente frio.",
+])
+def test_colher_after_a_motion_or_help_verb_before_a_clause_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Comprei a colher, as uvas e as maçãs.",
+    "Perdi a colher, a tigela.",
+    "Comeu com a colher, a faca e o garfo.",
+    "Não encontro a colher, a tigela nem o prato.",
+])
+def test_colher_after_a_transitive_verb_before_a_noun_list_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
     "Começam a colher de manhã.",
     "Começámos a colher de madrugada.",
     "Vou começar a colher de manhã.",
@@ -197,3 +273,73 @@ def test_colher_object_after_aspect_verb_is_the_verb(sentence):
 ])
 def test_colher_de_time_after_passar_dar_trazer_is_the_spoon(sentence):
     assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Acabei de a colher, a fruta.",
+    "Depois de a colher, a Maria e o João saíram.",
+    "Para a colher, o João e a Ana vieram.",
+    "Ao a colher, a fruta e a folha caíram.",
+])
+def test_colher_after_a_preposition_is_the_clitic_and_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Desataram a colher, as uvas e os figos.",
+    "Desataram a colher, a fruta.",
+    "Tornou o povo a colher, a uva e o figo.",
+    "Ensinou-lhe o pai a colher, a fruta.",
+    "Foram-se a colher, a uva e o figo.",
+    "Eles foram a colher, a uva e o figo.",
+])
+def test_colher_after_a_listed_governor_before_a_list_is_the_harvest(sentence):
+    assert _sense(sentence, "colher") == "harvest"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Pus a colher, a faca e o garfo na mesa.",
+    "Põe a colher, a faca e o garfo na mesa.",
+    "Ponho a colher, a faca e o garfo na gaveta.",
+    "Meti a colher, o garfo e a faca na gaveta.",
+    "Mete a colher, o garfo e a faca na gaveta.",
+    "Ele meteu a colher, a faca e o garfo no bolso.",
+    "Mandei a colher, o prato e o copo para a cozinha.",
+    "Manda a colher, o prato e o copo para a cozinha.",
+    "Mandei-lhe a colher, a faca e o garfo.",
+    "Pus-lhe a colher, a faca e o garfo ao lado.",
+    "Pus na mesa a colher, a faca e o garfo.",
+    "Mete na gaveta a colher, o garfo e a faca.",
+    "Todo o dia a colher, o garfo e a faca ficaram na mesa.",
+    "A tarde a colher, a faca e o garfo ficaram ali.",
+    "Põe-se a colher, a faca e o garfo à direita do prato.",
+    "Mete-se a colher, o garfo e a faca na gaveta de cima.",
+    "Quando se põe a colher, a faca e o garfo na mesa, começa o jantar.",
+    "Aqui se põe a colher, a faca e o garfo.",
+    "Mandou-me a colher, a faca e o garfo pelo correio.",
+    "Mandou-nos a colher, o prato e o copo.",
+    "Meteram-me a colher, o garfo e a faca no saco.",
+    "Te mandei a colher, o prato e o copo.",
+    "Se pus a colher, a faca e o garfo na mesa, foi por hábito.",
+    "Durante a tarde a colher, a faca e o garfo ficaram na mesa.",
+    "De manhã a colher, o garfo e a faca já estavam na mesa.",
+    "Ontem à noite a colher, a faca e o garfo estavam na mesa.",
+])
+def test_colher_as_the_object_of_a_verb_without_a_governor_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Essa foi a colher de cima.",
+    "Foi a colher de cima que caiu.",
+    "O que partiu foi a colher de cima.",
+    "Foram a colher de cima e o garfo que caíram.",
+    "Foi a colher de leve que ela pousou.",
+    "Sai primeiro a colher de cima.",
+    "Vai a colher de cima para a gaveta.",
+    "Vem a colher de cima na caixa.",
+    "Ajuda a colher de cima a não cair.",
+])
+def test_colher_de_after_a_motion_form_or_noun_is_the_spoon(sentence):
+    assert _sense(sentence, "colher") == "spoon"
+
