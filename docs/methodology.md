@@ -10,14 +10,14 @@ see: `docs/benchmarks.md`, `docs/dataset.md`
 
 ## Overview
 
-The `bifonia` package disambiguates 159 Portuguese heterophonic homographs: words spelled identically but pronounced differently depending on their **meaning** (`sense`). Disambiguation is served by **two interchangeable engines**, both pure Python with no heavy runtime dependency:
+The `bifonia` package disambiguates 162 Portuguese heterophonic homographs: words spelled identically but pronounced differently depending on their **meaning** (`sense`). Disambiguation is served by **two interchangeable engines**, both pure Python with no heavy runtime dependency:
 
 1. **A rule engine** (`bifonia/scoring.py`) that predicts the `sense` from the local ±4-word context using hand-written rules and `.voc` wordlists. It needs no corpus, so it is the zero-resource baseline.
 2. **Learned per-word models** (`bifonia/model.py`, trained by `scripts/train.py`): a Naive-Bayes log-odds classifier and an averaged perceptron, fit from the labelled corpus over the features in `bifonia/features.py`.
 
 `guess_sense` combines them as a **per-word ensemble**: a word goes to the model only when the model passes the route gate described below, and the rule engine serves every other word.
 
-Both engines rest on a labelled corpus of 193,481 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
+Both engines rest on a labelled corpus of 194,198 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
 
 The bucket key is the **meaning**, not part of speech: two senses can share a POS. `sede` *thirst* (closed /ˈsedɨ/) and *seat/HQ* (open /ˈsɛdɨ/) are both nouns, separated only by vowel quality. `pos` is a descriptive attribute (the dominant grammatical reading of a sense) and may repeat across the senses of a word.
 
@@ -37,11 +37,13 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 
 | Metric | Value |
 |---|---|
-| Total sentences (`corpus.jsonl`) | 193,481 |
-| Train / test split (`hf/`) | 154,924 / 38,557 |
-| Words covered | 159 |
+| Total sentences (`corpus.jsonl`) | 194,198 |
+| Train / test split (`hf/`) | 155,498 / 38,700 |
+| Words covered | 162 |
 
-The sentences of 27 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas) come from a different path. `claude-haiku-5-5` wrote them through the Message Batches API, in five registers and four cue styles. `claude-sonnet-5-5` then read each sentence with the list of senses of its word, in shuffled order and blind to the intended sense. A sentence is in the corpus only when the judge names the intended sense. The rule engine does not filter these sentences, because a corpus that the rules filter cannot measure the rules. `python scripts/corpus_gen.py --merge <file> --no-rules-filter` merges a staged file this way and prints how many sentences the rules read differently. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
+The sentences of 30 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas, logo, meta, percebe) come from a different path. `claude-haiku-5-5` wrote them through the Message Batches API, in five registers and four cue styles. `claude-sonnet-5-5` then read each sentence with the list of senses of its word, in shuffled order and blind to the intended sense. A sentence is in the corpus only when the judge names the intended sense. The rule engine does not filter these sentences, because a corpus that the rules filter cannot measure the rules. `python scripts/corpus_gen.py --merge <file> --no-rules-filter` merges a staged file this way and prints how many sentences the rules read differently. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
+
+The sentences of *logo*, *meta* and *percebe* (120 per sense, 118 for the logotype and 119 for the verb form of *meta*) follow the same rules with two differences. Both models ran through the `claude` command line, not through the Message Batches API: `claude-haiku-5-5` wrote 24 sentences for each sense and register (five registers, four cue styles, six sentences per style), and `claude-sonnet-5-5` judged them blind in groups of 25, with the two senses of the word in shuffled order. One sentence with an agreement error was dropped. The rule engine disagrees with the label on 60 of the 118 logotype sentences, 36 of the 119 sentences of the verb form of *meta*, 72 of the 120 barnacle sentences and 1 of the 120 goal sentences. It agrees with all sentences of the adverb *logo* and the verb *percebe*. The writer made many sentences with a bare noun in a headline (*Marca de cerveja revela logo moderno*) or a verb form with a subject or a clause far from it. The rules read these as the default sense. They are limits of the rules, not label errors, and `docs/word_references.md` states them. The word lists of the cues were first built from these sentences and then cut back to the frames that the common sense cannot have, so the agreement on the cues that stay is in-sample.
 
 ---
 
@@ -175,7 +177,7 @@ python scripts/benchmark_ood.py                    # wild real-text set (downloa
 
 ## Why this approach is tractable for Portuguese
 
-The rule engine works because Portuguese has a small set of heterophonic homographs that matter for TTS. This package covers 159 words. [`word_references.md`](word_references.md) gives the phonological conditions that make a spelling pair heterophonic, and the pairs that fail them.
+The rule engine works because Portuguese has a small set of heterophonic homographs that matter for TTS. This package covers 162 words. [`word_references.md`](word_references.md) gives the phonological conditions that make a spelling pair heterophonic, and the pairs that fail them.
 
 For most words the disambiguation reduces to a few clear grammatical contrasts (NOUN vs VERB, ADP vs VERB) reliably signalled by the ±4-word context: determiners, pronouns, infinitive markers, passive auxiliaries, copular verbs. Where two senses share a POS (`sede`), a meaning resolver reads sense-specific cues from the same window. The scorer does **not** attempt to tag full sentences. It only resolves the meaning of one pre-identified ambiguous token, which is a much easier problem than full POS tagging.
 

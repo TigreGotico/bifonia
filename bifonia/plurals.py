@@ -33,6 +33,7 @@ def singular_context(words: list, idx: int, singular: str) -> list:
 # Fillers that can stand between "tu" and a second-person verb: "tu não cortes", "tu te interesses".
 _OBJECT_ARTICLES = frozenset({"o", "a", "os", "as", "um", "uma", "uns", "umas"})
 _PRENOMINAL = frozenset(voc("prenominal_adjectives"))
+_INFINITIVE_END = ("ar", "er", "ir", "or")
 _FILLERS = frozenset({"não", "já", "também", "nunca", "sempre", "ainda", "te"})
 
 
@@ -45,7 +46,7 @@ def second_person(words: list, idx: int) -> bool:
     if j >= 0 and words[j] == "te":
         return True
     if j >= 0 and words[j] in ("se", "que") and idx + 1 < len(words) and words[idx + 1] in _OBJECT_ARTICLES:
-        return True
+        return not (words[idx + 1] == "a" and idx + 2 < len(words) and words[idx + 2].endswith(_INFINITIVE_END))
     if j >= 0 and words[j] == "não" and (j == 0 or words[j - 1] == "que" or words[j - 1][-1] in ".!?"):
         return True
     while j >= 0 and words[j] in _FILLERS:

@@ -65,14 +65,14 @@ The script scores the train, test and full splits of the synthetic corpus, then 
 <!-- results:synthetic -->
 | split | n | rules (free) | most-common | Naive-Bayes | perceptron | ensemble |
 |---|---|---|---|---|---|---|
-| train | 154,924 | 93.62% | 52.59% | 79.89% | 80.15% | 93.68% |
-| test | 38,557 | 93.60% | 52.61% | 79.62% | 79.81% | 93.68% |
-| full | 193,481 | 93.61% | 52.59% | 79.84% | 80.09% | 93.68% |
+| train | 155,498 | 93.55% | 52.58% | 79.60% | 79.86% | 93.62% |
+| test | 38,700 | 93.53% | 52.60% | 79.33% | 79.51% | 93.61% |
+| full | 194,198 | 93.55% | 52.58% | 79.54% | 79.79% | 93.62% |
 
-*The Naive-Bayes and perceptron models were trained before the corpus gained 27 words, so they have no model for those words and count them as wrong.*
+*The Naive-Bayes and perceptron models were trained before the corpus gained 30 words, so they have no model for those words and count them as wrong.*
 <!-- /results:synthetic -->
 
-The rule engine labelled the synthetic corpus, except for 27 words whose sentences a judge model labelled. The rules score lower on those words, so the totals above are lower than they are on the other words.
+The rule engine labelled the synthetic corpus, except for 30 words whose sentences a judge model labelled. The rules score lower on those words, so the totals above are lower than they are on the other words.
 
 ## Why POS-tagging isn't the whole story
 

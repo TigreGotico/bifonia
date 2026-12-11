@@ -1,7 +1,7 @@
 # bifonia: word references
 
 <!-- agent-hint
-covers: the IPA, senses and cues of each of the 159 roster words
+covers: the IPA, senses and cues of each of the 162 roster words
 source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/plural_forms.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
 verify: python scripts/gen_plural_forms.py --check && python -m pytest -q tests/test_infopedia.py tests/test_plural_forms.py
@@ -12,7 +12,7 @@ Per-word reference for European-Portuguese (pt-PT) heterophonic homographs: word
 
 The disambiguation key is the **meaning** (`sense`), the `pos` column is the descriptive grammatical reading of that sense and may repeat (both senses of `sede` are nouns).
 
-The page lists all 159 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives 14 more, and [Lexicon-sourced pairs](#lexicon-sourced-pairs) gives the last 13. The IPA on this page is the Infopédia transcription, except for those 27 words.
+The page lists all 162 words in `bifonia/data/heterophonic_homographs.csv`. The [Index](#index) and the [Word entries](#word-entries) describe 28 words in full. The [Extended roster](#extended-roster) gives 97 more words in one table, and [Diacritic-collapse and noun/noun pairs](#diacritic-collapse-and-nounnoun-pairs) gives 7 more. [Wiktionary-sourced pairs](#wiktionary-sourced-pairs) gives 14 more, [Lexicon-sourced pairs](#lexicon-sourced-pairs) gives 13 more, and [Pairs of logo, meta and percebe](#pairs-of-logo-meta-and-percebe) gives the last 3. The IPA on this page is the Infopédia transcription, except for those 27 words.
 
 ## Diacritic convention
 
@@ -641,6 +641,58 @@ The noun is the default of *controlo*, *reembolso*, *concerto*, *endereço* and 
 
 For *pesa*, *olha* and *solta* the verb is the default, and the noun or adjective needs a cue: a determiner or an adjective right before it (*a pesa de ferro*, *uma olha podrida*, *à solta*), a copula or *estar*, *ficar* or *andar* before the adjective (*a corda está solta*), or a noun before it (*pedras soltas*). The plural forms *pesas*, *olhas* and *soltas* follow the same pairs, with the plural noun read as the singular. Every reading is marked in both lects: the verb is open (*pésa*, *ólha*, *sólta*) and the noun or adjective is closed (*pêsa*, *ôlha*, *sôlta*). The unmarked rules of orthography2ipa read a bare *pesa* or *solta* closed in pt-BR and open in pt-PT, and a bare *olha* closed in both lects. After a noun, *solta* is the verb when a content word that is no preposition, adverb or verb form, an article (*o*, *os*, *as*, *a*, *um*, *uma*, *uns*, *umas*) or an enclitic follows (*o gato solta pêlo*, *a torre solta uma nuvem*, *solta-se*), when *se*, *me*, *te*, *lhe*, *nos* or *vos* stands before it (*o fio que se solta*), and when a subordinator (*quando*, *que*, *se*, *enquanto*, *porque*, *mal*, *caso*, *embora*) opens the clause with a subject noun before *solta* (*quando a haste solta*). Between commas, or before *e* and an adjective, it is the adjective (*a menina, solta e feliz, corria*). *soltas* is the adjective unless *tu* or a proclitic or enclitic marks the verb. Limit: a subject noun and *solta* with no subordinator before them and a function word after them (*o cavalete solta de vez*) read as the adjective.
 
+## Pairs of logo, meta and percebe
+
+A homograph has no row in a pronunciation lexicon, so these three words get their reading from the sentence. The vowel height of each sense changes the training labels of a voice that learns from `add_extra_diacritics`: an unmarked stressed *e* or *o* reads open in pt-PT and closed in pt-BR.
+
+| Word | Senses | IPA (pt-PT) | Source |
+|------|--------|-------------|--------|
+| logo | soon (adverb, conjunction) / logotype (noun, clipping of *logotipo*) | ˈlɔɡu (open) / ˈlɔɡɔ (open in Portugal, closed in Brazil) | Aulete Digital *logo*; en.wiktionary *logo* |
+| meta | goal (noun) / put_subj (present subjunctive and formal imperative of *meter*) | ˈmɛtɐ (open) / ˈmetɐ (closed) | ABL 1943; en.wiktionary *meta*; Cunha & Cintra p. 432 |
+| percebe | perceive (verb, 3sg of *perceber*) / barnacle (noun) | pɨɾˈsɛbɨ (open) / pɨɾˈsebɨ (closed) | Cunha & Cintra p. 432; ABL 1943; en.wiktionary *percebe* |
+
+Quoted strings of the saved sources:
+
+- *logo*, adverb: Aulete Digital «logo1 (lo.go)[ó] adv.». Noun: Aulete Digital «logo3 (lo.go)[ô] 1. Forma reduzida de logotipo». en.wiktionary *logo* gives the noun /ˈlo.ɡu/ for Brazil and /ˈlɔ.ɡɔ/ for Portugal, and the adverb /ˈlɔ.ɡu/ for both.
+- *meta*, noun: ABL 1943 p. 887 «meta, s. f./Cf. mêta, do v. meter.», and en.wiktionary *meta*, /ˈmɛ.tɐ/ for Brazil and Portugal. Verb form: ABL 1943 p. 889 «meter, v. Pres. conj.: mêta, mêtas, etc./Cf. meta e pl. metas.», and Cunha & Cintra p. 432 «o português do Brasil mantém em todas as formas a vogal [e] ou [o]».
+- *percebe*, verb: Cunha & Cintra p. 432 a), the rule for the verbs of the second conjugation with *e* in the stem: «as formas rizotônicas apresentam uma alternância da vogal semifechada [e] e [o]» with the open vowel in the 2nd and 3rd person. Noun: ABL 1943 p. 1011 «percêbe, s. m. Pl.: percêbes./Cf. percebe e percebes, do v. perceber.», and en.wiktionary *percebe*.
+
+Lects. *meta* and *percebe* have a source for the two readings in Portugal and in Brazil, and the two lects take the same marks. The noun *logo* is closed in Brazil (Aulete, en.wiktionary). The only European source is en.wiktionary, which gives the noun an open stressed vowel in Portugal. No Portuguese dictionary entry for the noun was found, and `bifonia/data/infopedia_pt.csv` has none. So the noun is open in pt-PT, and the row of `bifonia/data/lect_sense_marks.csv` closes it for pt-BR and pt-UY (*lôgo*). The pt-UY row follows pt-BR and is an inference. The final vowel of the Portuguese noun, /ɔ/, is not written in the mark.
+
+Marks, in both lects: *lógo* for the adverb, *méta* for the goal, *mêta* for the verb form, *percébe* for the verb and *percêbe* for the barnacle. The plural forms *metas* and *percebes* come from `scripts/gen_plural_forms.py` and take the mark of their sense and an *s*. *metas* defaults to the goal, and *percebes* defaults to the verb. The generator needs no change except these two `PLURAL_DEFAULT` entries: the verb row of *percebes* is the second-person form, a verb-only sense, so a verb reading outside a frame gives the default, which is the verb.
+
+Defaults and cues (`bifonia/senses.py`; the word lists are in `bifonia/locale/pt-pt`):
+
+- *logo* is the adverb unless the noun has evidence. These frames are a rule of the rules, not of a source. A word of `logo_noun_prev_strong.voc` right before it gives the noun: a preposition contracted with an article or a demonstrative (*do logo*, *no logo*, *deste logo*), or a bare *o* or *a* (*o logo mudou*), except after *quem*, *não* or *nunca*, where *o* is a clitic (*Quem o logo vê*). A word of `logo_noun_prev_weak.voc` (a determiner, a possessive, *novo*, *velho*, *antigo*, *outro*) can be a pronoun (*O outro logo respondeu*, *Liguei ao outro logo depois*), so the noun needs the end of the clause, *de*, *da*, *do*, *das*, *dos* or a verb of `logo_clause_copulas.voc` after the word (*Prefiro este logo*, *O novo logo é azul*, *Este logo é demasiado grande*). *um*, *uma* and a possessive need none of them when their group (*um*, *o nosso*) does not open the clause (*Criei um logo para a loja*, *Aprovaram o nosso logo ontem*); a group opens the clause at the sentence start, or after a punctuation mark, *e*, *mas*, *ou*, *que*, *porque*, *quando* or *se*. An adverbial after the word leaves the adverb in each case: a word of `logo_adverb_next.voc` (*logo depois*, *logo após*, *logo cedo*), or a preposition of `logo_adverbial_preps.voc` and a word of `logo_adverbial_heads.voc` (*logo a seguir*, *logo em seguida*, *logo de manhã*). *da*, *do* or *de* and a noun of `logo_owner_nouns.voc` after it also give the noun (*o logo da marca*). Punctuation on the word before blocks the cues. An adjective after the word is no evidence (*Ficou logo moderno*), and a coordination with a design noun is none (*Primeiro o nome, logo o slogan*). The adverb stays in *logo o João chegou*, *até logo*, *logo que*, *logo depois*, *desde logo*, *logo mais*, *tão logo* and *fica para logo*.
+- *meta* is the goal unless a verb cue stands in the sentence. The cues are an enclitic after the word (*meta-se*, *meta-o*); a subject pronoun or a clitic right before it (`meta_subject_clitics.voc`: *que ele meta*, *te metas*, *se meta*); a word of `meta_subjunctive_triggers.voc` right before it (*talvez meta*); a negation or an adverb of `meta_verb_adverbs.voc` right before it (*não meta a mão*, *que ninguém meta*); *que* right before it, with no sentence start before *que*, when the word before *que* is a word of `meta_verb_before_que.voc` (a conjunction, or a verb of wish or order: *para que meta*, *Espero que meta*) or an enclitic (*disse-lhe que meta*), and the word after the form is one that only a verb governs (`meta_que_verb_next.voc`: an article, a possessive, a demonstrative, or a fixed object such as *juízo*, *medo*, *dinheiro*: *Espero que meta juízo*, *Quero que meta o carro na garagem*), where *a* before an infinitive is no article (*Peço que meta a atingir seja clara*). A preposition after the form is no cue, because a noun takes one (*É preciso que metas para o ano sejam fixadas*, *Espero que meta com prazo seja regra*); *que* and one or two subject tokens before it (*que Portugal meta dinheiro*), unless a determiner or an adjective stands right before it (*que a nova meta*) or a word of `meta_noun_next.voc` or a copula follows; a clause-initial *meta* before *isso*, *isto*, *aquilo* or *tudo* (`meta_imperative_demonstratives.voc`) that no copula follows (*Meta isso na cabeça*, *Meta tudo no saco*), or before a locative of `meta_imperative_locatives.voc` and an article (*Meta aí o dedo*); and *meta* before an article of `meta_imperative_objects.voc` at a clause start, or after a comma, a semicolon or a colon (*Meta o dedo*, *Olhe, meta o casaco*). After *que* with a verb of wish, the form followed by *e*, a comma, an adjective, a verb or a copula stays the goal (*É importante que meta e prazo estejam claros*, *Exijo que metas sejam publicadas*, *Desejo que metas ambiciosas se cumpram*). A locative alone after a clause-initial *meta* stays the goal (*Meta aqui é coisa séria*, *Metas aí são para cumprir*). *Que meta ambiciosa!*, *Mas que meta tão difícil!*, *Não sei que meta atingir*, *que a meta*, *que essa meta*, *Meta alcançada*, *Meta ambiciosa* and *Meta de vendas* stay the goal. The prefix *meta-* in *meta-análise* stays unmarked (`compound_prefix_words.voc`).
+- *percebe* is the verb unless the noun has evidence: a word of `percebe_noun_prev.voc` right before it (*o percebe*, *os percebes*, *dois percebes*), except after a subject word of `percebe_verb_subjects.voc` that makes *o* a clitic (*ele o percebe*); a verb of `percebe_food_verbs.voc` right before it (*comi percebes*, *colher percebes*) when the clause ends after the form or a word of `percebe_clause_after.voc` follows (*Comi percebe na praia*), unless *quem* or *que* governs that verb, with only words of `percebe_quem_fillers.voc` between (*Quem come percebe*, *Só quem cozinha percebe*, *Quem não come percebe na hora a diferença*); a preposition of `percebe_noun_preps.voc` right before it (*sopa de percebe*, *com percebe*); *de* after a measure word of `percebe_food_containers.voc` (*um prato de percebes*); a word of `percebe_food_next.voc` after it (*percebes cozidos*) when no article follows that word; and the plural *percebes* after a verb of `percebe_trade_verbs.voc` (*Quem vende percebes*). After a food verb, an article, a pronoun, *de* or any other word makes it the verb (*Quem come percebe a diferença*, *Quem cozinha percebe de comida*). *tu percebes*, *percebes?*, *não percebes*, *quem percebe de vinhos*, *Quem vende percebe o mercado* and *percebe-se* stay the verb.
+
+Cost per lect. An unmarked word reads open in pt-PT and closed in pt-BR, and the marks replace that reading. In pt-BR a logotype, a verb form of *meta* or a barnacle that the rules miss reads open, where the unmarked word read closed before: the missed rare sense goes from right to wrong. The common senses, which are nearly all uses in running text, gain. A rare sense is found only with a determiner or a frame that the common sense cannot have, because a wrong rare sense on a common word breaks the reading that the pairs exist for: *Quem vende percebe o mercado* and *Ficou logo moderno* are common-sense sentences that look like the rare frames. When in doubt the word keeps its default. Sentences of the 717 new ones, counted on the word of the sentence, base (`origin/dev`) against the head:
+
+| Lect | Word and sense | Right on the base, wrong now | Wrong on the base, right now |
+|---|---|---|---|
+| pt-BR | logo, logotype (118) | 62 | 0 |
+| pt-BR | meta, verb form (119) | 36 | 0 |
+| pt-BR | percebe, barnacle (120) | 72 | 0 |
+| pt-BR | logo soon, meta goal, percebe verb (360) | 0 | 359 |
+| pt-PT | meta, goal (120) | 1 | 0 |
+| pt-PT | meta, verb form (119) | 0 | 83 |
+| pt-PT | percebe, barnacle (120) | 0 | 48 |
+| pt-PT | logo, percebe verb (360 and 118 logotype) | 0 | 0 |
+
+The totals are 170 right-to-wrong and 359 gains in pt-BR, and 1 and 131 in pt-PT. Recall of the rare senses on the 717 sentences: logotype 56 of 118, verb form of *meta* 83 of 119, barnacle 48 of 120. The common senses are read right in 359 of 360 sentences (one goal sentence is wrong). The sentences are written to hold the rare senses in equal number, so they overstate the rare senses. In the 193,481 older corpus sentences, 853 sentences hold a form: on the base 871 tokens were wrong in pt-BR and 7 in pt-PT, and on the head none is wrong in either lect.
+
+Limits:
+
+- *Este logo mudou tudo* and *O novo logo ganhou um prémio* (the logotype as the subject of a full verb) read the adverb. *Vi este logo num cartaz* and *Com este logo a marca cresce* (a demonstrative, *novo*, *velho*, *antigo* or *outro* before the logotype, and no clause end, *de* or copula after it) read the adverb. *Falo com este logo* and *Mostrei o meu logo ao cliente*, said of a person or a thing that is not a logotype, read the logotype. *Este logo não, o outro* reads the adverb. A clitic *o* or *a* before the adverb after *e* (*Peguei o livro e o logo devolvi*) reads the logotype. *Disse que comi percebe na praia* reads the verb, because *que* before a food verb is a guard. *Quero que meta na gaveta* reads the goal.
+- A barnacle after a food verb followed by an article, a pronoun, *de*, *com* or an adverb (*Cozinhei percebe com sal*), after a trade verb in the singular (*Podes trazer percebe da Ericeira*), or with no article before it (*Os mergulhadores arrancam percebe gigante*) reads as the verb.
+- *logo* as the noun with no determiner, possessive or owner complement (*desenhar logo para a marca*, *Marca revela logo moderno*, *fontes, cores, logo e rodapé*) reads as the adverb. *logos* has no row.
+- The word lists were first built from the 717 corpus sentences of these words and then cut back: a cue stays only when the common sense cannot stand with it in a natural sentence. The corpus agreement is in-sample for the cues that stay. Two checks are not in-sample: the 193,481 older corpus sentences, where only the five forms change and every change was read, and the common senses (soon, goal, perceive), with no error beyond one goal sentence.
+- *metas* in the second person needs a frame (*tu*, *te*, *não* at the clause start, *se* or *que* with an article after). *talvez metas* reads as the goal.
+- A formal imperative *meta* before a noun with no article (*Meta dinheiro na conta*) or after a colon with no article (*a equipa: meta mais empenho*) reads as the goal. So do a subject noun and *meta* with no *que* (*o árbitro meta cartão amarelo*), and *que meta* before a noun that is not in `meta_que_verb_next.voc`.
+- The noun *logo* has one European source, en.wiktionary, and no dictionary entry.
+- The sentences of the corpus for these three words are model-written, not real text (see `docs/methodology.md`).
+
 ## Plural forms of noun pairs
 
 `bifonia/data/plural_forms.csv` holds the plural of each roster word that meets these conditions:
@@ -649,7 +701,7 @@ For *pesa*, *olha* and *solta* the verb is the default, and the noun or adjectiv
 - At least one of its senses is a noun or an adjective.
 - Its regular plural (the word and *s*) is not a roster word.
 
-The table has 12 plural forms in 33 rows: *bolas*, *cercas*, *cortes*, *formas*, *forças*, *interesses*, *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. `python scripts/gen_plural_forms.py` writes it, and `python scripts/gen_plural_forms.py --check` fails when the committed table differs from the script output. The rows have the columns of the roster and a `default` column. Their `status` is `generated`.
+The table has 14 plural forms in 37 rows: *bolas*, *cercas*, *cortes*, *formas*, *forças*, *interesses*, *metas*, *percebes*, *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. `python scripts/gen_plural_forms.py` writes it, and `python scripts/gen_plural_forms.py --check` fails when the committed table differs from the script output. The rows have the columns of the roster and a `default` column. Their `status` is `generated`.
 
 A plural takes each noun, adjective and verb sense of its singular, with the same sense name. The IPA is the IPA of the singular and the plural ending *ʃ*, the same rule as in the roster rows of *pesas*, *olhas* and *soltas*. The mark is the mark of the singular sense and an *s* (*fórmas*, *fôrmas*). A lect override of the singular (`data/lect_overrides.csv`, `data/lect_sense_marks.csv`) reaches the plural with an *s* too. The sense *thirst* of *sede* and the sense *loaf* of *bola* have no plural row: thirst has no plural, and the plural of the loaf is not attested in the corpus while the singular cues fire on balls of dough. *bolas* is the ball.
 
@@ -684,12 +736,16 @@ The defaults are the choice of bifonia, set from counts in `bifonia/data/corpus.
 
 On `cortes`, the 62 corpus tokens get 56 *córtes* and 6 *côrtes* marks, and a reader found no wrong mark. Before this change none was marked.
 
+
+*metas* and *percebes* follow the default of their singular pair, set by the meaning: *metas* is the goal and *percebes* is the second-person verb. The corpus tokens agree: *metas* has 42 tokens, 37 of them the goal and 5 the verb form (*não te metas*), and *percebes* has 39 tokens, 37 of them the verb and 2 the barnacle (*colher percebes*, *fazer percebes*).
+
 Limits:
 
 - Masculine words in *-o* have no plural form in the table. A closed stressed *o* can open in the plural (*jogo*, *jogos*; *porto*, *portos*; *olho*, *olhos*), so the plural does not take the vowel of the singular. Such a plural needs its own source.
 - Words that end in a consonant have no plural form in the table.
 - *estes* has no form in the table. It is the demonstrative, with a closed *e*.
 - The forms with no default are *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. They stay unmarked when no rule, cue or frame gives a sense. *sedes* and *sobres* have no corpus token, and the others have fewer than 20 tokens with no evidence. A bare *as sedes* stays unmarked.
+- *formas de pão* and *formas de queijo* in the sense "kinds of" read as the mould.
 - A *não* at the start of a sentence or after *que* makes the next form a verb form, so a noun there is read as a verb form.
 - A mould with no cue noun (*congelo sumo em formas*, *as formas do fabricante*, *formas para fazer cubos*) takes the default shape. In the corpus 7 of 12 moulds are in this group. pt-BR read them closed before this change, so they are pt-BR regressions.
 - A second-person verb form with no *tu*, *te*, sentence-initial *não* or *se*/*que* and article frame (*dizem que sedes a empresa*) reads as the noun. A noun after *se* or *que* and before an article reads as a verb form (*acho que forças a polícia usou*).

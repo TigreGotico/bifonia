@@ -9,7 +9,9 @@ from bifonia.text import (
 from bifonia.vocab import voc
 from bifonia.noun_rules import _BAKE_PURPOSE, _BAKEWARE, _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
-from bifonia.context import _ARTICLES, _COPULA, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2
+from bifonia.context import (
+    _ARTICLES, _COPULA, _PRENOMINAL_ADJ, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2,
+)
 
 
 # meaning cues of the two noun senses of "sede"
@@ -97,6 +99,7 @@ def _resolve_sede(words: list, idx: int) -> str:
 
 _DE_FORMS = {"de", "do", "da", "dos", "das"}
 _PUNCT_END = ".,;:!?"
+_INFINITIVE_END = ("ar", "er", "ir", "or")
 _CARDINALS = {"norte", "sul", "oeste", "leste"}
 _EAST_PREPS = {"ao", "do", "no", "pelo", "num"}
 _EAST_NEXT_PREPS = {"durante", "até", "em", "com", "para", "ao", "à", "sem"}
@@ -233,6 +236,214 @@ def _resolve_interesse(words: list, idx: int) -> str:
     return "interest"
 
 
+_LOGO_STRONG = voc("logo_noun_prev_strong")
+_LOGO_WEAK = voc("logo_noun_prev_weak")
+_LOGO_COPULAS = voc("logo_clause_copulas")
+_LOGO_OPENERS = voc("logo_clause_openers")
+_LOGO_FILLERS = voc("logo_group_fillers")
+_LOGO_OWNERS = voc("logo_owner_nouns")
+_LOGO_ADVERB_NEXT = voc("logo_adverb_next")
+_LOGO_ADVERBIAL_PREPS = voc("logo_adverbial_preps")
+_LOGO_ADVERBIAL_HEADS = voc("logo_adverbial_heads")
+_LOGO_ARTICLES = {"o", "a"}
+_LOGO_INSIDE_CLAUSE = {"um", "uma", "nosso", "nossa", "meu", "minha", "teu", "tua", "seu", "sua"}
+_CLITIC_BEFORE_ARTICLE = {"quem", "não", "nunca"}
+
+
+def _group_opens_clause(words: list, idx: int) -> bool:
+    """Return True when the determiner group right before *idx* ("o outro", "o mais novo", "este")
+    is the first thing in its clause."""
+    j = idx - 1
+    while j >= 0 and (_strip(words[j]) in _LOGO_WEAK | _LOGO_FILLERS):
+        j -= 1
+    if j >= 0 and _strip(words[j]) in _LOGO_ARTICLES and j < idx - 1:
+        j -= 1
+    return j < 0 or words[j][-1] in _PUNCT_END or _strip(words[j]) in _LOGO_OPENERS
+
+
+def _logo_adverbial_after(words: list, idx: int) -> bool:
+    """Return True when the words after *idx* continue the adverb: "logo depois", "logo a seguir",
+    "logo de manhã"."""
+    if words[idx] != _strip(words[idx]):
+        return False
+    next_word = _next(words, idx)
+    return next_word in _LOGO_ADVERB_NEXT or (
+        next_word in _LOGO_ADVERBIAL_PREPS and _next2(words, idx) in _LOGO_ADVERBIAL_HEADS)
+
+
+def _resolve_logo(words: list, idx: int) -> str:
+    """Return "logotype" (the clipping of logotipo) in these frames, and "soon" otherwise.
+
+    - A word of `logo_noun_prev_strong.voc` right before it (a contracted preposition, or a bare
+      article that no quem, não or nunca precedes: "Quem o logo vê" has a clitic).
+    - A word of `logo_noun_prev_weak.voc` right before it. That word can be a pronoun ("O outro
+      logo respondeu", "Liguei ao outro logo depois"), so the noun needs the end of the clause,
+      "de", or a verb of `logo_clause_copulas.voc` after the word. "um", "uma" and a possessive
+      inside a clause need none of them ("Criei um logo para a loja"). An adverbial after the word ("logo depois",
+      "logo a seguir", "logo de manhã") always leaves the adverb.
+    - "da", "do" or "de" and an owner noun after it ("o logo da marca").
+
+    A punctuation mark on the word before blocks the cues. The adverb is the default: "logo o
+    João", "até logo", "logo que", "logo depois", "para logo".
+    """
+    bare = words[idx] == _strip(words[idx])
+    next_word = _next(words, idx)
+    prev_word = _prev(words, idx)
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _LOGO_STRONG:
+            if prev_word not in _LOGO_ARTICLES or _prev2(words, idx) not in _CLITIC_BEFORE_ARTICLE:
+                return "logotype"
+        elif prev_word in _LOGO_WEAK and not _logo_adverbial_after(words, idx):
+            if prev_word in _LOGO_INSIDE_CLAUSE and not _group_opens_clause(words, idx):
+                return "logotype"
+            if (words[idx][-1] in _PUNCT_END or idx + 1 == len(words) or next_word in _DE_FORMS
+                    or next_word in _LOGO_COPULAS):
+                return "logotype"
+    if bare and next_word in _DE_FORMS and _next2(words, idx) in _LOGO_OWNERS:
+        return "logotype"
+    return "soon"
+
+
+_META_BEFORE_QUE = voc("meta_verb_before_que")
+_META_TRIGGERS = voc("meta_subjunctive_triggers")
+_META_SUBJECTS = voc("meta_subject_clitics")
+_META_OBJECTS = voc("meta_imperative_objects")
+_META_ADVERBS = voc("meta_verb_adverbs")
+_META_NOUN_NEXT = voc("meta_noun_next") | _COPULA
+_META_DEMONSTRATIVES = voc("meta_imperative_demonstratives")
+_META_LOCATIVES = voc("meta_imperative_locatives")
+_META_QUE_NEXT = voc("meta_que_verb_next")
+
+
+def _clause_start(words: list, idx: int) -> bool:
+    return idx == 0 or words[idx - 1][-1] in ".!?:"
+
+
+def _subject_of_que(words: list, idx: int) -> bool:
+    """Return True when "que" stands one or two tokens before a subject that ends at *idx*:
+    "que Portugal meta", "que o ministro meta". A determiner or adjective right before the word
+    ("que a nova meta") makes it a noun."""
+    if _prev(words, idx) in DET | _PRENOMINAL_ADJ:
+        return False
+    for k in (2, 3):
+        if idx >= k and _strip(words[idx - k]) == "que" \
+                and not any(w[-1] in _PUNCT_END for w in words[idx - k:idx]):
+            return True
+    return False
+
+
+def meta_verb_frame(words: list, idx: int) -> bool:
+    """Return True when the form of "meta" at *idx* is a verb form by its frame alone.
+
+    - "que" stands right before it, no sentence starts there, and the word before "que" is a word
+      of `meta_verb_before_que.voc` (a conjunction or a verb of wish or order) or an enclitic
+      ("disse-lhe que meta"), and the word after the form is one that a verb governs, from
+      `meta_que_verb_next.voc` ("Espero que meta juízo", "Quero que meta o carro"). After "e",
+      a comma, a verb or a copula the form is the noun ("É importante que meta e prazo estejam
+      claros").
+    - It opens a clause before a pronoun of `meta_imperative_demonstratives.voc` ("Meta isso na
+      cabeça") that no copula or auxiliary follows, before a locative of
+      `meta_imperative_locatives.voc` and an article ("Meta aí o dedo"), or, after a comma, a
+      semicolon or a colon, before an article.
+    - A mark on the form leaves the noun.
+    """
+    if words[idx] != _strip(words[idx]):
+        return False
+    next_word = _next(words, idx)
+    if _prev(words, idx) == "que" and idx > 1 and words[idx - 2][-1] not in _PUNCT_END:
+        before = _prev2(words, idx)
+        if next_word == "a" and _next2(words, idx).endswith(_INFINITIVE_END):
+            return False
+        return (before in _META_BEFORE_QUE or before.startswith("-")) and next_word in _META_QUE_NEXT
+    if idx == 0 or words[idx - 1][-1] in ".,;:!?":
+        if next_word in _META_DEMONSTRATIVES:
+            return _next2(words, idx) not in _COPULA | AUX_VERBS
+        if next_word in _META_LOCATIVES:
+            return _next2(words, idx) in _META_OBJECTS
+        return idx > 0 and words[idx - 1][-1] in ",;:" and next_word in _META_OBJECTS
+    return False
+
+
+def _resolve_meta(words: list, idx: int) -> str:
+    """Return "put_subj" (the present subjunctive or formal imperative of meter, closed e) when
+    one of these holds, and "goal" (open e) otherwise:
+
+    - a subject pronoun, a clitic, a trigger of `meta_subjunctive_triggers.voc` or a word of
+      `meta_verb_adverbs.voc` stands right before it;
+    - "que" and a subject of one or two tokens stand before it, and no word of
+      `meta_noun_next.voc` and no copula follows;
+    - an enclitic follows it, or `meta_verb_frame` holds;
+    - it opens a clause before an article of `meta_imperative_objects.voc`.
+    """
+    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
+    if enclitic_after(words, idx) or meta_verb_frame(words, idx):
+        return "put_subj"
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _META_SUBJECTS | _META_TRIGGERS | _META_ADVERBS:
+            return "put_subj"
+    bare = words[idx] == _strip(words[idx])
+    if _clause_start(words, idx) and bare and _next(words, idx) in _META_OBJECTS:
+        return "put_subj"
+    if bare and _subject_of_que(words, idx) and _next(words, idx) not in _META_NOUN_NEXT:
+        return "put_subj"
+    return "goal"
+
+
+_PERCEBE_NOUN_PREV = voc("percebe_noun_prev")
+_PERCEBE_VERB_SUBJECTS = voc("percebe_verb_subjects")
+_PERCEBE_FOOD_VERBS = voc("percebe_food_verbs")
+_PERCEBE_CONTAINERS = voc("percebe_food_containers")
+_PERCEBE_FOOD_NEXT = voc("percebe_food_next")
+_PERCEBE_PREPS = voc("percebe_noun_preps")
+
+
+_PERCEBE_AFTER = voc("percebe_clause_after")
+
+
+_PERCEBE_QUEM_FILLERS = voc("percebe_quem_fillers")
+
+
+def _verb_of_quem_clause(words: list, verb_idx: int) -> bool:
+    """Return True when the verb at *verb_idx* has "quem" or "que" before it, with only words of
+    `percebe_quem_fillers.voc` between: the next "percebe" is then its own verb ("Quem come
+    percebe")."""
+    j = verb_idx - 1
+    while j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in _PERCEBE_QUEM_FILLERS:
+        j -= 1
+    return j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in {"quem", "que"}
+
+
+def _food_object_frame(words: list, idx: int) -> bool:
+    """Return True when what follows "percebe" leaves the food as its meaning: the end of the
+    clause, a cooking word, or a word of `percebe_clause_after.voc`. An article, a pronoun, "de", an
+    adverb or another word after it can follow the verb, so they do not count."""
+    if words[idx][-1] in _PUNCT_END or idx + 1 == len(words):
+        return True
+    return _next(words, idx) in _PERCEBE_AFTER
+
+
+def _resolve_percebe(words: list, idx: int) -> str:
+    """Return "barnacle" (closed e) after an article, determiner or numeral of
+    `percebe_noun_prev.voc` (not "ele o percebe"), after a preposition of
+    `percebe_noun_preps.voc` ("sopa de percebe"), after a food verb when `_food_object_frame` holds
+    ("comi percebe na praia") and "quem" or "que" does not govern that verb, or before a cooking word that no article follows. Any other "percebe"
+    is the verb (open e): "tu percebes", "ele percebe", "quem percebe de vinhos", "quem come percebe
+    a diferença"."""
+    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
+    bare = words[idx] == _strip(words[idx])
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _PERCEBE_NOUN_PREV and prev2 not in _PERCEBE_VERB_SUBJECTS:
+            return "barnacle"
+        if prev_word in _PERCEBE_FOOD_VERBS and _food_object_frame(words, idx) \
+                and not _verb_of_quem_clause(words, idx - 1):
+            return "barnacle"
+        if prev_word in _PERCEBE_PREPS or prev_word == "de" and prev2 in _PERCEBE_CONTAINERS:
+            return "barnacle"
+    if bare and _next(words, idx) in _PERCEBE_FOOD_NEXT and _next2(words, idx) not in _PERCEBE_NOUN_PREV:
+        return "barnacle"
+    return "perceive"
+
+
 _DEMOS_SKIP = {"nós", "não", "nunca", "também", "sempre"}
 _DEMOS_DIRECT = voc("demos_subjunctive_direct")
 _DEMOS_BEFORE_QUE = voc("demos_subjunctive_before_que")
@@ -335,6 +546,7 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "endereço": _resolve_noun_or_1sg("address", "direct", clause_initial=True, after_neg=True),
                     "segredo": _resolve_noun_or_1sg("secret", "whisper", clause_initial=True, after_neg=True),
                     "demos": _resolve_demos,
+                    "logo": _resolve_logo, "meta": _resolve_meta, "percebe": _resolve_percebe,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
 
@@ -343,7 +555,8 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
 # 1sg verb in a sentence with a speaker word.
 _CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto",
                        "esgoto", "esposo", "interesse", "modelo", "namoro", "nego",
-                       "controlo", "reembolso", "concerto", "endereço", "segredo"})
+                       "controlo", "reembolso", "concerto", "endereço", "segredo",
+                       "logo", "meta", "percebe"})
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
@@ -395,7 +608,7 @@ def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: boo
     to the first sense, the default of a cue rule, or a tie. *pos_evidence* is the evidence
     of the POS from :func:`bifonia.scoring.pos_with_evidence`."""
     if word in _CUE_ONLY:
-        return SENSE_POS[word][_SENSE_RESOLVERS[word](words, idx)] == "VERB"
+        return SENSE_POS[word][_SENSE_RESOLVERS[word](words, idx)] != DEFAULT_POS[word]
     if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
         return True
     senses = POS_SENSES.get(word, {}).get(pos)

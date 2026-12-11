@@ -149,9 +149,9 @@ python scripts/dataset.py --out data/
 
 | Metric | Value |
 |--------|-------|
-| Total sentences | 193,481 |
-| Train / test split | 154,924 / 38,557 |
-| Unique ambiguous words | 159 |
+| Total sentences | 194,198 |
+| Train / test split | 155,498 / 38,700 |
+| Unique ambiguous words | 162 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Domain coverage | science, medicine, engineering, biology, animals, objects, day-to-day, chit-chat, news, books/literature |
 
