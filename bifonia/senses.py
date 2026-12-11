@@ -236,19 +236,53 @@ def _resolve_interesse(words: list, idx: int) -> str:
     return "interest"
 
 
-_LOGO_NOUN_PREV = voc("logo_noun_prev")
+_LOGO_STRONG = voc("logo_noun_prev_strong")
+_LOGO_WEAK = voc("logo_noun_prev_weak")
+_LOGO_COPULAS = voc("logo_clause_copulas")
+_LOGO_OPENERS = voc("logo_clause_openers")
+_LOGO_FILLERS = voc("logo_group_fillers")
 _LOGO_OWNERS = voc("logo_owner_nouns")
+_LOGO_ARTICLES = {"o", "a"}
+_CLITIC_BEFORE_ARTICLE = {"quem", "não", "nunca"}
+
+
+def _group_opens_clause(words: list, idx: int) -> bool:
+    """Return True when the determiner group right before *idx* ("o outro", "o mais novo", "este")
+    is the first thing in its clause."""
+    j = idx - 1
+    while j >= 0 and (_strip(words[j]) in _LOGO_WEAK | _LOGO_FILLERS):
+        j -= 1
+    if j >= 0 and _strip(words[j]) in _LOGO_ARTICLES and j < idx - 1:
+        j -= 1
+    return j < 0 or words[j][-1] in _PUNCT_END or _strip(words[j]) in _LOGO_OPENERS
 
 
 def _resolve_logo(words: list, idx: int) -> str:
-    """Return "logotype" (the clipping of logotipo) with a determiner, a possessive or a
-    contracted preposition right before the word, or an owner noun after "da/do/de" ("o logo da marca"). The adverb ("soon") is the default: "logo o João",
-    "até logo", "logo que", "logo depois", "para logo". A punctuation mark on the word blocks
-    the cues after it."""
+    """Return "logotype" (the clipping of logotipo) in these frames, and "soon" otherwise.
+
+    - A word of `logo_noun_prev_strong.voc` right before it (a contracted preposition, or a bare
+      article that no quem, não or nunca precedes: "Quem o logo vê" has a clitic).
+    - A word of `logo_noun_prev_weak.voc` right before it. When its group opens the clause, the group
+      can be a pronoun ("O outro logo respondeu"), so the noun needs the end of the clause, "de",
+      or a verb of `logo_clause_copulas.voc` after the word.
+    - "da", "do" or "de" and an owner noun after it ("o logo da marca").
+
+    A punctuation mark on the word before blocks the cues. The adverb is the default: "logo o
+    João", "até logo", "logo que", "logo depois", "para logo".
+    """
     bare = words[idx] == _strip(words[idx])
     next_word = _next(words, idx)
-    if _prev(words, idx) in _LOGO_NOUN_PREV and words[idx - 1][-1] not in _PUNCT_END:
-        return "logotype"
+    prev_word = _prev(words, idx)
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _LOGO_STRONG:
+            if prev_word not in _LOGO_ARTICLES or _prev2(words, idx) not in _CLITIC_BEFORE_ARTICLE:
+                return "logotype"
+        elif prev_word in _LOGO_WEAK:
+            if not _group_opens_clause(words, idx):
+                return "logotype"
+            if (words[idx][-1] in _PUNCT_END or idx + 1 == len(words) or next_word in _DE_FORMS
+                    or next_word in _LOGO_COPULAS):
+                return "logotype"
     if bare and next_word in _DE_FORMS and _next2(words, idx) in _LOGO_OWNERS:
         return "logotype"
     return "soon"
@@ -302,6 +336,8 @@ def meta_verb_frame(words: list, idx: int) -> bool:
     next_word = _next(words, idx)
     if _prev(words, idx) == "que" and idx > 1 and words[idx - 2][-1] not in _PUNCT_END:
         before = _prev2(words, idx)
+        if next_word == "a" and _next2(words, idx).endswith(_INFINITIVE_END):
+            return False
         return (before in _META_BEFORE_QUE or before.startswith("-")) and next_word in _META_QUE_NEXT
     if idx == 0 or words[idx - 1][-1] in ".,;:!?":
         if next_word in _META_DEMONSTRATIVES:
@@ -348,6 +384,19 @@ _PERCEBE_PREPS = voc("percebe_noun_preps")
 _PERCEBE_AFTER = voc("percebe_clause_after")
 
 
+_PERCEBE_QUEM_FILLERS = voc("percebe_quem_fillers")
+
+
+def _verb_of_quem_clause(words: list, verb_idx: int) -> bool:
+    """Return True when the verb at *verb_idx* has "quem" or "que" before it, with only words of
+    `percebe_quem_fillers.voc` between: the next "percebe" is then its own verb ("Quem come
+    percebe")."""
+    j = verb_idx - 1
+    while j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in _PERCEBE_QUEM_FILLERS:
+        j -= 1
+    return j >= 0 and words[j][-1] not in _PUNCT_END and _strip(words[j]) in {"quem", "que"}
+
+
 def _food_object_frame(words: list, idx: int) -> bool:
     """Return True when what follows "percebe" leaves the food as its meaning: the end of the
     clause, a cooking word, or a word of `percebe_clause_after.voc`. An article, a pronoun, "de", an
@@ -361,7 +410,7 @@ def _resolve_percebe(words: list, idx: int) -> str:
     """Return "barnacle" (closed e) after an article, determiner or numeral of
     `percebe_noun_prev.voc` (not "ele o percebe"), after a preposition of
     `percebe_noun_preps.voc` ("sopa de percebe"), after a food verb when `_food_object_frame` holds
-    ("comi percebe na praia"), or before a cooking word that no article follows. Any other "percebe"
+    ("comi percebe na praia") and "quem" or "que" does not govern that verb, or before a cooking word that no article follows. Any other "percebe"
     is the verb (open e): "tu percebes", "ele percebe", "quem percebe de vinhos", "quem come percebe
     a diferença"."""
     prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
@@ -369,7 +418,8 @@ def _resolve_percebe(words: list, idx: int) -> str:
     if idx and words[idx - 1][-1] not in _PUNCT_END:
         if prev_word in _PERCEBE_NOUN_PREV and prev2 not in _PERCEBE_VERB_SUBJECTS:
             return "barnacle"
-        if prev_word in _PERCEBE_FOOD_VERBS and _food_object_frame(words, idx):
+        if prev_word in _PERCEBE_FOOD_VERBS and _food_object_frame(words, idx) \
+                and not _verb_of_quem_clause(words, idx - 1):
             return "barnacle"
         if prev_word in _PERCEBE_PREPS or prev_word == "de" and prev2 in _PERCEBE_CONTAINERS:
             return "barnacle"
