@@ -1,0 +1,11 @@
+# default: finite,gerund
+ficar
+andar
+estar
+continuar
+voltar
+pôr	pret_perf 3sg,pret_perf 3pl
+
+# extra
+andar	# noun: floor; the hand list had it
+voltas	# noun: turns; the hand list had it

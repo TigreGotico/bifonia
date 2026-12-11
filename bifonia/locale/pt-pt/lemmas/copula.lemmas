@@ -1,0 +1,14 @@
+# default: finite,gerund,-pres_ind 1sg
+ser	finite,gerund,participle msg
+estar
+ficar
+parecer
+tornar
+continuar
+permanecer
+andar
+aparentar
+revelar
+
+# extra
+estou	# form of estar outside the filter
