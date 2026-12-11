@@ -12,16 +12,18 @@ see: `docs/data_quality.md`, `docs/methodology.md`
 
 A labeled sentence corpus for **heterophonic homograph disambiguation** in European Portuguese. Heterophonic homographs are words spelled identically but pronounced differently depending on their **meaning** (`sense`). Correct disambiguation matters for TTS pipelines.
 
-Example: **"sede"**, its two noun senses distinguished only by vowel quality:
+Example: **"sede"**, its noun senses distinguished only by vowel quality:
 - *thirst* (closed e): /ˈsedɨ/, as in "Tenho *sede* depois do exercício."
 - *seat / HQ* (open ɛ): /ˈsɛdɨ/, as in "A *sede* da empresa fica em Lisboa."
-The imperative *sede* of *ser* ("Sede bem-vindos.") is a third sense, a verb, and shares the closed-e pronunciation /ˈsedɨ/ with *thirst*.
+- *legal_context* (open ɛ): /ˈsɛdɨ/, as in "em *sede* de recurso."
+
+*sede* has a verb sense too: the imperative *be* of *ser* ("Sede bem-vindos.", vós), with the closed-e pronunciation /ˈsedɨ/ of *thirst*.
 
 Example: **"para"**
 - *purpose* (ADP, preposition to/for): /ˈpɐɾɐ/, as in "Vou *para* casa."
 - *stop* (VERB, parar): /ˈpaɾɐ/, as in "O autocarro *pára*."
 
-The bucket key is the **meaning** (`sense`), not part of speech. Each record also carries a `pos` attribute, the dominant grammatical reading of that sense, which is descriptive only and may repeat across senses of the same word (the two noun senses of `sede` are `NOUN`; its imperative sense is `VERB`).
+The bucket key is the **meaning** (`sense`), not part of speech. Each record also carries a `pos` attribute, the dominant grammatical reading of that sense, which is descriptive only and may repeat across senses of the same word (the three noun senses of `sede` are `NOUN`; its imperative sense `be` is `VERB`).
 
 ---
 
@@ -32,7 +34,7 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 | Total sentences (`bifonia/data/corpus.jsonl`) | 194,198 |
 | Train / test split (`hf/`) | 155,498 / 38,700 |
 | Ambiguous words | 162 |
-| Senses with sentences | 350 of the 362 in `heterophonic_homographs.csv` |
+| Senses with sentences | 350 of the 363 in `heterophonic_homographs.csv` |
 | Sentences per sense (median / minimum) | 569 / 1 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Language | European Portuguese (pt-PT) |

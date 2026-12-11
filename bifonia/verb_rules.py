@@ -55,6 +55,7 @@ _COLHER_DET = DET | QUANT | NUMERIC | _POR_CONTRACTIONS
 # ("bem-vindos", "felizes", "bons"). The noun is singular, so a plural
 # word after it cannot modify it.
 _SEDE_IMPERATIVE_ENDINGS = ("os", "as", "es", "ais", "éis", "óis", "ns")
+_SEDE_ADVERBS = voc("sede_imperative_adverbs")
 _GOZO_EXCL_PREV = DET | QUANT | _PREP_GOVERNING
 _DET_QUANT_PRON_FUNC = DET | QUANT | PRON | _FUNC_EXTRA
 _DET_QUANT_PREP_TRANS = DET | QUANT | _COMPLEMENT_PREPS | _TRANS_VERB
@@ -111,26 +112,23 @@ def _fora_is_verb(words: list, idx: int) -> bool:
 
 
 def _sede_is_imperative(words: list, idx: int) -> bool:
-    """Return True when "sede" is the 2pl imperative of «ser»: a plural
-    predicative follows it ("Sede bem-vindos.", "Sede felizes."), the
-    pronoun "vós" follows it, or "muito" stands before such a word
-    ("Sede muito bem-vindos."). A determiner or a contraction of "de"
-    after it ("Sede da empresa", "Sede os ...") is a noun frame, and a
-    singular adjective ("Sede social ...", "Sede intensa ...") modifies
-    the singular noun, so neither counts. A singular predicative
-    ("Sede feliz.") is not covered: the plural subject "vós" takes the
-    plural form, and the singular form is indistinguishable from a noun
-    modifier.
+    """Return True when "sede" is the 2pl imperative of «ser»: the pronoun
+    "vós", "ambos"/"todos", or a plural predicative follows it ("Sede
+    bem-vindos.", "Sede felizes.", "Sede sempre justos."). Adverbs of
+    sede_imperative_adverbs.voc between them are skipped. A determiner or a
+    contraction of "de" after it ("Sede da empresa") is a noun frame, a singular
+    word ("Sede mais nova do partido") modifies the noun, and a punctuation mark
+    on the word ("Que sede! Todos ...", "Sede, fortes e unidos") ends the frame. A singular predicative
+    ("Sede feliz.") is not covered: it cannot be told from a noun modifier.
     """
-    nxt = _next(words, idx)
-    if nxt == "vós" or _is_participle(nxt):
+    if words[idx][-1:] in ".,;:!?":
+        return False
+    pos = idx + 1
+    while pos < len(words) and _strip(words[pos]).lower() in _SEDE_ADVERBS:
+        pos += 1
+    nxt = _strip(words[pos]).lower() if pos < len(words) else ""
+    if nxt in {"vós", "ambos", "todos"}:
         return True
-    if nxt == "muito":
-        nxt = _next2(words, idx)
-    elif nxt == "bem":
-        # "bem-vindos" tokenizes as ["bem", "-vindos"]; the plural is on
-        # the second half.
-        nxt = _next2(words, idx)
     return bool(nxt) and nxt not in _DET_QUANT and nxt not in _DE_CONTRACTIONS \
         and nxt.endswith(_SEDE_IMPERATIVE_ENDINGS)
 

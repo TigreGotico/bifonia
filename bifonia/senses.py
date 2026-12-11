@@ -8,9 +8,10 @@ from bifonia.text import (
 )
 from bifonia.vocab import voc
 from bifonia.noun_rules import _BAKE_PURPOSE, _BAKEWARE, _TER_COPULA, forma_is_mould_compound
+from bifonia.verb_rules import _sede_is_imperative
 from bifonia.verb_cue import enclitic_after, first_person
 from bifonia.context import (
-    _ARTICLES, _COPULA, _PRENOMINAL_ADJ, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2,
+    _ARTICLES, _COPULA, _PRENOMINAL_ADJ, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2, _right,
 )
 
 
@@ -43,6 +44,9 @@ def _sede_scores(words: list, idx: int) -> tuple:
 
     seat = thirst = 0
     if next_word in {"da", "do", "das", "dos"}:
+        seat += 3
+    # "sede mais antiga do país": a degree word, an adjective, then a possessor
+    if next_word in {"mais", "menos", "muito"} and _right(words, idx, 3)[2:][:1] in (["da"], ["do"], ["das"], ["dos"]):
         seat += 3
     if next_word == "de":
         if next2 in DET:                       # "sede de uma organização/do clube" = HQ
@@ -568,6 +572,8 @@ def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
     """
     if word in _CUE_ONLY:
         return _SENSE_RESOLVERS[word](words, idx)
+    if word == "sede":
+        return "be" if _sede_is_imperative(words, idx) else _resolve_sede(words, idx)
     if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
         return "mould"
     senses = POS_SENSES.get(word, {}).get(pos)

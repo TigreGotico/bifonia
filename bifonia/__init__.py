@@ -187,7 +187,7 @@ _DIACRITIZED: dict = {
     ("seco",       "dry_vb"):     "séco",
     ("sede",       "seat"):       "séde",     # seat (HQ) = open ɛ
     ("sede",       "thirst"):     "sêde",     # thirst    = closed e
-        ("sede",       "be"):           "sêde",    # imperative of ser = closed e, as thirst
+    ("sede",       "be"):         "sêde",     # imperative of ser = closed e, as thirst
     ("sobre",      "sail"):       "sôbre",
     ("sobre",      "leftover"):   "sóbre",
     ("tola",       "head"):       "tóla",     # head/wood = open ɔ
@@ -637,7 +637,7 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
         if sense is not None:
             return SENSE_POS[base][sense]
         return guess_pos(singular_context(words, idx, PLURAL_OF[base]), idx, proper=proper)
-    if token in _DIACRITIZED_TO_SENSES or base in _CUE_ONLY:
+    if token in _DIACRITIZED_TO_SENSES or base in _CUE_ONLY or base == "sede":
         return SENSE_POS[base][guess_sense(words, idx, proper=proper)]
     if base != raw:
         normalised = list(words)

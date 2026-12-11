@@ -65,7 +65,7 @@ proper_flags("Ontem o Porto ganhou ao Benfica.")
 # [False, False, True, False, False, True]
 ```
 
-An external tag decides only where one part of speech maps to exactly one sense. Both readings of `sede` are nouns, so the rules decide here:
+An external tag decides only where one part of speech maps to exactly one sense. The seat and thirst senses of `sede` are both nouns, so the rules decide here:
 
 ```python
 from bifonia import tokenize, guess_sense
@@ -138,7 +138,7 @@ In these sentences a verb follows a time phrase or a conjunction, and the rules 
 
 A wrong tag gives a wrong sense. With `postag="NOUN"`, the same three calls return `game`, `agreement` and `taste`.
 
-The hint does not help a word whose senses share one part of speech. Both senses of `sede` are nouns, so the rules decide for every tag.
+The hint does not help a word whose senses share one part of speech. The seat and thirst senses of `sede` are both nouns, so the rules decide between them for every noun tag.
 
 ### Take the hint from a tagger
 
@@ -174,13 +174,13 @@ The recorded scores of the hybrid with spaCy are in [Benchmarks](benchmarks.md#r
 
 ## Word coverage
 
-The roster has 162 words and 362 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
+The roster has 162 words and 363 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
 
 ```python
 from bifonia import HOMOGRAPHS
-len(HOMOGRAPHS)                          # 162
-sum(map(len, HOMOGRAPHS.values()))       # 356
-HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
+len(HOMOGRAPHS)                          # 176
+sum(map(len, HOMOGRAPHS.values()))       # 400
+HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'be': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
 ```
 
 The disambiguation axis is **vowel quality** (open ɔ/ɛ against closed o/e). The hard core is the same-POS pairs that a tagger cannot separate: `sede`, `corte`, `forma`, `molho`, `bola`, `cor`, `lobo`, `polo` and `tola`.
