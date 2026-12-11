@@ -48,6 +48,7 @@ The task: for each ambiguous token, decide whether to insert a diacritic and whi
 | Canonical (continued) | Restored | Sense | Vowel |
 |-----------|----------|-------|-------|
 | sede | **sêde** | thirst (NOUN) | closed e |
+| sede | **sêde** | be (VERB) | closed e |
 | sede | **séde** | seat (NOUN) | open ɛ |
 | sobre | **sôbre** | sail (NOUN) | closed o (nautical sail) |
 | sobre | **sóbre** | leftover (VERB) | open ɔ (to be left over) |
