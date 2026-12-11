@@ -178,7 +178,7 @@ def _load_data_with(tmp_path, extra_rows):
     appended to lect_overrides.csv. Return the module and the csv path."""
     package = Path(bifonia.data.__file__).parent
     (tmp_path / "data").mkdir()
-    for name in ("heterophonic_homographs.csv", "context_free_marks.csv", "lect_sense_marks.csv"):
+    for name in ("heterophonic_homographs.csv", "plural_forms.csv", "context_free_marks.csv", "lect_sense_marks.csv"):
         shutil.copy(package / "data" / name, tmp_path / "data")
     rows = (package / "data" / "lect_overrides.csv").read_text(encoding="utf-8")
     lect_csv = tmp_path / "data" / "lect_overrides.csv"

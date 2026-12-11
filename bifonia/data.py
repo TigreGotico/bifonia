@@ -14,6 +14,7 @@ import unicodedata
 from bifonia.vocab import portuguese_tag, voc
 
 _CSV = pathlib.Path(__file__).parent / "data" / "heterophonic_homographs.csv"
+_PLURAL_CSV = pathlib.Path(__file__).parent / "data" / "plural_forms.csv"
 _LECT_CSV = pathlib.Path(__file__).parent / "data" / "lect_overrides.csv"
 _MARKS_CSV = pathlib.Path(__file__).parent / "data" / "context_free_marks.csv"
 _SENSE_MARKS_CSV = pathlib.Path(__file__).parent / "data" / "lect_sense_marks.csv"
@@ -41,6 +42,21 @@ with _CSV.open(encoding="utf-8") as fh:
         SENSE_POSES.setdefault(w, {})[s] = poses
         for p in poses:
             POS_SENSES.setdefault(w, {}).setdefault(p, []).append(s)
+
+
+# The plural of a noun pair in -a or -e (scripts/gen_plural_forms.py): word → its singular. The
+# plural rows join HOMOGRAPHS, SENSE_POS and SENSE_POSES with the same sense slugs as the
+# singular. The scorer tables (POS_SENSES, DEFAULT_POS) keep the roster words only, because the
+# rules read a plural through its singular.
+PLURAL_OF: dict = {}
+with _PLURAL_CSV.open(encoding="utf-8") as fh:
+    for row in csv.DictReader(fh):
+        w, s = row["word"], row["sense"]
+        PLURAL_OF[w] = w[:-1]
+        poses = tuple(p for p in row["pos"].split("|") if p)
+        HOMOGRAPHS.setdefault(w, {})[s] = row["ipa"]
+        SENSE_POS.setdefault(w, {})[s] = poses[0]
+        SENSE_POSES.setdefault(w, {})[s] = poses
 
 AMBIGUOUS_WORDS: set = set(HOMOGRAPHS)
 
@@ -301,8 +317,8 @@ DEFAULT_POS: dict = {
     "pesa": "VERB", "pesas": "VERB", "olha": "VERB", "olhas": "VERB",
     "solta": "VERB", "soltas": "VERB",
 }
-assert set(DEFAULT_POS) == AMBIGUOUS_WORDS, (
-    f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(DEFAULT_POS)}"
+assert set(DEFAULT_POS) == AMBIGUOUS_WORDS - set(PLURAL_OF), (
+    f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(PLURAL_OF) - set(DEFAULT_POS)}"
 )
 
 # European Portuguese frequency priors, added to each POS score before the
