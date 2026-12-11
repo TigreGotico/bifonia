@@ -12,15 +12,16 @@ see: `docs/data_quality.md`, `docs/methodology.md`
 
 A labeled sentence corpus for **heterophonic homograph disambiguation** in European Portuguese. Heterophonic homographs are words spelled identically but pronounced differently depending on their **meaning** (`sense`). Correct disambiguation matters for TTS pipelines.
 
-Example: **"sede"**, both senses are nouns, distinguished only by vowel quality:
+Example: **"sede"**, its two noun senses distinguished only by vowel quality:
 - *thirst* (closed e): /ˈsedɨ/, as in "Tenho *sede* depois do exercício."
 - *seat / HQ* (open ɛ): /ˈsɛdɨ/, as in "A *sede* da empresa fica em Lisboa."
+The imperative *sede* of *ser* ("Sede bem-vindos.") is a third sense, a verb, and shares the closed-e pronunciation /ˈsedɨ/ with *thirst*.
 
 Example: **"para"**
 - *purpose* (ADP, preposition to/for): /ˈpɐɾɐ/, as in "Vou *para* casa."
 - *stop* (VERB, parar): /ˈpaɾɐ/, as in "O autocarro *pára*."
 
-The bucket key is the **meaning** (`sense`), not part of speech. Each record also carries a `pos` attribute, the dominant grammatical reading of that sense, which is descriptive only and may repeat across senses of the same word (both senses of `sede` are `NOUN`).
+The bucket key is the **meaning** (`sense`), not part of speech. Each record also carries a `pos` attribute, the dominant grammatical reading of that sense, which is descriptive only and may repeat across senses of the same word (the two noun senses of `sede` are `NOUN`; its imperative sense is `VERB`).
 
 ---
 

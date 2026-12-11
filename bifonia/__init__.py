@@ -186,6 +186,7 @@ _DIACRITIZED: dict = {
     ("seco",       "dry_vb"):     "séco",
     ("sede",       "seat"):       "séde",     # seat (HQ) = open ɛ
     ("sede",       "thirst"):     "sêde",     # thirst    = closed e
+        ("sede",       "be"):           "sêde",    # imperative of ser = closed e, as thirst
     ("sobre",      "sail"):       "sôbre",
     ("sobre",      "leftover"):   "sóbre",
     ("tola",       "head"):       "tóla",     # head/wood = open ɔ
