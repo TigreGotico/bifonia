@@ -2,6 +2,7 @@
 import collections
 import csv
 import pathlib
+import re
 
 import pytest
 
@@ -14,6 +15,9 @@ DATASET = "infopedia-pt-heterophones@b966ec32a565e35d5c4fc795b875630b7f159d00: h
 PRIBERAM = "Languages/Portuguese/Orthography and Dictionaries/priberam_"
 WIKTIONARY = "Wiktionary (en) "
 LEXICON = "portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba: https://"
+AULETE = "Aulete Digital "
+ABL = "Pequeno Vocabulário Ortográfico 1943 p. "
+DICTIONARIES = PAPERS / "Languages" / "Portuguese" / "Orthography and Dictionaries"
 GRAMMAR = "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. "
 NGPC = (PAPERS / "Languages" / "Portuguese" / "number-words"
         / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt")
@@ -55,13 +59,19 @@ def assert_sourced(src):
         if part.startswith(GRAMMAR):
             page, _, quote = part.removeprefix(GRAMMAR).partition("|")
             assert page.isdigit() and len(quote) > 1 and quote.endswith("|"), src
+        if part.startswith(ABL):
+            page, _, quote = part.removeprefix(ABL).partition("|")
+            assert page.isdigit() and len(quote) > 1 and quote.endswith("|"), src
+        if part.startswith(AULETE):
+            _, _, quote = part.partition("|")
+            assert len(quote) > 1 and quote.endswith("|"), src
     if VARIABLE in parts:
         assert any(p.startswith(PRIBERAM) for p in parts), src
     for part in parts:
         if part.startswith(PRIBERAM):
             path, _, quote = part.partition("|")
             assert path.endswith(".html") and len(quote) > 1 and quote.endswith("|"), src
-        elif not part.startswith(GRAMMAR):
+        elif not part.startswith((GRAMMAR, ABL, AULETE)):
             assert part.startswith((DATASET, WIKTIONARY, LEXICON)) or part in (RULING, VARIABLE), src
 
 
@@ -84,7 +94,7 @@ def test_status_counts(capsys):
     counts = collections.Counter(r["status"] for r in _rows())
     with capsys.disabled():
         print("\nroster status counts:", dict(sorted(counts.items())))
-    assert counts == {"sourced": 356}
+    assert counts == {"sourced": 362}
     assert counts["unsourced"] == 0
 
 
@@ -101,6 +111,24 @@ def test_sourced_quote_is_in_the_saved_file():
             elif part.startswith(GRAMMAR):
                 quote = part.removeprefix(GRAMMAR).partition("|")[2].removesuffix("|")
                 assert quote in " ".join(NGPC.read_text(encoding="utf-8").split()), r
+
+
+@pytest.mark.skipif(not PAPERS.is_dir(), reason="the Papers library is local to the maintainers")
+def test_aulete_and_abl_sources_are_in_the_saved_files():
+    aulete = " ".join(re.sub(r"<[^>]+>", " ", (PAPERS / "Languages" / "Portuguese" / "Brazil" / "aulete_logo.html")
+                             .read_text(encoding="utf-8", errors="replace")).split())
+    seen = collections.Counter()
+    for r in _rows():
+        for part in r["source"].split(SEP):
+            if part.startswith(AULETE):
+                quote = part.partition("|")[2].removesuffix("|")
+                assert quote in aulete, r
+                seen["aulete"] += 1
+            elif part.startswith(ABL):
+                page = part.removeprefix(ABL).partition("|")[0]
+                assert list(DICTIONARIES.glob(f"pvolp1943_p{page}_*.png")), r
+                seen["abl"] += 1
+    assert seen == {"aulete": 2, "abl": 3}
 
 
 DATASET_URLS = pathlib.Path(__file__).parent / "fixtures" / "infopedia_pt_heterophones_urls.csv"

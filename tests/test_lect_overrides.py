@@ -150,6 +150,9 @@ def test_pt_br_differs_only_on_override_words():
                 continue
             changed += 1
             word = src.lower()
+            if word == "logo":
+                assert (eu.lower(), br.lower()) == ("lógo", "lôgo"), (sentence, src, eu, br)
+                continue
             if word in pt_marks or word in br_marks:
                 assert eu.lower() == pt_marks.get(word, word), (sentence, src, eu, br)
                 assert br.lower() == br_marks.get(word, word), (sentence, src, eu, br)

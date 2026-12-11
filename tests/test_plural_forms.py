@@ -15,8 +15,8 @@ from bifonia import (
 from bifonia.data import PLURAL_DEFAULT, SENSE_POS
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATED_FORMS = 12
-GENERATED_ROWS = 33
+GENERATED_FORMS = 14
+GENERATED_ROWS = 37
 
 
 @pytest.fixture(scope="module")
