@@ -32,7 +32,7 @@ configs:
 
 # bifonia: Portuguese Heterophonic Homograph Disambiguation
 
-Labelled European-Portuguese (pt-PT) sentences for **159 heterophonic homographs**:
+Labelled European-Portuguese (pt-PT) sentences for **162 heterophonic homographs**:
 words with identical spelling whose pronunciation (IPA) depends on part of speech
 or meaning, e.g. `para` (preposition `ˈpɐɾɐ` vs verb `ˈpaɾɐ`), `molho`
 (sauce `ˈmoʎu` vs bundle `ˈmɔʎu`), `corte` (royal court `ˈkoɾtɨ` vs cut `ˈkɔɾtɨ`).
@@ -57,7 +57,7 @@ closed vowel), so `sense`, not `pos`, is the label a model should predict.
 
 ## Splits
 
-- `train`: 80% (154,924 sentences), `test`: 20% (38,557 sentences)
+- `train`: 80% (155,499 sentences), `test`: 20% (38,700 sentences)
 - shuffled and stratified per `(word, sense)` with a fixed seed, so each bucket
   is represented i.i.d. in both splits (no tail/ordering skew).
 
@@ -75,16 +75,16 @@ pronunciation) are kept.
 The `source` and `status` columns of the reading table name the source of each
 pronunciation and its strength (see `docs/dataset.md`).
 
-For 27 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo,
+For 30 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo,
 interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo,
-confesso, demos, pesa, pesas, olha, olhas, solta and soltas), `claude-haiku-5-5` wrote
+confesso, demos, pesa, pesas, olha, olhas, solta, soltas, logo, meta and percebe), `claude-haiku-5-5` wrote
 the sentences and `claude-sonnet-5-5` labelled them blind. A sentence is in the corpus only when the
 judge names the intended sense. The rule engine did not filter them, so the rules
 disagree with the label on some of them (`docs/data_quality.md`).
 
 ## Words
 
-The 159 words and their 356 readings are in
+The 162 words and their 362 readings are in
 [`bifonia/data/heterophonic_homographs.csv`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/heterophonic_homographs.csv),
 and [`docs/word_references.md`](https://github.com/TigreGotico/bifonia/blob/dev/docs/word_references.md)
 describes each one.
@@ -101,10 +101,10 @@ The `upos` configuration holds the rows of the default configuration that have t
 
 | File | Rows of the default configuration | Rows with tags | Tokens | Rows with `flag` |
 |---|---:|---:|---:|---:|
-| `upos/train.jsonl` | 154,924 | 124,392 | 1,262,020 | 99 |
-| `upos/test.jsonl` | 38,557 | 30,954 | 314,025 | 22 |
+| `upos/train.jsonl` | 155,499 | 124,392 | 1,262,020 | 99 |
+| `upos/test.jsonl` | 38,700 | 30,954 | 314,025 | 22 |
 
-The 38,054 sentences of the 27 words named above have no tags, and 81 other sentences have none, so these sentences are not in the `upos` files. Each row is on the same side of the split as in the default configuration.
+The 38,772 sentences of the 30 words named above have no tags, and 81 other sentences have none, so these sentences are not in the `upos` files. Each row is on the same side of the split as in the default configuration.
 
 A language model wrote the tags: Claude Opus 5.5 (`claude-opus-5-5`), 25 sentences in each request, with a tagging guide that follows the UD Portuguese treebanks. Each sentence went to the model with its `word`, `sense` and `pos` as a note. No person checked the tags. A sentence for which the model gave no valid line (a changed token or an unknown tag) is not in the configuration.
 
