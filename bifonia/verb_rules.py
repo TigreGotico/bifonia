@@ -120,8 +120,12 @@ def _sede_is_imperative(words: list, idx: int) -> bool:
     word ("Sede mais nova do partido") modifies the noun, and a punctuation mark
     on the word ("Que sede! Todos ...", "Sede, fortes e unidos") ends the frame. A singular predicative
     ("Sede feliz.") is not covered: it cannot be told from a noun modifier.
+    The imperative opens its clause: after any other word ("mudou a sede duas
+    vezes", "Tenho sede todos os dias") the word is the noun.
     """
     if words[idx][-1:] in ".,;:!?":
+        return False
+    if idx and words[idx - 1][-1:] not in ".,;:!?":
         return False
     pos = idx + 1
     while pos < len(words) and _strip(words[pos]).lower() in _SEDE_ADVERBS:

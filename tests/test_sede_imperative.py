@@ -26,6 +26,12 @@ SENTENCES = [
     ("Sede sempre amados por todos.", "be"),
     ("Sede já corajosos, meus filhos.", "be"),
     ("Ele disse: Sede fortes.", "be"),
+    ("Irmãos, sede sóbrios.", "be"),
+    # a plural word after a noun "sede" that does not open its clause
+    ("A empresa mudou a sede duas vezes.", "seat"),
+    ("Tenho sede todos os dias.", "thirst"),
+    ("Têm sede ambos os irmãos.", "thirst"),
+    ("Sentimos sede horas a fio.", "thirst"),
     # the seat, after foi, é, como, que
     ("O porto foi sede de uma importante rota comercial medieval.", "seat"),
     ("A cidade foi sede dos Jogos.", "seat"),
