@@ -237,41 +237,19 @@ def _resolve_interesse(words: list, idx: int) -> str:
 
 
 _LOGO_NOUN_PREV = voc("logo_noun_prev")
-_LOGO_NOUN_NEXT = voc("logo_noun_next")
 _LOGO_OWNERS = voc("logo_owner_nouns")
-
-
-_LOGO_LIST_NOUNS = voc("logo_list_nouns")
-
-
-def _in_design_list(words: list, idx: int) -> bool:
-    """Return True when the word is coordinated with a noun of `logo_list_nouns.voc`: after it
-    with a comma or "e" between ("paleta, logo e fontes"), or before it ("logo, nome e slogan",
-    "logo e cores"). An adverb takes no coordination with a noun."""
-    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
-    if idx and (words[idx - 1][-1] == "," and prev_word in _LOGO_LIST_NOUNS
-                or prev_word == "e" and prev2 in _LOGO_LIST_NOUNS):
-        return True
-    next_word = _next(words, idx)
-    return (words[idx][-1] == "," and next_word in _LOGO_LIST_NOUNS
-            or next_word == "e" and _next2(words, idx) in _LOGO_LIST_NOUNS)
 
 
 def _resolve_logo(words: list, idx: int) -> str:
     """Return "logotype" (the clipping of logotipo) with a determiner, a possessive or a
-    contracted preposition right before the word, an adjective of the logotype after it, or an
-    owner noun after "da/do/de" ("o logo da marca"). The adverb ("soon") is the default: "logo o João",
+    contracted preposition right before the word, or an owner noun after "da/do/de" ("o logo da marca"). The adverb ("soon") is the default: "logo o João",
     "até logo", "logo que", "logo depois", "para logo". A punctuation mark on the word blocks
     the cues after it."""
     bare = words[idx] == _strip(words[idx])
     next_word = _next(words, idx)
     if _prev(words, idx) in _LOGO_NOUN_PREV and words[idx - 1][-1] not in _PUNCT_END:
         return "logotype"
-    if bare and next_word in _LOGO_NOUN_NEXT:
-        return "logotype"
     if bare and next_word in _DE_FORMS and _next2(words, idx) in _LOGO_OWNERS:
-        return "logotype"
-    if _in_design_list(words, idx):
         return "logotype"
     return "soon"
 
@@ -283,7 +261,8 @@ _META_OBJECTS = voc("meta_imperative_objects")
 _META_ADVERBS = voc("meta_verb_adverbs")
 _META_NOUN_NEXT = voc("meta_noun_next") | _COPULA
 _META_DEMONSTRATIVES = voc("meta_imperative_demonstratives")
-_QUE_NOT_CONJUNCTION = voc("que_not_conjunction_before")
+_META_LOCATIVES = voc("meta_imperative_locatives")
+_META_QUE_NEXT = voc("meta_que_verb_next")
 
 
 def _clause_start(words: list, idx: int) -> bool:
@@ -307,12 +286,15 @@ def meta_verb_frame(words: list, idx: int) -> bool:
     """Return True when the form of "meta" at *idx* is a verb form by its frame alone.
 
     - "que" stands right before it, no sentence starts there, and the word before "que" is a word
-      of `meta_verb_before_que.voc` (a conjunction or a verb of wish or order: "Espero que meta
-      juízo"), an enclitic ("disse-lhe que meta"), or any word but one of
-      `que_not_conjunction_before.voc` when an article follows the form ("que meta o dedo").
-    - It opens a clause before a word of `meta_imperative_demonstratives.voc` ("Meta isso na
-      cabeça"), or, after a comma, a semicolon or a colon, before an article ("a equipa: meta
-      mais empenho" is not covered, "olhe, meta a bagagem" is).
+      of `meta_verb_before_que.voc` (a conjunction or a verb of wish or order) or an enclitic
+      ("disse-lhe que meta"), and the word after the form is one that a verb governs, from
+      `meta_que_verb_next.voc` ("Espero que meta juízo", "Quero que meta o carro"). After "e",
+      a comma, a verb or a copula the form is the noun ("É importante que meta e prazo estejam
+      claros").
+    - It opens a clause before a pronoun of `meta_imperative_demonstratives.voc` ("Meta isso na
+      cabeça") that no copula or auxiliary follows, before a locative of
+      `meta_imperative_locatives.voc` and an article ("Meta aí o dedo"), or, after a comma, a
+      semicolon or a colon, before an article.
     - A mark on the form leaves the noun.
     """
     if words[idx] != _strip(words[idx]):
@@ -320,11 +302,13 @@ def meta_verb_frame(words: list, idx: int) -> bool:
     next_word = _next(words, idx)
     if _prev(words, idx) == "que" and idx > 1 and words[idx - 2][-1] not in _PUNCT_END:
         before = _prev2(words, idx)
-        return before in _META_BEFORE_QUE or before.startswith("-") \
-            or before not in _QUE_NOT_CONJUNCTION and next_word in _META_OBJECTS
+        return (before in _META_BEFORE_QUE or before.startswith("-")) and next_word in _META_QUE_NEXT
     if idx == 0 or words[idx - 1][-1] in ".,;:!?":
-        return next_word in _META_DEMONSTRATIVES or (idx > 0 and words[idx - 1][-1] in ",;:"
-                                                      and next_word in _META_OBJECTS)
+        if next_word in _META_DEMONSTRATIVES:
+            return _next2(words, idx) not in _COPULA | AUX_VERBS
+        if next_word in _META_LOCATIVES:
+            return _next2(words, idx) in _META_OBJECTS
+        return idx > 0 and words[idx - 1][-1] in ",;:" and next_word in _META_OBJECTS
     return False
 
 
@@ -361,24 +345,38 @@ _PERCEBE_FOOD_NEXT = voc("percebe_food_next")
 _PERCEBE_PREPS = voc("percebe_noun_preps")
 
 
+_PERCEBE_AFTER = voc("percebe_clause_after")
+
+
+def _food_object_frame(words: list, idx: int) -> bool:
+    """Return True when what follows "percebe" leaves the food as its meaning: the end of the
+    clause, a cooking word, or a word of `percebe_clause_after.voc`. An article, a pronoun, "de", an
+    adverb or another word after it can follow the verb, so they do not count."""
+    if words[idx][-1] in _PUNCT_END or idx + 1 == len(words):
+        return True
+    return _next(words, idx) in _PERCEBE_AFTER
+
+
 def _resolve_percebe(words: list, idx: int) -> str:
     """Return "barnacle" (closed e) after an article, determiner or numeral of
-    `percebe_noun_prev.voc` (not "ele o percebe"), after a food verb, after a preposition of
-    `percebe_noun_preps.voc` ("sopa de percebe"), or before a cooking word. Any other "percebe" is the verb
-    (open e): "tu percebes", "ele percebe", "quem percebe de vinhos"."""
+    `percebe_noun_prev.voc` (not "ele o percebe"), after a preposition of
+    `percebe_noun_preps.voc` ("sopa de percebe"), after a food verb when `_food_object_frame` holds
+    ("comi percebe na praia"), or before a cooking word that no article follows. Any other "percebe"
+    is the verb (open e): "tu percebes", "ele percebe", "quem percebe de vinhos", "quem come percebe
+    a diferença"."""
     prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
     bare = words[idx] == _strip(words[idx])
     if idx and words[idx - 1][-1] not in _PUNCT_END:
-        if prev_word in _PERCEBE_NOUN_PREV and (prev2 not in _PERCEBE_VERB_SUBJECTS
-                                                  or _next(words, idx) in _COPULA | AUX_VERBS):
+        if prev_word in _PERCEBE_NOUN_PREV and prev2 not in _PERCEBE_VERB_SUBJECTS:
             return "barnacle"
-        if prev_word in _PERCEBE_FOOD_VERBS:
+        if prev_word in _PERCEBE_FOOD_VERBS and _food_object_frame(words, idx):
             return "barnacle"
         if prev_word in _PERCEBE_PREPS or prev_word == "de" and prev2 in _PERCEBE_CONTAINERS:
             return "barnacle"
-    if bare and _next(words, idx) in _PERCEBE_FOOD_NEXT:
+    if bare and _next(words, idx) in _PERCEBE_FOOD_NEXT and _next2(words, idx) not in _PERCEBE_NOUN_PREV:
         return "barnacle"
     return "perceive"
+
 
 _DEMOS_SKIP = {"nós", "não", "nunca", "também", "sempre"}
 _DEMOS_DIRECT = voc("demos_subjunctive_direct")

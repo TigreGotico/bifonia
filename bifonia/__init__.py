@@ -519,6 +519,8 @@ def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, post
             return "court"
     if base == "metas" and meta_verb_frame(words, idx):
         return PLURAL_VERB[base]
+    if base == "percebes" and idx and _strip_edge(words[idx - 1]).lower() in _PERCEBE_TRADE_VERBS:
+        return "barnacle"
     if base == "formas":
         if mould_plural_cue(words, idx):
             return "mould"
@@ -682,6 +684,7 @@ def proper_flags(text: str) -> list:
 
 
 _COMPOUND_PREFIXES = voc("compound_prefix_words")
+_PERCEBE_TRADE_VERBS = voc("percebe_trade_verbs")
 _ENCLITICS = voc("enclitics")
 
 
