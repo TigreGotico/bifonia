@@ -22,6 +22,12 @@ configs:
     path: train.jsonl
   - split: test
     path: test.jsonl
+- config_name: upos
+  data_files:
+  - split: train
+    path: upos/train.jsonl
+  - split: test
+    path: upos/test.jsonl
 ---
 
 # bifonia: Portuguese Heterophonic Homograph Disambiguation
@@ -82,6 +88,36 @@ The 159 words and their 356 readings are in
 [`bifonia/data/heterophonic_homographs.csv`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/heterophonic_homographs.csv),
 and [`docs/word_references.md`](https://github.com/TigreGotico/bifonia/blob/dev/docs/word_references.md)
 describes each one.
+
+## UPOS tags (`upos` configuration)
+
+The `upos` configuration holds the rows of the default configuration that have tags, with three more fields:
+
+| Field | Content |
+|---|---|
+| `tokens` | The surface tokens of `sentence`, split by `tugatagger.span.tokenize` |
+| `upos` | One Universal Dependencies part-of-speech tag for each token. A token of several syntactic words has their tags joined by `+`: `do` is `ADP+DET`, `tornou-se` is `VERB+PRON` |
+| `flag` | `true` when the tagger reported that the sentence does not use `word` with the part of speech of `pos` |
+
+| File | Rows of the default configuration | Rows with tags | Tokens | Rows with `flag` |
+|---|---:|---:|---:|---:|
+| `upos/train.jsonl` | 154,924 | 124,392 | 1,262,020 | 99 |
+| `upos/test.jsonl` | 38,557 | 30,954 | 314,025 | 22 |
+
+The 38,054 sentences of the 27 words named above have no tags, and 81 other sentences have none, so these sentences are not in the `upos` files. Each row is on the same side of the split as in the default configuration.
+
+A language model wrote the tags: Claude Opus 5.5 (`claude-opus-5-5`), 25 sentences in each request, with a tagging guide that follows the UD Portuguese treebanks. Each sentence went to the model with its `word`, `sense` and `pos` as a note. No person checked the tags. A sentence for which the model gave no valid line (a changed token or an unknown tag) is not in the configuration.
+
+The same model and guide, with no note, tagged 400 test sentences of the UD Portuguese treebanks (100 of each). The tag is the gold tag for 95.26 % of the 8,374 surface tokens: Porttinari 98.32 %, Bosque 94.81 %, PUD 94.25 %, GSD 94.12 %. The treebanks do not agree with each other on some conventions (copula and auxiliary verbs, `que`, a preposition before an infinitive, the words of a name), and most of the differences are of these kinds.
+
+In this dataset, the tag of `word` is the part of speech of `pos` for 150,570 of 150,686 rows (99.92 %) where `word` is a token of the sentence, with `AUX` counted as `VERB`. 
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("TigreGotico/bifonia-pt-homographs", "upos", split="test")
+list(zip(rows[0]["tokens"], rows[0]["upos"]))
+```
 
 ## Citation
 
