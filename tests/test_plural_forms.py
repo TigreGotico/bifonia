@@ -160,6 +160,16 @@ CUTS = [
     ("Às vezes há cortes de luz.", "Às vezes há córtes de luz."),
     ("Nas férias houve cortes de água.", "Nas férias houve córtes de água."),
     ("Os novos cortes.", "Os novos córtes."),
+    ("Para as pessoas cortes são sempre maus.", "Para as pessoas córtes são sempre maus."),
+    ("Para as famílias cortes nos apoios são graves.", "Para as famílias córtes nos apoios são graves."),
+    ("Para as empresas cortes são um risco.", "Para as empresas córtes são um risco."),
+    ("As grandes cortes.", "As grandes côrtes."),
+    ("Os grandes cortes.", "Os grandes córtes."),
+    ("Os sucessivos cortes.", "Os sucessivos córtes."),
+    ("As primeiras cortes.", "As primeiras côrtes."),
+    ("Comprei formas para assar bolos.", "Comprei fôrmas para assar bolos."),
+    ("Usa formas para cozer pão.", "Usa fôrmas para cozer pão."),
+    ("Comprei formas para assar um bolo.", "Comprei fôrmas para assar um bolo."),
     ("Os cortes do reino.", "Os córtes do reino."),
     ("Se forças o motor, ele avaria.", "Se fórças o motor, ele avaria."),
 ])
@@ -223,7 +233,7 @@ def test_a_plural_adjective_after_the_noun_is_no_evidence_against_it():
 def test_the_plural_sentences_are_never_worse_than_the_unmarked_base():
     rows = list(csv.DictReader((ROOT / "tests" / "data" / "plural_sentences.tsv").open(encoding="utf-8"),
                                delimiter="\t"))
-    assert len(rows) == 120
+    assert len(rows) == 123
     counts, worse = Counter(), []
     for row in rows:
         plain = re.findall(r"\w+", row["sentence"])
@@ -237,8 +247,8 @@ def test_the_plural_sentences_are_never_worse_than_the_unmarked_base():
             if kind == "wrong, base right":
                 worse.append((lect, row["sentence"], token))
     assert worse == []
-    assert counts == {("pt-PT", "right"): 119, ("pt-PT", "wrong, base wrong"): 1,
-                      ("pt-BR", "right"): 113, ("pt-BR", "wrong, base wrong"): 7}
+    assert counts == {("pt-PT", "right"): 122, ("pt-PT", "wrong, base wrong"): 1,
+                      ("pt-BR", "right"): 116, ("pt-BR", "wrong, base wrong"): 7}
 
 
 def test_the_defaults_come_from_the_table(gen):

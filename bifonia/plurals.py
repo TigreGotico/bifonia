@@ -6,6 +6,8 @@ a copy of the sentence where the plural is its singular and the one or two token
 it, when they are determiners, are singular too. No rule needs a plural twin.
 """
 
+from bifonia.vocab import voc
+
 SINGULAR_DETERMINER = {
     "os": "o", "as": "a", "uns": "um", "umas": "uma",
     "dos": "do", "das": "da", "nos": "no", "nas": "na", "aos": "ao", "às": "à",
@@ -30,6 +32,7 @@ def singular_context(words: list, idx: int, singular: str) -> list:
 
 # Fillers that can stand between "tu" and a second-person verb: "tu não cortes", "tu te interesses".
 _OBJECT_ARTICLES = frozenset({"o", "a", "os", "as", "um", "uma", "uns", "umas"})
+_PRENOMINAL = frozenset(voc("prenominal_adjectives"))
 _FILLERS = frozenset({"não", "já", "também", "nunca", "sempre", "ainda", "te"})
 
 
@@ -61,18 +64,11 @@ _FEMININE = frozenset(
 def governing_gender(words: list, idx: int) -> str | None:
     """Return "m" or "f" when a plural determiner governs the token at *idx*, or None.
 
-    The determiner is the token right before *idx* ("as cortes"), or two tokens before with
-    an adjective of the same gender between: "-as" after a feminine determiner, "-os" after a
-    masculine one ("as antigas cortes", "os novos cortes"). An adjective in "-es" gives no gender.
+    The determiner is the token right before *idx* ("as cortes"), or two tokens before it with
+    a word of `prenominal_adjectives.voc` between ("as antigas cortes", "os grandes cortes").
+    A noun between them ("para as pessoas cortes") gives no gender.
     """
     prev = words[idx - 1] if idx else ""
-    if prev in _MASCULINE:
-        return "m"
-    if prev in _FEMININE:
-        return "f"
-    before = words[idx - 2] if idx > 1 else ""
-    if prev.endswith("as") and before in _FEMININE:
-        return "f"
-    if prev.endswith("os") and before in _MASCULINE:
-        return "m"
-    return None
+    if prev not in _MASCULINE and prev not in _FEMININE and idx > 1 and prev in _PRENOMINAL:
+        prev = words[idx - 2]
+    return "m" if prev in _MASCULINE else "f" if prev in _FEMININE else None

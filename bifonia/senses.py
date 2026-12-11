@@ -378,6 +378,9 @@ def court_cue(words: list, idx: int) -> bool:
     return _next(words, idx) in _COURT_PLURAL_CUES or _next2(words, idx) in _COURT_PLURAL_CUES
 
 
+_ARTICLES_AND_UM = frozenset({"o", "a", "os", "as", "um", "uma", "uns", "umas"})
+
+
 def mould_purpose_verb(words: list, idx: int) -> bool:
     """Return True for "formas para" and a verb of `bake_purpose.voc` ("formas para assar"): the
     singular rule reads it as the mould, and the plural does not take that evidence."""
@@ -385,9 +388,20 @@ def mould_purpose_verb(words: list, idx: int) -> bool:
 
 
 def mould_plural_cue(words: list, idx: int) -> bool:
-    """Return True for "formas de/para" and a noun of `bakeware.voc`: "em formas de gelo" is a
-    plural of the mould, not the idiom "em forma de". A verb ("formas de fazer") gives no cue."""
-    return _next(words, idx) in {"de", "para"} and _next2(words, idx) in _BAKEWARE
+    """Return True for "formas de/para" and a noun of `bakeware.voc`, or "formas para" and a verb of
+    `bake_purpose.voc` and then a noun of `bakeware.voc` ("formas para assar bolos"). "em formas de
+    gelo" is a plural of the mould, not the idiom "em forma de". A verb alone ("formas de fazer")
+    gives no cue."""
+    if _next(words, idx) in {"de", "para"} and _next2(words, idx) in _BAKEWARE:
+        return True
+    return _next(words, idx) == "para" and _next2(words, idx) in _BAKE_PURPOSE and _baked_noun_after(words, idx + 3)
+
+
+def _baked_noun_after(words: list, start: int) -> bool:
+    """Return True when the token at *start*, or the one after an article, is a noun of `bakeware.voc`."""
+    if start < len(words) and _strip(words[start]) in _ARTICLES_AND_UM:
+        start += 1
+    return start < len(words) and _strip(words[start]) in _BAKEWARE
 
 
 def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: bool) -> bool:
