@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0a1](https://github.com/TigreGotico/bifonia/tree/1.3.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a3...1.3.0a1)
+
+**Merged pull requests:**
+
+- feat: the plural of a noun pair in -a or -e gets the reading of its sense [\#259](https://github.com/TigreGotico/bifonia/pull/259) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a3](https://github.com/TigreGotico/bifonia/tree/1.2.0a3) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a2...1.2.0a3)
@@ -393,10 +401,6 @@
 ## [0.7.6a1](https://github.com/TigreGotico/bifonia/tree/0.7.6a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.5a1...0.7.6a1)
-
-**Merged pull requests:**
-
-- fix: state nouns without a suffix keep the 1sg verb before "de" [\#127](https://github.com/TigreGotico/bifonia/pull/127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.5a1](https://github.com/TigreGotico/bifonia/tree/0.7.5a1) (2026-11-30)
 
