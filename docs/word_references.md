@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: the IPA, senses and cues of each of the 159 roster words
-source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/infopedia_pt.csv`
+source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/plural_forms.csv`, `bifonia/data/infopedia_pt.csv`
 generated: no
-verify: python -m pytest -q tests/test_infopedia.py
+verify: python scripts/gen_plural_forms.py --check && python -m pytest -q tests/test_infopedia.py tests/test_plural_forms.py
 see: `docs/usage.md`, `README.md`
 -->
 
@@ -640,6 +640,30 @@ The noun is the default of *controlo*, *reembolso*, *concerto*, *endereço* and 
 *demos* has two verb senses, so a resolver reads the clause (`bifonia/senses.py`). The present subjunctive needs a trigger: a word of `demos_subjunctive_direct.voc` right before it (*talvez demos*, *embora demos*), or *que* after a word of `demos_subjunctive_before_que.voc` (*para que demos*, *é preciso que demos*, *a fim de que demos*). *nós*, *não*, *nunca*, *também* and *sempre* may stand between. Every other *demos* is the preterite (*ontem demos*, *disse que demos*). The hortative *Demos graças* and *Não demos importância* read as the preterite, because nothing in the sentence tells them from it.
 
 For *pesa*, *olha* and *solta* the verb is the default, and the noun or adjective needs a cue: a determiner or an adjective right before it (*a pesa de ferro*, *uma olha podrida*, *à solta*), a copula or *estar*, *ficar* or *andar* before the adjective (*a corda está solta*), or a noun before it (*pedras soltas*). The plural forms *pesas*, *olhas* and *soltas* follow the same pairs, with the plural noun read as the singular. Every reading is marked in both lects: the verb is open (*pésa*, *ólha*, *sólta*) and the noun or adjective is closed (*pêsa*, *ôlha*, *sôlta*). The unmarked rules of orthography2ipa read a bare *pesa* or *solta* closed in pt-BR and open in pt-PT, and a bare *olha* closed in both lects. After a noun, *solta* is the verb when a content word that is no preposition, adverb or verb form, an article (*o*, *os*, *as*, *a*, *um*, *uma*, *uns*, *umas*) or an enclitic follows (*o gato solta pêlo*, *a torre solta uma nuvem*, *solta-se*), when *se*, *me*, *te*, *lhe*, *nos* or *vos* stands before it (*o fio que se solta*), and when a subordinator (*quando*, *que*, *se*, *enquanto*, *porque*, *mal*, *caso*, *embora*) opens the clause with a subject noun before *solta* (*quando a haste solta*). Between commas, or before *e* and an adjective, it is the adjective (*a menina, solta e feliz, corria*). *soltas* is the adjective unless *tu* or a proclitic or enclitic marks the verb. Limit: a subject noun and *solta* with no subordinator before them and a function word after them (*o cavalete solta de vez*) read as the adjective.
+
+## Plural forms of noun pairs
+
+`bifonia/data/plural_forms.csv` holds the plural of each roster word that meets these conditions:
+
+- The word ends in *-a* or *-e*.
+- At least one of its senses is a noun or an adjective.
+- Its regular plural (the word and *s*) is not a roster word.
+
+The table has 12 plural forms in 28 rows: *bolas*, *cercas*, *cortes*, *formas*, *forças*, *interesses*, *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. `python scripts/gen_plural_forms.py` writes it, and `python scripts/gen_plural_forms.py --check` fails when the committed table differs from the script output. The rows have the columns of the roster, and their `status` is `generated`.
+
+A plural takes each noun or adjective sense of its singular, with the same sense name. A verb-only sense of the singular does not go to the plural. The IPA is the IPA of the singular and the plural ending *ʃ*, the same rule as in the roster rows of *pesas*, *olhas* and *soltas*. The mark is the mark of the singular sense and an *s* (*fórmas*, *fôrmas*). A lect override of the singular (`data/lect_overrides.csv`, `data/lect_sense_marks.csv`) reaches the plural with an *s* too.
+
+The sense of a plural comes from the rules of its singular. `guess_sense`, `guess_pos` and `add_extra_diacritics` read the sentence in a copy where the plural is its singular. In this copy the determiners in the two tokens before the plural are singular too (*as* is *a*, *dos* is *do*, *estas* is *esta*; `bifonia/plurals.py`). A rule that keys on a singular determiner then applies to the plural with no change. *As formas de bolo no forno* gives the mould, as *a forma de bolo no forno* does. *Os cortes de carne* gives the cut, as *o corte de carne* does.
+
+When the singular rules read a verb sense, `guess_sense` gives `None`, `add_extra_diacritics` leaves the plural unmarked, and `disambiguate` raises `ValueError`. *Tu somas os valores* is an example.
+
+Limits:
+
+- Masculine words in *-o* have no plural form in the table. A closed stressed *o* can open in the plural (*jogo*, *jogos*; *porto*, *portos*; *olho*, *olhos*), so the plural does not take the vowel of the singular. Such a plural needs its own source.
+- Words that end in a consonant have no plural form in the table.
+- *estes* has no form in the table. It is the demonstrative, with a closed *e*.
+- Each of the 12 plural forms is also a verb form of a lemma (*cortes* is a form of *cortar*, *somas* of *somar*). The singular rules decide between the noun and the verb. A verb context that no singular rule recognises gets the mark of the noun.
+- No row of `bifonia/data/corpus.jsonl` has a plural form as its word. The plural rows have no measured accuracy.
 
 ---
 [← Lects](lects.md) · [Index](index.md)
