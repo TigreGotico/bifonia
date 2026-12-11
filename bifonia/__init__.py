@@ -20,13 +20,14 @@ Quick start::
 import re
 
 from bifonia.data import (
-    ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, POS_SENSES, SENSE_POS, context_free_marks,
-    lect_overrides, lect_sense_marks,
+    ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, PLURAL_DEFAULT, PLURAL_OF, PLURAL_VERB, PLURAL_VERB_ONLY, POS_SENSES, SENSE_POS,
+    context_free_marks, lect_overrides, lect_sense_marks,
 )
+from bifonia.plurals import governing_gender, second_person, singular_context
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
-from bifonia.scoring import guess_pos as _scoring_guess_pos
-from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, resolve_sense as _resolve_sense
+from bifonia.scoring import guess_pos as _scoring_guess_pos, pos_with_evidence
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, mould_purpose_verb, resolve_sense as _resolve_sense, sense_evidence
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -109,8 +110,9 @@ def disambiguate(words: list, idx: int, pos: str = None, sense: str = None,
     *postag* goes to :func:`guess_sense` as the external-tagger hint; *sense*
     overrides it.
 
-    Raises ValueError if the word is not a known homograph, and KeyError if
-    *sense* has no IPA for the word.
+    Raises ValueError if the word is not a known homograph, or is a generated plural
+    that the context reads as a verb form (:func:`guess_sense` gives None), and KeyError
+    if *sense* has no IPA for the word.
     """
     raw = words[idx]
     token = _strip_edge(raw)
@@ -120,6 +122,8 @@ def disambiguate(words: list, idx: int, pos: str = None, sense: str = None,
 
     if sense is None:
         sense = guess_sense(words, idx, pos=pos, postag=postag)
+        if sense is None:
+            raise ValueError(f"{raw!r} reads as a verb form here, and the table lists no verb sense of a plural")
     return HOMOGRAPHS[word][sense]
 
 
@@ -470,6 +474,12 @@ _DIACRITIZED: dict = {
 }
 
 
+# The plural of a generated plural row is written with the mark of its singular and an s.
+_DIACRITIZED.update({(plural, sense): _DIACRITIZED[(PLURAL_OF[plural], sense)] + "s"
+                     for plural, senses in HOMOGRAPHS.items() if plural in PLURAL_OF
+                     for sense in senses if (PLURAL_OF[plural], sense) in _DIACRITIZED})
+
+
 # Diacritized form → base word, and → its senses (one form can serve several:
 # "chôco" is addled or cuttlefish). They read pre-AO1990 and marked input.
 _DIACRITIZED_TO_BASE:   dict = {v: k[0] for k, v in _DIACRITIZED.items()}
@@ -480,6 +490,51 @@ _DIACRITIZED_TO_SENSES: dict = {
 
 
 _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
+
+
+def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, postag: str) -> str | None:
+    """Return the sense of the generated plural *base* at *idx*, or None.
+
+    A second-person frame makes the form the verb of its singular (None when the singular has no
+    verb sense that the form shares). Otherwise the singular rules read a copy of the sentence
+    where the plural is singular. Their sense counts only when a rule or cue chose it; with no
+    evidence the plural takes its PLURAL_DEFAULT, or None when it has none. A verb-only sense
+    counts as no evidence outside the second-person frame.
+    """
+    if second_person(words, idx):
+        return PLURAL_VERB.get(base)
+    singular = PLURAL_OF[base]
+    if base == "cortes":
+        gender = governing_gender(words, idx)
+        if gender == "m":
+            return "cut"
+        if gender == "f" or court_cue(words, idx):
+            return "court"
+    if base == "formas":
+        if mould_plural_cue(words, idx):
+            return "mould"
+        if mould_purpose_verb(words, idx):
+            return PLURAL_DEFAULT.get(base)
+    copy = singular_context(words, idx, singular)
+    sense = guess_sense(copy, idx, pos=pos, proper=proper, postag=postag)
+    if (base, sense) in PLURAL_VERB_ONLY or sense not in HOMOGRAPHS[base]:
+        return PLURAL_DEFAULT.get(base)
+    if pos is not None or postag is not None or _rule_evidence(copy, idx, singular, proper):
+        return sense
+    return PLURAL_DEFAULT.get(base)
+
+
+def _rule_evidence(copy: list, idx: int, singular: str, proper: bool) -> bool:
+    """Return True when the model or a rule, not a fallback, chose the sense of *singular*."""
+    model = SenseModel.load()
+    bare = list(copy)
+    bare[idx] = singular
+    if not proper and model.has(singular) and model.route(singular) == "model" \
+            and model.margin(singular, bare, idx) >= model.margin_tau(singular):
+        return True
+    tail = copy[idx][len(singular):]
+    pos, pos_evidence = pos_with_evidence(bare, idx, proper=proper, tail=tail)
+    return sense_evidence(singular, copy, idx, pos, pos_evidence)
 
 
 def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
@@ -496,6 +551,11 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     mid-sentence capitalised token (:func:`proper_flags`): it biases the NOUN
     reading and skips the model. Otherwise the learned model decides when it
     routes the word to itself with enough margin, and the rules decide the rest.
+
+    A generated plural (``data/plural_forms.csv``: *bolas*, *formas*, *cortes*) is read
+    through its singular: the plural and the determiners before it are written singular,
+    and the singular rules choose the sense. When that sense is a verb sense, which no
+    plural row holds, the result is None.
     """
     raw = words[idx]
     token = _strip_edge(raw)
@@ -512,6 +572,8 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     if senses:
         sense = guess_sense(normalised, idx, pos=pos, proper=proper, postag=postag)
         return sense if sense in senses else senses[0]
+    if base in PLURAL_OF:
+        return _plural_sense(words, idx, base, pos, proper, postag)
     if postag is not None:
         cands = POS_SENSES.get(base, {}).get(_UPOS_NORM.get(postag, postag))
         if cands and len(cands) == 1:
@@ -558,6 +620,11 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
     base = _DIACRITIZED_TO_BASE.get(token, token)
     if base not in AMBIGUOUS_WORDS:
         return None
+    if base in PLURAL_OF:
+        sense = guess_sense(words, idx, proper=proper)
+        if sense is not None:
+            return SENSE_POS[base][sense]
+        return guess_pos(singular_context(words, idx, PLURAL_OF[base]), idx, proper=proper)
     if token in _DIACRITIZED_TO_SENSES or base in _CUE_ONLY:
         return SENSE_POS[base][guess_sense(words, idx, proper=proper)]
     if base != raw:
@@ -640,13 +707,18 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     replacements = {}
     for i, word in enumerate(words):
         base = _strip_edge(word)
+        stem = PLURAL_OF.get(base, base)
+        ending = base[len(stem):]
         if base not in AMBIGUOUS_WORDS:
             diacritized = marks.get(base)
-        elif base in overrides:
-            diacritized = overrides[base]
+        elif stem in overrides:
+            diacritized = overrides[stem] and overrides[stem] + ending
         else:
-            key = (base, guess_sense(words, i, proper=caps[i]))
-            diacritized = sense_marks.get(key, _DIACRITIZED.get(key))
+            sense = guess_sense(words, i, proper=caps[i])
+            if (stem, sense) in sense_marks:
+                diacritized = sense_marks[(stem, sense)] and sense_marks[(stem, sense)] + ending
+            else:
+                diacritized = _DIACRITIZED.get((base, sense))
         if diacritized:
             replacements[i] = diacritized
     if not replacements:

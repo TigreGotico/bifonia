@@ -234,7 +234,7 @@ def _load_data_with(tmp_path, extra_rows):
     appended to context_free_marks.csv."""
     package = Path(bifonia.data.__file__).parent
     (tmp_path / "data").mkdir()
-    for name in ("heterophonic_homographs.csv", "lect_overrides.csv", "lect_sense_marks.csv"):
+    for name in ("heterophonic_homographs.csv", "plural_forms.csv", "lect_overrides.csv", "lect_sense_marks.csv"):
         shutil.copy(package / "data" / name, tmp_path / "data")
     rows = (package / "data" / "context_free_marks.csv").read_text(encoding="utf-8")
     (tmp_path / "data" / "context_free_marks.csv").write_text(rows + extra_rows, encoding="utf-8")
