@@ -49,6 +49,9 @@ with _CSV.open(encoding="utf-8") as fh:
 # singular. The scorer tables (POS_SENSES, DEFAULT_POS) keep the roster words only, because the
 # rules read a plural through its singular.
 PLURAL_OF: dict = {}
+PLURAL_DEFAULT: dict = {}     # plural → the sense it takes when no rule or cue fired
+PLURAL_VERB: dict = {}        # plural → the sense of its second-person verb form
+PLURAL_VERB_ONLY: set = set()  # (plural, sense) rows that hold a verb form and no noun
 with _PLURAL_CSV.open(encoding="utf-8") as fh:
     for row in csv.DictReader(fh):
         w, s = row["word"], row["sense"]
@@ -57,6 +60,12 @@ with _PLURAL_CSV.open(encoding="utf-8") as fh:
         HOMOGRAPHS.setdefault(w, {})[s] = row["ipa"]
         SENSE_POS.setdefault(w, {})[s] = poses[0]
         SENSE_POSES.setdefault(w, {})[s] = poses
+        if row["default"]:
+            PLURAL_DEFAULT[w] = s
+        if "VERB" in poses:
+            PLURAL_VERB[w] = s
+        if poses == ("VERB",):
+            PLURAL_VERB_ONLY.add((w, s))
 
 AMBIGUOUS_WORDS: set = set(HOMOGRAPHS)
 

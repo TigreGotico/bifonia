@@ -334,14 +334,20 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     DEFAULT_POS wins. *tail* is the punctuation that the caller stripped off
     the target.
     """
+    return pos_with_evidence(words, idx, proper, tail)[0]
+
+
+def pos_with_evidence(words: list, idx: int, proper: bool = False, tail: str = "") -> tuple:
+    """Return (POS, evidence) of :func:`guess_pos`. The evidence is False when the POS is the
+    DEFAULT_POS of a word with no positive score or with a tie, and True when a rule decided."""
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
-        return DEFAULT_POS.get(word, "NOUN")
+        return DEFAULT_POS.get(word, "NOUN"), False
     if word == "forma" and forma_is_shape_construction(words, idx):
-        return "VERB"
+        return "VERB", True
     if word == "forma" and forma_is_mould_compound(words, idx):
-        return "NOUN"
+        return "NOUN", True
     # A clause-initial preposition never takes a comma ("Para, todos!"); inside a
     # clause a parenthesis can follow it ("dias para, então, ser usado").
     no_adp = tail == "," and (idx == 0 or words[idx - 1][-1:] in ".!?:")
@@ -353,9 +359,9 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # A first word before a name is the preposition: "Pelo Pedro", "Para Maria",
     # and so is its repeat in a correlative pair: "Pelo Sim Pelo Não".
     if not no_adp and proper and word in ADP_IPA and (idx == 0 or _prev2(words, idx) == word):
-        return "ADP"
+        return "ADP", True
     if word in NOUNS_IPA and word in VERBS_IPA and _repeated_list_noun(words, idx):
-        return "NOUN"
+        return "NOUN", True
     # Corpus-frequency priors, small enough that any context signal overrides them.
     bias = BASE_SCORE.get(word, {})
 
@@ -380,14 +386,14 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     # "pelo" is the verb only before an article ("Primeiro pelo o tomate"): "pelo fim" is por + o.
     if "VERB" in scores and not proper and (word in _ADVERB_VERB_WORDS and adverb_cue(words, idx, tail)
                              and (word != "pelo" or _next(words, idx) in _ARTICLES)):
-        return "VERB"
+        return "VERB", True
 
     best_score = max(scores.values())
     if best_score <= 0:
         default = DEFAULT_POS.get(word, "NOUN")
-        return default if default != "ADP" or not no_adp else max(scores, key=scores.get)
+        return (default if default != "ADP" or not no_adp else max(scores, key=scores.get)), False
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:
-        return winners[0]
-    return DEFAULT_POS.get(word, winners[0])
+        return winners[0], True
+    return DEFAULT_POS.get(word, winners[0]), False

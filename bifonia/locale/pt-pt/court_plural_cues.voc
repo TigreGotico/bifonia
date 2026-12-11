@@ -1,0 +1,21 @@
+# court_plural_cues.voc — Words right after a plural "cortes" (or after "do/da/de" and then the
+# word) that mark the royal courts or the parliament, closed-o NOUN. They are the evidence for the
+# court sense of the plural, because a feminine article alone does not tell it: "as cortes" is
+# court or cut. Singular rules do not read this list.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+reino
+reinos
+rei
+reis
+rainha
+reais
+régias
+europeias
+ibéricas
+medievais
+portuguesas
+espanholas
+gerais
+constituintes

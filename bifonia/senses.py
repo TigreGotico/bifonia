@@ -1,7 +1,7 @@
 """Narrow a guessed POS to one meaning slug."""
 
 from bifonia.cues import SENSE_CUES
-from bifonia.data import AUX_VERBS, DEFAULT_POS, DET, POS_SENSES
+from bifonia.data import AUX_VERBS, DEFAULT_POS, DET, POS_SENSES, SENSE_POS
 from bifonia.text import (
     cue_score as _cue_score, fold as _fold, folded as _folded, is_own as _is_own,
     rivals as _rivals, strip_punct as _strip,
@@ -28,8 +28,8 @@ _SEDE_PLACE_PREPS = {"em", "no", "na", "nos", "nas"}
 _SEDE_ABSTRACT = ("ção", "são", "mento", "dade", "ência", "ância", "ismo", "tude")
 
 
-def _resolve_sede(words: list, idx: int) -> str:
-    """Return SEAT (HQ, open ɛ) or THIRST (closed e) for "sede".
+def _sede_scores(words: list, idx: int) -> tuple:
+    """Return the (seat, thirst) scores of "sede".
 
     Both senses are nouns. The preposition frame is the strongest cue ("sede de
     X" → thirst, "sede da/do X" → seat), with the sede_*_cues.voc wordlists in
@@ -86,11 +86,13 @@ def _resolve_sede(words: list, idx: int) -> str:
             and not (next_word == "de" and next2 in DET):
         thirst += 6
 
-    if seat > thirst:
-        return "seat"
-    if thirst > seat:
-        return "thirst"
-    return "thirst"
+    return seat, thirst
+
+
+def _resolve_sede(words: list, idx: int) -> str:
+    """Return SEAT (HQ, open ɛ) or THIRST (closed e, also the tie) for "sede"."""
+    seat, thirst = _sede_scores(words, idx)
+    return "seat" if seat > thirst else "thirst"
 
 
 _DE_FORMS = {"de", "do", "da", "dos", "das"}
@@ -281,7 +283,11 @@ def _resolve_molho(words: list, idx: int) -> str:
 
 
 def _resolve_by_cues(word: str, words: list, idx: int) -> str:
-    """Return the sense of *word* whose :data:`bifonia.cues.SENSE_CUES` cue list
+    return _best_by_cues(word, words, idx)[0]
+
+
+def _best_by_cues(word: str, words: list, idx: int) -> tuple:
+    """Return (sense, score) for *word*: the sense whose :data:`bifonia.cues.SENSE_CUES` cue list
     scores highest with :func:`cue_score`, or the rule's default when none scores.
 
     A cue with ``requires_prev`` counts only when the token before the homograph
@@ -303,7 +309,7 @@ def _resolve_by_cues(word: str, words: list, idx: int) -> str:
             score = _cue_score(words, idx, _folded(voc(cue.voc)))
         if score > best_score:
             best, best_score = cue.sense, score
-    return best
+    return best, best_score
 
 
 # Same-POS words whose resolution needs more than a cue competition.
@@ -362,3 +368,34 @@ def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
         return _resolve_by_cues(word, words, idx)
     resolver = _SENSE_RESOLVERS.get(word)
     return resolver(words, idx) if resolver else senses[0]
+
+
+_COURT_PLURAL_CUES = voc("court_plural_cues")
+
+
+def court_cue(words: list, idx: int) -> bool:
+    """Return True when a word of `court_plural_cues.voc` is the next or the second next token."""
+    return _next(words, idx) in _COURT_PLURAL_CUES or _next2(words, idx) in _COURT_PLURAL_CUES
+
+
+def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: bool) -> bool:
+    """Return True when :func:`resolve_sense` chose by a rule or cue, and False when it fell back
+    to the first sense, the default of a cue rule, or a tie. *pos_evidence* is the evidence
+    of the POS from :func:`bifonia.scoring.pos_with_evidence`."""
+    if word in _CUE_ONLY:
+        return SENSE_POS[word][_SENSE_RESOLVERS[word](words, idx)] == "VERB"
+    if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
+        return True
+    senses = POS_SENSES.get(word, {}).get(pos)
+    if not senses:
+        return False
+    if len(senses) == 1:
+        return pos_evidence
+    if word in SENSE_CUES:
+        return _best_by_cues(word, words, idx)[1] > 0
+    if word == "corte":
+        return court_cue(words, idx)
+    if word == "sede":
+        seat, thirst = _sede_scores(words, idx)
+        return seat != thirst
+    return False

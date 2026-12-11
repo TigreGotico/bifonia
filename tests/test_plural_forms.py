@@ -1,5 +1,8 @@
 """The plural of a noun pair in -a or -e gets the reading of its sense."""
 import importlib.util
+import json
+import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -8,10 +11,11 @@ from bifonia import (
     AMBIGUOUS_WORDS, HOMOGRAPHS, add_extra_diacritics, disambiguate, guess_pos, guess_sense,
     is_ambiguous, tokenize,
 )
+from bifonia.data import PLURAL_DEFAULT, SENSE_POS
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERATED_FORMS = 12
-GENERATED_ROWS = 28
+GENERATED_ROWS = 34
 
 
 @pytest.fixture(scope="module")
@@ -34,9 +38,7 @@ def _sense(sentence, word):
     ("formas", "forma", "As formas do bolo.", "A forma do bolo."),
     ("formas", "forma", "As formas de bolo no forno.", "A forma de bolo no forno."),
     ("cortes", "corte", "Os cortes de carne.", "O corte de carne."),
-    ("cortes", "corte", "As cortes de Lisboa.", "A corte de Lisboa."),
     ("sedes", "sede", "As sedes das empresas.", "A sede da empresa."),
-    ("sedes", "sede", "As sedes de poder.", "A sede de poder."),
 ])
 def test_the_plural_takes_the_sense_of_the_singular_in_the_same_frame(plural, singular, plural_text, singular_text):
     assert _sense(plural_text, plural) == _sense(singular_text, singular)
@@ -78,15 +80,10 @@ def test_a_plural_that_is_a_headword_keeps_its_rows(gen):
     assert HOMOGRAPHS["pesas"]["weights"] == "ˈpezɐʃ"
 
 
-def test_a_verb_only_sense_does_not_go_to_the_plural():
-    assert "add" not in HOMOGRAPHS["somas"] and "force" not in HOMOGRAPHS["forças"]
-    assert set(HOMOGRAPHS["somas"]) == {"sum"}
-
-
-def test_a_plural_that_reads_as_a_verb_form_is_left_unmarked():
-    sentence = "Tu somas os valores."
-    assert guess_sense(tokenize(sentence), 1) is None
-    assert add_extra_diacritics(sentence) == sentence
+def test_a_verb_only_sense_is_no_evidence_outside_a_second_person_frame():
+    assert HOMOGRAPHS["somas"]["add"] == "ˈsɔmɐʃ"
+    assert add_extra_diacritics("Os valores somas são grandes.") == "Os valores somas são grandes."
+    assert guess_sense(tokenize("Os valores somas são grandes."), 2) is None
 
 
 def test_the_demonstrative_estes_is_not_a_plural_headword():
@@ -97,8 +94,89 @@ def test_the_lect_override_of_the_singular_reaches_the_plural():
     assert add_extra_diacritics("As somas são grandes.", "pt-BR") == "As sômas são grandes."
 
 
-def test_the_plural_of_a_noun_follows_the_class_of_the_singular_frame():
-    assert guess_pos(tokenize("As bolas são azuis."), 1) == guess_pos(tokenize("A bola é azul."), 1)
+@pytest.mark.parametrize("sentence, plural", [
+    ("As bolas são azuis.", "bolas"), ("Os cortes.", "cortes"), ("Comprei umas formas novas.", "formas"),
+    ("Rolas e pombas.", "rolas"), ("Tu somas os valores.", "somas"), ("Tu formas uma boa equipa.", "formas"),
+])
+def test_the_pos_is_the_pos_of_the_row_of_the_chosen_sense(sentence, plural):
+    words = tokenize(sentence)
+    idx = [w.strip(".,") for w in words].index(plural)
+    assert guess_pos(words, idx) == SENSE_POS[plural][guess_sense(words, idx)]
+
+
+CUTS = [
+    ("Pelo a perna de porco e faço-lhe cortes.", "Pélo a perna de porco e faço-lhe córtes."),
+    ("Aos cortes orçamentais.", "Aos córtes orçamentais."),
+    ("Os cortes significativos.", "Os córtes significativos."),
+    ("Antes de fazer o sumo natural, pelo o abacaxi com cortes precisos.",
+     "Antes de fazer o sumo natural, pélo o abacaxi com córtes precisos."),
+    ("Sem cortes nem censura.", "Sem córtes nem censura."),
+    ("Se o nego da câmara municipal anunciar cortes de água, guarda um pouco em casa.",
+     "Se o nêgo da câmara municipal anunciar córtes de água, guarda um pouco em casa."),
+]
+
+
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("sentence, expected", CUTS + [
+    ("As cortes do reino.", "As côrtes do reino."),
+    ("As cortes europeias reuniram-se.", "As côrtes europeias reuniram-se."),
+    ("Cortes medievais administravam o porto.", "Côrtes medievais administravam o pôrto."),
+    ("As cortes.", "As córtes."),
+    ("As sedes.", "As sedes."),
+    ("Tenho sedes.", "Tenho sedes."),
+    ("As sedes das empresas.", "As sédes das empresas."),
+    ("Formas, cortes e torres.", "Fórmas, córtes e tôrres."),
+])
+def test_a_plural_takes_a_sense_on_evidence_or_its_default(sentence, expected, lect):
+    assert add_extra_diacritics(sentence, lect) == expected
+
+
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("sentence, expected", [
+    ("Não te interesses por isso.", "Não te interésses por isso."),
+    ("Espero que tu interesses os alunos.", "Espero que tu interésses os alunos."),
+    ("Se tu cercas a casa, ganhas.", "Se tu cércas a casa, ganhas."),
+    ("Quero que tu sedes o doente.", "Quero que tu sedes o doente."),
+    ("Tu bolas um plano.", "Tu bolas um plano."),
+    ("Tu tolas tudo.", "Tu tolas tudo."),
+    ("Tu formas uma boa equipa.", "Tu fórmas uma boa equipa."),
+    ("Não cortes o pão.", "Não córtes o pão."),
+    ("Tu não cortes o pão.", "Tu não córtes o pão."),
+    ("Tu forças a porta.", "Tu fórças a porta."),
+    ("Tu te interesses.", "Tu te interésses."),
+])
+def test_a_second_person_frame_makes_the_plural_a_verb(sentence, expected, lect):
+    assert add_extra_diacritics(sentence, lect) == expected
+
+
+def test_tu_somas_follows_the_lect_override():
+    assert add_extra_diacritics("Tu somas os valores.", "pt-PT") == "Tu sómas os valores."
+    assert add_extra_diacritics("Tu somas os valores.", "pt-BR") == "Tu sômas os valores."
+
+
+def test_a_second_person_form_without_a_verb_sense_has_no_sense():
+    assert guess_sense(tokenize("Tu bolas um plano."), 1) is None
+    assert guess_sense(tokenize("Tu somas os valores."), 1) == "add"
+
+
+def test_a_plural_adjective_after_the_noun_is_no_evidence_against_it():
+    assert _sense("Aos cortes orçamentais.", "cortes") == "cut"
+    assert _sense("Nem o namoro escapou aos cortes orçamentais que fizemos.", "cortes") == "cut"
+
+
+def test_the_defaults_come_from_the_table(gen):
+    assert gen.PLURAL_DEFAULT == PLURAL_DEFAULT
+    assert PLURAL_DEFAULT["cortes"] == "cut" and "sedes" not in PLURAL_DEFAULT
+
+
+def test_the_corpus_marks_of_cortes_are_pinned():
+    marks = Counter()
+    for line in (ROOT / "bifonia" / "data" / "corpus.jsonl").open(encoding="utf-8"):
+        sentence = json.loads(line)["sentence"]
+        if re.search(r"\bcortes\b", sentence, re.I):
+            marked = re.findall(r"\w+", add_extra_diacritics(sentence))
+            marks[marked[[w.lower() for w in re.findall(r"\w+", sentence)].index("cortes")].lower()] += 1
+    assert marks == {"córtes": 57, "côrtes": 5}
 
 
 def test_the_generated_table_is_pinned(gen):

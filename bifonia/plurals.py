@@ -26,3 +26,18 @@ def singular_context(words: list, idx: int, singular: str) -> list:
     for j in range(max(0, idx - _REACH), idx):
         out[j] = SINGULAR_DETERMINER.get(words[j], words[j])
     return out
+
+
+# Fillers that can stand between "tu" and a second-person verb: "tu não cortes", "tu te interesses".
+_FILLERS = frozenset({"não", "já", "também", "nunca", "sempre", "ainda", "te"})
+
+
+def second_person(words: list, idx: int) -> bool:
+    """Return True when the token at *idx* is in a second-person frame: "tu" before it with
+    only fillers between, or "te" or "não" right before it ("não te interesses", "não cortes")."""
+    j = idx - 1
+    if j >= 0 and words[j] in ("te", "não"):
+        return True
+    while j >= 0 and words[j] in _FILLERS:
+        j -= 1
+    return j >= 0 and words[j] == "tu"

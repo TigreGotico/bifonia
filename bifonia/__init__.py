@@ -20,14 +20,14 @@ Quick start::
 import re
 
 from bifonia.data import (
-    ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, PLURAL_OF, POS_SENSES, SENSE_POS,
+    ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, PLURAL_DEFAULT, PLURAL_OF, PLURAL_VERB, PLURAL_VERB_ONLY, POS_SENSES, SENSE_POS,
     context_free_marks, lect_overrides, lect_sense_marks,
 )
-from bifonia.plurals import singular_context
+from bifonia.plurals import second_person, singular_context
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
-from bifonia.scoring import guess_pos as _scoring_guess_pos
-from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, resolve_sense as _resolve_sense
+from bifonia.scoring import guess_pos as _scoring_guess_pos, pos_with_evidence
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, resolve_sense as _resolve_sense, sense_evidence
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -492,6 +492,42 @@ _DIACRITIZED_TO_SENSES: dict = {
 _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
 
 
+def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, postag: str) -> str | None:
+    """Return the sense of the generated plural *base* at *idx*, or None.
+
+    A second-person frame makes the form the verb of its singular (None when the singular has no
+    verb sense that the form shares). Otherwise the singular rules read a copy of the sentence
+    where the plural is singular. Their sense counts only when a rule or cue chose it; with no
+    evidence the plural takes its PLURAL_DEFAULT, or None when it has none. A verb-only sense
+    counts as no evidence outside the second-person frame.
+    """
+    if second_person(words, idx):
+        return PLURAL_VERB.get(base)
+    singular = PLURAL_OF[base]
+    if base == "cortes" and court_cue(words, idx):
+        return "court"
+    copy = singular_context(words, idx, singular)
+    sense = guess_sense(copy, idx, pos=pos, proper=proper, postag=postag)
+    if (base, sense) in PLURAL_VERB_ONLY or sense not in HOMOGRAPHS[base]:
+        return PLURAL_DEFAULT.get(base)
+    if pos is not None or postag is not None or _rule_evidence(copy, idx, singular, proper):
+        return sense
+    return PLURAL_DEFAULT.get(base)
+
+
+def _rule_evidence(copy: list, idx: int, singular: str, proper: bool) -> bool:
+    """Return True when the model or a rule, not a fallback, chose the sense of *singular*."""
+    model = SenseModel.load()
+    bare = list(copy)
+    bare[idx] = singular
+    if not proper and model.has(singular) and model.route(singular) == "model" \
+            and model.margin(singular, bare, idx) >= model.margin_tau(singular):
+        return True
+    tail = copy[idx][len(singular):]
+    pos, pos_evidence = pos_with_evidence(bare, idx, proper=proper, tail=tail)
+    return sense_evidence(singular, copy, idx, pos, pos_evidence)
+
+
 def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
                 postag: str = None) -> str | None:
     """Return the most likely meaning slug for the ambiguous word at *idx*, or
@@ -528,9 +564,7 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
         sense = guess_sense(normalised, idx, pos=pos, proper=proper, postag=postag)
         return sense if sense in senses else senses[0]
     if base in PLURAL_OF:
-        singular = singular_context(words, idx, PLURAL_OF[base])
-        sense = guess_sense(singular, idx, pos=pos, proper=proper, postag=postag)
-        return sense if sense in HOMOGRAPHS[base] else None
+        return _plural_sense(words, idx, base, pos, proper, postag)
     if postag is not None:
         cands = POS_SENSES.get(base, {}).get(_UPOS_NORM.get(postag, postag))
         if cands and len(cands) == 1:
@@ -577,10 +611,13 @@ def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
     base = _DIACRITIZED_TO_BASE.get(token, token)
     if base not in AMBIGUOUS_WORDS:
         return None
+    if base in PLURAL_OF:
+        sense = guess_sense(words, idx, proper=proper)
+        if sense is not None:
+            return SENSE_POS[base][sense]
+        return guess_pos(singular_context(words, idx, PLURAL_OF[base]), idx, proper=proper)
     if token in _DIACRITIZED_TO_SENSES or base in _CUE_ONLY:
         return SENSE_POS[base][guess_sense(words, idx, proper=proper)]
-    if base in PLURAL_OF:
-        return guess_pos(singular_context(words, idx, PLURAL_OF[base]), idx, proper=proper)
     if base != raw:
         normalised = list(words)
         normalised[idx] = base
