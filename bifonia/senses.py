@@ -99,6 +99,7 @@ def _resolve_sede(words: list, idx: int) -> str:
 
 _DE_FORMS = {"de", "do", "da", "dos", "das"}
 _PUNCT_END = ".,;:!?"
+_INFINITIVE_END = ("ar", "er", "ir", "or")
 _CARDINALS = {"norte", "sul", "oeste", "leste"}
 _EAST_PREPS = {"ao", "do", "no", "pelo", "num"}
 _EAST_NEXT_PREPS = {"durante", "até", "em", "com", "para", "ao", "à", "sem"}
@@ -240,6 +241,22 @@ _LOGO_NOUN_NEXT = voc("logo_noun_next")
 _LOGO_OWNERS = voc("logo_owner_nouns")
 
 
+_LOGO_LIST_NOUNS = voc("logo_list_nouns")
+
+
+def _in_design_list(words: list, idx: int) -> bool:
+    """Return True when the word is coordinated with a noun of `logo_list_nouns.voc`: after it
+    with a comma or "e" between ("paleta, logo e fontes"), or before it ("logo, nome e slogan",
+    "logo e cores"). An adverb takes no coordination with a noun."""
+    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
+    if idx and (words[idx - 1][-1] == "," and prev_word in _LOGO_LIST_NOUNS
+                or prev_word == "e" and prev2 in _LOGO_LIST_NOUNS):
+        return True
+    next_word = _next(words, idx)
+    return (words[idx][-1] == "," and next_word in _LOGO_LIST_NOUNS
+            or next_word == "e" and _next2(words, idx) in _LOGO_LIST_NOUNS)
+
+
 def _resolve_logo(words: list, idx: int) -> str:
     """Return "logotype" (the clipping of logotipo) with a determiner, a possessive or a
     contracted preposition right before the word, an adjective of the logotype after it, or an
@@ -254,6 +271,8 @@ def _resolve_logo(words: list, idx: int) -> str:
         return "logotype"
     if bare and next_word in _DE_FORMS and _next2(words, idx) in _LOGO_OWNERS:
         return "logotype"
+    if _in_design_list(words, idx):
+        return "logotype"
     return "soon"
 
 
@@ -263,6 +282,8 @@ _META_SUBJECTS = voc("meta_subject_clitics")
 _META_OBJECTS = voc("meta_imperative_objects")
 _META_ADVERBS = voc("meta_verb_adverbs")
 _META_NOUN_NEXT = voc("meta_noun_next") | _COPULA
+_META_DEMONSTRATIVES = voc("meta_imperative_demonstratives")
+_QUE_NOT_CONJUNCTION = voc("que_not_conjunction_before")
 
 
 def _clause_start(words: list, idx: int) -> bool:
@@ -282,25 +303,47 @@ def _subject_of_que(words: list, idx: int) -> bool:
     return False
 
 
+def meta_verb_frame(words: list, idx: int) -> bool:
+    """Return True when the form of "meta" at *idx* is a verb form by its frame alone.
+
+    - "que" stands right before it, no sentence starts there, and the word before "que" is a word
+      of `meta_verb_before_que.voc` (a conjunction or a verb of wish or order: "Espero que meta
+      juízo"), an enclitic ("disse-lhe que meta"), or any word but one of
+      `que_not_conjunction_before.voc` when an article follows the form ("que meta o dedo").
+    - It opens a clause before a word of `meta_imperative_demonstratives.voc` ("Meta isso na
+      cabeça"), or, after a comma, a semicolon or a colon, before an article ("a equipa: meta
+      mais empenho" is not covered, "olhe, meta a bagagem" is).
+    - A mark on the form leaves the noun.
+    """
+    if words[idx] != _strip(words[idx]):
+        return False
+    next_word = _next(words, idx)
+    if _prev(words, idx) == "que" and idx > 1 and words[idx - 2][-1] not in _PUNCT_END:
+        before = _prev2(words, idx)
+        return before in _META_BEFORE_QUE or before.startswith("-") \
+            or before not in _QUE_NOT_CONJUNCTION and next_word in _META_OBJECTS
+    if idx == 0 or words[idx - 1][-1] in ".,;:!?":
+        return next_word in _META_DEMONSTRATIVES or (idx > 0 and words[idx - 1][-1] in ",;:"
+                                                      and next_word in _META_OBJECTS)
+    return False
+
+
 def _resolve_meta(words: list, idx: int) -> str:
     """Return "put_subj" (the present subjunctive or formal imperative of meter, closed e) when
     one of these holds, and "goal" (open e) otherwise:
 
     - a subject pronoun, a clitic, a trigger of `meta_subjunctive_triggers.voc` or a word of
       `meta_verb_adverbs.voc` stands right before it;
-    - "que" follows a word of `meta_verb_before_que.voc` and stands right before it;
     - "que" and a subject of one or two tokens stand before it, and no word of
       `meta_noun_next.voc` and no copula follows;
-    - an enclitic follows it;
+    - an enclitic follows it, or `meta_verb_frame` holds;
     - it opens a clause before an article of `meta_imperative_objects.voc`.
     """
     prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
-    if enclitic_after(words, idx):
+    if enclitic_after(words, idx) or meta_verb_frame(words, idx):
         return "put_subj"
     if idx and words[idx - 1][-1] not in _PUNCT_END:
         if prev_word in _META_SUBJECTS | _META_TRIGGERS | _META_ADVERBS:
-            return "put_subj"
-        if prev_word == "que" and prev2 in _META_BEFORE_QUE:
             return "put_subj"
     bare = words[idx] == _strip(words[idx])
     if _clause_start(words, idx) and bare and _next(words, idx) in _META_OBJECTS:
@@ -326,7 +369,8 @@ def _resolve_percebe(words: list, idx: int) -> str:
     prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
     bare = words[idx] == _strip(words[idx])
     if idx and words[idx - 1][-1] not in _PUNCT_END:
-        if prev_word in _PERCEBE_NOUN_PREV and prev2 not in _PERCEBE_VERB_SUBJECTS:
+        if prev_word in _PERCEBE_NOUN_PREV and (prev2 not in _PERCEBE_VERB_SUBJECTS
+                                                  or _next(words, idx) in _COPULA | AUX_VERBS):
             return "barnacle"
         if prev_word in _PERCEBE_FOOD_VERBS:
             return "barnacle"

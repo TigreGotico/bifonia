@@ -28,8 +28,8 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 
 | Metric | Value |
 |--------|-------|
-| Total sentences (`bifonia/data/corpus.jsonl`) | 194,199 |
-| Train / test split (`hf/`) | 155,499 / 38,700 |
+| Total sentences (`bifonia/data/corpus.jsonl`) | 194,198 |
+| Train / test split (`hf/`) | 155,498 / 38,700 |
 | Ambiguous words | 162 |
 | Senses with sentences | 350 of the 362 in `heterophonic_homographs.csv` |
 | Sentences per sense (median / minimum) | 569 / 1 |
@@ -128,7 +128,7 @@ for i, w in enumerate(words):
 
 Three datasets on the Hub. Each record has the fields `word`, `sense`, `pos`, `ipa` and `sentence`:
 
-- [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic split for training and synthetic evaluation. The Hub copy holds 124,519 train and 30,987 test sentences over 132 words. The committed `hf/` split holds 155,499 train and 38,700 test sentences over 162 words. It is a different split. The dataset adds the `diacritized` and `diacritized_sentence` fields.
+- [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic split for training and synthetic evaluation. The Hub copy holds 124,519 train and 30,987 test sentences over 132 words. The committed `hf/` split holds 155,498 train and 38,700 test sentences over 162 words. It is a different split. The dataset adds the `diacritized` and `diacritized_sentence` fields.
 - [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real Wikipedia and web sentences over 110 words, labelled by language-model agents, some labels corrected from cited dictionary sources (Priberam, Infopédia). The rules were developed on these sentences, so it is a regression set, not a held-out set. Licensed CC-BY-SA-4.0. `scripts/benchmark_ood.py` evaluates against it.
 - [`TigreGotico/bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 real, sense-balanced sentences over 40 words, with a `source` field. Language-model agents labelled the sentences, and some labels were corrected from cited dictionary sources (Priberam, Infopédia). The rules were developed on these sentences, so it is a regression set, not a held-out set. No script in this repository evaluates against it.
 

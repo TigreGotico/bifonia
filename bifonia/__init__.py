@@ -27,7 +27,7 @@ from bifonia.plurals import governing_gender, second_person, singular_context
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos, pos_with_evidence
-from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, mould_purpose_verb, resolve_sense as _resolve_sense, sense_evidence
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, meta_verb_frame, mould_purpose_verb, resolve_sense as _resolve_sense, sense_evidence
 from bifonia.version import VERSION_STR
 from bifonia.vocab import voc
 
@@ -517,6 +517,8 @@ def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, post
             return "cut"
         if gender == "f" or court_cue(words, idx):
             return "court"
+    if base == "metas" and meta_verb_frame(words, idx):
+        return PLURAL_VERB[base]
     if base == "formas":
         if mould_plural_cue(words, idx):
             return "mould"

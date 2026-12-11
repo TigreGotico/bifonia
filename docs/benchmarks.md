@@ -65,9 +65,9 @@ The script scores the train, test and full splits of the synthetic corpus, then 
 <!-- results:synthetic -->
 | split | n | rules (free) | most-common | Naive-Bayes | perceptron | ensemble |
 |---|---|---|---|---|---|---|
-| train | 155,499 | 93.56% | 52.58% | 79.60% | 79.86% | 93.62% |
-| test | 38,700 | 93.53% | 52.60% | 79.33% | 79.51% | 93.60% |
-| full | 194,199 | 93.55% | 52.58% | 79.54% | 79.79% | 93.62% |
+| train | 155,498 | 93.58% | 52.58% | 79.60% | 79.86% | 93.65% |
+| test | 38,700 | 93.57% | 52.60% | 79.33% | 79.51% | 93.65% |
+| full | 194,198 | 93.58% | 52.58% | 79.54% | 79.79% | 93.65% |
 
 *The Naive-Bayes and perceptron models were trained before the corpus gained 30 words, so they have no model for those words and count them as wrong.*
 <!-- /results:synthetic -->

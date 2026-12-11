@@ -17,7 +17,7 @@ The `bifonia` package disambiguates 162 Portuguese heterophonic homographs: word
 
 `guess_sense` combines them as a **per-word ensemble**: a word goes to the model only when the model passes the route gate described below, and the rule engine serves every other word.
 
-Both engines rest on a labelled corpus of 194,199 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
+Both engines rest on a labelled corpus of 194,198 Portuguese sentences, one ambiguous word per sentence, labelled with a meaning slug (`sense`) and a descriptive `pos` attribute.
 
 The bucket key is the **meaning**, not part of speech: two senses can share a POS. `sede` *thirst* (closed /ˈsedɨ/) and *seat/HQ* (open /ˈsɛdɨ/) are both nouns, separated only by vowel quality. `pos` is a descriptive attribute (the dominant grammatical reading of a sense) and may repeat across the senses of a word.
 
@@ -37,13 +37,13 @@ The canonical corpus is `bifonia/data/corpus.jsonl`, one JSON record per line, `
 
 | Metric | Value |
 |---|---|
-| Total sentences (`corpus.jsonl`) | 194,199 |
-| Train / test split (`hf/`) | 155,499 / 38,700 |
+| Total sentences (`corpus.jsonl`) | 194,198 |
+| Train / test split (`hf/`) | 155,498 / 38,700 |
 | Words covered | 162 |
 
 The sentences of 30 words (apoio, rodo, bolo, cerca, tropeço, este, aposto, boto, esgoto, esposo, interesse, modelo, namoro, nego, controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas, logo, meta, percebe) come from a different path. `claude-haiku-5-5` wrote them through the Message Batches API, in five registers and four cue styles. `claude-sonnet-5-5` then read each sentence with the list of senses of its word, in shuffled order and blind to the intended sense. A sentence is in the corpus only when the judge names the intended sense. The rule engine does not filter these sentences, because a corpus that the rules filter cannot measure the rules. `python scripts/corpus_gen.py --merge <file> --no-rules-filter` merges a staged file this way and prints how many sentences the rules read differently. The split is built from `corpus.jsonl`, so every split sentence is a corpus sentence. `python scripts/dataset.py --hf --out <dir>` prints the counts for a fresh split.
 
-The sentences of *logo*, *meta* and *percebe* (120 per sense, 118 for the logotype) follow the same rules with two differences. Both models ran through the `claude` command line, not through the Message Batches API: `claude-haiku-5-5` wrote 24 sentences for each sense and register (five registers, four cue styles, six sentences per style), and `claude-sonnet-5-5` judged them blind in groups of 25, with the two senses of the word in shuffled order. The rule engine disagrees with the label on 50 of the 118 logotype sentences, 52 of the 120 sentences of the verb form of *meta*, 64 of the 120 barnacle sentences and 1 of the 120 sentences of the goal. It agrees with all sentences of the adverb *logo* and the verb *percebe*. The writer made many sentences with a bare noun in a headline (*Marca de cerveja revela logo moderno*) or a verb form with a distant subject. The rules read these as the default sense. They are limits of the rules, not label errors, and the rule list in `docs/word_references.md` states them.
+The sentences of *logo*, *meta* and *percebe* (120 per sense, 118 for the logotype and 119 for the verb form of *meta*) follow the same rules with two differences. Both models ran through the `claude` command line, not through the Message Batches API: `claude-haiku-5-5` wrote 24 sentences for each sense and register (five registers, four cue styles, six sentences per style), and `claude-sonnet-5-5` judged them blind in groups of 25, with the two senses of the word in shuffled order. One sentence with an agreement error was dropped. The rule engine disagrees with the label on 28 of the 118 logotype sentences, 33 of the 119 sentences of the verb form of *meta*, 43 of the 120 barnacle sentences and 1 of the 120 goal sentences. It agrees with all sentences of the adverb *logo* and the verb *percebe*. The writer made many sentences with a bare noun in a headline (*Marca de cerveja revela logo moderno*) or a verb form with a subject or a clause far from it. The rules read these as the default sense. They are limits of the rules, not label errors, and `docs/word_references.md` states them. The cues for the rare senses were widened after these sentences were read, so the agreement on them is in-sample.
 
 ---
 

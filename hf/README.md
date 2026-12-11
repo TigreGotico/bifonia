@@ -57,7 +57,7 @@ closed vowel), so `sense`, not `pos`, is the label a model should predict.
 
 ## Splits
 
-- `train`: 80% (155,499 sentences), `test`: 20% (38,700 sentences)
+- `train`: 80% (155,498 sentences), `test`: 20% (38,700 sentences)
 - shuffled and stratified per `(word, sense)` with a fixed seed, so each bucket
   is represented i.i.d. in both splits (no tail/ordering skew).
 
@@ -101,10 +101,10 @@ The `upos` configuration holds the rows of the default configuration that have t
 
 | File | Rows of the default configuration | Rows with tags | Tokens | Rows with `flag` |
 |---|---:|---:|---:|---:|
-| `upos/train.jsonl` | 155,499 | 124,392 | 1,262,020 | 99 |
+| `upos/train.jsonl` | 155,498 | 124,392 | 1,262,020 | 99 |
 | `upos/test.jsonl` | 38,700 | 30,954 | 314,025 | 22 |
 
-The 38,772 sentences of the 30 words named above have no tags, and 81 other sentences have none, so these sentences are not in the `upos` files. Each row is on the same side of the split as in the default configuration.
+The 38,771 sentences of the 30 words named above have no tags, and 81 other sentences have none, so these sentences are not in the `upos` files. Each row is on the same side of the split as in the default configuration.
 
 A language model wrote the tags: Claude Opus 5.5 (`claude-opus-5-5`), 25 sentences in each request, with a tagging guide that follows the UD Portuguese treebanks. Each sentence went to the model with its `word`, `sense` and `pos` as a note. No person checked the tags. A sentence for which the model gave no valid line (a changed token or an unknown tag) is not in the configuration.
 
