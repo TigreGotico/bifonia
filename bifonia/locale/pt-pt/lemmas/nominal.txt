@@ -1,0 +1,85 @@
+# Forms that read as a noun, an adjective or a closed-class word. Written by
+# `python scripts/gen_verb_lists.py --refresh`. A list keeps such a form only when its
+# `# extra` section names it.
+# Format: form  # evidence
+ajudas	# after a determiner 5 of 11 times in the corpus
+amarra	# after a determiner 4 of 15 times in the corpus
+amarras	# after a determiner 49 of 53 times in the corpus
+andar	# after a determiner 66 of 359 times in the corpus
+andares	# after a determiner 4 of 23 times in the corpus
+apanha	# after a determiner 7 of 25 times in the corpus
+apanhas	# singular or masculine apanha: after a determiner 7 of 25 times in the corpus
+arranque	# noun table of tugamorph
+arranques	# singular or masculine arranque: noun table of tugamorph
+atas	# after a determiner 12 of 17 times in the corpus
+bateria	# after a determiner 33 of 160 times in the corpus
+baterias	# after a determiner 7 of 13 times in the corpus
+colher	# noun table of tugamorph
+colheres	# noun table of tugamorph
+começo	# after a determiner 1004 of 2148 times in the corpus
+comporta	# after a determiner 8 of 28 times in the corpus
+compra	# after a determiner 56 of 197 times in the corpus
+compras	# after a determiner 135 of 249 times in the corpus
+correria	# after a determiner 4 of 9 times in the corpus
+correrias	# singular or masculine correria: after a determiner 4 of 9 times in the corpus
+dado	# after a determiner 10 of 52 times in the corpus
+deixava	# after a determiner 12 of 78 times in the corpus
+deixavas	# singular or masculine deixava: after a determiner 12 of 78 times in the corpus
+desapego	# after a determiner 636 of 998 times in the corpus
+desgosto	# after a determiner 594 of 1061 times in the corpus
+despego	# after a determiner 493 of 986 times in the corpus
+desse	# closed-class word of the UD function-word table
+desses	# closed-class word of the UD function-word table
+deste	# closed-class word of the UD function-word table
+destes	# closed-class word of the UD function-word table
+dão	# after a determiner 22 of 58 times in the corpus
+fiquem	# after a determiner 3 of 15 times in the corpus
+fora	# closed-class word of the UD function-word table
+gosto	# after a determiner 905 of 2275 times in the corpus
+luta	# after a determiner 26 of 72 times in the corpus
+lutas	# singular or masculine luta: after a determiner 26 of 72 times in the corpus
+luto	# after a determiner 24 of 45 times in the corpus
+meta	# after a determiner 19 of 51 times in the corpus
+metais	# after a determiner 9 of 19 times in the corpus
+metas	# after a determiner 21 of 42 times in the corpus
+meter	# after a determiner 9 of 34 times in the corpus
+meteres	# singular or masculine meter: after a determiner 9 of 34 times in the corpus
+mudas	# after a determiner 4 of 10 times in the corpus
+olhas	# after a determiner 367 of 1383 times in the corpus
+olho	# after a determiner 962 of 2059 times in the corpus
+parecer	# noun table of tugamorph
+pareceres	# after a determiner 3 of 5 times in the corpus
+parte	# noun table of tugamorph
+partes	# noun table of tugamorph
+parto	# after a determiner 3 of 19 times in the corpus
+passado	# after a determiner 175 of 464 times in the corpus
+passe	# noun table of tugamorph
+passes	# after a determiner 5 of 13 times in the corpus
+passo	# after a determiner 135 of 344 times in the corpus
+pegas	# after a determiner 3 of 5 times in the corpus
+pesas	# after a determiner 481 of 1378 times in the corpus
+peso	# after a determiner 462 of 606 times in the corpus
+porão	# after a determiner 47 of 51 times in the corpus
+procura	# after a determiner 105 of 202 times in the corpus
+pus	# after a determiner 4 of 20 times in the corpus
+pôr	# after a determiner 112 of 211 times in the corpus
+pões	# singular or masculine pão: after a determiner 564 of 822 times in the corpus
+rachas	# after a determiner 3 of 6 times in the corpus
+saia	# after a determiner 11 of 31 times in the corpus
+saias	# singular or masculine saia: after a determiner 11 of 31 times in the corpus
+sede	# noun table of tugamorph
+seres	# after a determiner 5 of 6 times in the corpus
+serão	# after a determiner 16 of 39 times in the corpus
+soltas	# after a determiner 428 of 2315 times in the corpus
+termos	# after a determiner 44 of 79 times in the corpus
+tornam	# after a determiner 4 of 23 times in the corpus
+tornar	# after a determiner 16 of 50 times in the corpus
+tornares	# singular or masculine tornar: after a determiner 16 of 50 times in the corpus
+troco	# after a determiner 456 of 1058 times in the corpus
+venda	# after a determiner 65 of 139 times in the corpus
+vendas	# after a determiner 43 of 96 times in the corpus
+vinha	# after a determiner 32 of 138 times in the corpus
+vinhas	# after a determiner 49 of 57 times in the corpus
+volta	# after a determiner 215 of 472 times in the corpus
+voltas	# after a determiner 6 of 19 times in the corpus
+voto	# after a determiner 34 of 54 times in the corpus

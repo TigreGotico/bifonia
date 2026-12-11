@@ -1,0 +1,17 @@
+# de_governing_verbs.voc — 1sg verb forms whose verb takes a 'de' complement
+# (gostar de, desgostar de, despegar-se de, desapegar-se de, trocar de). For these words
+# 'X de <noun>' does not mark the noun: 'gosto de café' is the verb.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+desapego
+desgosto
+despego
+gosto
+olha
+olhas
+pesa
+pesas
+solta
+soltas
+troco

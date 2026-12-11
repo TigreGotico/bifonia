@@ -1,0 +1,206 @@
+id	sentence	target_word	occurrence	reading	gold_vowel	source
+r001	Ninguém reclamou desse gosto forte.	gosto	1	noun taste	o	Wiktionary(en) 'gosto' pt-BR /ˈɡostu/; Priberam 'gosto' |ô|
+r002	Sinceramente, não gosto nada daquele sabor.	gosto	1	verb 1sg	ɔ	Wiktionary(en) 'gosto' pt-BR /ˈɡɔstu/; Priberam: no mark for the inflected form
+r003	Quem assistiu ao jogo ontem à noite?	jogo	1	noun game	o	Wiktionary(en) 'jogo' pt-BR /ˈʒoɡu/; Priberam 'jogo' |ô|
+r004	Raramente jogo bola durante a semana.	jogo	1	verb 1sg	ɔ	Wiktionary(en) 'jogo' pt-BR /ˈʒɔɡu/; Priberam: no mark for the inflected form
+r005	Desde seu começo humilde, a loja cresceu muito.	começo	1	noun beginning	e	Wiktionary(en) 'começo' pt-BR /koˈmesu/; Priberam 'começo' |ê|
+r006	Amanhã cedo começo as aulas de inglês.	começo	1	verb 1sg	ɛ	Wiktionary(en) 'começo' pt-BR /koˈmɛsu/; Priberam: no mark for the inflected form
+r007	Esta colher está suja, pode trocar?	colher	1	noun spoon	ɛ	Wiktionary(en) 'colher' pt-BR /kuˈʎɛ(ʁ)/; Priberam 'colher' |é|; Michaelis (BR) 'colher' (é)
+r008	Não dá para colher uva antes de setembro.	colher	1	verb pick	e	Wiktionary(en) 'colher' pt-BR /koˈʎe(ʁ)/; Priberam 'colher' |ê|
+r009	Quem sente sede deve beber água.	sede	1	noun thirst	e	Wiktionary(en) 'sede' pt-BR /ˈsed͡ʒi/; Priberam 'sede' |ê|
+r010	Meu chefe trabalha na sede paulista.	sede	1	noun headquarters	ɛ	Wiktionary(en) 'sede' pt-BR /ˈsɛd͡ʒi/; Priberam 'sede' |é|; Michaelis (BR) 'sede' (é)
+r011	Ele desenhou uma forma estranha no papel.	forma	1	noun shape	ɔ	Wiktionary(en) 'forma' pt-BR /ˈfɔʁmɐ/; Priberam 'forma' |ó|; Michaelis (BR) 'forma' (ó)
+r012	Esta forma já está bem untada.	forma	1	noun mould	o	Wiktionary(en) 'forma' pt-BR /ˈfoʁmɐ/; Priberam 'forma' |ô|
+r013	Cada gota forma círculos na superfície.	forma	1	verb 3sg	ɔ	Wiktionary(en) 'forma' pt-BR /ˈfɔʁmɐ/; Priberam: no mark for the inflected form
+r014	Quero mais molho na minha massa.	molho	1	noun sauce	o	Wiktionary(en) 'molho' pt-BR /ˈmoʎu/; Priberam 'molho' |ô|
+r015	Às vezes molho biscoito no leite.	molho	1	verb 1sg	ɔ	Wiktionary(en) 'molho' pt-BR /ˈmɔʎu/; Priberam: no mark for the inflected form
+r016	Cuidado com o olho do vizinho.	olho	1	noun eye	o	Wiktionary(en) 'olho' pt-BR /ˈoʎu/; Priberam 'olho' |ô|
+r017	Toda hora olho a tela do celular.	olho	1	verb 1sg	ɔ	Wiktionary(en) 'olho' pt-BR /ˈɔʎu/; Priberam: no mark for the inflected form
+r018	Assinamos o acordo ontem na reunião.	acordo	1	noun agreement	o	Wiktionary(en) 'acordo' pt-BR /aˈkoʁdu/; Priberam 'acordo' |ô|
+r019	Nunca acordo antes das sete.	acordo	1	verb 1sg	ɔ	Wiktionary(en) 'acordo' pt-BR /aˈkɔʁdu/; Priberam: no mark for the inflected form
+r020	Obrigado pelo apoio de vocês.	apoio	1	noun support	o	Wiktionary(en) 'apoio' pt-BR /aˈpoju/; Priberam 'apoio' |ô|
+r021	Também apoio quem trabalha duro.	apoio	1	verb 1sg	ɔ	Wiktionary(en) 'apoio' pt-BR /aˈpɔju/; Priberam: no mark for the inflected form
+r022	Qual é o cardápio do almoço hoje?	almoço	1	noun lunch	o	Wiktionary(en) 'almoço' pt-BR /awˈmosu/; Priberam 'almoço' |ô|
+r023	Geralmente almoço perto do trabalho.	almoço	1	verb 1sg	ɔ	Wiktionary(en) 'almoço' pt-BR /awˈmɔsu/; Priberam: no mark for the inflected form
+r024	Prefiro vinho seco ao doce.	seco	1	adj dry	e	Wiktionary(en) 'seco' pt-BR /ˈseku/; Priberam 'seco' |ê|
+r025	Depois do banho seco os pés.	seco	1	verb 1sg	ɛ	Wiktionary(en) 'seco' pt-BR /ˈsɛku/; Priberam: no mark for the inflected form
+r026	Esse corte na perna precisa de curativo.	corte	1	noun cut	ɔ	Wiktionary(en) 'corte' pt-BR /ˈkɔʁt͡ʃi/; Priberam 'corte' |ó|; Michaelis (BR) 'corte' (ó)
+r027	Na antiga corte portuguesa havia muitos criados.	corte	1	noun court	o	Wiktionary(en) 'corte' pt-BR /ˈkoʁt͡ʃi/; Priberam 'corte' |ô|
+r028	Quero que o barbeiro corte menos.	corte	1	verb subj	ɔ	Wiktionary(en) 'corte' pt-BR /ˈkɔʁt͡ʃi/; Priberam: no mark for the inflected form
+r029	Nunca posto nada nas redes.	posto	1	verb 1sg	ɔ	Wiktionary(en) 'posto' pt-BR /ˈpɔstu/; Priberam: no mark for the inflected form
+r030	Abasteci no posto perto da minha casa.	posto	1	noun station	o	Wiktionary(en) 'posto' pt-BR /ˈpostu/; Priberam 'posto' |ô|
+r031	Ela havia posto tudo no sofá.	posto	1	participle of pôr	o	Wiktionary(en) 'posto' pt-BR /ˈpostu/; Priberam 'posto' |ô|
+r032	Achei um pelo branco no sofá.	pelo	1	noun hair	e	Wiktionary(en) 'pelo' pt-BR /ˈpelu/; Priberam 'pelo' |ê|
+r033	Primeiro pelo o tomate e depois corto.	pelo	1	verb 1sg	ɛ	Wiktionary(en) 'pelo' pt-BR /ˈpɛlu/; Priberam: no mark for the inflected form
+r034	Por que este botão não funciona?	este	1	pronoun this	e	Wiktionary(en) 'este' pt-BR /ˈest͡ʃi/; Priberam 'este' |ê|
+r035	O vento sopra do este durante a tarde.	este	1	noun east	ɛ	Wiktionary(en) 'este' pt-BR /ˈɛst͡ʃi/; Priberam 'este' |é|; Michaelis (BR) 'este' (é)
+r036	Preciso de informações sobre a entrega.	sobre	1	preposition	o	Wiktionary(en) 'sobre' pt-BR /ˈsobɾi/; Priberam 'sobre' |ô|
+r037	Se sobre tempo, passo no mercado.	sobre	1	verb subj	ɔ	Wiktionary(en) 'sobre' pt-BR /ˈsɔbɾi/; Priberam: no mark for the inflected form
+r038	Ele passou o dia todo fora de casa.	fora	1	adverb outside	ɔ	Wiktionary(en) 'fora' pt-BR /ˈfɔɾɐ/; Priberam 'fora' |ó|
+r039	A empresa onde ela fora gerente fechou.	fora	1	verb pluperfect	o	Wiktionary(en) 'fora' pt-BR /ˈfoɾɐ/; Priberam: no mark for the inflected form
+r040	Pare com esse choro e conte o que houve.	choro	1	noun crying	o	Wiktionary(en) 'choro' pt-BR /ˈʃoɾu/; Priberam 'choro' |ô|
+r041	Às vezes choro sem motivo nenhum.	choro	1	verb 1sg	ɔ	Wiktionary(en) 'choro' pt-BR /ˈʃɔɾu/; Priberam: no mark for the inflected form
+r042	Ela canta no coro desde pequena.	coro	1	noun choir	o	Wiktionary(en) 'coro' pt-BR /ˈkoɾu/; Priberam 'coro' |ô|
+r043	Sempre coro quando alguém me elogia.	coro	1	verb 1sg	ɔ	Wiktionary(en) 'coro' pt-BR /ˈkɔɾu/; Priberam 'corar' |cò|
+r044	O navio chega ao porto amanhã cedo.	porto	1	noun harbour	o	Wiktionary(en) 'porto' pt-BR /ˈpoʁtu/; Priberam 'porto' |ô|
+r045	Não porto nenhuma arma, senhor.	porto	1	verb 1sg	ɔ	Wiktionary(en) 'porto' pt-BR /ˈpɔʁtu/; Priberam: no mark for the inflected form
+r046	Cuidado com o excesso de peso na mala.	peso	1	noun weight	e	Wiktionary(en) 'peso' pt-BR /ˈpezu/; Priberam 'peso' |ê|
+r047	Antes de cozinhar, peso cada porção.	peso	1	verb 1sg	ɛ	Wiktionary(en) 'peso' pt-BR /ˈpɛzu/; Priberam: no mark for the inflected form
+r048	A água corre pelo rego até a plantação.	rego	1	noun ditch	e	Wiktionary(en) 'rego' pt-BR /ˈʁeɡu/; Priberam 'rego' |ê|
+r049	Todo domingo rego as flores do quintal.	rego	1	verb 1sg	ɛ	Wiktionary(en) 'rego' pt-BR /ˈʁɛɡu/; Priberam: no mark for the inflected form
+r050	Faltou um troco de dois reais.	troco	1	noun change	o	Wiktionary(en) 'troco' pt-BR /ˈtɾoku/; Priberam 'troco' |ô|
+r051	Se estiver com defeito, troco sem custo.	troco	1	verb 1sg	ɔ	Wiktionary(en) 'troco' pt-BR /ˈtɾɔku/; Priberam: no mark for the inflected form
+r052	Tropecei num toco escondido no mato.	toco	1	noun stump	o	Wiktionary(en) 'toco' pt-BR /ˈtoku/; Priberam 'toco' |ô|
+r053	Raramente toco piano em público.	toco	1	verb 1sg	ɔ	Wiktionary(en) 'toco' pt-BR /ˈtɔku/; Priberam: no mark for the inflected form
+r054	Onde está o rolo grande de fita?	rolo	1	noun roll	o	Wiktionary(en) 'rolo' pt-BR /ˈʁolu/; Priberam 'rolo' |ô|
+r055	Toda noite rolo pela cama inteira.	rolo	1	verb 1sg	ɔ	Wiktionary(en) 'rolo' pt-BR /ˈʁɔlu/; Priberam: no mark for the inflected form
+r056	Esse soco machucou muito.	soco	1	noun punch	o	Wiktionary(en) 'soco' pt-BR /ˈsoku/; Priberam 'soco' |ô|
+r057	Primeiro soco o alho no pilão.	soco	1	verb 1sg	ɔ	Wiktionary(en) 'soco' pt-BR /ˈsɔku/; Priberam: no mark for the inflected form
+r058	Isso exige muito esforço físico.	esforço	1	noun effort	o	Wiktionary(en) 'esforço' pt-BR /isˈfoʁsu/; Priberam 'esforço' |ô|
+r059	À noite esforço a vista para ler.	esforço	1	verb 1sg	ɔ	Wiktionary(en) 'esforço' pt-BR /isˈfɔʁsu/; Priberam: no mark for the inflected form
+r060	Preciso agendar um conserto urgente.	conserto	1	noun repair	e	Wiktionary(en) 'conserto' pt-BR /kõˈseʁtu/; Priberam 'conserto' |ê|
+r061	Também conserto bicicletas aos sábados.	conserto	1	verb 1sg	ɛ	Wiktionary(en) 'conserto' pt-BR /kõˈsɛʁtu/; Priberam: no mark for the inflected form
+r062	Aquele acerto salarial saiu ontem.	acerto	1	noun adjustment	e	Wiktionary(en) 'acerto' pt-BR /aˈseʁtu/; Priberam 'acerto' |ê|
+r063	Quase sempre acerto o caminho de volta.	acerto	1	verb 1sg	ɛ	Wiktionary(en) 'acerto' pt-BR /aˈsɛʁtu/; Priberam: no mark for the inflected form
+r064	Meu pai morreu de desgosto, dizem.	desgosto	1	noun grief	o	Wiktionary(en) 'desgosto' pt-BR /dezˈɡostu/; Priberam 'desgosto' |ô|
+r065	Francamente, desgosto desse tipo de piada.	desgosto	1	verb 1sg	ɔ	Wiktionary(en) 'desgosto' pt-BR /dezˈɡɔstu/; Priberam: no mark for the inflected form
+r066	Ela perdeu o emprego no mês passado.	emprego	1	noun job	e	Wiktionary(en) 'emprego' pt-BR /ẽˈpɾeɡu/; Priberam 'emprego' |ê|
+r067	Nesta oficina emprego apenas mecânicos experientes.	emprego	1	verb 1sg	ɛ	Wiktionary(en) 'emprego' pt-BR /ẽˈpɾɛɡu/; Priberam 'empregar' |prè|
+r068	Cada governo promete mudanças diferentes.	governo	1	noun government	e	Wiktionary(en) 'governo' pt-BR /ɡuˈveʁnu/; Priberam 'governo' |ê|
+r069	Apenas governo a casa quando ele viaja.	governo	1	verb 1sg	ɛ	Wiktionary(en) 'governo' pt-BR /ɡoˈvɛʁnu/; Priberam: no mark for the inflected form
+r070	Procuro conforto e preço baixo.	conforto	1	noun comfort	o	Wiktionary(en) 'conforto' pt-BR /kõˈfoʁtu/; Priberam 'conforto' |ô|
+r071	Sempre conforto os clientes nervosos.	conforto	1	verb 1sg	ɔ	Wiktionary(en) 'conforto' pt-BR /kõˈfɔʁtu/; Priberam: no mark for the inflected form
+r072	Ignoraram o apelo da população.	apelo	1	noun appeal	e	Wiktionary(en) 'apelo' pt-BR /aˈpelu/; Priberam 'apelo' |ê|
+r073	Por favor, apelo ao bom senso de todos.	apelo	1	verb 1sg	ɛ	Wiktionary(en) 'apelo' pt-BR /aˈpɛlu/; Priberam: no mark for the inflected form
+r074	Sinto aperto no peito desde cedo.	aperto	1	noun grip	e	Wiktionary(en) 'aperto' pt-BR /aˈpeʁtu/; Priberam 'aperto' |ê|
+r075	Sempre aperto os parafusos com cuidado.	aperto	1	verb 1sg	ɛ	Wiktionary(en) 'aperto' pt-BR /aˈpɛʁtu/; Priberam: no mark for the inflected form
+r076	Compramos um adorno barato para a árvore.	adorno	1	noun adornment	o	Wiktionary(en) 'adorno' pt-BR /aˈdoʁnu/; Priberam 'adorno' |ô|
+r077	Todo Natal adorno os galhos com luzes.	adorno	1	verb 1sg	ɔ	Wiktionary(en) 'adorno' pt-BR /aˈdɔʁnu/; Priberam: no mark for the inflected form
+r078	Senti um desprezo enorme por ele.	desprezo	1	noun contempt	e	Wiktionary(en) 'desprezo' pt-BR /desˈpɾezu/; Priberam 'desprezo' |ê|
+r079	Sinceramente desprezo quem mente sem vergonha.	desprezo	1	verb 1sg	ɛ	Wiktionary(en) 'desprezo' pt-BR /desˈpɾɛzu/; Priberam: no mark for the inflected form
+r080	Faltou tempero na carne.	tempero	1	noun seasoning	e	Wiktionary(en) 'tempero' pt-BR /tẽˈpeɾu/; Priberam 'tempero' |ê|
+r081	Sempre tempero o frango na véspera.	tempero	1	verb 1sg	ɛ	Wiktionary(en) 'tempero' pt-BR /tẽˈpɛɾu/; Priberam: no mark for the inflected form
+r082	Quanto custa um selo para carta?	selo	1	noun seal	e	Wiktionary(en) 'selo' pt-BR /ˈselu/; Priberam 'selo' |ê|
+r083	Depois selo o envelope com cola.	selo	1	verb 1sg	ɛ	Wiktionary(en) 'selo' pt-BR /ˈsɛlu/; Priberam: no mark for the inflected form
+r084	Cuidou dos animais com zelo e carinho.	zelo	1	noun zeal	e	Wiktionary(en) 'zelo' pt-BR /ˈzelu/; Priberam 'zelo' |ê|
+r085	Sempre zelo pelo bem de todos.	zelo	1	verb 1sg	ɛ	Wiktionary(en) 'zelo' pt-BR /ˈzɛlu/; Priberam: no mark for the inflected form
+r086	O gelo derreteu muito rápido.	gelo	1	noun ice	e	Wiktionary(en) 'gelo' pt-BR /ˈʒelu/; Priberam 'gelo' |ê|
+r087	Sempre gelo cerveja antes da festa.	gelo	1	verb 1sg	ɛ	Wiktionary(en) 'gelo' pt-BR /ˈʒɛlu/; Priberam: no mark for the inflected form
+r088	Chamaram um reforço para o plantão.	reforço	1	noun reinforcement	o	Wiktionary(en) 'reforço' pt-BR /ʁeˈfoʁsu/; Priberam 'reforço' |ô|
+r089	Hoje reforço o time de vendas.	reforço	1	verb 1sg	ɔ	Wiktionary(en) 'reforço' pt-BR /ʁeˈfɔʁsu/; Priberam: no mark for the inflected form
+r090	Faltou força para abrir a tampa.	força	1	noun force	o	Wiktionary(en) 'força' pt-BR /ˈfoʁsɐ/; Priberam 'força' |ô|
+r091	O vento forte força as janelas.	força	1	verb 3sg	ɔ	Wiktionary(en) 'força' pt-BR /ˈfɔʁsɐ/; Priberam: no mark for the inflected form
+r092	Essa cor combina com a parede.	cor	1	noun colour	o	Wiktionary(en) 'cor' pt-BR /ˈkoʁ/; Priberam 'cor' |ô|
+r093	Aprendi a música inteira de cor em casa.	cor	1	de cor by heart	ɔ	Wiktionary(en) 'de cor' pt-BR /d͡ʒi ˈkɔʁ/; Priberam 'cor' |ó|; Michaelis (BR) 'cor' (ó)
+r094	Chegamos ao topo depois de duas horas.	topo	1	noun top	o	Wiktionary(en) 'topo' pt-BR /ˈtopu/; Priberam 'topo' |ô|
+r095	Sempre topo sair com os amigos.	topo	1	verb 1sg	ɔ	Wiktionary(en) 'topo' pt-BR /ˈtɔpu/; Priberam: no mark for the inflected form
+r096	Deixei o cabelo solto para a festa.	solto	1	adj loose	o	Wiktionary(en) 'solto' pt-BR /ˈsowtu/; Priberam 'solto' |ô|
+r097	Quando chega o sinal, solto a embreagem.	solto	1	verb 1sg	ɔ	Wiktionary(en) 'solto' pt-BR /ˈsɔwtu/; Priberam: no mark for the inflected form
+r098	O médico detectou sopro no coração.	sopro	1	noun puff	o	Wiktionary(en) 'sopro' pt-BR /ˈsopɾu/; Priberam 'sopro' |ô|
+r099	Antes de dormir sopro a vela.	sopro	1	verb 1sg	ɔ	Wiktionary(en) 'sopro' pt-BR /ˈsɔpɾu/; Priberam: no mark for the inflected form
+r100	Terei dobro de trabalho amanhã.	dobro	1	noun double	o	Wiktionary(en) 'dobro' pt-BR /ˈdobɾu/; Priberam 'dobro' |ô|
+r101	Sempre dobro as toalhas ainda mornas.	dobro	1	verb 1sg	ɔ	Wiktionary(en) 'dobro' pt-BR /ˈdɔbɾu/; Priberam: no mark for the inflected form
+r102	O retorno ao trabalho será na segunda.	retorno	1	noun return	o	Wiktionary(en) 'retorno' pt-BR /ʁeˈtoʁnu/; Priberam 'retorno' |ô|
+r103	Amanhã retorno ao escritório.	retorno	1	verb 1sg	ɔ	Wiktionary(en) 'retorno' pt-BR /ʁeˈtɔʁnu/; Priberam: no mark for the inflected form
+r104	Esse rodo não limpa direito o chão.	rodo	1	noun squeegee	o	Wiktionary(en) 'rodo' pt-BR /ˈʁodu/; Priberam 'rodo' |ô|
+r105	Toda semana rodo vários testes.	rodo	1	verb 1sg	ɔ	Wiktionary(en) 'rodo' pt-BR /ˈʁɔdu/; Priberam: no mark for the inflected form
+r106	Cortei um bolo grande para a festa.	bolo	1	noun cake	o	Wiktionary(en) 'bolo' pt-BR /ˈbolu/; Priberam 'bolo' |ô|
+r107	Sempre bolo uma solução na hora.	bolo	1	verb 1sg	ɔ	Wiktionary(en) 'bolo' pt-BR /ˈbɔlu/; Priberam: no mark for the inflected form
+r108	Instalaram uma cerca elétrica no sítio.	cerca	1	noun fence	e	Wiktionary(en) 'cerca' pt-BR /ˈseʁkɐ/; Priberam 'cerca' |ê|
+r109	A prefeitura cerca a praça com grades.	cerca	1	verb 3sg	ɛ	Wiktionary(en) 'cerca' pt-BR /ˈsɛʁkɐ/; Priberam: no mark for the inflected form
+r110	Aquele tropeço custou o campeonato.	tropeço	1	noun stumble	e	Wiktionary(en) 'tropeço' pt-BR /tɾuˈpesu/; Priberam 'tropeço' |ê|
+r111	Quase sempre tropeço nos cadarços.	tropeço	1	verb 1sg	ɛ	Wiktionary(en) 'tropeço' pt-BR /tɾuˈpɛsu/; Priberam: no mark for the inflected form
+r112	Esse erro apareceu de novo na tela.	erro	1	noun mistake	e	Wiktionary(en) 'erro' pt-BR /ˈeʁu/; Priberam 'erro' |ê|
+r113	Quase nunca erro uma receita.	erro	1	verb 1sg	ɛ	Wiktionary(en) 'erro' pt-BR /ˈɛʁu/; Priberam: no mark for the inflected form
+r114	Esse relevo dificulta a plantação.	relevo	1	noun relief	e	Wiktionary(en) 'relevo' pt-BR /ʁeˈlevu/; Priberam 'relevo' |ê|
+r115	Às vezes relevo falhas pequenas.	relevo	1	verb 1sg	ɛ	Wiktionary(en) 'relevo' pt-BR /ʁeˈlɛvu/; Priberam: no mark for the inflected form
+r116	Instalaram um forro de gesso na sala.	forro	1	noun lining	o	Wiktionary(en) 'forro' pt-BR /ˈfoʁu/; Priberam 'forro' |ô|
+r117	Depois forro cada gaveta com papel.	forro	1	verb 1sg	ɔ	Wiktionary(en) 'forro' pt-BR /ˈfɔʁu/; Priberam: no mark for the inflected form
+r118	Caí num logro caríssimo.	logro	1	noun fraud	o	Wiktionary(en) 'logro' pt-BR /ˈloɡɾu/; Priberam 'logro' |ô|
+r119	Dificilmente logro bons resultados assim.	logro	1	verb 1sg	ɔ	Wiktionary(en) 'logro' pt-BR /ˈlɔɡɾu/; Priberam: no mark for the inflected form
+r120	Esse encosto está muito baixo.	encosto	1	noun backrest	o	Wiktionary(en) 'encosto' pt-BR /ẽˈkostu/; Priberam 'encosto' |ô|
+r121	Devagar encosto a moto na calçada.	encosto	1	verb 1sg	ɔ	Wiktionary(en) 'encosto' pt-BR /ẽˈkɔstu/; Priberam: no mark for the inflected form
+r122	Esse contorno ficou impreciso.	contorno	1	noun outline	o	Wiktionary(en) 'contorno' pt-BR /kõˈtoʁnu/; Priberam 'contorno' |ô|
+r123	Sempre contorno a praça devagar.	contorno	1	verb 1sg	ɔ	Wiktionary(en) 'contorno' pt-BR /kõˈtɔʁnu/; Priberam: no mark for the inflected form
+r124	Gostei do esboço inicial da loja.	esboço	1	noun sketch	o	Wiktionary(en) 'esboço' pt-BR /izˈbosu/; Priberam 'esboço' |ô|
+r125	Antes da reunião esboço algumas ideias.	esboço	1	verb 1sg	ɔ	Wiktionary(en) 'esboço' pt-BR /izˈbɔsu/; Priberam: no mark for the inflected form
+r126	O aposto vem entre vírgulas na frase.	aposto	1	noun apposition	o	Wiktionary(en) 'aposto' pt-BR /aˈpostu/; Priberam 'aposto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r127	Sublinhe o aposto da segunda oração.	aposto	1	noun apposition	o	Wiktionary(en) 'aposto' pt-BR /aˈpostu/; Priberam 'aposto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r128	Aposto que ele chega atrasado.	aposto	1	verb 1sg	ɔ	Wiktionary(en) 'aposto' pt-BR /aˈpɔstu/; Priberam 'aposto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r129	Não aposto dinheiro em corrida de cavalo.	aposto	1	verb 1sg	ɔ	Wiktionary(en) 'aposto' pt-BR /aˈpɔstu/; Priberam 'aposto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r130	O boto vive nos rios da Amazônia.	boto	1	noun dolphin	o	Wiktionary(en) 'boto' pt-BR /ˈbotu/; Priberam 'boto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r131	Vimos um boto nadando perto do barco.	boto	1	noun dolphin	o	Wiktionary(en) 'boto' pt-BR /ˈbotu/; Priberam 'boto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r132	Eu boto sal na comida só no fim.	boto	1	verb 1sg	ɔ	Wiktionary(en) 'boto' pt-BR /ˈbɔtu/; Priberam 'boto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r133	Não boto fé nessa previsão.	boto	1	verb 1sg	ɔ	Wiktionary(en) 'boto' pt-BR /ˈbɔtu/; Priberam 'boto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r134	O cerro ao fundo fica no Uruguai.	cerro	1	noun hill	e	Wiktionary(en) 'cerro' pt-BR /ˈseʁu/; Priberam 'cerro' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r135	Há um cerro verde atrás da fazenda.	cerro	1	noun hill	e	Wiktionary(en) 'cerro' pt-BR /ˈseʁu/; Priberam 'cerro' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r136	Quando fico nervoso, cerro os punhos.	cerro	1	verb 1sg	ɛ	Wiktionary(en) 'cerro' pt-BR /ˈsɛʁu/; Priberam 'cerro' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r137	Eu cerro os olhos para dormir.	cerro	1	verb 1sg	ɛ	Wiktionary(en) 'cerro' pt-BR /ˈsɛʁu/; Priberam 'cerro' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r138	Ela gritou em desespero na calçada.	desespero	1	noun despair	e	Wiktionary(en) 'desespero' pt-BR /dezesˈpeɾu/; Priberam 'desespero' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r139	O desespero dele me assustou muito.	desespero	1	noun despair	e	Wiktionary(en) 'desespero' pt-BR /dezesˈpeɾu/; Priberam 'desespero' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r140	Eu desespero quando o sinal cai.	desespero	1	verb 1sg	ɛ	Wiktionary(en) 'desespero' pt-BR /dezesˈpɛɾu/; Priberam 'desespero' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r141	Não desespero fácil, pode confiar.	desespero	1	verb 1sg	ɛ	Wiktionary(en) 'desespero' pt-BR /dezesˈpɛɾu/; Priberam 'desespero' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r142	Qual modelo de celular o senhor quer?	modelo	1	noun model	e	Wiktionary(en) 'modelo' pt-BR /moˈdelu/; Priberam 'modelo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r143	Esse modelo vem em três cores.	modelo	1	noun model	e	Wiktionary(en) 'modelo' pt-BR /moˈdelu/; Priberam 'modelo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r144	Eu modelo vasos de argila nos sábados.	modelo	1	verb 1sg	ɛ	Wiktionary(en) 'modelo' pt-BR /moˈdɛlu/; Priberam 'modelo' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r145	Raramente modelo peças em madeira.	modelo	1	verb 1sg	ɛ	Wiktionary(en) 'modelo' pt-BR /moˈdɛlu/; Priberam 'modelo' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r146	O namoro deles durou cinco anos.	namoro	1	noun courtship	o	Wiktionary(en) 'namoro' pt-BR /naˈmoɾu/; Priberam 'namoro' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r147	Esse namoro à distância cansa.	namoro	1	noun courtship	o	Wiktionary(en) 'namoro' pt-BR /naˈmoɾu/; Priberam 'namoro' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r148	Eu namoro a Carla desde a escola.	namoro	1	verb 1sg	ɔ	Wiktionary(en) 'namoro' pt-BR /naˈmɔɾu/; Priberam 'namoro' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r149	Não namoro ninguém no momento.	namoro	1	verb 1sg	ɔ	Wiktionary(en) 'namoro' pt-BR /naˈmɔɾu/; Priberam 'namoro' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r150	Nego fica reclamando e não resolve nada.	nego	1	noun guy	e	Wiktionary(en) 'nego' pt-BR /ˈneɡu/; Priberam 'nego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r151	Aqui nego não entende a regra.	nego	1	noun guy	e	Wiktionary(en) 'nego' pt-BR /ˈneɡu/; Priberam 'nego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r152	Eu nego qualquer envolvimento no caso.	nego	1	verb 1sg	ɛ	Wiktionary(en) 'nego' pt-BR /ˈnɛɡu/; Priberam 'nego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r153	Não nego que errei na conta.	nego	1	verb 1sg	ɛ	Wiktionary(en) 'nego' pt-BR /ˈnɛɡu/; Priberam 'nego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r154	O torno mecânico da oficina quebrou.	torno	1	noun lathe	o	Wiktionary(en) 'torno' pt-BR /ˈtoʁnu/; Priberam 'torno' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r155	Ele aprendeu a usar o torno cedo.	torno	1	noun lathe	o	Wiktionary(en) 'torno' pt-BR /ˈtoʁnu/; Priberam 'torno' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r156	Eu torno a ligar amanhã cedo.	torno	1	verb 1sg	ɔ	Wiktionary(en) 'torno' pt-BR /ˈtɔʁnu/; Priberam 'torno' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r157	Mesmo assim, torno a pedir desculpas.	torno	1	verb 1sg	ɔ	Wiktionary(en) 'torno' pt-BR /ˈtɔʁnu/; Priberam 'torno' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r158	Meu esposo chega do trabalho às seis.	esposo	1	noun husband	o	Wiktionary(en) 'esposo' pt-BR /esˈpozu/; Priberam 'esposo' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r159	O esposo dela é médico.	esposo	1	noun husband	o	Wiktionary(en) 'esposo' pt-BR /esˈpozu/; Priberam 'esposo' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r160	Eu esposo essa causa com orgulho.	esposo	1	verb 1sg	ɔ	Wiktionary(en) 'esposo' pt-BR /esˈpɔzu/; Priberam 'esposo' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r161	Nunca esposo ideias sem pensar.	esposo	1	verb 1sg	ɔ	Wiktionary(en) 'esposo' pt-BR /esˈpɔzu/; Priberam 'esposo' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r162	Foi um consolo ver você bem.	consolo	1	noun comfort	o	Wiktionary(en) 'consolo' pt-BR /kõˈsolu/; Priberam 'consolo' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r163	A música serviu de consolo.	consolo	1	noun comfort	o	Wiktionary(en) 'consolo' pt-BR /kõˈsolu/; Priberam 'consolo' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r164	Eu consolo meus amigos nessas horas.	consolo	1	verb 1sg	ɔ	Wiktionary(en) 'consolo' pt-BR /kõˈsɔlu/; Priberam 'consolo' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r165	Sempre consolo as crianças que choram.	consolo	1	verb 1sg	ɔ	Wiktionary(en) 'consolo' pt-BR /kõˈsɔlu/; Priberam 'consolo' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r166	Preciso de sossego para estudar hoje.	sossego	1	noun calm	e	Wiktionary(en) 'sossego' pt-BR /soˈseɡu/; Priberam 'sossego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r167	Aqui na roça tem muito sossego.	sossego	1	noun calm	e	Wiktionary(en) 'sossego' pt-BR /soˈseɡu/; Priberam 'sossego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r168	Só sossego quando ele chega em casa.	sossego	1	verb 1sg	ɛ	Wiktionary(en) 'sossego' pt-BR /soˈsɛɡu/; Priberam 'sossego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r169	Eu sossego depois de ouvir a notícia.	sossego	1	verb 1sg	ɛ	Wiktionary(en) 'sossego' pt-BR /soˈsɛɡu/; Priberam 'sossego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r170	Quero um espeto de carne e outro de frango.	espeto	1	noun skewer	e	Wiktionary(en) 'espeto' pt-BR /esˈpetu/; Priberam 'espeto' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r171	O espeto de madeira queimou.	espeto	1	noun skewer	e	Wiktionary(en) 'espeto' pt-BR /esˈpetu/; Priberam 'espeto' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r172	Eu espeto o garfo na batata.	espeto	1	verb 1sg	ɛ	Wiktionary(en) 'espeto' pt-BR /esˈpɛtu/; Priberam 'espeto' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r173	Sempre espeto o dedo na costura.	espeto	1	verb 1sg	ɛ	Wiktionary(en) 'espeto' pt-BR /esˈpɛtu/; Priberam 'espeto' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r174	O esgoto entupiu na rua de baixo.	esgoto	1	noun sewer	o	Wiktionary(en) 'esgoto' pt-BR /ezˈɡotu/; Priberam 'esgoto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r175	Chamem alguém para ver o esgoto.	esgoto	1	noun sewer	o	Wiktionary(en) 'esgoto' pt-BR /ezˈɡotu/; Priberam 'esgoto' page marks: |ó| |ô| (has |ô| on the page; verbs not checked per inflection)
+r176	Eu esgoto minhas forças no fim do dia.	esgoto	1	verb 1sg	ɔ	Wiktionary(en) 'esgoto' pt-BR /ezˈɡɔtu/; Priberam 'esgoto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r177	Se eu esgoto o saldo, aviso vocês.	esgoto	1	verb 1sg	ɔ	Wiktionary(en) 'esgoto' pt-BR /ezˈɡɔtu/; Priberam 'esgoto' page marks: |ó| |ô| (has |ó| on the page; verbs not checked per inflection)
+r178	Tenho interesse em comprar a casa.	interesse	1	noun interest	e	Wiktionary(en) 'interesse' pt-BR /ĩteˈɾesi/; Priberam 'interesse' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r179	O interesse dele passou rápido.	interesse	1	noun interest	e	Wiktionary(en) 'interesse' pt-BR /ĩteˈɾesi/; Priberam 'interesse' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r180	Talvez isso interesse a você também.	interesse	1	verb subj	ɛ	Wiktionary(en) 'interesse' pt-BR /ĩteˈɾɛsi/; Priberam 'interesse' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r181	Espero que o assunto interesse à turma.	interesse	1	verb subj	ɛ	Wiktionary(en) 'interesse' pt-BR /ĩteˈɾɛsi/; Priberam 'interesse' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r182	O reboco da parede caiu com a chuva.	reboco	1	noun plaster	o	Wiktionary(en) 'reboco' pt-BR /ʁeˈboku/; Priberam 'reboco' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r183	Falta só o reboco na cozinha.	reboco	1	noun plaster	o	Wiktionary(en) 'reboco' pt-BR /ʁeˈboku/; Priberam 'reboco' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r184	Eu reboco a parede da sala amanhã.	reboco	1	verb 1sg	ɔ	Wiktionary(en) 'reboco' pt-BR /ʁeˈbɔku/; Priberam 'reboco' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r185	Hoje eu reboco os muros da casa.	reboco	1	verb 1sg	ɔ	Wiktionary(en) 'reboco' pt-BR /ʁeˈbɔku/; Priberam 'reboco' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r186	Ele tem muito apego a esse relógio.	apego	1	noun attachment	e	Wiktionary(en) 'apego' pt-BR /ɐˈpeɡu/; Priberam 'apego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r187	O apego ao passado atrapalha.	apego	1	noun attachment	e	Wiktionary(en) 'apego' pt-BR /ɐˈpeɡu/; Priberam 'apego' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r188	Eu me apego às boas lembranças.	apego	1	verb 1sg	ɛ	Wiktionary(en) 'apego' pt-BR /aˈpɛɡu/; Priberam 'apego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r189	Não me apego a coisas materiais.	apego	1	verb 1sg	ɛ	Wiktionary(en) 'apego' pt-BR /aˈpɛɡu/; Priberam 'apego' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r190	O cerco policial durou duas horas.	cerco	1	noun siege	e	Wiktionary(en) 'cerco' pt-BR /ˈseʁku/; Priberam 'cerco' page marks: |é| |ê| (has |ê| on the page; verbs not checked per inflection)
+r191	Estreitaram o cerco aos suspeitos.	cerco	1	noun siege	e	Wiktionary(en) 'cerco' pt-BR /ˈseʁku/; Priberam 'cerco' page marks: |é| |ê| (has |ê| on the page; verbs not checked per inflection)
+r192	Eu cerco o terreno com tela.	cerco	1	verb 1sg	ɛ	Wiktionary(en) 'cerco' pt-BR /ˈsɛʁku/; Priberam 'cerco' page marks: |é| |ê| (has |é| on the page; verbs not checked per inflection)
+r193	Sempre cerco a horta antes do plantio.	cerco	1	verb 1sg	ɛ	Wiktionary(en) 'cerco' pt-BR /ˈsɛʁku/; Priberam 'cerco' page marks: |é| |ê| (has |é| on the page; verbs not checked per inflection)
+r194	O aborto espontâneo é mais comum do que se pensa.	aborto	1	noun abortion	o	Wiktionary(en) 'aborto' pt-BR /aˈboʁtu/; Priberam 'aborto' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r195	O debate sobre o aborto continua acalorado.	aborto	1	noun abortion	o	Wiktionary(en) 'aborto' pt-BR /aˈboʁtu/; Priberam 'aborto' page marks: |ô| (has |ô| on the page; verbs not checked per inflection)
+r196	Eu aborto a missão se chover.	aborto	1	verb 1sg	ɔ	Wiktionary(en) 'aborto' pt-BR /aˈbɔʁtu/; Priberam 'aborto' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r197	Se der problema, eu aborto o plano.	aborto	1	verb 1sg	ɔ	Wiktionary(en) 'aborto' pt-BR /aˈbɔʁtu/; Priberam 'aborto' page marks: |ô| (no |ó| on the page; verbs not checked per inflection)
+r198	O degelo no polo preocupa os cientistas.	degelo	1	noun thaw	e	Wiktionary(en) 'degelo' pt-BR /deˈʒelu/; Priberam 'degelo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r199	Com o degelo, o rio enche.	degelo	1	noun thaw	e	Wiktionary(en) 'degelo' pt-BR /deˈʒelu/; Priberam 'degelo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r200	Eu degelo a carne na geladeira.	degelo	1	verb 1sg	ɛ	Wiktionary(en) 'degelo' pt-BR /deˈʒɛlu/; Priberam 'degelo' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r201	Sempre degelo o frango na véspera.	degelo	1	verb 1sg	ɛ	Wiktionary(en) 'degelo' pt-BR /deˈʒɛlu/; Priberam 'degelo' page marks: |ê| (no |é| on the page; verbs not checked per inflection)
+r202	Eles saíram muito cedo de casa.	cedo	1	adverb early	e	Wiktionary(en) 'cedo' pt-BR /ˈsedu/; Priberam 'cedo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r203	Chegue mais cedo amanhã, por favor.	cedo	1	adverb early	e	Wiktionary(en) 'cedo' pt-BR /ˈsedu/; Priberam 'cedo' page marks: |ê| (has |ê| on the page; verbs not checked per inflection)
+r204	Eu cedo a vaga para o senhor.	cedo	1	verb 1sg	e	Wiktionary(en) 'cedo' {{pt-IPA|cêdo}} /ˈse.du/ for the verb and the adverb; Priberam |ê|
+r205	Nunca cedo diante de pressão.	cedo	1	verb 1sg	e	Wiktionary(en) 'cedo' {{pt-IPA|cêdo}} /ˈse.du/ for the verb and the adverb; Priberam |ê|

@@ -1,0 +1,177 @@
+id	sentence	target_word	occurrence	reading	gold_vowel	source
+r001	O gosto do café está muito forte.	gosto	1	noun taste	o	Wiktionary(en) 'gosto' pt-BR /ˈɡostu/; Priberam 'gosto' |ô|
+r002	Eu gosto de café com leite.	gosto	1	verb 1sg	ɔ	Wiktionary(en) 'gosto' pt-BR /ˈɡɔstu/; Priberam: no mark for the inflected form
+r003	Esse remédio tem um gosto amargo.	gosto	1	noun taste	o	Wiktionary(en) 'gosto' pt-BR /ˈɡostu/; Priberam 'gosto' |ô|
+r004	Eu gosto muito do atendimento de vocês.	gosto	1	verb 1sg	ɔ	Wiktionary(en) 'gosto' pt-BR /ˈɡɔstu/; Priberam: no mark for the inflected form
+r005	O jogo começa às oito da noite.	jogo	1	noun game	o	Wiktionary(en) 'jogo' pt-BR /ˈʒoɡu/; Priberam 'jogo' |ô|
+r006	Eu jogo futebol todo sábado.	jogo	1	verb 1sg	ɔ	Wiktionary(en) 'jogo' pt-BR /ˈʒɔɡu/; Priberam: no mark for the inflected form
+r007	Esse jogo de tabuleiro é muito divertido.	jogo	1	noun game	o	Wiktionary(en) 'jogo' pt-BR /ˈʒoɡu/; Priberam 'jogo' |ô|
+r008	Hoje eu jogo com meus amigos.	jogo	1	verb 1sg	ɔ	Wiktionary(en) 'jogo' pt-BR /ˈʒɔɡu/; Priberam: no mark for the inflected form
+r009	O começo do filme é muito lento.	começo	1	noun beginning	e	Wiktionary(en) 'começo' pt-BR /koˈmesu/; Priberam 'começo' |ê|
+r010	Eu começo o trabalho às nove.	começo	1	verb 1sg	ɛ	Wiktionary(en) 'começo' pt-BR /koˈmɛsu/; Priberam: no mark for the inflected form
+r011	Preciso de uma colher de sopa.	colher	1	noun spoon	ɛ	Wiktionary(en) 'colher' pt-BR /kuˈʎɛ(ʁ)/; Priberam 'colher' |é|; Michaelis (BR) 'colher' (é)
+r012	Vamos colher as laranjas amanhã.	colher	1	verb pick	e	Wiktionary(en) 'colher' pt-BR /koˈʎe(ʁ)/; Priberam 'colher' |ê|
+r013	Cadê a colher da sobremesa?	colher	1	noun spoon	ɛ	Wiktionary(en) 'colher' pt-BR /kuˈʎɛ(ʁ)/; Priberam 'colher' |é|; Michaelis (BR) 'colher' (é)
+r014	Os clientes querem colher as frutas sozinhos.	colher	1	verb pick	e	Wiktionary(en) 'colher' pt-BR /koˈʎe(ʁ)/; Priberam 'colher' |ê|
+r015	Estou com muita sede depois da corrida.	sede	1	noun thirst	e	Wiktionary(en) 'sede' pt-BR /ˈsed͡ʒi/; Priberam 'sede' |ê|
+r016	A sede da empresa fica no centro.	sede	1	noun headquarters	ɛ	Wiktionary(en) 'sede' pt-BR /ˈsɛd͡ʒi/; Priberam 'sede' |é|; Michaelis (BR) 'sede' (é)
+r017	A sede aperta no calor.	sede	1	noun thirst	e	Wiktionary(en) 'sede' pt-BR /ˈsed͡ʒi/; Priberam 'sede' |ê|
+r018	Visite a nossa sede em São Paulo.	sede	1	noun headquarters	ɛ	Wiktionary(en) 'sede' pt-BR /ˈsɛd͡ʒi/; Priberam 'sede' |é|; Michaelis (BR) 'sede' (é)
+r019	A forma do produto é redonda.	forma	1	noun shape	ɔ	Wiktionary(en) 'forma' pt-BR /ˈfɔʁmɐ/; Priberam 'forma' |ó|; Michaelis (BR) 'forma' (ó)
+r020	Unte a forma antes de assar a massa.	forma	1	noun mould	o	Wiktionary(en) 'forma' pt-BR /ˈfoʁmɐ/; Priberam 'forma' |ô|
+r021	A água forma uma poça no chão.	forma	1	verb 3sg	ɔ	Wiktionary(en) 'forma' pt-BR /ˈfɔʁmɐ/; Priberam: no mark for the inflected form
+r022	Coloque a massa na forma de pudim.	forma	1	noun mould	o	Wiktionary(en) 'forma' pt-BR /ˈfoʁmɐ/; Priberam 'forma' |ô|
+r023	O molho da macarronada está ótimo.	molho	1	noun sauce	o	Wiktionary(en) 'molho' pt-BR /ˈmoʎu/; Priberam 'molho' |ô|
+r024	Eu molho as plantas toda manhã.	molho	1	verb 1sg	ɔ	Wiktionary(en) 'molho' pt-BR /ˈmɔʎu/; Priberam: no mark for the inflected form
+r025	Estou com dor no olho esquerdo.	olho	1	noun eye	o	Wiktionary(en) 'olho' pt-BR /ˈoʎu/; Priberam 'olho' |ô|
+r026	Eu olho o relógio a cada minuto.	olho	1	verb 1sg	ɔ	Wiktionary(en) 'olho' pt-BR /ˈɔʎu/; Priberam: no mark for the inflected form
+r027	Chegamos a um acordo com o cliente.	acordo	1	noun agreement	o	Wiktionary(en) 'acordo' pt-BR /aˈkoʁdu/; Priberam 'acordo' |ô|
+r028	Eu acordo às seis horas.	acordo	1	verb 1sg	ɔ	Wiktionary(en) 'acordo' pt-BR /aˈkɔʁdu/; Priberam: no mark for the inflected form
+r029	Agradeço o apoio da equipe.	apoio	1	noun support	o	Wiktionary(en) 'apoio' pt-BR /aˈpoju/; Priberam 'apoio' |ô|
+r030	Eu apoio a sua decisão.	apoio	1	verb 1sg	ɔ	Wiktionary(en) 'apoio' pt-BR /aˈpɔju/; Priberam: no mark for the inflected form
+r031	O almoço está pronto na cozinha.	almoço	1	noun lunch	o	Wiktionary(en) 'almoço' pt-BR /awˈmosu/; Priberam 'almoço' |ô|
+r032	Eu almoço no restaurante da esquina.	almoço	1	verb 1sg	ɔ	Wiktionary(en) 'almoço' pt-BR /awˈmɔsu/; Priberam: no mark for the inflected form
+r033	O chão ainda não está seco.	seco	1	adj dry	e	Wiktionary(en) 'seco' pt-BR /ˈseku/; Priberam 'seco' |ê|
+r034	Eu seco o cabelo com toalha.	seco	1	verb 1sg	ɛ	Wiktionary(en) 'seco' pt-BR /ˈsɛku/; Priberam: no mark for the inflected form
+r035	O corte de cabelo ficou ótimo.	corte	1	noun cut	ɔ	Wiktionary(en) 'corte' pt-BR /ˈkɔʁt͡ʃi/; Priberam 'corte' |ó|; Michaelis (BR) 'corte' (ó)
+r036	A corte real chegou ao palácio.	corte	1	noun court	o	Wiktionary(en) 'corte' pt-BR /ˈkoʁt͡ʃi/; Priberam 'corte' |ô|
+r037	Peça que ele corte o pão.	corte	1	verb subj	ɔ	Wiktionary(en) 'corte' pt-BR /ˈkɔʁt͡ʃi/; Priberam: no mark for the inflected form
+r038	Faça um corte pequeno no papel.	corte	1	noun cut	ɔ	Wiktionary(en) 'corte' pt-BR /ˈkɔʁt͡ʃi/; Priberam 'corte' |ó|; Michaelis (BR) 'corte' (ó)
+r039	A corte do rei era enorme.	corte	1	noun court	o	Wiktionary(en) 'corte' pt-BR /ˈkoʁt͡ʃi/; Priberam 'corte' |ô|
+r040	Os nobres moravam na corte do rei.	corte	1	noun court	o	Wiktionary(en) 'corte' pt-BR /ˈkoʁt͡ʃi/; Priberam 'corte' |ô|
+r041	Quando eu posto algo, todos comentam.	posto	1	verb 1sg	ɔ	Wiktionary(en) 'posto' pt-BR /ˈpɔstu/; Priberam: no mark for the inflected form
+r042	Eu posto o vídeo hoje à noite.	posto	1	verb 1sg	ɔ	Wiktionary(en) 'posto' pt-BR /ˈpɔstu/; Priberam: no mark for the inflected form
+r043	O pelo do gato é muito macio.	pelo	1	noun hair	e	Wiktionary(en) 'pelo' pt-BR /ˈpelu/; Priberam 'pelo' |ê|
+r044	Eu pelo as batatas antes do jantar.	pelo	1	verb 1sg	ɛ	Wiktionary(en) 'pelo' pt-BR /ˈpɛlu/; Priberam: no mark for the inflected form
+r045	Este produto está em promoção.	este	1	pronoun this	e	Wiktionary(en) 'este' pt-BR /ˈest͡ʃi/; Priberam 'este' |ê|
+r046	A loja fica na zona este da cidade.	este	1	noun east	ɛ	Wiktionary(en) 'este' pt-BR /ˈɛst͡ʃi/; Priberam 'este' |é|; Michaelis (BR) 'este' (é)
+r047	Quero falar sobre o meu pedido.	sobre	1	preposition	o	Wiktionary(en) 'sobre' pt-BR /ˈsobɾi/; Priberam 'sobre' |ô|
+r048	Espero que sobre dinheiro no fim do mês.	sobre	1	verb subj	ɔ	Wiktionary(en) 'sobre' pt-BR /ˈsɔbɾi/; Priberam: no mark for the inflected form
+r049	Deixei o carro lá fora.	fora	1	adverb outside	ɔ	Wiktionary(en) 'fora' pt-BR /ˈfɔɾɐ/; Priberam 'fora' |ó|
+r050	Quando cheguei, ele já fora embora.	fora	1	verb pluperfect	o	Wiktionary(en) 'fora' pt-BR /ˈfoɾɐ/; Priberam: no mark for the inflected form
+r051	O choro do bebê acordou todos.	choro	1	noun crying	o	Wiktionary(en) 'choro' pt-BR /ˈʃoɾu/; Priberam 'choro' |ô|
+r052	Eu choro nos filmes tristes.	choro	1	verb 1sg	ɔ	Wiktionary(en) 'choro' pt-BR /ˈʃɔɾu/; Priberam: no mark for the inflected form
+r053	O coro da igreja ensaia hoje.	coro	1	noun choir	o	Wiktionary(en) 'coro' pt-BR /ˈkoɾu/; Priberam 'coro' |ô|
+r054	Eu coro de vergonha em público.	coro	1	verb 1sg	ɔ	Wiktionary(en) 'coro' pt-BR /ˈkɔɾu/; Priberam 'corar' |cò|
+r055	O posto de gasolina fica ali.	posto	1	noun station	o	Wiktionary(en) 'posto' pt-BR /ˈpostu/; Priberam 'posto' |ô|
+r056	Eu posto fotos na internet toda semana.	posto	1	verb 1sg	ɔ	Wiktionary(en) 'posto' pt-BR /ˈpɔstu/; Priberam: no mark for the inflected form
+r057	Já tinha posto a mesa quando chegaram.	posto	1	participle of pôr	o	Wiktionary(en) 'posto' pt-BR /ˈpostu/; Priberam 'posto' |ô|
+r058	Vá até o posto de saúde.	posto	1	noun station	o	Wiktionary(en) 'posto' pt-BR /ˈpostu/; Priberam 'posto' |ô|
+r059	O porto da cidade recebe navios.	porto	1	noun harbour	o	Wiktionary(en) 'porto' pt-BR /ˈpoʁtu/; Priberam 'porto' |ô|
+r060	Eu porto a identificação o tempo todo.	porto	1	verb 1sg	ɔ	Wiktionary(en) 'porto' pt-BR /ˈpɔʁtu/; Priberam: no mark for the inflected form
+r061	O peso do pacote é de dois quilos.	peso	1	noun weight	e	Wiktionary(en) 'peso' pt-BR /ˈpezu/; Priberam 'peso' |ê|
+r062	Eu peso as frutas na balança.	peso	1	verb 1sg	ɛ	Wiktionary(en) 'peso' pt-BR /ˈpɛzu/; Priberam: no mark for the inflected form
+r063	O rego de água passa pela horta.	rego	1	noun ditch	e	Wiktionary(en) 'rego' pt-BR /ˈʁeɡu/; Priberam 'rego' |ê|
+r064	Eu rego o jardim toda tarde.	rego	1	verb 1sg	ɛ	Wiktionary(en) 'rego' pt-BR /ˈʁɛɡu/; Priberam: no mark for the inflected form
+r065	Pode ficar com o troco.	troco	1	noun change	o	Wiktionary(en) 'troco' pt-BR /ˈtɾoku/; Priberam 'troco' |ô|
+r066	Eu troco o produto na loja.	troco	1	verb 1sg	ɔ	Wiktionary(en) 'troco' pt-BR /ˈtɾɔku/; Priberam: no mark for the inflected form
+r067	O troco vem no cartão ou em dinheiro?	troco	1	noun change	o	Wiktionary(en) 'troco' pt-BR /ˈtɾoku/; Priberam 'troco' |ô|
+r068	Hoje eu troco a senha do aplicativo.	troco	1	verb 1sg	ɔ	Wiktionary(en) 'troco' pt-BR /ˈtɾɔku/; Priberam: no mark for the inflected form
+r069	Sentei no toco da árvore.	toco	1	noun stump	o	Wiktionary(en) 'toco' pt-BR /ˈtoku/; Priberam 'toco' |ô|
+r070	Eu toco violão desde criança.	toco	1	verb 1sg	ɔ	Wiktionary(en) 'toco' pt-BR /ˈtɔku/; Priberam: no mark for the inflected form
+r071	Preciso de um rolo de papel.	rolo	1	noun roll	o	Wiktionary(en) 'rolo' pt-BR /ˈʁolu/; Priberam 'rolo' |ô|
+r072	Eu rolo na cama sem dormir.	rolo	1	verb 1sg	ɔ	Wiktionary(en) 'rolo' pt-BR /ˈʁɔlu/; Priberam: no mark for the inflected form
+r073	Ele levou um soco no rosto.	soco	1	noun punch	o	Wiktionary(en) 'soco' pt-BR /ˈsoku/; Priberam 'soco' |ô|
+r074	Eu soco a massa com força.	soco	1	verb 1sg	ɔ	Wiktionary(en) 'soco' pt-BR /ˈsɔku/; Priberam: no mark for the inflected form
+r075	Todo esforço será reconhecido.	esforço	1	noun effort	o	Wiktionary(en) 'esforço' pt-BR /isˈfoʁsu/; Priberam 'esforço' |ô|
+r076	Eu me esforço todos os dias.	esforço	1	verb 1sg	ɔ	Wiktionary(en) 'esforço' pt-BR /isˈfɔʁsu/; Priberam: no mark for the inflected form
+r077	O conserto do celular demora dois dias.	conserto	1	noun repair	e	Wiktionary(en) 'conserto' pt-BR /kõˈseʁtu/; Priberam 'conserto' |ê|
+r078	Eu conserto computadores há dez anos.	conserto	1	verb 1sg	ɛ	Wiktionary(en) 'conserto' pt-BR /kõˈsɛʁtu/; Priberam: no mark for the inflected form
+r079	Quanto custa o conserto da geladeira?	conserto	1	noun repair	e	Wiktionary(en) 'conserto' pt-BR /kõˈseʁtu/; Priberam 'conserto' |ê|
+r080	Eu conserto a sua máquina hoje.	conserto	1	verb 1sg	ɛ	Wiktionary(en) 'conserto' pt-BR /kõˈsɛʁtu/; Priberam: no mark for the inflected form
+r081	Fizemos um acerto de contas ontem.	acerto	1	noun adjustment	e	Wiktionary(en) 'acerto' pt-BR /aˈseʁtu/; Priberam 'acerto' |ê|
+r082	Eu acerto quase todas as respostas.	acerto	1	verb 1sg	ɛ	Wiktionary(en) 'acerto' pt-BR /aˈsɛʁtu/; Priberam: no mark for the inflected form
+r083	Foi um grande desgosto na família.	desgosto	1	noun grief	o	Wiktionary(en) 'desgosto' pt-BR /dezˈɡostu/; Priberam 'desgosto' |ô|
+r084	Eu desgosto dessa marca de sabão.	desgosto	1	verb 1sg	ɔ	Wiktionary(en) 'desgosto' pt-BR /dezˈɡɔstu/; Priberam: no mark for the inflected form
+r085	Procuro um emprego na minha cidade.	emprego	1	noun job	e	Wiktionary(en) 'emprego' pt-BR /ẽˈpɾeɡu/; Priberam 'emprego' |ê|
+r086	Eu emprego dez pessoas na loja.	emprego	1	verb 1sg	ɛ	Wiktionary(en) 'emprego' pt-BR /ẽˈpɾɛɡu/; Priberam 'empregar' |prè|
+r087	O governo anunciou um novo plano.	governo	1	noun government	e	Wiktionary(en) 'governo' pt-BR /ɡuˈveʁnu/; Priberam 'governo' |ê|
+r088	Eu governo meus gastos com cuidado.	governo	1	verb 1sg	ɛ	Wiktionary(en) 'governo' pt-BR /ɡoˈvɛʁnu/; Priberam: no mark for the inflected form
+r089	O sofá oferece muito conforto.	conforto	1	noun comfort	o	Wiktionary(en) 'conforto' pt-BR /kõˈfoʁtu/; Priberam 'conforto' |ô|
+r090	Eu conforto meu filho quando ele chora.	conforto	1	verb 1sg	ɔ	Wiktionary(en) 'conforto' pt-BR /kõˈfɔʁtu/; Priberam: no mark for the inflected form
+r091	Atendemos ao apelo dos clientes.	apelo	1	noun appeal	e	Wiktionary(en) 'apelo' pt-BR /aˈpelu/; Priberam 'apelo' |ê|
+r092	Eu apelo à sua compreensão.	apelo	1	verb 1sg	ɛ	Wiktionary(en) 'apelo' pt-BR /aˈpɛlu/; Priberam: no mark for the inflected form
+r093	Ele me deu um aperto de mão.	aperto	1	noun grip	e	Wiktionary(en) 'aperto' pt-BR /aˈpeʁtu/; Priberam 'aperto' |ê|
+r094	Eu aperto o botão vermelho.	aperto	1	verb 1sg	ɛ	Wiktionary(en) 'aperto' pt-BR /aˈpɛʁtu/; Priberam: no mark for the inflected form
+r095	Esse adorno de prata é lindo.	adorno	1	noun adornment	o	Wiktionary(en) 'adorno' pt-BR /aˈdoʁnu/; Priberam 'adorno' |ô|
+r096	Eu adorno a mesa com flores.	adorno	1	verb 1sg	ɔ	Wiktionary(en) 'adorno' pt-BR /aˈdɔʁnu/; Priberam: no mark for the inflected form
+r097	Ela olhou com desprezo.	desprezo	1	noun contempt	e	Wiktionary(en) 'desprezo' pt-BR /desˈpɾezu/; Priberam 'desprezo' |ê|
+r098	Eu desprezo mentiras e atrasos.	desprezo	1	verb 1sg	ɛ	Wiktionary(en) 'desprezo' pt-BR /desˈpɾɛzu/; Priberam: no mark for the inflected form
+r099	O tempero da carne está perfeito.	tempero	1	noun seasoning	e	Wiktionary(en) 'tempero' pt-BR /tẽˈpeɾu/; Priberam 'tempero' |ê|
+r100	Eu tempero a salada com limão.	tempero	1	verb 1sg	ɛ	Wiktionary(en) 'tempero' pt-BR /tẽˈpɛɾu/; Priberam: no mark for the inflected form
+r101	Cole o selo no envelope.	selo	1	noun seal	e	Wiktionary(en) 'selo' pt-BR /ˈselu/; Priberam 'selo' |ê|
+r102	Eu selo a embalagem com fita.	selo	1	verb 1sg	ɛ	Wiktionary(en) 'selo' pt-BR /ˈsɛlu/; Priberam: no mark for the inflected form
+r103	Ela trabalha com muito zelo.	zelo	1	noun zeal	e	Wiktionary(en) 'zelo' pt-BR /ˈzelu/; Priberam 'zelo' |ê|
+r104	Eu zelo pela segurança dos clientes.	zelo	1	verb 1sg	ɛ	Wiktionary(en) 'zelo' pt-BR /ˈzɛlu/; Priberam: no mark for the inflected form
+r105	Coloque mais gelo no copo.	gelo	1	noun ice	e	Wiktionary(en) 'gelo' pt-BR /ˈʒelu/; Priberam 'gelo' |ê|
+r106	Eu gelo as bebidas antes da festa.	gelo	1	verb 1sg	ɛ	Wiktionary(en) 'gelo' pt-BR /ˈʒɛlu/; Priberam: no mark for the inflected form
+r107	Precisamos de reforço na equipe.	reforço	1	noun reinforcement	o	Wiktionary(en) 'reforço' pt-BR /ʁeˈfoʁsu/; Priberam 'reforço' |ô|
+r108	Eu reforço a senha todo mês.	reforço	1	verb 1sg	ɔ	Wiktionary(en) 'reforço' pt-BR /ʁeˈfɔʁsu/; Priberam: no mark for the inflected form
+r109	A força do vento derrubou a árvore.	força	1	noun force	o	Wiktionary(en) 'força' pt-BR /ˈfoʁsɐ/; Priberam 'força' |ô|
+r110	Ela força a porta, mas não abre.	força	1	verb 3sg	ɔ	Wiktionary(en) 'força' pt-BR /ˈfɔʁsɐ/; Priberam: no mark for the inflected form
+r111	A cor do carro é azul.	cor	1	noun colour	o	Wiktionary(en) 'cor' pt-BR /ˈkoʁ/; Priberam 'cor' |ô|
+r112	Ele sabe a tabuada de cor.	cor	1	de cor by heart	ɔ	Wiktionary(en) 'de cor' pt-BR /d͡ʒi ˈkɔʁ/; Priberam 'cor' |ó|; Michaelis (BR) 'cor' (ó)
+r113	Qual cor o senhor prefere?	cor	1	noun colour	o	Wiktionary(en) 'cor' pt-BR /ˈkoʁ/; Priberam 'cor' |ô|
+r114	Já sei o número de cor.	cor	1	de cor by heart	ɔ	Wiktionary(en) 'de cor' pt-BR /d͡ʒi ˈkɔʁ/; Priberam 'cor' |ó|; Michaelis (BR) 'cor' (ó)
+r115	O topo da montanha tem neve.	topo	1	noun top	o	Wiktionary(en) 'topo' pt-BR /ˈtopu/; Priberam 'topo' |ô|
+r116	Eu topo qualquer desafio.	topo	1	verb 1sg	ɔ	Wiktionary(en) 'topo' pt-BR /ˈtɔpu/; Priberam: no mark for the inflected form
+r117	O cachorro está solto no quintal.	solto	1	adj loose	o	Wiktionary(en) 'solto' pt-BR /ˈsowtu/; Priberam 'solto' |ô|
+r118	Eu solto o freio devagar.	solto	1	verb 1sg	ɔ	Wiktionary(en) 'solto' pt-BR /ˈsɔwtu/; Priberam: no mark for the inflected form
+r119	Senti um sopro de vento frio.	sopro	1	noun puff	o	Wiktionary(en) 'sopro' pt-BR /ˈsopɾu/; Priberam 'sopro' |ô|
+r120	Eu sopro as velas devagar.	sopro	1	verb 1sg	ɔ	Wiktionary(en) 'sopro' pt-BR /ˈsɔpɾu/; Priberam: no mark for the inflected form
+r121	Vou pagar o dobro do preço.	dobro	1	noun double	o	Wiktionary(en) 'dobro' pt-BR /ˈdobɾu/; Priberam 'dobro' |ô|
+r122	Eu dobro a roupa limpa.	dobro	1	verb 1sg	ɔ	Wiktionary(en) 'dobro' pt-BR /ˈdɔbɾu/; Priberam: no mark for the inflected form
+r123	Aguardo o seu retorno por mensagem.	retorno	1	noun return	o	Wiktionary(en) 'retorno' pt-BR /ʁeˈtoʁnu/; Priberam 'retorno' |ô|
+r124	Eu retorno a ligação amanhã.	retorno	1	verb 1sg	ɔ	Wiktionary(en) 'retorno' pt-BR /ʁeˈtɔʁnu/; Priberam: no mark for the inflected form
+r125	Passe o rodo no box.	rodo	1	noun squeegee	o	Wiktionary(en) 'rodo' pt-BR /ˈʁodu/; Priberam 'rodo' |ô|
+r126	Eu rodo o programa de novo.	rodo	1	verb 1sg	ɔ	Wiktionary(en) 'rodo' pt-BR /ˈʁɔdu/; Priberam: no mark for the inflected form
+r127	O bolo de chocolate acabou.	bolo	1	noun cake	o	Wiktionary(en) 'bolo' pt-BR /ˈbolu/; Priberam 'bolo' |ô|
+r128	Eu bolo um plano melhor.	bolo	1	verb 1sg	ɔ	Wiktionary(en) 'bolo' pt-BR /ˈbɔlu/; Priberam: no mark for the inflected form
+r129	A cerca do quintal é de madeira.	cerca	1	noun fence	e	Wiktionary(en) 'cerca' pt-BR /ˈseʁkɐ/; Priberam 'cerca' |ê|
+r130	Ele cerca o terreno com arame.	cerca	1	verb 3sg	ɛ	Wiktionary(en) 'cerca' pt-BR /ˈsɛʁkɐ/; Priberam: no mark for the inflected form
+r131	Foi só um tropeço sem importância.	tropeço	1	noun stumble	e	Wiktionary(en) 'tropeço' pt-BR /tɾuˈpesu/; Priberam 'tropeço' |ê|
+r132	Eu tropeço sempre nesse degrau.	tropeço	1	verb 1sg	ɛ	Wiktionary(en) 'tropeço' pt-BR /tɾuˈpɛsu/; Priberam: no mark for the inflected form
+r133	Houve um erro na sua fatura.	erro	1	noun mistake	e	Wiktionary(en) 'erro' pt-BR /ˈeʁu/; Priberam 'erro' |ê|
+r134	Eu erro poucas vezes.	erro	1	verb 1sg	ɛ	Wiktionary(en) 'erro' pt-BR /ˈɛʁu/; Priberam: no mark for the inflected form
+r135	O mapa mostra o relevo da região.	relevo	1	noun relief	e	Wiktionary(en) 'relevo' pt-BR /ʁeˈlevu/; Priberam 'relevo' |ê|
+r136	Eu relevo pequenos atrasos.	relevo	1	verb 1sg	ɛ	Wiktionary(en) 'relevo' pt-BR /ʁeˈlɛvu/; Priberam: no mark for the inflected form
+r137	O forro do teto caiu.	forro	1	noun lining	o	Wiktionary(en) 'forro' pt-BR /ˈfoʁu/; Priberam 'forro' |ô|
+r138	Eu forro a gaveta com papel.	forro	1	verb 1sg	ɔ	Wiktionary(en) 'forro' pt-BR /ˈfɔʁu/; Priberam: no mark for the inflected form
+r139	Foi um logro e perdi dinheiro.	logro	1	noun fraud	o	Wiktionary(en) 'logro' pt-BR /ˈloɡɾu/; Priberam 'logro' |ô|
+r140	Eu logro êxito quase sempre.	logro	1	verb 1sg	ɔ	Wiktionary(en) 'logro' pt-BR /ˈlɔɡɾu/; Priberam: no mark for the inflected form
+r141	O encosto da cadeira quebrou.	encosto	1	noun backrest	o	Wiktionary(en) 'encosto' pt-BR /ẽˈkostu/; Priberam 'encosto' |ô|
+r142	Eu encosto o carro na calçada.	encosto	1	verb 1sg	ɔ	Wiktionary(en) 'encosto' pt-BR /ẽˈkɔstu/; Priberam: no mark for the inflected form
+r143	O contorno do desenho está torto.	contorno	1	noun outline	o	Wiktionary(en) 'contorno' pt-BR /kõˈtoʁnu/; Priberam 'contorno' |ô|
+r144	Eu contorno o quarteirão a pé.	contorno	1	verb 1sg	ɔ	Wiktionary(en) 'contorno' pt-BR /kõˈtɔʁnu/; Priberam: no mark for the inflected form
+r145	Fiz um esboço do projeto.	esboço	1	noun sketch	o	Wiktionary(en) 'esboço' pt-BR /izˈbosu/; Priberam 'esboço' |ô|
+r146	Eu esboço o plano numa folha.	esboço	1	verb 1sg	ɔ	Wiktionary(en) 'esboço' pt-BR /izˈbɔsu/; Priberam: no mark for the inflected form
+r147	Eu gosto do gosto do café.	gosto	1	verb 1sg	ɔ	Wiktionary(en) 'gosto' pt-BR /ˈɡɔstu/; Priberam: no mark for the inflected form
+r148	Eu gosto do gosto do café.	gosto	2	noun taste	o	Wiktionary(en) 'gosto' pt-BR /ˈɡostu/; Priberam 'gosto' |ô|
+r149	Eu jogo bem, mas o jogo foi difícil.	jogo	1	verb 1sg	ɔ	Wiktionary(en) 'jogo' pt-BR /ˈʒɔɡu/; Priberam: no mark for the inflected form
+r150	Eu jogo bem, mas o jogo foi difícil.	jogo	2	noun game	o	Wiktionary(en) 'jogo' pt-BR /ˈʒoɡu/; Priberam 'jogo' |ô|
+r151	No começo eu começo bem devagar.	começo	1	noun beginning	e	Wiktionary(en) 'começo' pt-BR /koˈmesu/; Priberam 'começo' |ê|
+r152	No começo eu começo bem devagar.	começo	2	verb 1sg	ɛ	Wiktionary(en) 'começo' pt-BR /koˈmɛsu/; Priberam: no mark for the inflected form
+r153	Eu olho bem o seu olho esquerdo.	olho	1	verb 1sg	ɔ	Wiktionary(en) 'olho' pt-BR /ˈɔʎu/; Priberam: no mark for the inflected form
+r154	Eu olho bem o seu olho esquerdo.	olho	2	noun eye	o	Wiktionary(en) 'olho' pt-BR /ˈoʎu/; Priberam 'olho' |ô|
+r155	Eu molho o pão no molho.	molho	1	verb 1sg	ɔ	Wiktionary(en) 'molho' pt-BR /ˈmɔʎu/; Priberam: no mark for the inflected form
+r156	Eu molho o pão no molho.	molho	2	noun sauce	o	Wiktionary(en) 'molho' pt-BR /ˈmoʎu/; Priberam 'molho' |ô|
+r157	O almoço é bom e eu almoço sempre aqui.	almoço	1	noun lunch	o	Wiktionary(en) 'almoço' pt-BR /awˈmosu/; Priberam 'almoço' |ô|
+r158	O almoço é bom e eu almoço sempre aqui.	almoço	2	verb 1sg	ɔ	Wiktionary(en) 'almoço' pt-BR /awˈmɔsu/; Priberam: no mark for the inflected form
+r159	Eu troco a nota e guardo o troco.	troco	1	verb 1sg	ɔ	Wiktionary(en) 'troco' pt-BR /ˈtɾɔku/; Priberam: no mark for the inflected form
+r160	Eu troco a nota e guardo o troco.	troco	2	noun change	o	Wiktionary(en) 'troco' pt-BR /ˈtɾoku/; Priberam 'troco' |ô|
+r161	Eu conserto o relógio, e o conserto é rápido.	conserto	1	verb 1sg	ɛ	Wiktionary(en) 'conserto' pt-BR /kõˈsɛʁtu/; Priberam: no mark for the inflected form
+r162	Eu conserto o relógio, e o conserto é rápido.	conserto	2	noun repair	e	Wiktionary(en) 'conserto' pt-BR /kõˈseʁtu/; Priberam 'conserto' |ê|
+r163	Eu acordo às sete e leio o acordo.	acordo	1	verb 1sg	ɔ	Wiktionary(en) 'acordo' pt-BR /aˈkɔʁdu/; Priberam: no mark for the inflected form
+r164	Eu acordo às sete e leio o acordo.	acordo	2	noun agreement	o	Wiktionary(en) 'acordo' pt-BR /aˈkoʁdu/; Priberam 'acordo' |ô|
+r165	Eu peso o pacote e anoto o peso.	peso	1	verb 1sg	ɛ	Wiktionary(en) 'peso' pt-BR /ˈpɛzu/; Priberam: no mark for the inflected form
+r166	Eu peso o pacote e anoto o peso.	peso	2	noun weight	e	Wiktionary(en) 'peso' pt-BR /ˈpezu/; Priberam 'peso' |ê|
+r167	Eu rego a horta e limpo o rego.	rego	1	verb 1sg	ɛ	Wiktionary(en) 'rego' pt-BR /ˈʁɛɡu/; Priberam: no mark for the inflected form
+r168	Eu rego a horta e limpo o rego.	rego	2	noun ditch	e	Wiktionary(en) 'rego' pt-BR /ˈʁeɡu/; Priberam 'rego' |ê|
+r169	Eu toco no toco da árvore.	toco	1	verb 1sg	ɔ	Wiktionary(en) 'toco' pt-BR /ˈtɔku/; Priberam: no mark for the inflected form
+r170	Eu toco no toco da árvore.	toco	2	noun stump	o	Wiktionary(en) 'toco' pt-BR /ˈtoku/; Priberam 'toco' |ô|
+r171	Eu apoio vocês e agradeço o apoio.	apoio	1	verb 1sg	ɔ	Wiktionary(en) 'apoio' pt-BR /aˈpɔju/; Priberam: no mark for the inflected form
+r172	Eu apoio vocês e agradeço o apoio.	apoio	2	noun support	o	Wiktionary(en) 'apoio' pt-BR /aˈpoju/; Priberam 'apoio' |ô|
+r173	Eu aperto a sua mão com um aperto firme.	aperto	1	verb 1sg	ɛ	Wiktionary(en) 'aperto' pt-BR /aˈpɛʁtu/; Priberam: no mark for the inflected form
+r174	Eu aperto a sua mão com um aperto firme.	aperto	2	noun grip	e	Wiktionary(en) 'aperto' pt-BR /aˈpeʁtu/; Priberam 'aperto' |ê|
+r175	Eu gelo o suco e ponho o gelo no copo.	gelo	1	verb 1sg	ɛ	Wiktionary(en) 'gelo' pt-BR /ˈʒɛlu/; Priberam: no mark for the inflected form
+r176	Eu gelo o suco e ponho o gelo no copo.	gelo	2	noun ice	e	Wiktionary(en) 'gelo' pt-BR /ˈʒelu/; Priberam 'gelo' |ê|

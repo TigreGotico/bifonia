@@ -66,7 +66,7 @@
 {"sentence": "Ela para na montra sempre que vê algo interessante.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
 {"sentence": "O motor para sozinho quando atingimos o destino.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
 {"sentence": "O professor para a aula para responder às questões dos alunos.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": "DET NOUN para DET: AFTER_PREP+5 beats prev2-DET+3"}
-{"sentence": "O semáforo para os carros durante trinta segundos.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": "DET NOUN para DET: AFTER_PREP+5 beats prev2-DET+3"}
+{"sentence": "O semáforo para os carros durante trinta segundos.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
 {"sentence": "O meu vizinho para sempre o carro em cima do passeio.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
 {"sentence": "Ela para a conversa quando percebe que vai dizer algo errado.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
 {"sentence": "O elevador para em todos os pisos até ao décimo.", "word": "para", "sense": "stop", "pos": "VERB", "xfail": null}
