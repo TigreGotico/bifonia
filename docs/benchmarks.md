@@ -28,8 +28,8 @@ The script downloads `test.jsonl` from [`TigreGotico/bifonia-pt-homographs-wild`
 
 | approach (continued) | wild-set accuracy (6,640 sentences, 110 words) |
 |---|---|
-| **rules (no model)** | **92.9%** |
-| ensemble (`guess_sense`) | 92.9% |
+| **rules (no model)** | **93.0%** |
+| ensemble (`guess_sense`) | 93.0% |
 
 *In-sample: LLM-labelled, rules tuned on this set.*
 <!-- /results:ood -->
@@ -49,7 +49,7 @@ The dataset is keyed on **(sense, POS) combos**: each meaning slug carries the s
 ### Reading these numbers
 
 - bifonia's rule engine is **offline and deterministic, with no model**. Unlike a POS tagger, it disambiguates **same-POS lexical pairs** (`sede` thirst/seat, `corte` cut/court, `forma` mould/shape, `molho` sauce/bundle), where a POS tagger can only fall back to the majority sense.
-- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules on the wild set (85.1% and 86.2% against 92.9%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and scores lower on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
+- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules on the wild set (85.1% and 86.2% against 93.0%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and scores lower on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
 - The wild set is encyclopedic and noun-heavy, so one reading dominates most words. A high score on it partly reflects the dominant sense. The balanced sets in the last section test the minority readings.
 - For a noun whose other reading is a finite verb form (`gosto`, `peso`, `esboço`), the rules add a small noun prior that one weak verb cue cannot overcome. The prior does not apply at a clause start, after `só`, or in a sentence with a first- or second-person word, where the 1sg verb reading is frequent.
 
@@ -65,9 +65,9 @@ The script scores the train, test and full splits of the synthetic corpus, then 
 <!-- results:synthetic -->
 | split | n | rules (free) | most-common | Naive-Bayes | perceptron | ensemble |
 |---|---|---|---|---|---|---|
-| train | 154,924 | 93.60% | 52.59% | 79.89% | 80.15% | 93.67% |
-| test | 38,557 | 93.59% | 52.61% | 79.62% | 79.81% | 93.67% |
-| full | 193,481 | 93.60% | 52.59% | 79.84% | 80.09% | 93.67% |
+| train | 154,924 | 93.62% | 52.59% | 79.89% | 80.15% | 93.68% |
+| test | 38,557 | 93.60% | 52.61% | 79.62% | 79.81% | 93.68% |
+| full | 193,481 | 93.61% | 52.59% | 79.84% | 80.09% | 93.68% |
 
 *The Naive-Bayes and perceptron models were trained before the corpus gained 27 words, so they have no model for those words and count them as wrong.*
 <!-- /results:synthetic -->
