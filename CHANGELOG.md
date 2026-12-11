@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1a1](https://github.com/TigreGotico/bifonia/tree/1.4.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.0a1...1.4.1a1)
+
+**Merged pull requests:**
+
+- fix: the imperative sede of ser \(supersedes \#261\) [\#264](https://github.com/TigreGotico/bifonia/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.0a1](https://github.com/TigreGotico/bifonia/tree/1.4.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.3.0a1...1.4.0a1)
@@ -386,17 +394,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.8a1...0.7.9a1)
 
-**Merged pull requests:**
-
-- fix: a time adverb at a clause start keeps a 1sg verb against the noun prior [\#137](https://github.com/TigreGotico/bifonia/pull/137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.8a1](https://github.com/TigreGotico/bifonia/tree/0.7.8a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.7a1...0.7.8a1)
-
-**Merged pull requests:**
-
-- fix: a noun prior keeps the dominant reading on one weak verb cue [\#133](https://github.com/TigreGotico/bifonia/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.7a1](https://github.com/TigreGotico/bifonia/tree/0.7.7a1) (2026-12-01)
 
