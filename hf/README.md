@@ -84,7 +84,7 @@ disagree with the label on some of them (`docs/data_quality.md`).
 
 ## Words
 
-The 162 words and their 362 readings are in
+The 162 words and their 363 readings are in
 [`bifonia/data/heterophonic_homographs.csv`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/heterophonic_homographs.csv),
 and [`docs/word_references.md`](https://github.com/TigreGotico/bifonia/blob/dev/docs/word_references.md)
 describes each one.

@@ -51,6 +51,11 @@ _POSTPOSED_QUANT = {"todo", "toda", "todos", "todas", "mesmo", "mesma", "inteiro
 _SUBJ_DET = DET - _LOCATIVE_CONTRACTIONS
 # Words that make a following "colher" the spoon noun.
 _COLHER_DET = DET | QUANT | NUMERIC | _POR_CONTRACTIONS
+# "sede": plural endings of a predicative after the 2pl imperative
+# ("bem-vindos", "felizes", "bons"). The noun is singular, so a plural
+# word after it cannot modify it.
+_SEDE_IMPERATIVE_ENDINGS = ("os", "as", "es", "ais", "éis", "óis", "ns")
+_SEDE_ADVERBS = voc("sede_imperative_adverbs")
 _GOZO_EXCL_PREV = DET | QUANT | _PREP_GOVERNING
 _DET_QUANT_PRON_FUNC = DET | QUANT | PRON | _FUNC_EXTRA
 _DET_QUANT_PREP_TRANS = DET | QUANT | _COMPLEMENT_PREPS | _TRANS_VERB
@@ -104,6 +109,32 @@ def _fora_is_verb(words: list, idx: int) -> bool:
     return (clause_start and _prev2(words, idx) in _ARTICLES
             and words[idx - 1][-1:] not in ".,;:!?"
             and prev_word not in _DET_QUANT_PRON_FUNC)
+
+
+def _sede_is_imperative(words: list, idx: int) -> bool:
+    """Return True when "sede" is the 2pl imperative of «ser»: the pronoun
+    "vós", "ambos"/"todos", or a plural predicative follows it ("Sede
+    bem-vindos.", "Sede felizes.", "Sede sempre justos."). Adverbs of
+    sede_imperative_adverbs.voc between them are skipped. A determiner or a
+    contraction of "de" after it ("Sede da empresa") is a noun frame, a singular
+    word ("Sede mais nova do partido") modifies the noun, and a punctuation mark
+    on the word ("Que sede! Todos ...", "Sede, fortes e unidos") ends the frame. A singular predicative
+    ("Sede feliz.") is not covered: it cannot be told from a noun modifier.
+    The imperative opens its clause: after any other word ("mudou a sede duas
+    vezes", "Tenho sede todos os dias") the word is the noun.
+    """
+    if words[idx][-1:] in ".,;:!?":
+        return False
+    if idx and words[idx - 1][-1:] not in ".,;:!?":
+        return False
+    pos = idx + 1
+    while pos < len(words) and _strip(words[pos]).lower() in _SEDE_ADVERBS:
+        pos += 1
+    nxt = _strip(words[pos]).lower() if pos < len(words) else ""
+    if nxt in {"vós", "ambos", "todos"}:
+        return True
+    return bool(nxt) and nxt not in _DET_QUANT and nxt not in _DE_CONTRACTIONS \
+        and nxt.endswith(_SEDE_IMPERATIVE_ENDINGS)
 
 
 def _after_opening_time_adverb(words: list, idx: int) -> bool:
@@ -185,8 +216,20 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     score = 0
 
     # Sentence-initial, so no article before it: likely a 1st-person verb.
+    # "sede" is a 2pl imperative, not a 1sg form, so the cue fires for it
+    # only in the imperative frame (see _sede_is_imperative): a bare
+    # sentence-initial noun ("Sede social ...", "Sede de poder ...")
+    # must not take it. initial_noun_head does not cover "sede" (it is
+    # not in initial_nouns.voc), so the gate is needed even with it.
     if idx == 0 and not initial_noun_head(words, idx) or _after_opening_time_adverb(words, idx):
-        score += 3
+        if word != "sede" or _sede_is_imperative(words, idx):
+            score += 3
+
+    # A mid-sentence imperative after a comma or colon: "Por favor, sede
+    # bem-vindos.", "Ele disse: Sede bem-vindos."
+    if (word == "sede" and idx > 0 and _sede_is_imperative(words, idx)
+            and words[idx - 1][-1:] in ",:"):
+        score += 4
 
     if prev_word in PRON:
         score += 5
