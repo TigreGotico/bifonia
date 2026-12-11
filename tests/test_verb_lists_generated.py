@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from bifonia import guess_sense, tokenize
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "gen_verb_lists.py"
 
@@ -54,3 +56,25 @@ def test_a_noun_form_is_refused(gen):
 def test_a_cell_filter_keeps_only_its_cells(gen):
     terms, _ = gen.generate("de_governing_verbs", gen.refused_forms())
     assert "gosto" in terms and "gostava" not in terms
+
+
+NOUN_FORMS = ("bateria", "baterias", "metais", "andares", "aparente", "porão", "mudas",
+              "passarão", "pega", "pegas", "foras", "pomos")
+
+
+@pytest.mark.parametrize("sentence", [
+    "A bateria da tola avariou ontem.",
+    "A bateria daquela tola é nova.",
+    "Os andares da tola estão limpos.",
+    "Os metais da tola brilham.",
+])
+def test_a_noun_form_before_tola_does_not_make_it_the_head(sentence):
+    toks = tokenize(sentence.lower())
+    assert guess_sense(toks, toks.index("tola")) == "foolish"
+
+
+def test_no_generated_list_holds_a_noun_form_unless_its_extra_section_does(gen):
+    for spec in sorted(gen.SPECS.glob("*.lemmas")):
+        extras = set(gen.parse_spec(spec)[1])
+        terms = set(gen.read_terms(gen.LOCALE / f"{spec.stem}.voc"))
+        assert (terms & set(NOUN_FORMS)) - extras == set(), spec.stem

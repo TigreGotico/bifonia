@@ -39,3 +39,8 @@ demora	# noun: delay
 demoras	# noun: delays
 compra	# noun: purchase
 compras	# noun: purchases
+aparente	# adjective: apparent
+passarão	# noun: large bird
+pega	# noun: magpie, grip
+foras	# noun: outsides
+pomos	# noun: pomes

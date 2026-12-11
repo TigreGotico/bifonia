@@ -17,6 +17,7 @@ The package keeps no runtime dependency on tugamorph. Only the script and its te
 ```bash
 python scripts/gen_verb_lists.py          # write every generated list
 python scripts/gen_verb_lists.py --check  # exit 1 when a committed list differs
+python scripts/gen_verb_lists.py --refresh  # rewrite lemmas/nominal.txt
 python -m pytest -q tests/test_verb_lists_generated.py
 ```
 
@@ -58,9 +59,18 @@ The script does not add a generated form that is also one of these:
 
 - a word of the roster (`heterophonic_homographs.csv`), for example `para`, `fora`, `sede`, `torno`;
 - a word of `function_words.voc`, `articles.voc`, `ambiguous_preps.voc` or `determiners.voc`;
-- a form in `lemmas/refused.txt`: a common noun or an adjective, for example `andar` (floor), `meta`, `venda`.
+- a form in `lemmas/nominal.txt`: a form that reads as a noun, an adjective or a closed-class word;
+- a form in `lemmas/refused.txt`: a noun or adjective form that the evidence of `nominal.txt` misses.
 
-A refused form that the list already had goes in the `# extra` section.
+`python scripts/gen_verb_lists.py --refresh` writes `nominal.txt` for every form that the specs select. A form goes in when one of these holds:
+
+- the form, its singular or its masculine is in a noun table of tugamorph (`noun_gender.json`, `noun_gender_ud.json`);
+- the form has a non-verb reading in the UD function-word table of tugamorph;
+- the form, its singular or its masculine follows a determiner (`o`, `um`, `do`, `na`, `esse`, `meu` and others) at least three times in `bifonia/data/corpus.jsonl`, and in at least 15% of its uses.
+
+The singular and masculine rule catches the plural and the feminine of a noun (`baterias`, `metais`, `andares`). The corpus rule refuses some true verb forms (`deixava`, `dão`). The loss is a hole that stays open. A noun that no evidence reaches goes in `refused.txt`.
+
+A refused form that the list already had goes in the `# extra` section. The script prints, for each list, the number of terms and the number of refused forms by source.
 
 ## Lists
 
@@ -90,7 +100,7 @@ Other lists mix verb forms with nouns, adverbs or pronouns, for example `fora_ve
 
 1. Add the lemma to the `.lemmas` file of the list, with a filter when the default does not fit.
 2. Run `python scripts/gen_verb_lists.py`.
-3. Read the refused forms in the output. Add a noun or an adjective form to `lemmas/refused.txt`.
+3. Run `python scripts/gen_verb_lists.py --refresh`, then the script again. Read the refused counts. Add a noun or an adjective form that stays in a list to `lemmas/refused.txt`.
 4. Run the benchmark on the corpus before and after (`python scripts/benchmark_tagger.py --no-taggers`). A form that turns a correct row into a wrong one needs a narrower filter for its lemma.
 
 A verb that tugamorph has no paradigm for (`doer`) raises `NoParadigm`. Put its forms in the `# extra` section.
