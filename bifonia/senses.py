@@ -242,7 +242,11 @@ _LOGO_COPULAS = voc("logo_clause_copulas")
 _LOGO_OPENERS = voc("logo_clause_openers")
 _LOGO_FILLERS = voc("logo_group_fillers")
 _LOGO_OWNERS = voc("logo_owner_nouns")
+_LOGO_ADVERB_NEXT = voc("logo_adverb_next")
+_LOGO_ADVERBIAL_PREPS = voc("logo_adverbial_preps")
+_LOGO_ADVERBIAL_HEADS = voc("logo_adverbial_heads")
 _LOGO_ARTICLES = {"o", "a"}
+_LOGO_INSIDE_CLAUSE = {"um", "uma", "nosso", "nossa", "meu", "minha", "teu", "tua", "seu", "sua"}
 _CLITIC_BEFORE_ARTICLE = {"quem", "não", "nunca"}
 
 
@@ -257,14 +261,26 @@ def _group_opens_clause(words: list, idx: int) -> bool:
     return j < 0 or words[j][-1] in _PUNCT_END or _strip(words[j]) in _LOGO_OPENERS
 
 
+def _logo_adverbial_after(words: list, idx: int) -> bool:
+    """Return True when the words after *idx* continue the adverb: "logo depois", "logo a seguir",
+    "logo de manhã"."""
+    if words[idx] != _strip(words[idx]):
+        return False
+    next_word = _next(words, idx)
+    return next_word in _LOGO_ADVERB_NEXT or (
+        next_word in _LOGO_ADVERBIAL_PREPS and _next2(words, idx) in _LOGO_ADVERBIAL_HEADS)
+
+
 def _resolve_logo(words: list, idx: int) -> str:
     """Return "logotype" (the clipping of logotipo) in these frames, and "soon" otherwise.
 
     - A word of `logo_noun_prev_strong.voc` right before it (a contracted preposition, or a bare
       article that no quem, não or nunca precedes: "Quem o logo vê" has a clitic).
-    - A word of `logo_noun_prev_weak.voc` right before it. When its group opens the clause, the group
-      can be a pronoun ("O outro logo respondeu"), so the noun needs the end of the clause, "de",
-      or a verb of `logo_clause_copulas.voc` after the word.
+    - A word of `logo_noun_prev_weak.voc` right before it. That word can be a pronoun ("O outro
+      logo respondeu", "Liguei ao outro logo depois"), so the noun needs the end of the clause,
+      "de", or a verb of `logo_clause_copulas.voc` after the word. "um", "uma" and a possessive
+      inside a clause need none of them ("Criei um logo para a loja"). An adverbial after the word ("logo depois",
+      "logo a seguir", "logo de manhã") always leaves the adverb.
     - "da", "do" or "de" and an owner noun after it ("o logo da marca").
 
     A punctuation mark on the word before blocks the cues. The adverb is the default: "logo o
@@ -277,8 +293,8 @@ def _resolve_logo(words: list, idx: int) -> str:
         if prev_word in _LOGO_STRONG:
             if prev_word not in _LOGO_ARTICLES or _prev2(words, idx) not in _CLITIC_BEFORE_ARTICLE:
                 return "logotype"
-        elif prev_word in _LOGO_WEAK:
-            if not _group_opens_clause(words, idx):
+        elif prev_word in _LOGO_WEAK and not _logo_adverbial_after(words, idx):
+            if prev_word in _LOGO_INSIDE_CLAUSE and not _group_opens_clause(words, idx):
                 return "logotype"
             if (words[idx][-1] in _PUNCT_END or idx + 1 == len(words) or next_word in _DE_FORMS
                     or next_word in _LOGO_COPULAS):
