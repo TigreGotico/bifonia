@@ -649,28 +649,30 @@ For *pesa*, *olha* and *solta* the verb is the default, and the noun or adjectiv
 - At least one of its senses is a noun or an adjective.
 - Its regular plural (the word and *s*) is not a roster word.
 
-The table has 12 plural forms in 34 rows: *bolas*, *cercas*, *cortes*, *formas*, *forças*, *interesses*, *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. `python scripts/gen_plural_forms.py` writes it, and `python scripts/gen_plural_forms.py --check` fails when the committed table differs from the script output. The rows have the columns of the roster and a `default` column. Their `status` is `generated`.
+The table has 12 plural forms in 33 rows: *bolas*, *cercas*, *cortes*, *formas*, *forças*, *interesses*, *rolas*, *sedes*, *sobres*, *somas*, *tolas* and *torres*. `python scripts/gen_plural_forms.py` writes it, and `python scripts/gen_plural_forms.py --check` fails when the committed table differs from the script output. The rows have the columns of the roster and a `default` column. Their `status` is `generated`.
 
-A plural takes each noun, adjective and verb sense of its singular, with the same sense name. The IPA is the IPA of the singular and the plural ending *ʃ*, the same rule as in the roster rows of *pesas*, *olhas* and *soltas*. The mark is the mark of the singular sense and an *s* (*fórmas*, *fôrmas*). A lect override of the singular (`data/lect_overrides.csv`, `data/lect_sense_marks.csv`) reaches the plural with an *s* too. The sense *thirst* of *sede* has no plural row.
+A plural takes each noun, adjective and verb sense of its singular, with the same sense name. The IPA is the IPA of the singular and the plural ending *ʃ*, the same rule as in the roster rows of *pesas*, *olhas* and *soltas*. The mark is the mark of the singular sense and an *s* (*fórmas*, *fôrmas*). A lect override of the singular (`data/lect_overrides.csv`, `data/lect_sense_marks.csv`) reaches the plural with an *s* too. The sense *thirst* of *sede* and the sense *loaf* of *bola* have no plural row: thirst has no plural, and the plural of the loaf is not attested in the corpus while the singular cues fire on balls of dough. *bolas* is the ball.
 
 ### Sense choice
 
-1. Second-person frame. A form that has *tu* before it, with only *não*, *já*, *também*, *nunca*, *sempre*, *ainda* or *te* between, or *te* or *não* right before it, is a verb form (*tu não cortes*, *não te interesses*). It takes the verb sense of its singular (*cercas* takes *enclose*, *interesses* takes *concern*). A form with no verb sense (*bolas*, *sedes*, *tolas*) has no sense and stays unmarked. The 2sg of an -ar verb has the vowel of its 3sg, and the 2sg subjunctive has the vowel of the 3sg subjunctive, so each verb row of a plural has the IPA of its singular row and *ʃ*.
-2. Evidence. `guess_sense`, `guess_pos` and `add_extra_diacritics` read the sentence in a copy where the plural is its singular. In this copy the determiners in the two tokens before the plural are singular too (*as* is *a*, *dos* is *do*, *estas* is *esta*; `bifonia/plurals.py`). The sense of the copy counts only when a rule, a cue or the model chose it. A fallback does not count: the first sense of a part of speech, the default of a cue rule, a tie, or the default part of speech. A verb-only sense does not count outside a second-person frame. A plural adjective after the noun (*aos cortes orçamentais*) is no evidence against the noun: the singular rules read no agreement. For *cortes*, the court sense also needs a word of `locale/pt-pt/court_plural_cues.voc` right after the form or the word after that (*as cortes do reino*), because a feminine article alone does not tell court from cut.
+1. Second-person frame. A form that has *tu* before it, with only *não*, *já*, *também*, *nunca*, *sempre*, *ainda* or *te* between, or *te* right before it, or *não* right before it at the start of a sentence or after *que*, is a verb form (*tu não cortes*, *não te interesses*, *Não cortes o pão*, *que não cortes*). A *não* after a comma or inside a clause makes no frame (*tens problemas, não interesses*). It takes the verb sense of its singular (*cercas* takes *enclose*, *interesses* takes *concern*). A form with no verb sense (*bolas*, *sedes*, *tolas*) has no sense and stays unmarked. The 2sg of an -ar verb has the vowel of its 3sg, and the 2sg subjunctive has the vowel of the 3sg subjunctive, so each verb row of a plural has the IPA of its singular row and *ʃ*.
+2. Evidence. `guess_sense`, `guess_pos` and `add_extra_diacritics` read the sentence in a copy where the plural is its singular. In this copy the determiners in the two tokens before the plural are singular too (*as* is *a*, *dos* is *do*, *estas* is *esta*; `bifonia/plurals.py`). The sense of the copy counts only when a rule, a cue or the model chose it. A fallback does not count: the first sense of a part of speech, the default of a cue rule, a tie, or the default part of speech. A verb-only sense does not count outside a second-person frame. A plural adjective after the noun (*aos cortes orçamentais*) is no evidence against the noun: the singular rules read no agreement.
+   - *cortes*: the cut is masculine and the court is feminine, so the gender of the determiner decides. A plural determiner among the three tokens before the form (an adjective may stand between: *as antigas cortes*) is evidence. A masculine one (*os*, *dos*, *aos*, *estes*, *dois*, *muitos*, *todos os*) gives the cut, and no cue can give the court after it (*os cortes reais*). A feminine one (*as*, *das*, *estas*, *duas*, *muitas*) gives the court. With no determiner, a word of `locale/pt-pt/court_plural_cues.voc` right after the form or the word after that gives the court (*cortes medievais*). The list holds only words that point to a court by meaning. With neither, the default applies.
+   - *formas*: the singular rule reads *em forma de* as the idiom "in the shape of", so *em formas de gelo* has no evidence for the mould. A plural followed by *de* or *para* and a word of `bakeware.voc` or `bake_purpose.voc` is the mould (*formas de gelo*, *formas para fazer cubos*).
 3. Default. With no evidence, a plural takes its `PLURAL_DEFAULT` sense from `scripts/gen_plural_forms.py`. A plural with no default stays unmarked, and `guess_sense` gives `None`.
 
 When the sense is `None`, `add_extra_diacritics` leaves the plural unmarked and `disambiguate` raises `ValueError`. The pt-BR lect override of *soma* marks every sense, so *tu somas* is *sômas* in pt-BR and *sómas* in pt-PT.
 
 ### Defaults
 
-The defaults are the choice of bifonia, set from counts in `bifonia/data/corpus.jsonl` (`python scripts/plural_evidence.py` prints them). The corpus has 323 tokens of the 12 forms. For each form, the table counts the tokens in a second-person frame, the tokens with evidence, and the tokens with no evidence. A reader labelled the no-evidence tokens by hand (all of them when 30 or fewer, else a random sample of 30). The default is the majority sense of those tokens. A form with fewer than 20 no-evidence tokens has no default.
+The defaults are the choice of bifonia, set from counts in `bifonia/data/corpus.jsonl` (`python scripts/plural_evidence.py` prints them). The corpus has 323 tokens of the 12 forms. For each form, the table counts the tokens in a second-person frame, the tokens with evidence, and the tokens with no evidence. A reader labelled the no-evidence tokens by hand (all of them when 31 or fewer, else a random sample of 30). The default is the majority sense of those tokens. A form with fewer than 20 no-evidence tokens has no default.
 
 | form | tokens | frame | evidence | no evidence | hand-read | default |
 |---|---|---|---|---|---|---|
-| bolas | 30 | 0 | 9 | 21 | 21 ball | ball |
+| bolas | 30 | 0 | 3 | 27 | 27 ball | ball |
 | cercas | 21 | 0 | 0 | 21 | 21 fence | fence |
-| cortes | 62 | 2 | 32 | 28 | 27 cut, 1 court | cut |
-| formas | 47 | 0 | 13 | 34 | 23 shape, 7 mould (sample of 30) | shape |
+| cortes | 62 | 0 | 38 | 24 | 24 cut | cut |
+| formas | 47 | 0 | 16 | 31 | 25 shape, 6 mould | shape |
 | forças | 80 | 0 | 0 | 80 | 30 strength (sample of 30) | strength |
 | interesses | 62 | 0 | 0 | 62 | 30 interest (sample of 30) | interest |
 | rolas | 1 | 0 | 1 | 0 | none | none |
@@ -680,7 +682,7 @@ The defaults are the choice of bifonia, set from counts in `bifonia/data/corpus.
 | tolas | 2 | 0 | 2 | 0 | none | none |
 | torres | 16 | 0 | 15 | 1 | 1 tower | none |
 
-On `cortes`, the 62 corpus tokens get 57 *córtes* and 5 *côrtes* marks. Before this change none was marked.
+On `cortes`, the 62 corpus tokens get 56 *córtes* and 6 *côrtes* marks, and a reader found no wrong mark. Before this change none was marked.
 
 Limits:
 
@@ -688,8 +690,9 @@ Limits:
 - Words that end in a consonant have no plural form in the table.
 - *estes* has no form in the table. It is the demonstrative, with a closed *e*.
 - *sedes* and *sobres* have no corpus token, so they have no default. A bare *as sedes* stays unmarked.
-- *não* right before a form makes it a verb form, so *não cortes* is the verb. A noun after *não* is read as a verb form too.
-- The court sense of *cortes* needs a cue word. *as cortes* alone takes the default, the cut.
+- A *não* at the start of a sentence or after *que* makes the next form a verb form, so a noun there is read as a verb form.
+- A mould with no cue word (*congelo sumo em formas*, *as formas do fabricante*) takes the default shape. In the corpus 6 of 12 moulds are in this group. pt-BR read them closed before this change, so they are pt-BR regressions.
+- The loaf cues of the singular fire on a ball of dough (*uma bola de Berlim* and *uma bola de massa* give *bôla*). The plural has no loaf row, so it is not affected.
 - No row of `bifonia/data/corpus.jsonl` has a plural form as its word, so the plural rows have no gold accuracy.
 
 ---

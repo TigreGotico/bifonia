@@ -34,10 +34,37 @@ _FILLERS = frozenset({"não", "já", "também", "nunca", "sempre", "ainda", "te"
 
 def second_person(words: list, idx: int) -> bool:
     """Return True when the token at *idx* is in a second-person frame: "tu" before it with
-    only fillers between, or "te" or "não" right before it ("não te interesses", "não cortes")."""
+    only fillers between ("tu não cortes", "tu te interesses"), "te" right before it, or "não"
+    right before it at the start of a sentence or after "que" ("Não cortes o pão", "que não cortes").
+    A "não" after a comma or inside a clause is no frame ("Tens problemas, não interesses")."""
     j = idx - 1
-    if j >= 0 and words[j] in ("te", "não"):
+    if j >= 0 and words[j] == "te":
+        return True
+    if j >= 0 and words[j] == "não" and (j == 0 or words[j - 1] == "que" or words[j - 1][-1] in ".!?"):
         return True
     while j >= 0 and words[j] in _FILLERS:
         j -= 1
     return j >= 0 and words[j] == "tu"
+
+
+_MASCULINE = frozenset(
+    "os uns dos nos aos pelos destes desses daqueles estes esses aqueles meus teus seus nossos "
+    "outros dois muitos poucos vários alguns todos duns nuns".split())
+_FEMININE = frozenset(
+    "as umas das nas às pelas destas dessas daquelas estas essas aquelas minhas tuas suas nossas "
+    "outras duas muitas poucas várias algumas todas dumas numas".split())
+_GENDER_REACH = 3
+
+
+def governing_gender(words: list, idx: int) -> str | None:
+    """Return "m" or "f" for the first plural determiner among the :data:`_GENDER_REACH` tokens
+    before *idx*, an adjective or two between them allowed ("as antigas cortes"), or None. The
+    scan stops at a token that ends in punctuation."""
+    for j in range(idx - 1, max(-1, idx - 1 - _GENDER_REACH), -1):
+        if words[j] in _MASCULINE:
+            return "m"
+        if words[j] in _FEMININE:
+            return "f"
+        if words[j][-1] in ".,;:!?":
+            return None
+    return None

@@ -13,9 +13,9 @@ from pathlib import Path
 
 import bifonia
 from bifonia import _rule_evidence, guess_sense, tokenize
-from bifonia.senses import court_cue
+from bifonia.senses import court_cue, mould_plural_cue
 from bifonia.data import PLURAL_OF, PLURAL_DEFAULT, PLURAL_VERB_ONLY, HOMOGRAPHS
-from bifonia.plurals import second_person, singular_context
+from bifonia.plurals import governing_gender, second_person, singular_context
 
 CORPUS = Path(__file__).resolve().parent.parent / "bifonia" / "data" / "corpus.jsonl"
 
@@ -25,8 +25,12 @@ def classify(words, idx, base):
     if second_person(words, idx):
         return "frame", bifonia.PLURAL_VERB.get(base)
     singular = PLURAL_OF[base]
-    if base == "cortes" and court_cue(words, idx):
-        return "evidence", "court"
+    if base == "cortes":
+        gender = governing_gender(words, idx)
+        if gender or court_cue(words, idx):
+            return "evidence", "cut" if gender == "m" else "court"
+    if base == "formas" and mould_plural_cue(words, idx):
+        return "evidence", "mould"
     copy = singular_context(words, idx, singular)
     sense = guess_sense(copy, idx)
     if (base, sense) in PLURAL_VERB_ONLY or sense not in HOMOGRAPHS[base]:

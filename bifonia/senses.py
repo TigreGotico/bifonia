@@ -7,7 +7,7 @@ from bifonia.text import (
     rivals as _rivals, strip_punct as _strip,
 )
 from bifonia.vocab import voc
-from bifonia.noun_rules import _TER_COPULA, forma_is_mould_compound
+from bifonia.noun_rules import _BAKE_PURPOSE, _BAKEWARE, _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
 from bifonia.context import _ARTICLES, _COPULA, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2
 
@@ -376,6 +376,13 @@ _COURT_PLURAL_CUES = voc("court_plural_cues")
 def court_cue(words: list, idx: int) -> bool:
     """Return True when a word of `court_plural_cues.voc` is the next or the second next token."""
     return _next(words, idx) in _COURT_PLURAL_CUES or _next2(words, idx) in _COURT_PLURAL_CUES
+
+
+def mould_plural_cue(words: list, idx: int) -> bool:
+    """Return True for "formas de/para" and a word of `bakeware.voc` or `bake_purpose.voc`:
+    "em formas de gelo" is a plural of the mould, not the idiom "em forma de"."""
+    return _next(words, idx) in {"de", "para"} and (_next2(words, idx) in _BAKEWARE
+                                                    or _next2(words, idx) in _BAKE_PURPOSE)
 
 
 def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: bool) -> bool:

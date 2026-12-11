@@ -15,7 +15,7 @@ from bifonia.data import PLURAL_DEFAULT, SENSE_POS
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERATED_FORMS = 12
-GENERATED_ROWS = 34
+GENERATED_ROWS = 33
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +34,6 @@ def _sense(sentence, word):
 # The reading of the plural is the reading of the singular in the same frame.
 @pytest.mark.parametrize("plural, singular, plural_text, singular_text", [
     ("bolas", "bola", "As bolas são azuis.", "A bola é azul."),
-    ("bolas", "bola", "As bolas de pão no forno.", "A bola de pão no forno."),
     ("formas", "forma", "As formas do bolo.", "A forma do bolo."),
     ("formas", "forma", "As formas de bolo no forno.", "A forma de bolo no forno."),
     ("cortes", "corte", "Os cortes de carne.", "O corte de carne."),
@@ -49,7 +48,6 @@ def test_the_plural_takes_the_sense_of_the_singular_in_the_same_frame(plural, si
     ("As formas do bolo.", "formas", "shape", "fórmas"),
     ("Os cortes de carne.", "cortes", "cut", "córtes"),
     ("As formas de bolo no forno.", "formas", "mould", "fôrmas"),
-    ("As bolas de pão no forno.", "bolas", "loaf", "bôlas"),
 ])
 def test_the_plural_is_written_with_the_mark_of_its_sense(sentence, plural, sense, mark):
     assert _sense(sentence, plural) == sense
@@ -57,8 +55,8 @@ def test_the_plural_is_written_with_the_mark_of_its_sense(sentence, plural, sens
 
 
 def test_the_plural_ipa_is_the_singular_ipa_and_the_plural_ending():
-    words = tokenize("As bolas de pão no forno.")
-    assert disambiguate(words, 1) == HOMOGRAPHS["bola"]["loaf"] + "ʃ" == "ˈbolɐʃ"
+    words = tokenize("As formas de bolo no forno.")
+    assert disambiguate(words, 1) == HOMOGRAPHS["forma"]["mould"] + "ʃ" == "ˈfoɾmɐʃ"
 
 
 def test_the_singular_readings_do_not_change():
@@ -121,18 +119,52 @@ CUTS = [
     ("As cortes do reino.", "As côrtes do reino."),
     ("As cortes europeias reuniram-se.", "As côrtes europeias reuniram-se."),
     ("Cortes medievais administravam o porto.", "Côrtes medievais administravam o pôrto."),
-    ("As cortes.", "As córtes."),
+    ("As cortes.", "As côrtes."),
+    ("Os cortes.", "Os córtes."),
     ("As sedes.", "As sedes."),
     ("Tenho sedes.", "Tenho sedes."),
     ("As sedes das empresas.", "As sédes das empresas."),
     ("Formas, cortes e torres.", "Fórmas, córtes e tôrres."),
+    ("Os cortes reais nos salários doem.", "Os córtes reais nos salários doem."),
+    ("Os cortes gerais da despesa.", "Os córtes gerais da despesa."),
+    ("Cortes de água.", "Córtes de água."),
+    ("Foi prato habitual das cortes.", "Foi prato habitual das côrtes."),
+    ("O prato dos cortes.", "O prato dos córtes."),
+    ("As antigas cortes.", "As antigas côrtes."),
+    ("Os grandes cortes.", "Os grandes córtes."),
+    ("Todos os cortes.", "Todos os córtes."),
+    ("São mais pessoas, não forças.", "São mais pessoas, não fôrças."),
+    ("Tens problemas, não interesses.", "Tens problemas, não interêsses."),
+    ("Congelo ovos em formas de gelo.", "Congélo ovos em fôrmas de gêlo."),
+    ("Tenho muitas formas de gelo.", "Tenho muitas fôrmas de gêlo."),
+    ("Gelo a água nas formas para fazer cubos.", "Gélo a água nas fôrmas para fazer cubos."),
 ])
+
 def test_a_plural_takes_a_sense_on_evidence_or_its_default(sentence, expected, lect):
     assert add_extra_diacritics(sentence, lect) == expected
 
 
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("sentence", [
+    "Modelo bolas de massa.", "Antes de ir ao forno, modelo as bolas de bolacha.",
+    "Modelo a carne picada em pequenas bolas.", "As bolas de Berlim.", "Engodo as carpas com bolas de massa.",
+])
+def test_the_plural_of_bola_is_the_ball_whatever_the_loaf_cues_say(sentence, lect):
+    marked = add_extra_diacritics(sentence, lect)
+    assert "bólas" in marked and "bôlas" not in marked
+    assert "loaf" not in HOMOGRAPHS["bolas"]
+
+
+@pytest.mark.xfail(strict=True, reason="the loaf cue fires on de Berlim and de massa: the expected mark is bóla")
+@pytest.mark.parametrize("sentence", ["Comi uma bola de Berlim.", "Modelo uma bola de massa."])
+def test_the_singular_loaf_cue_does_not_fire_on_a_ball_of_dough_or_a_berlin(sentence):
+    assert "bóla" in add_extra_diacritics(sentence)
+
+
+
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
 @pytest.mark.parametrize("sentence, expected", [
+    ("Espero que não cortes o pão.", "Espero que não córtes o pão."),
     ("Não te interesses por isso.", "Não te interésses por isso."),
     ("Espero que tu interesses os alunos.", "Espero que tu interésses os alunos."),
     ("Se tu cercas a casa, ganhas.", "Se tu cércas a casa, ganhas."),
@@ -176,7 +208,7 @@ def test_the_corpus_marks_of_cortes_are_pinned():
         if re.search(r"\bcortes\b", sentence, re.I):
             marked = re.findall(r"\w+", add_extra_diacritics(sentence))
             marks[marked[[w.lower() for w in re.findall(r"\w+", sentence)].index("cortes")].lower()] += 1
-    assert marks == {"córtes": 57, "côrtes": 5}
+    assert marks == {"córtes": 56, "côrtes": 6}
 
 
 def test_the_generated_table_is_pinned(gen):

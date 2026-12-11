@@ -28,7 +28,9 @@ KEPT_POS = ("NOUN", "ADJ", "VERB")
 PLURAL_DEFAULT = {"bolas": "ball", "cercas": "fence", "cortes": "cut", "formas": "shape",
                   "forças": "strength", "interesses": "interest"}
 # A sense with no plural: the row is not written.
-NO_PLURAL = {("sede", "thirst"): "thirst has no plural"}
+NO_PLURAL = {("sede", "thirst"): "thirst has no plural",
+             ("bola", "loaf"): "the plural of the loaf is not attested in the corpus, and the singular "
+                               "cues fire on balls of dough"}
 EXCLUDED = {"este": "estes is the demonstrative, closed e"}
 
 
