@@ -29,6 +29,7 @@ from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos, pos_with_evidence
 from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, mould_purpose_verb, resolve_sense as _resolve_sense, sense_evidence
 from bifonia.version import VERSION_STR
+from bifonia.vocab import voc
 
 __version__ = VERSION_STR
 __all__ = [
@@ -471,6 +472,12 @@ _DIACRITIZED: dict = {
     ("soltas", "lets_go"): "sóltas",
     ("soltas", "tethers"): "sôltas",
     ("soltas", "loose"): "sôltas",
+    ("logo", "soon"): "lógo",
+    ("logo", "logotype"): "lógo",
+    ("meta", "goal"): "méta",
+    ("meta", "put_subj"): "mêta",
+    ("percebe", "perceive"): "percébe",
+    ("percebe", "barnacle"): "percêbe",
 }
 
 
@@ -672,6 +679,16 @@ def proper_flags(text: str) -> list:
     return flags
 
 
+_COMPOUND_PREFIXES = voc("compound_prefix_words")
+_ENCLITICS = voc("enclitics")
+
+
+def _next_hyphen_is_compound(words: list, idx: int) -> bool:
+    """Return True when a hyphenated word that is no enclitic follows: "meta-análise"."""
+    nxt = words[idx + 1] if idx + 1 < len(words) else ""
+    return nxt.startswith("-") and _strip_edge(nxt) not in _ENCLITICS
+
+
 def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True) -> str:
     """Return *sentence* with non-AO1990 diacritics on its heterophonic homographs.
 
@@ -711,6 +728,8 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
         ending = base[len(stem):]
         if base not in AMBIGUOUS_WORDS:
             diacritized = marks.get(base)
+        elif base in _COMPOUND_PREFIXES and _next_hyphen_is_compound(words, i):
+            continue
         elif stem in overrides:
             diacritized = overrides[stem] and overrides[stem] + ending
         else:

@@ -325,6 +325,12 @@ DEFAULT_POS: dict = {
     # verb is the default, and the noun needs a positive cue
     "pesa": "VERB", "pesas": "VERB", "olha": "VERB", "olhas": "VERB",
     "solta": "VERB", "soltas": "VERB",
+    # the adverb (open) is the common reading, and the noun needs a cue (senses.py)
+    "logo": "ADV",
+    # the noun (open) is the default; the subjunctive of meter (closed) needs a cue
+    "meta": "NOUN",
+    # the verb (open) is the default; the goose barnacle (closed) needs a cue
+    "percebe": "VERB",
 }
 assert set(DEFAULT_POS) == AMBIGUOUS_WORDS - set(PLURAL_OF), (
     f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(PLURAL_OF) - set(DEFAULT_POS)}"

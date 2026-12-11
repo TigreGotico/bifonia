@@ -26,7 +26,8 @@ KEPT_POS = ("NOUN", "ADJ", "VERB")
 # ``scripts/plural_evidence.py`` and a hand read of the rows without evidence (docs/word_references.md).
 # A plural that is not here stays unmarked without evidence.
 PLURAL_DEFAULT = {"bolas": "ball", "cercas": "fence", "cortes": "cut", "formas": "shape",
-                  "forças": "strength", "interesses": "interest"}
+                  "forças": "strength", "interesses": "interest",
+                  "metas": "goal", "percebes": "perceive"}
 # A sense with no plural: the row is not written.
 NO_PLURAL = {("sede", "thirst"): "thirst has no plural",
              ("bola", "loaf"): "the plural of the loaf is not attested in the corpus, and the singular "

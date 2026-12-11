@@ -9,7 +9,9 @@ from bifonia.text import (
 from bifonia.vocab import voc
 from bifonia.noun_rules import _BAKE_PURPOSE, _BAKEWARE, _TER_COPULA, forma_is_mould_compound
 from bifonia.verb_cue import enclitic_after, first_person
-from bifonia.context import _ARTICLES, _COPULA, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2
+from bifonia.context import (
+    _ARTICLES, _COPULA, _PRENOMINAL_ADJ, _finite_1sg, _is_verb_form, _left, _next, _next2, _prev, _prev2,
+)
 
 
 # meaning cues of the two noun senses of "sede"
@@ -233,6 +235,107 @@ def _resolve_interesse(words: list, idx: int) -> str:
     return "interest"
 
 
+_LOGO_NOUN_PREV = voc("logo_noun_prev")
+_LOGO_NOUN_NEXT = voc("logo_noun_next")
+_LOGO_OWNERS = voc("logo_owner_nouns")
+
+
+def _resolve_logo(words: list, idx: int) -> str:
+    """Return "logotype" (the clipping of logotipo) with a determiner, a possessive or a
+    contracted preposition right before the word, an adjective of the logotype after it, or an
+    owner noun after "da/do/de" ("o logo da marca"). The adverb ("soon") is the default: "logo o João",
+    "até logo", "logo que", "logo depois", "para logo". A punctuation mark on the word blocks
+    the cues after it."""
+    bare = words[idx] == _strip(words[idx])
+    next_word = _next(words, idx)
+    if _prev(words, idx) in _LOGO_NOUN_PREV and words[idx - 1][-1] not in _PUNCT_END:
+        return "logotype"
+    if bare and next_word in _LOGO_NOUN_NEXT:
+        return "logotype"
+    if bare and next_word in _DE_FORMS and _next2(words, idx) in _LOGO_OWNERS:
+        return "logotype"
+    return "soon"
+
+
+_META_BEFORE_QUE = voc("meta_verb_before_que")
+_META_TRIGGERS = voc("meta_subjunctive_triggers")
+_META_SUBJECTS = voc("meta_subject_clitics")
+_META_OBJECTS = voc("meta_imperative_objects")
+_META_ADVERBS = voc("meta_verb_adverbs")
+_META_NOUN_NEXT = voc("meta_noun_next") | _COPULA
+
+
+def _clause_start(words: list, idx: int) -> bool:
+    return idx == 0 or words[idx - 1][-1] in ".!?:"
+
+
+def _subject_of_que(words: list, idx: int) -> bool:
+    """Return True when "que" stands one or two tokens before a subject that ends at *idx*:
+    "que Portugal meta", "que o ministro meta". A determiner or adjective right before the word
+    ("que a nova meta") makes it a noun."""
+    if _prev(words, idx) in DET | _PRENOMINAL_ADJ:
+        return False
+    for k in (2, 3):
+        if idx >= k and _strip(words[idx - k]) == "que" \
+                and not any(w[-1] in _PUNCT_END for w in words[idx - k:idx]):
+            return True
+    return False
+
+
+def _resolve_meta(words: list, idx: int) -> str:
+    """Return "put_subj" (the present subjunctive or formal imperative of meter, closed e) when
+    one of these holds, and "goal" (open e) otherwise:
+
+    - a subject pronoun, a clitic, a trigger of `meta_subjunctive_triggers.voc` or a word of
+      `meta_verb_adverbs.voc` stands right before it;
+    - "que" follows a word of `meta_verb_before_que.voc` and stands right before it;
+    - "que" and a subject of one or two tokens stand before it, and no word of
+      `meta_noun_next.voc` and no copula follows;
+    - an enclitic follows it;
+    - it opens a clause before an article of `meta_imperative_objects.voc`.
+    """
+    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
+    if enclitic_after(words, idx):
+        return "put_subj"
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _META_SUBJECTS | _META_TRIGGERS | _META_ADVERBS:
+            return "put_subj"
+        if prev_word == "que" and prev2 in _META_BEFORE_QUE:
+            return "put_subj"
+    bare = words[idx] == _strip(words[idx])
+    if _clause_start(words, idx) and bare and _next(words, idx) in _META_OBJECTS:
+        return "put_subj"
+    if bare and _subject_of_que(words, idx) and _next(words, idx) not in _META_NOUN_NEXT:
+        return "put_subj"
+    return "goal"
+
+
+_PERCEBE_NOUN_PREV = voc("percebe_noun_prev")
+_PERCEBE_VERB_SUBJECTS = voc("percebe_verb_subjects")
+_PERCEBE_FOOD_VERBS = voc("percebe_food_verbs")
+_PERCEBE_CONTAINERS = voc("percebe_food_containers")
+_PERCEBE_FOOD_NEXT = voc("percebe_food_next")
+_PERCEBE_PREPS = voc("percebe_noun_preps")
+
+
+def _resolve_percebe(words: list, idx: int) -> str:
+    """Return "barnacle" (closed e) after an article, determiner or numeral of
+    `percebe_noun_prev.voc` (not "ele o percebe"), after a food verb, after a preposition of
+    `percebe_noun_preps.voc` ("sopa de percebe"), or before a cooking word. Any other "percebe" is the verb
+    (open e): "tu percebes", "ele percebe", "quem percebe de vinhos"."""
+    prev_word, prev2 = _prev(words, idx), _prev2(words, idx)
+    bare = words[idx] == _strip(words[idx])
+    if idx and words[idx - 1][-1] not in _PUNCT_END:
+        if prev_word in _PERCEBE_NOUN_PREV and prev2 not in _PERCEBE_VERB_SUBJECTS:
+            return "barnacle"
+        if prev_word in _PERCEBE_FOOD_VERBS:
+            return "barnacle"
+        if prev_word in _PERCEBE_PREPS or prev_word == "de" and prev2 in _PERCEBE_CONTAINERS:
+            return "barnacle"
+    if bare and _next(words, idx) in _PERCEBE_FOOD_NEXT:
+        return "barnacle"
+    return "perceive"
+
 _DEMOS_SKIP = {"nós", "não", "nunca", "também", "sempre"}
 _DEMOS_DIRECT = voc("demos_subjunctive_direct")
 _DEMOS_BEFORE_QUE = voc("demos_subjunctive_before_que")
@@ -335,6 +438,7 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
                     "endereço": _resolve_noun_or_1sg("address", "direct", clause_initial=True, after_neg=True),
                     "segredo": _resolve_noun_or_1sg("secret", "whisper", clause_initial=True, after_neg=True),
                     "demos": _resolve_demos,
+                    "logo": _resolve_logo, "meta": _resolve_meta, "percebe": _resolve_percebe,
                     "cerca": _resolve_cerca,
                     "tola": lambda words, idx: "head"}
 
@@ -343,7 +447,8 @@ _SENSE_RESOLVERS = {"sede": _resolve_sede, "molho": _resolve_molho, "este": _res
 # 1sg verb in a sentence with a speaker word.
 _CUE_ONLY = frozenset({"apoio", "rodo", "bolo", "tropeço", "cerca", "este", "aposto", "boto",
                        "esgoto", "esposo", "interesse", "modelo", "namoro", "nego",
-                       "controlo", "reembolso", "concerto", "endereço", "segredo"})
+                       "controlo", "reembolso", "concerto", "endereço", "segredo",
+                       "logo", "meta", "percebe"})
 
 
 def resolve_sense(word: str, words: list, idx: int, pos: str) -> str:
@@ -395,7 +500,7 @@ def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: boo
     to the first sense, the default of a cue rule, or a tie. *pos_evidence* is the evidence
     of the POS from :func:`bifonia.scoring.pos_with_evidence`."""
     if word in _CUE_ONLY:
-        return SENSE_POS[word][_SENSE_RESOLVERS[word](words, idx)] == "VERB"
+        return SENSE_POS[word][_SENSE_RESOLVERS[word](words, idx)] != DEFAULT_POS[word]
     if word == "forma" and (_resolve_forma_round(words, idx) or forma_is_mould_compound(words, idx)):
         return True
     senses = POS_SENSES.get(word, {}).get(pos)
