@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a2](https://github.com/TigreGotico/bifonia/tree/1.2.0a2) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a1...1.2.0a2)
+
+**Merged pull requests:**
+
+- docs: the dataset card describes the upos configuration [\#255](https://github.com/TigreGotico/bifonia/pull/255) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a1](https://github.com/TigreGotico/bifonia/tree/1.2.0a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.2a1...1.2.0a1)
@@ -393,10 +401,6 @@
 ## [0.7.4a1](https://github.com/TigreGotico/bifonia/tree/0.7.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.3a1...0.7.4a1)
-
-**Merged pull requests:**
-
-- fix: a word alone takes its default class in guess\_pos \(colher\) [\#121](https://github.com/TigreGotico/bifonia/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.3a1](https://github.com/TigreGotico/bifonia/tree/0.7.3a1) (2026-11-29)
 
