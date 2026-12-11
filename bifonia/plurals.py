@@ -29,16 +29,19 @@ def singular_context(words: list, idx: int, singular: str) -> list:
 
 
 # Fillers that can stand between "tu" and a second-person verb: "tu não cortes", "tu te interesses".
+_OBJECT_ARTICLES = frozenset({"o", "a", "os", "as", "um", "uma", "uns", "umas"})
 _FILLERS = frozenset({"não", "já", "também", "nunca", "sempre", "ainda", "te"})
 
 
 def second_person(words: list, idx: int) -> bool:
     """Return True when the token at *idx* is in a second-person frame: "tu" before it with
-    only fillers between ("tu não cortes", "tu te interesses"), "te" right before it, or "não"
+    only fillers between ("tu não cortes", "tu te interesses"), "te" right before it, "se" or "que" right before it and an article after it ("se forças o motor"), or "não"
     right before it at the start of a sentence or after "que" ("Não cortes o pão", "que não cortes").
     A "não" after a comma or inside a clause is no frame ("Tens problemas, não interesses")."""
     j = idx - 1
     if j >= 0 and words[j] == "te":
+        return True
+    if j >= 0 and words[j] in ("se", "que") and idx + 1 < len(words) and words[idx + 1] in _OBJECT_ARTICLES:
         return True
     if j >= 0 and words[j] == "não" and (j == 0 or words[j - 1] == "que" or words[j - 1][-1] in ".!?"):
         return True
@@ -53,18 +56,23 @@ _MASCULINE = frozenset(
 _FEMININE = frozenset(
     "as umas das nas às pelas destas dessas daquelas estas essas aquelas minhas tuas suas nossas "
     "outras duas muitas poucas várias algumas todas dumas numas".split())
-_GENDER_REACH = 3
 
 
 def governing_gender(words: list, idx: int) -> str | None:
-    """Return "m" or "f" for the first plural determiner among the :data:`_GENDER_REACH` tokens
-    before *idx*, an adjective or two between them allowed ("as antigas cortes"), or None. The
-    scan stops at a token that ends in punctuation."""
-    for j in range(idx - 1, max(-1, idx - 1 - _GENDER_REACH), -1):
-        if words[j] in _MASCULINE:
-            return "m"
-        if words[j] in _FEMININE:
-            return "f"
-        if words[j][-1] in ".,;:!?":
-            return None
+    """Return "m" or "f" when a plural determiner governs the token at *idx*, or None.
+
+    The determiner is the token right before *idx* ("as cortes"), or two tokens before with
+    an adjective of the same gender between: "-as" after a feminine determiner, "-os" after a
+    masculine one ("as antigas cortes", "os novos cortes"). An adjective in "-es" gives no gender.
+    """
+    prev = words[idx - 1] if idx else ""
+    if prev in _MASCULINE:
+        return "m"
+    if prev in _FEMININE:
+        return "f"
+    before = words[idx - 2] if idx > 1 else ""
+    if prev.endswith("as") and before in _FEMININE:
+        return "f"
+    if prev.endswith("os") and before in _MASCULINE:
+        return "m"
     return None

@@ -27,7 +27,7 @@ from bifonia.plurals import governing_gender, second_person, singular_context
 from bifonia.model import SenseModel
 from bifonia.context import list_head as _scoring_list_head
 from bifonia.scoring import guess_pos as _scoring_guess_pos, pos_with_evidence
-from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, resolve_sense as _resolve_sense, sense_evidence
+from bifonia.senses import _CUE_ONLY, NOUN_DEFAULT_WORDS, court_cue, mould_plural_cue, mould_purpose_verb, resolve_sense as _resolve_sense, sense_evidence
 from bifonia.version import VERSION_STR
 
 __version__ = VERSION_STR
@@ -510,8 +510,11 @@ def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, post
             return "cut"
         if gender == "f" or court_cue(words, idx):
             return "court"
-    if base == "formas" and mould_plural_cue(words, idx):
-        return "mould"
+    if base == "formas":
+        if mould_plural_cue(words, idx):
+            return "mould"
+        if mould_purpose_verb(words, idx):
+            return PLURAL_DEFAULT.get(base)
     copy = singular_context(words, idx, singular)
     sense = guess_sense(copy, idx, pos=pos, proper=proper, postag=postag)
     if (base, sense) in PLURAL_VERB_ONLY or sense not in HOMOGRAPHS[base]:

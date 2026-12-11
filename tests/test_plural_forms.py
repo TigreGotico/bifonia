@@ -1,4 +1,5 @@
 """The plural of a noun pair in -a or -e gets the reading of its sense."""
+import csv
 import importlib.util
 import json
 import re
@@ -137,7 +138,30 @@ CUTS = [
     ("Tens problemas, não interesses.", "Tens problemas, não interêsses."),
     ("Congelo ovos em formas de gelo.", "Congélo ovos em fôrmas de gêlo."),
     ("Tenho muitas formas de gelo.", "Tenho muitas fôrmas de gêlo."),
-    ("Gelo a água nas formas para fazer cubos.", "Gélo a água nas fôrmas para fazer cubos."),
+    ("Gelo a água nas formas para fazer cubos.", "Gélo a água nas fórmas para fazer cubos."),
+    ("Há várias formas de fazer isso.", "Há várias fórmas de fazer isso."),
+    ("Existem outras formas de fazer negócio.", "Existem outras fórmas de fazer negócio."),
+    ("Há formas para fazer isso.", "Há fórmas para fazer isso."),
+    ("Retirei as formas de bolo do forno.", "Retirei as fôrmas de bolo do forno."),
+    ("Há formas de vida em Marte?", "Há fórmas de vida em Marte?"),
+    ("São formas de arte.", "São fórmas de arte."),
+    ("As formas de pagamento.", "As fórmas de pagamento."),
+    ("As formas de governo.", "As fórmas de govêrno."),
+    ("Há formas de cozinhar peixe.", "Há fórmas de cozinhar peixe."),
+    ("Aprendi formas para assar um frango.", "Aprendi fórmas para assar um frango."),
+    ("As empresas fazem cortes.", "As empresas fazem córtes."),
+    ("As empresas fizeram cortes nos salários.", "As empresas fizeram córtes nos salários."),
+    ("As medidas de cortes foram aprovadas.", "As medidas de córtes foram aprovadas."),
+    ("As câmaras anunciaram cortes de água.", "As câmaras anunciaram córtes de água."),
+    ("Algumas famílias sofreram cortes de luz.", "Algumas famílias sofreram córtes de luz."),
+    ("Muitas escolas tiveram cortes.", "Muitas escolas tiveram córtes."),
+    ("As pessoas temem cortes.", "As pessoas temem córtes."),
+    ("Duas semanas de cortes de energia.", "Duas semanas de córtes de energia."),
+    ("Às vezes há cortes de luz.", "Às vezes há córtes de luz."),
+    ("Nas férias houve cortes de água.", "Nas férias houve córtes de água."),
+    ("Os novos cortes.", "Os novos córtes."),
+    ("Os cortes do reino.", "Os córtes do reino."),
+    ("Se forças o motor, ele avaria.", "Se fórças o motor, ele avaria."),
 ])
 
 def test_a_plural_takes_a_sense_on_evidence_or_its_default(sentence, expected, lect):
@@ -194,6 +218,27 @@ def test_a_second_person_form_without_a_verb_sense_has_no_sense():
 def test_a_plural_adjective_after_the_noun_is_no_evidence_against_it():
     assert _sense("Aos cortes orçamentais.", "cortes") == "cut"
     assert _sense("Nem o namoro escapou aos cortes orçamentais que fizemos.", "cortes") == "cut"
+
+
+def test_the_plural_sentences_are_never_worse_than_the_unmarked_base():
+    rows = list(csv.DictReader((ROOT / "tests" / "data" / "plural_sentences.tsv").open(encoding="utf-8"),
+                               delimiter="\t"))
+    assert len(rows) == 120
+    counts, worse = Counter(), []
+    for row in rows:
+        plain = re.findall(r"\w+", row["sentence"])
+        at = [w.lower() for w in plain].index(row["form"])
+        for lect, base in (("pt-PT", "open"), ("pt-BR", "closed")):
+            token = re.findall(r"\w+", add_extra_diacritics(row["sentence"], lect))[at].lower()
+            reading = "open" if set(token) & set("óé") else "closed" if set(token) & set("ôê") else base
+            kind = "right" if reading == row["expected"] else (
+                "wrong, base right" if base == row["expected"] else "wrong, base wrong")
+            counts[(lect, kind)] += 1
+            if kind == "wrong, base right":
+                worse.append((lect, row["sentence"], token))
+    assert worse == []
+    assert counts == {("pt-PT", "right"): 119, ("pt-PT", "wrong, base wrong"): 1,
+                      ("pt-BR", "right"): 113, ("pt-BR", "wrong, base wrong"): 7}
 
 
 def test_the_defaults_come_from_the_table(gen):

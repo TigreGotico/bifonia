@@ -378,11 +378,16 @@ def court_cue(words: list, idx: int) -> bool:
     return _next(words, idx) in _COURT_PLURAL_CUES or _next2(words, idx) in _COURT_PLURAL_CUES
 
 
+def mould_purpose_verb(words: list, idx: int) -> bool:
+    """Return True for "formas para" and a verb of `bake_purpose.voc` ("formas para assar"): the
+    singular rule reads it as the mould, and the plural does not take that evidence."""
+    return _next(words, idx) == "para" and _next2(words, idx) in _BAKE_PURPOSE
+
+
 def mould_plural_cue(words: list, idx: int) -> bool:
-    """Return True for "formas de/para" and a word of `bakeware.voc` or `bake_purpose.voc`:
-    "em formas de gelo" is a plural of the mould, not the idiom "em forma de"."""
-    return _next(words, idx) in {"de", "para"} and (_next2(words, idx) in _BAKEWARE
-                                                    or _next2(words, idx) in _BAKE_PURPOSE)
+    """Return True for "formas de/para" and a noun of `bakeware.voc`: "em formas de gelo" is a
+    plural of the mould, not the idiom "em forma de". A verb ("formas de fazer") gives no cue."""
+    return _next(words, idx) in {"de", "para"} and _next2(words, idx) in _BAKEWARE
 
 
 def sense_evidence(word: str, words: list, idx: int, pos: str, pos_evidence: bool) -> bool:
