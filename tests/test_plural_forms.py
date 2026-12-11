@@ -167,9 +167,14 @@ CUTS = [
     ("Os grandes cortes.", "Os grandes córtes."),
     ("Os sucessivos cortes.", "Os sucessivos córtes."),
     ("As primeiras cortes.", "As primeiras côrtes."),
-    ("Comprei formas para assar bolos.", "Comprei fôrmas para assar bolos."),
-    ("Usa formas para cozer pão.", "Usa fôrmas para cozer pão."),
-    ("Comprei formas para assar um bolo.", "Comprei fôrmas para assar um bolo."),
+    ("Comprei formas para assar bolos.", "Comprei fórmas para assar bolos."),  # limit: ways or tins
+    ("Usa formas para cozer pão.", "Usa fórmas para cozer pão."),  # limit: ways or tins
+    ("Comprei formas para assar um bolo.", "Comprei fórmas para assar um bolo."),  # limit: ways or tins
+    ("Há formas para fazer pão sem forno.", "Há fórmas para fazer pão sem forno."),
+    ("Há formas para fazer bolos sem açúcar.", "Há fórmas para fazer bolos sem açúcar."),
+    ("Existem formas para fazer queijo em casa.", "Existem fórmas para fazer queijo em casa."),
+    ("Aprendi formas para cozer pão mais depressa.", "Aprendi fórmas para cozer pão mais depressa."),
+    ("Comprei formas de silicone.", "Comprei fôrmas de silicone."),
     ("Os cortes do reino.", "Os córtes do reino."),
     ("Se forças o motor, ele avaria.", "Se fórças o motor, ele avaria."),
 ])
@@ -233,7 +238,7 @@ def test_a_plural_adjective_after_the_noun_is_no_evidence_against_it():
 def test_the_plural_sentences_are_never_worse_than_the_unmarked_base():
     rows = list(csv.DictReader((ROOT / "tests" / "data" / "plural_sentences.tsv").open(encoding="utf-8"),
                                delimiter="\t"))
-    assert len(rows) == 123
+    assert len(rows) == 127
     counts, worse = Counter(), []
     for row in rows:
         plain = re.findall(r"\w+", row["sentence"])
@@ -247,8 +252,8 @@ def test_the_plural_sentences_are_never_worse_than_the_unmarked_base():
             if kind == "wrong, base right":
                 worse.append((lect, row["sentence"], token))
     assert worse == []
-    assert counts == {("pt-PT", "right"): 122, ("pt-PT", "wrong, base wrong"): 1,
-                      ("pt-BR", "right"): 116, ("pt-BR", "wrong, base wrong"): 7}
+    assert counts == {("pt-PT", "right"): 126, ("pt-PT", "wrong, base wrong"): 1,
+                      ("pt-BR", "right"): 120, ("pt-BR", "wrong, base wrong"): 7}
 
 
 def test_the_defaults_come_from_the_table(gen):
