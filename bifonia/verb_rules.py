@@ -131,7 +131,8 @@ def _sede_is_imperative(words: list, idx: int) -> bool:
         # "bem-vindos" tokenizes as ["bem", "-vindos"]; the plural is on
         # the second half.
         nxt = _next2(words, idx)
-    return bool(nxt) and nxt not in _DET_QUANT and nxt not in _DE_CONTRACTIONS \n        and nxt.endswith(_SEDE_IMPERATIVE_ENDINGS)
+    return bool(nxt) and nxt not in _DET_QUANT and nxt not in _DE_CONTRACTIONS \
+        and nxt.endswith(_SEDE_IMPERATIVE_ENDINGS)
 
 
 def _after_opening_time_adverb(words: list, idx: int) -> bool:
