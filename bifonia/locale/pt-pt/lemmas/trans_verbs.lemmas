@@ -1,0 +1,58 @@
+# default: pres_ind 3sg,imperf 3sg,pret_perf 3sg
+ter	finite
+possuir
+usar
+ganhar
+perder
+conter
+vender
+receber
+comprar
+encontrar
+gerar
+trazer
+buscar
+exigir
+sentir
+exibir
+adorar
+causar
+incluir
+merecer
+desejar
+revelar
+empregar
+procurar
+precisar
+produzir
+envolver
+provocar
+preferir
+oferecer
+necessitar
+demonstrar
+apresentar
+querer	pres_ind 3sg
+dever	pres_ind 3sg
+mostrar
+parecer	pres_ind 3sg
+fornecer
+implicar
+fabricar
+detestar
+ostentar
+abranger
+requerer
+comportar
+proporcionar
+ficar	pres_ind 3sg
+poder	pres_ind 3sg
+
+# extra
+contêm	# form of conter outside the filter
+usar	# form of usar outside the filter
+ganhei	# form of ganhar outside the filter
+perdi	# form of perder outside the filter
+compra	# noun: purchase; the hand list had it
+comporta	# after a determiner 8 of 28 times in the corpus; the hand list had it
+procura	# after a determiner 105 of 202 times in the corpus; the hand list had it

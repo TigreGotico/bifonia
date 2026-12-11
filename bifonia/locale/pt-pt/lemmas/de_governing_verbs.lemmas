@@ -1,0 +1,22 @@
+# default: pres_ind 1sg
+gostar
+desgostar
+despegar
+desapegar
+trocar
+olhar	pres_ind 1sg,pres_ind 2sg,pres_ind 3sg
+pesar	pres_ind 1sg,pres_ind 2sg,pres_ind 3sg
+soltar	pres_ind 1sg,pres_ind 2sg,pres_ind 3sg
+
+# extra
+gosto	# roster word; the hand list had it
+desgosto	# roster word; the hand list had it
+despego	# roster word; the hand list had it
+desapego	# roster word; the hand list had it
+troco	# roster word; the hand list had it
+olha	# roster word; the hand list had it
+olhas	# roster word; the hand list had it
+pesa	# roster word; the hand list had it
+pesas	# roster word; the hand list had it
+solta	# roster word; the hand list had it
+soltas	# roster word; the hand list had it

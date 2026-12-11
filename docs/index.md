@@ -21,6 +21,7 @@ Read the pages in this order:
 7. [Marks that need no context](context_free_marks.md): the marks that a lookup restores, and the checks a row passes.
 8. [Lects](lects.md): Brazilian, Uruguayan, African and Asian Portuguese.
 9. [Word references](word_references.md): the IPA, senses and diacritized forms of each word.
+10. [Generated verb-form lists](verb_lists.md): the word lists that a script writes from lemma lists.
 
 The runnable scripts are in [examples/](../examples/).
 
@@ -29,7 +30,7 @@ The runnable scripts are in [examples/](../examples/).
 <!-- results:support -->
 | lect | level | gold set | rules accuracy |
 |---|---|---|---|
-| pt-PT | full: senses, IPA and diacritics for every roster word; 271 of the 356 reading rows cite Infopédia, 28 cite Wiktionary (en), 15 cite the unified pronunciation lexicon, 13 cite Cunha & Cintra, and the other 29 cite only Priberam (21) or a native-speaker ruling (8) | [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences) | 96.1% (gold), 92.9% (wild) |
+| pt-PT | full: senses, IPA and diacritics for every roster word; 271 of the 356 reading rows cite Infopédia, 28 cite Wiktionary (en), 15 cite the unified pronunciation lexicon, 13 cite Cunha & Cintra, and the other 29 cite only Priberam (21) or a native-speaker ruling (8) | [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) (2,233 sentences) and [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) (6,640 sentences) | 96.1% (gold), 93.0% (wild) |
 | pt-BR | diacritics only: the pt-PT senses with the sourced rows of `bifonia/data/lect_overrides.csv` and `bifonia/data/context_free_marks.csv` | no sentence gold set; `tests/test_lect_overrides.py` and `tests/test_context_free_marks.py` check the rows | no sentence gold |
 | es-CO | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
 | fr-FR | not supported: `add_extra_diacritics` raises `ValueError` | none | none |
