@@ -78,3 +78,40 @@ def test_no_generated_list_holds_a_noun_form_unless_its_extra_section_does(gen):
         extras = set(gen.parse_spec(spec)[1])
         terms = set(gen.read_terms(gen.LOCALE / f"{spec.stem}.voc"))
         assert (terms & set(NOUN_FORMS)) - extras == set(), spec.stem
+
+
+def _read(sentence, word="tola"):
+    toks = tokenize(sentence.lower())
+    return guess_sense(toks, toks.index(word) if word in toks else next(
+        i for i, t in enumerate(toks) if t.strip(".,;:!?") == word))
+
+
+@pytest.mark.parametrize("sentence", [
+    "As andas da tola partiram-se.",
+    "O coço da tola não pára.",
+])
+def test_a_noun_form_that_the_lexicon_misses_does_not_make_tola_the_head(sentence):
+    assert _read(sentence) == "foolish"
+
+
+@pytest.mark.parametrize("sentence", ["Ele coça a tola.", "Não perca a tola."])
+def test_the_verb_reading_of_coca_and_perca_makes_tola_the_head(sentence):
+    assert _read(sentence) == "head"
+
+
+@pytest.mark.xfail(strict=True, reason="a cue verb after an article is a noun: the tola rule "
+                                       "does not check it")
+@pytest.mark.parametrize("sentence", [
+    "A coça da tola foi enorme.",
+    "A perca da tola morreu no aquário.",
+    "Uma perca e a tola pescaram juntas.",
+])
+def test_the_nouns_coca_and_perca_before_tola_read_as_the_head(sentence):
+    assert _read(sentence) == "foolish"
+
+
+def test_no_generated_list_holds_the_second_round_noun_forms_unless_its_extra_section_does(gen):
+    for spec in sorted(gen.SPECS.glob("*.lemmas")):
+        extras = set(gen.parse_spec(spec)[1])
+        terms = set(gen.read_terms(gen.LOCALE / f"{spec.stem}.voc"))
+        assert (terms & {"andas", "coço", "aparentes", "sais", "dais"}) - extras == set(), spec.stem

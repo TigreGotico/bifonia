@@ -70,6 +70,8 @@ The script does not add a generated form that is also one of these:
 
 The singular and masculine rule catches the plural and the feminine of a noun (`baterias`, `metais`, `andares`). The corpus rule refuses some true verb forms (`deixava`, `dão`). The loss is a hole that stays open. A noun that no evidence reaches goes in `refused.txt`.
 
+One limit is a choice of bifonia. The forms `coça` and `perca` stay in `head_verbs`, because their verb reading is what the rule for `tola` reads (`coça a tola`, `não perca a tola`) and it is the common one next to `tola`. The nouns `coça` (a beating) and `perca` (a fish) before `tola` read as the head too, because the rule does not check that a cue verb follows no article. Strict `xfail` tests in `tests/test_verb_lists_generated.py` name three such sentences.
+
 A refused form that the list already had goes in the `# extra` section. The script prints, for each list, the number of terms and the number of refused forms by source.
 
 ## Lists
