@@ -194,11 +194,16 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # The -ico/-ica adjectives are proparoxytone and carry an accent ("ortográfico"),
     # while the verbs fico/explico/indica do not.
     # A determiner after the adjective makes the word a factitive verb ("Torno
-    # prático este plano"). "a" and "o" stay out: they are also a preposition and
-    # a clitic ("erro ortográfico a corrigir").
+    # prático este plano", "Torno prático o plano"). "a"/"o" count only when
+    # the adjective and a clause-final object agree ("Torno pública a notícia").
+    next3 = _strip(words[idx + 3]) if idx + 3 < len(words) else ""
+    a_o_object = (next2 in ("a", "o") and next_word.endswith(next2)
+        and next3.endswith(next2) and next3 not in _A_LOCUTIONS
+        and not _is_infinitive(next3)
+        and (idx + 3 == len(words) - 1 or words[idx + 3][-1:] in ".!?;:"))
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
                      or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
-            and _next2(words, idx) not in _ADJ_OBJECT_DET:
+            and next2 not in _ADJ_OBJECT_DET and not a_o_object:
         score += 4
     # A prenominal adjective before it makes it the noun head ("o atual governo").
     if prev_word in _PRENOMINAL_ADJ:
