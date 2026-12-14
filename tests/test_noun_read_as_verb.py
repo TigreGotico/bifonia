@@ -106,6 +106,16 @@ def test_noun_phrase_before_a_or_o_keeps_noun_mark(text, expected):
     ("Torno histórica uma noite como esta.", "Tórno histórica uma noite como esta."),
     ("Torno histórico um dia em que todos venceram.", "Tórno histórico um dia em que todos venceram."),
     ("Torno histórico um dia entre muitos.", "Tórno histórico um dia entre muitos."),
+    ("Torno mágica uma noite clara.", "Tórno mágica uma noite clara."),
+    ("Torno mágica uma noite fria.", "Tórno mágica uma noite fria."),
+    ("Torno mágica uma noite sombria.", "Tórno mágica uma noite sombria."),
+    ("Torno pública uma semana vazia.", "Tórno pública uma semana vazia."),
+    ("Torno pública uma semana depois.", "Tórno pública uma semana depois."),
+    ("Torno histórico um dia hoje.", "Tórno histórico um dia hoje."),
+    ("Torno histórica uma noite amanhã.", "Tórno histórica uma noite amanhã."),
+    ("Torno pública uma semana depois. Caiu tudo.", "Tórno pública uma semana depois. Caiu tudo."),
+    ("Torno histórico um dia seu.", "Tórno histórico um dia seu."),
+    ("Selo histórico um dia depois apareceu.", "Sêlo histórico um dia depois apareceu."),
     ("Torno histórico um dia. Caiu tudo.", "Tórno histórico um dia. Caiu tudo."),
     ("Torno histórico um dia destes.", "Tórno histórico um dia destes."),
     ("Torno histórico um dia, e todos venceram.", "Tórno histórico um dia, e todos venceram."),
@@ -118,7 +128,8 @@ def test_time_adverbial_after_adjective_is_not_factitive_object(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
 
 
-def test_a_preposition_after_the_time_phrase_does_not_start_a_predicate():
-    from bifonia.noun_rules import _starts_predicate
-    assert not _starts_predicate("para")
-    assert _starts_predicate("valerá")
+def test_a_preposition_or_an_adjective_after_the_time_phrase_is_not_a_verb():
+    from bifonia.noun_rules import _finite_after
+    assert not _finite_after(["para"], 0)
+    assert not _finite_after(["clara"], 0)
+    assert _finite_after(["valerá"], 0)
