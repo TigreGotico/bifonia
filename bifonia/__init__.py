@@ -489,8 +489,6 @@ _DIACRITIZED.update({(plural, sense): _DIACRITIZED[(PLURAL_OF[plural], sense)] +
                      for sense in senses if (PLURAL_OF[plural], sense) in _DIACRITIZED})
 
 
-# Diacritized form → base word, and → its senses (one form can serve several:
-# "chôco" is addled or cuttlefish). They read pre-AO1990 and marked input.
 _MARKED_FORMS: frozenset[tuple[str, str]] = frozenset(
     (word, form) for (word, _sense), form in _DIACRITIZED.items()
 )
@@ -509,7 +507,9 @@ def marked_forms() -> frozenset[tuple[str, str]]:
     return _MARKED_FORMS
 
 
-_DIACRITIZED_TO_BASE:   dict = {v: k[0] for k, v in _DIACRITIZED.items()}
+# Diacritized form → base word, and → its senses (one form can serve several:
+# "chôco" is addled or cuttlefish). They read pre-AO1990 and marked input.
+_DIACRITIZED_TO_BASE:  dict = {v: k[0] for k, v in _DIACRITIZED.items()}
 _DIACRITIZED_TO_SENSES: dict = {
     form: [s for (_, s), f in _DIACRITIZED.items() if f == form]
     for form in _DIACRITIZED.values()
