@@ -111,6 +111,16 @@ add_extra_diacritics("O dia subsequente.", lang="pt-BR", context_free=False)  # 
 
 The African and Asian lects pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL and pt-MO have no rows and keep the European marks. See [Lects](lects.md).
 
+### `marked_forms() → frozenset[tuple[str, str]]`
+
+`marked_forms()` returns the `(bare word, marked form)` pairs of the homograph diacritic table, such as `("sede", "séde")` and `("sede", "sêde")`. Senses that share a mark yield one pair, so a word can appear more than once but never with the same marked form. Only homograph marks are included, not the context-free marks that `add_extra_diacritics` also writes. A caller that writes its own marks, such as a text-to-speech front end, can read the table from here instead of keeping a private copy:
+
+```python
+from bifonia import marked_forms
+
+("sede", "séde") in marked_forms()  # True
+```
+
 ## Part-of-speech hint
 
 bifonia works without a tagger. The `postag` hint is optional and helps only some homographs.
