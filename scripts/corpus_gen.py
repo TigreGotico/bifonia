@@ -8,7 +8,7 @@ Generate for senses that need more sentences:
     python corpus_gen.py --word sede --sense thirst # one sense
     python corpus_gen.py --word sobre               # all senses of a word
 
-Output is written to staged/<word>__<sense>.txt for human review, then:
+Output is written to staged/<word>__<sense>.txt for staging, then:
     python corpus_gen.py --merge staged/<word>__<sense>.txt
 
 The bucket key is `sense` (a meaning slug); `pos` and `ipa` for each record are
@@ -354,13 +354,19 @@ def _pos_ipa(word: str, sense: str) -> tuple[str | None, str | None]:
         return None, None
 
 
-def merge_staged(staged_file: Path):
-    """Append a staged file's sentences to corpus.jsonl (globally deduped)."""
+def merge_staged(staged_file: Path, rules_filter: bool = True) -> tuple[int, int]:
+    """Append a staged file's sentences to corpus.jsonl (globally deduped).
+
+    With `rules_filter` a sentence enters only when the rule engine reads the word as
+    the claimed sense. Without it, an independent judge has already chosen the
+    sentences: all of them enter and the rule disagreements are only counted.
+    Returns (added, rule disagreements).
+    """
     import json
     word, _, sense = staged_file.stem.partition("__")
     if not sense:
         print(f"Cannot parse word__sense from filename {staged_file.name}")
-        return
+        return 0, 0
 
     sentences = [l.strip() for l in staged_file.read_text(encoding="utf-8").splitlines() if l.strip()]
     bad = [s for s in sentences if not _has_token(word, s)]
@@ -369,7 +375,7 @@ def merge_staged(staged_file: Path):
     sentences = [s for s in sentences if _has_token(word, s)]
     if not sentences:
         print("No sentences to merge.")
-        return
+        return 0, 0
 
     # global dedup: a sentence may live in only one bucket
     seen = set()
@@ -381,8 +387,8 @@ def merge_staged(staged_file: Path):
     pos, ipa = _pos_ipa(word, sense)
     if ipa is None:
         print(f"  unknown (word, sense) = ({word}, {sense}); not in CSV")
-        return
-    # A staged line is admitted only if the rule engine independently reads it as
+        return 0, 0
+    # A staged line is admitted only if the rule engine reads it as
     # the claimed sense — token-presence alone would let mislabelled sentences in.
     from bifonia import tokenize, disambiguate, _DIACRITIZED_TO_BASE
 
@@ -406,13 +412,15 @@ def merge_staged(staged_file: Path):
                 continue
             if not _reads_as_sense(s):
                 rejected += 1
-                continue
+                if rules_filter:
+                    continue
             seen.add(key)
             fh.write(json.dumps({"word": word, "sense": sense, "pos": pos,
                                  "ipa": ipa, "sentence": s}, ensure_ascii=False) + "\n")
             added += 1
     print(f"Merged {added}/{len(sentences)} ({word}/{sense}); "
-          f"{rejected} rejected (rule disagreement)")
+          f"{rejected} rule disagreements ({'rejected' if rules_filter else 'kept'})")
+    return added, rejected
 
 
 async def main_async(word_filter, sense_filter, cwd):
@@ -435,11 +443,14 @@ def main():
     parser.add_argument("--word", default=None)
     parser.add_argument("--sense", default=None)
     parser.add_argument("--merge", default=None, help="Staged file to merge into corpus")
+    parser.add_argument("--no-rules-filter", action="store_true",
+                        help="With --merge: admit sentences that the rules read differently "
+                             "(an independent judge chose them); only count them")
     parser.add_argument("--cwd", default=str(Path(__file__).parent.parent))
     args = parser.parse_args()
 
     if args.merge:
-        merge_staged(Path(args.merge))
+        merge_staged(Path(args.merge), rules_filter=not args.no_rules_filter)
         return
     asyncio.run(main_async(args.word, args.sense, args.cwd))
 

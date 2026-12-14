@@ -1,0 +1,51 @@
+# Forms that generation never adds, because the form is also a common noun or an
+# adjective. A list keeps such a form only when its `# extra` section names it.
+# Format: form  # reading
+andar	# noun: floor
+atas	# noun: minutes of a meeting
+arranque	# noun: start
+bata	# noun: smock
+batas	# noun: smock
+eras	# noun: ages
+ida	# noun: trip
+idas	# noun: trips
+idos	# adjective: gone
+meta	# noun: goal
+metas	# noun: goals
+pares	# noun: pairs
+partes	# noun: parts
+passa	# noun: raisin
+passas	# noun: raisins
+passe	# noun: pass
+passes	# noun: passes
+percas	# noun: perches
+pores	# noun: pores
+pus	# noun: pus
+rachas	# noun: cracks
+saia	# noun: skirt
+saias	# noun: skirts
+segura	# adjective: safe
+seguras	# adjective: safe
+seres	# noun: beings
+termos	# noun: thermos flasks, terms
+venda	# noun: sale
+vendas	# noun: sales
+vinhas	# noun: vineyards
+voltas	# noun: turns
+amarra	# noun: mooring line
+amarras	# noun: mooring lines
+colheres	# noun: spoons
+demora	# noun: delay
+demoras	# noun: delays
+compra	# noun: purchase
+compras	# noun: purchases
+aparente	# adjective: apparent
+passarão	# noun: large bird
+pega	# noun: magpie, grip
+foras	# noun: outsides
+pomos	# noun: pomes
+andas	# noun: stilts
+coço	# noun: itch
+aparentes	# adjective: apparent
+sais	# noun: salts
+dais	# noun: dais (platform)

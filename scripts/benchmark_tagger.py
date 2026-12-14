@@ -32,12 +32,14 @@ warnings.filterwarnings("ignore")
 
 from bifonia import tokenize, guess_sense
 from bifonia.data import POS_SENSES
-from bifonia.scoring import guess_pos as _rule_pos, resolve_sense as _rule_resolve
+from bifonia.scoring import guess_pos as _rule_pos
+from bifonia.senses import resolve_sense as _rule_resolve
 from bifonia.model import SenseModel, NB_PATH, PERCEPTRON_PATH
 
 ROOT = pathlib.Path(__file__).parent.parent
 DATA = ROOT / "bifonia" / "data" / "corpus.jsonl"
 TRAIN = ROOT / "hf" / "train.jsonl"
+RESULTS = ROOT / "benchmarks" / "results.json"
 TEST = ROOT / "hf" / "test.jsonl"
 CACHE = ROOT / "scratch" / "tagger_cache.json"   # optional {sentence: {spacy, stanza}}
 
@@ -91,7 +93,12 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="sample N records (quick run)")
     ap.add_argument("--no-taggers", action="store_true", help="skip spaCy/Stanza")
     ap.add_argument("--word", default=None, help="restrict to one homograph")
+    ap.add_argument("--write-results", action="store_true",
+                    help="write the split rows of the synthetic table to benchmarks/results.json "
+                         "(run with --no-taggers, without --word and --limit)")
     args = ap.parse_args()
+    if args.write_results and (args.word or args.limit or not args.no_taggers):
+        ap.error("--write-results needs --no-taggers and no --word or --limit")
 
     full, train, test = _load(DATA), _load(TRAIN), _load(TEST)
     if args.word:
@@ -124,6 +131,7 @@ def main():
         idx = _locate(toks, r["word"])
         if idx is None:
             return None
+        toks[idx] = r["word"]
         return _rule_resolve(r["word"], toks, idx, _rule_pos(toks, idx))
 
     nb = SenseModel.load(str(NB_PATH)) if NB_PATH.exists() else None
@@ -134,6 +142,7 @@ def main():
         idx = _locate(toks, r["word"])
         if not model or idx is None or not model.has(r["word"]):
             return None
+        toks[idx] = r["word"]
         return model.predict(r["word"], toks, idx)
 
     def ensemble(r):  # production guess_sense: per-word model routing + rule fallback
@@ -159,6 +168,7 @@ def main():
 
     names = list(approaches)
     print(f"\n{'split':<6} {'n':>7} | " + " ".join(f"{a:>12}" for a in names))
+    scores = {}
     for label, recs in [("train", train), ("test", test), ("full", full)]:
         if not recs:
             continue
@@ -166,7 +176,14 @@ def main():
         for a in names:
             ok = sum(1 for r in recs if approaches[a](r) == r["sense"])
             row.append(f"{ok / len(recs) * 100:>11.2f}%")
+            scores.setdefault(label, [len(recs)]).append(round(ok / len(recs) * 100, 2))
         print(f"{label:<6} {len(recs):>7} | " + " ".join(row))
+    if args.write_results:
+        results = json.loads(RESULTS.read_text(encoding="utf-8"))
+        for row in results["tables"]["synthetic"]["rows"]:
+            row["scores"] = scores[row["label"]]
+        RESULTS.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {RESULTS}")
 
     # ── per-word TEST breakdown: rules(free) vs NB vs perceptron (adoption gate) ──
     if not args.word:

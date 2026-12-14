@@ -1,0 +1,16 @@
+# time_adverbs.voc — Time adverbs that can open a clause before its verb ("Hoje
+# apelo à calma", "Amanhã gosto de ir"). A clause start followed only by these
+# words is still a clause start for a bare 1sg verb form. "seguir" counts only
+# in the locution "a seguir".
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+hoje
+amanhã
+ontem
+agora
+depois
+ainda
+já
+logo
+entretanto
+seguir

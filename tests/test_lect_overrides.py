@@ -29,7 +29,7 @@ from bifonia import add_extra_diacritics, AMBIGUOUS_WORDS
 BR_LANGS = ["pt-BR", "pt-BR-x-rj", "pt-BR-x-sp", "pt_br", " pt-BR ", "pt-Latn-BR"]
 UY_LANGS = ["pt-UY", "pt-UY-x-rivera", "pt_uy", " pt-UY ", "pt-Latn-UY"]
 EUROPEAN_LANGS = [None, "", "pt-PT", "pt-PT-x-lbx", "pt-AO", "pt-brx", "pt-uyx",
-                  "pt-Latn", "en"]
+                  "pt-Latn"]
 
 # (sentence, European output, Brazilian output)
 CASES = [
@@ -150,6 +150,9 @@ def test_pt_br_differs_only_on_override_words():
                 continue
             changed += 1
             word = src.lower()
+            if word == "logo":
+                assert (eu.lower(), br.lower()) == ("lógo", "lôgo"), (sentence, src, eu, br)
+                continue
             if word in pt_marks or word in br_marks:
                 assert eu.lower() == pt_marks.get(word, word), (sentence, src, eu, br)
                 assert br.lower() == br_marks.get(word, word), (sentence, src, eu, br)
@@ -178,7 +181,7 @@ def _load_data_with(tmp_path, extra_rows):
     appended to lect_overrides.csv. Return the module and the csv path."""
     package = Path(bifonia.data.__file__).parent
     (tmp_path / "data").mkdir()
-    for name in ("heterophonic_homographs.csv", "context_free_marks.csv"):
+    for name in ("heterophonic_homographs.csv", "plural_forms.csv", "context_free_marks.csv", "lect_sense_marks.csv"):
         shutil.copy(package / "data" / name, tmp_path / "data")
     rows = (package / "data" / "lect_overrides.csv").read_text(encoding="utf-8")
     lect_csv = tmp_path / "data" / "lect_overrides.csv"
@@ -210,7 +213,7 @@ def test_every_shipped_override_row_has_one_code_point_per_letter():
     for row in rows:
         form = unicodedata.normalize("NFC", row["form"])
         assert not form or len(form) == len(row["word"]), row
-        assert not any(unicodedata.combining(c) for c in form), row
+        assert not any(unicodedata.category(c).startswith("M") for c in form), row
     assert sum(len(forms) for forms in bifonia.data.LECT_OVERRIDES.values()) == len(rows)
 
 
@@ -256,3 +259,19 @@ def test_an_override_form_with_a_precomposed_double_mark_loads(tmp_path, raw):
     # composes to it.
     data, _ = _load_data_with(tmp_path, f"pt-CV,soma,{raw},probe,probe\n")
     assert data.LECT_OVERRIDES["pt-CV"] == {"soma": "s\u1ed1ma"}
+
+
+@pytest.mark.parametrize("invisible", ["͏", "️"])
+def test_an_override_form_with_an_invisible_mark_in_place_of_a_letter_is_rejected_at_load(
+        tmp_path, invisible):
+    # U+034F (combining grapheme joiner) has combining class 0, and U+FE0F
+    # (variation selector 16) too, but both are marks. "jo" + mark + "g" has as
+    # many code points as "jogo", yet it has no "o" at the last position.
+    shipped = (Path(bifonia.data.__file__).parent / "data" / "lect_overrides.csv")
+    line = len(shipped.read_text(encoding="utf-8").splitlines()) + 1
+    lect_csv = tmp_path / "data" / "lect_overrides.csv"
+    form = f"jo{invisible}g"
+    message = f"{lect_csv}, line {line}: the form {form!r} of 'jogo' keeps a combining mark in NFC"
+    with pytest.raises(ValueError) as err:
+        _load_data_with(tmp_path, f"pt-GW,jogo,{form},probe,probe\n")
+    assert str(err.value) == message

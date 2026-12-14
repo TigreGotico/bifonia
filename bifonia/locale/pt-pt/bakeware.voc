@@ -1,17 +1,30 @@
 # bakeware.voc — Bakeware nouns: 'forma DE <bolo/tarte/pudim…>' = a baking mould (closed-o
 # NOUN), as opposed to 'a forma do bolo' = shape (open-o VERB). Only counted
-# ADJACENT to 'forma de'. Add tins/items a mould is named after.
+# right after 'forma de' or 'forma para', so 'forma de pagamento' stays shape.
+# Add tins/items/materials a mould is named after.
 #
 # Format: one term per line, lowercase; '#' starts a comment.
 
+aluminio
+alumínio
+biscoitos
+bolachas
 bolo
+bolos
 gelado
+gelados
 gelo
 madalenas
+paes
 pao
 pudim
+pudins
+pães
 pão
 queijo
+queijos
 queques
 sapateiro
+silicone
 tarte
+tartes

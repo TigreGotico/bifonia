@@ -1,0 +1,9 @@
+# verb_negated_bare_object.voc — Words that read as the verb after "não" also before a bare noun: "não aposto dinheiro".
+# Any other word needs an article, a quantifier, a clitic or a governed preposition there,
+# because "não" also negates a noun phrase: "não bolo caseiro".
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+aposto
+boto
+nego

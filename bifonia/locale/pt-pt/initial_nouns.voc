@@ -1,0 +1,17 @@
+# initial_nouns.voc — Roster words that open a sentence as a noun before do/da/dos/das ("Jogo do Flamengo",
+# "Reforço do time"). Other 1sg forms stay verbs there ("Apelo da sentença", "Arroto da beleza").
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+jogo
+conforto
+reforço
+governo
+emprego
+erro
+esforço
+peso
+almoço
+abono
+desemprego
+desconforto
