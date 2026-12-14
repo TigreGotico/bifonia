@@ -8,11 +8,27 @@ from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COORDINATION, _COPULA,
     _DEFERRAL_ADV, _DET_QUANT, _DE_CONTRACTIONS, _EVALUATIVE_ADJ, _INTENSIFIERS, _NEG_ADV,
     _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TRANS_VERB, _is_infinitive, _left,
-    _next, _next2, _prev, _prev2, _right,
+    _next, _next2, _prev, _prev2, _right, _FUNC_WORDS,
 )
 
 
 _SOBRE_INTENS = voc("sobre_intensifiers")
+_TIME_ADVERBS = voc("time_adverbs")
+
+
+def _finite_after(words: list, j: int) -> bool:
+    """A finite verb at *j*, or after one time adverb there: the clause goes on
+    past a time adverbial. Only endings that an adjective does not take count
+    ("valerá", "aparece", "caiu"), so "uma noite clara" stays the object.
+    "-eu" counts only after c/l/v/x: "europeu", "ateu", "judeu" are adjectives."""
+    if j < len(words) and _strip(words[j]) in _TIME_ADVERBS and words[j][-1:] not in ".!?;:,":
+        j += 1
+    if j >= len(words):
+        return False
+    word = _strip(words[j])
+    return word not in _FUNC_WORDS and word.endswith(("rá", "rão", "ece", "ou", "iu", "ceu", "leu", "veu", "xeu"))
+
+
 _FEM_DET      = voc("fem_det")
 _COURT_TERMS  = voc("court_terms")
 _HEAD_VERBS   = voc("head_verbs")
@@ -201,9 +217,20 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
         and next3.endswith(next2) and next3 not in _A_LOCUTIONS
         and not _is_infinitive(next3)
         and (idx + 3 == len(words) - 1 or words[idx + 3][-1:] in ".!?;:"))
+    # "um/uma" + time noun with more of the clause after it is an adverbial
+    # ("selo histórico um dia valerá muito"). A time phrase that ends the
+    # clause, takes "de"/"que", or comes before an object determiner is the
+    # factitive object ("torno mágica esta noite", "torno pública uma semana
+    # de trabalho", "torno prático um dia o plano").
+    after_time = idx + 4
+    if after_time < len(words) and _strip(words[after_time]) in _DURATION_MODIFIERS:
+        after_time += 1
+    time_adverbial = (next2 in ("um", "uma") and next3 in _TIME_NOUNS
+                      and words[after_time - 1][-1:] not in ".!?;:,"
+                      and _finite_after(words, after_time))
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
                      or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
-            and next2 not in _ADJ_OBJECT_DET and not a_o_object:
+            and (next2 not in _ADJ_OBJECT_DET or time_adverbial) and not a_o_object:
         score += 4
     # A prenominal adjective before it makes it the noun head ("o atual governo").
     if prev_word in _PRENOMINAL_ADJ:
