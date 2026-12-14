@@ -62,15 +62,13 @@ def test_factitive_verb_before_adjective_and_determiner(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="a/o after the adjective is ambiguous: https://github.com/TigreGotico/bifonia/issues/193")
 @pytest.mark.parametrize("text,expected", [
     ("Torno prático o plano.", "Tórno prático o plano."),
     ("Torno pública a notícia.", "Tórno pública a notícia."),
+    ("Torno prático o plano, como prometi.", "Tórno prático o plano, como prometi."),
 ])
 def test_factitive_verb_before_adjective_and_a_o(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
-
 
 @pytest.mark.parametrize("text,expected", [
     ("Erro ortográfico a corrigir", "Êrro ortográfico a corrigir"),
