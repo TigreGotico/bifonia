@@ -201,15 +201,18 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
         and next3.endswith(next2) and next3 not in _A_LOCUTIONS
         and not _is_infinitive(next3)
         and (idx + 3 == len(words) - 1 or words[idx + 3][-1:] in ".!?;:"))
-    # A time phrase after the adjective ("selo histórico um dia ...") is an
-    # adverbial, not the factitive object, unless an object determiner
-    # follows it ("torno prático um dia o plano").
+    # "um/uma" + time noun with more of the clause after it is an adverbial
+    # ("selo histórico um dia valerá muito"). A time phrase that ends the
+    # clause, takes "de"/"que", or comes before an object determiner is the
+    # factitive object ("torno mágica esta noite", "torno pública uma semana
+    # de trabalho", "torno prático um dia o plano").
     after_time = idx + 4
     if after_time < len(words) and _strip(words[after_time]) in _DURATION_MODIFIERS:
         after_time += 1
-    time_adverbial = (next2 in _ADJ_OBJECT_DET and next3 in _TIME_NOUNS
-                      and (after_time >= len(words)
-                           or _strip(words[after_time]) not in _ADJ_OBJECT_DET | {"o", "a"}))
+    time_adverbial = (next2 in ("um", "uma") and next3 in _TIME_NOUNS
+                      and words[after_time - 1][-1:] not in ".!?;:,"
+                      and after_time < len(words)
+                      and _strip(words[after_time]) not in _ADJ_OBJECT_DET | {"o", "a", "de", "que", "qualquer"})
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
                      or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
             and (next2 not in _ADJ_OBJECT_DET or time_adverbial) and not a_o_object:

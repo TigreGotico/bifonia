@@ -88,6 +88,14 @@ def test_noun_phrase_before_a_or_o_keeps_noun_mark(text, expected):
     ("Peso ligeiro uma noite pesará pouco.", "Pêso ligeiro uma noite pesará pouco."),
     ("Torno prático um dia o plano simples.", "Tórno prático um dia o plano simples."),
     ("Torno prático um dia inteiro o plano simples.", "Tórno prático um dia inteiro o plano simples."),
+    ("Torno mágica esta noite.", "Tórno mágica esta noite."),
+    ("Torno histórico este dia.", "Tórno histórico este dia."),
+    ("Torno histórico um dia.", "Tórno histórico um dia."),
+    ("Torno histórico um dia que ninguém esqueceu.", "Tórno histórico um dia que ninguém esqueceu."),
+    ("Torno pública uma semana de trabalho.", "Tórno pública uma semana de trabalho."),
+    ("Torno prático um dia de formação.", "Tórno prático um dia de formação."),
+    ("Torno ligeira uma hora de estudo.", "Tórno ligeira uma hora de estudo."),
+    ("Torno épica uma noite qualquer.", "Tórno épica uma noite qualquer."),
 ])
 def test_time_adverbial_after_adjective_is_not_factitive_object(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
