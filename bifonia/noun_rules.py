@@ -8,11 +8,18 @@ from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COORDINATION, _COPULA,
     _DEFERRAL_ADV, _DET_QUANT, _DE_CONTRACTIONS, _EVALUATIVE_ADJ, _INTENSIFIERS, _NEG_ADV,
     _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TRANS_VERB, _is_infinitive, _left,
-    _next, _next2, _prev, _prev2, _right,
+    _next, _next2, _prev, _prev2, _right, _FUNC_WORDS, _is_verb_form,
 )
 
 
 _SOBRE_INTENS = voc("sobre_intensifiers")
+_TIME_ADVERBS = voc("time_adverbs")
+
+
+def _starts_predicate(word: str) -> bool:
+    """A finite verb or a time adverb: the clause goes on past a time adverbial."""
+    return word in _TIME_ADVERBS or word not in _FUNC_WORDS and (
+        _is_verb_form(word) or word.endswith(("rá", "rão", "ece")))
 _FEM_DET      = voc("fem_det")
 _COURT_TERMS  = voc("court_terms")
 _HEAD_VERBS   = voc("head_verbs")
@@ -212,7 +219,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     time_adverbial = (next2 in ("um", "uma") and next3 in _TIME_NOUNS
                       and words[after_time - 1][-1:] not in ".!?;:,"
                       and after_time < len(words)
-                      and _strip(words[after_time]) not in _ADJ_OBJECT_DET | {"o", "a", "de", "que", "qualquer"})
+                      and _starts_predicate(_strip(words[after_time])))
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
                      or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
             and (next2 not in _ADJ_OBJECT_DET or time_adverbial) and not a_o_object:

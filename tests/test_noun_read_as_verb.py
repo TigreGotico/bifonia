@@ -96,6 +96,29 @@ def test_noun_phrase_before_a_or_o_keeps_noun_mark(text, expected):
     ("Torno prático um dia de formação.", "Tórno prático um dia de formação."),
     ("Torno ligeira uma hora de estudo.", "Tórno ligeira uma hora de estudo."),
     ("Torno épica uma noite qualquer.", "Tórno épica uma noite qualquer."),
+    ("Torno mágica uma noite especial.", "Tórno mágica uma noite especial."),
+    ("Torno pública uma semana cheia.", "Tórno pública uma semana cheia."),
+    ("Torno pública uma semana bonita.", "Tórno pública uma semana bonita."),
+    ("Torno mágica uma tarde chuvosa.", "Tórno mágica uma tarde chuvosa."),
+    ("Torno lógico um dia normal.", "Tórno lógico um dia normal."),
+    ("Torno mágica uma noite com amigos.", "Tórno mágica uma noite com amigos."),
+    ("Torno épica uma noite sem fim.", "Tórno épica uma noite sem fim."),
+    ("Torno histórica uma noite como esta.", "Tórno histórica uma noite como esta."),
+    ("Torno histórico um dia em que todos venceram.", "Tórno histórico um dia em que todos venceram."),
+    ("Torno histórico um dia entre muitos.", "Tórno histórico um dia entre muitos."),
+    ("Torno histórico um dia. Caiu tudo.", "Tórno histórico um dia. Caiu tudo."),
+    ("Torno histórico um dia destes.", "Tórno histórico um dia destes."),
+    ("Torno histórico um dia, e todos venceram.", "Tórno histórico um dia, e todos venceram."),
+    ("Torno histórico este dia acabou.", "Tórno histórico este dia acabou."),
+    ("Torno histórico um dia inteiro especial.", "Tórno histórico um dia inteiro especial."),
+    ("Selo histórico um dia inteiro valerá muito.", "Sêlo histórico um dia inteiro valerá muito."),
+    ("Erro ortográfico um dia aparece no texto.", "Êrro ortográfico um dia aparece no texto."),
 ])
 def test_time_adverbial_after_adjective_is_not_factitive_object(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+def test_a_preposition_after_the_time_phrase_does_not_start_a_predicate():
+    from bifonia.noun_rules import _starts_predicate
+    assert not _starts_predicate("para")
+    assert _starts_predicate("valerá")
