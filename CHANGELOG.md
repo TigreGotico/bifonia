@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.2a1](https://github.com/TigreGotico/bifonia/tree/1.4.2a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a2...1.4.2a1)
+
+**Merged pull requests:**
+
+- fix: time adverbial after an adjective is not the factitive object [\#271](https://github.com/TigreGotico/bifonia/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.1a2](https://github.com/TigreGotico/bifonia/tree/1.4.1a2) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a1...1.4.1a2)
@@ -387,10 +395,6 @@
 ## [0.7.11a1](https://github.com/TigreGotico/bifonia/tree/0.7.11a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.10a1...0.7.11a1)
-
-**Merged pull requests:**
-
-- fix: guess\_sense returns None for a word outside the roster [\#143](https://github.com/TigreGotico/bifonia/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.10a1](https://github.com/TigreGotico/bifonia/tree/0.7.10a1) (2026-12-01)
 
