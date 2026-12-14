@@ -39,6 +39,7 @@ __all__ = [
     "guess_sense",
     "disambiguate",
     "add_extra_diacritics",
+    "marked_forms",
     "AMBIGUOUS_WORDS",
     "HOMOGRAPHS",
 ]
@@ -490,6 +491,24 @@ _DIACRITIZED.update({(plural, sense): _DIACRITIZED[(PLURAL_OF[plural], sense)] +
 
 # Diacritized form → base word, and → its senses (one form can serve several:
 # "chôco" is addled or cuttlefish). They read pre-AO1990 and marked input.
+_MARKED_FORMS: frozenset[tuple[str, str]] = frozenset(
+    (word, form) for (word, _sense), form in _DIACRITIZED.items()
+)
+
+
+def marked_forms() -> frozenset[tuple[str, str]]:
+    """Return the ``(bare word, marked form)`` pairs of the homograph table.
+
+    Each pair names a heterophonic homograph and one spelling that marks
+    its reading with a diacritic, e.g. ``("sede", "séde")`` and
+    ``("sede", "sêde")``. Senses that share a mark yield one pair, so a
+    word can appear more than once but never with the same marked form.
+    Only homograph marks are included, not the context-free marks that
+    :func:`add_extra_diacritics` also writes.
+    """
+    return _MARKED_FORMS
+
+
 _DIACRITIZED_TO_BASE:   dict = {v: k[0] for k, v in _DIACRITIZED.items()}
 _DIACRITIZED_TO_SENSES: dict = {
     form: [s for (_, s), f in _DIACRITIZED.items() if f == form]
