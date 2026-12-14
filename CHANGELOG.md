@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.1a2](https://github.com/TigreGotico/bifonia/tree/1.4.1a2) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a1...1.4.1a2)
+
+**Merged pull requests:**
+
+- refactor: put the diacritized-map comment above its code [\#268](https://github.com/TigreGotico/bifonia/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read factitive verbs before a/o objects [\#267](https://github.com/TigreGotico/bifonia/pull/267) ([kafiussamhanus](https://github.com/kafiussamhanus))
+- feat: public marked\_forms\(\) for the homograph diacritic table [\#266](https://github.com/TigreGotico/bifonia/pull/266) ([kafiussamhanus](https://github.com/kafiussamhanus))
+
 ## [1.4.1a1](https://github.com/TigreGotico/bifonia/tree/1.4.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.0a1...1.4.1a1)
@@ -385,10 +395,6 @@
 ## [0.7.10a1](https://github.com/TigreGotico/bifonia/tree/0.7.10a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.9a1...0.7.10a1)
-
-**Merged pull requests:**
-
-- fix: keep a bare subject noun after an opening time adverb [\#140](https://github.com/TigreGotico/bifonia/pull/140) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.9a1](https://github.com/TigreGotico/bifonia/tree/0.7.9a1) (2026-12-01)
 
