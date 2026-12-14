@@ -19,13 +19,14 @@ _TIME_ADVERBS = voc("time_adverbs")
 def _finite_after(words: list, j: int) -> bool:
     """A finite verb at *j*, or after one time adverb there: the clause goes on
     past a time adverbial. Only endings that an adjective does not take count
-    ("valerá", "aparece", "caiu"), so "uma noite clara" stays the object."""
+    ("valerá", "aparece", "caiu"), so "uma noite clara" stays the object.
+    "-eu" counts only after c/l/v/x: "europeu", "ateu", "judeu" are adjectives."""
     if j < len(words) and _strip(words[j]) in _TIME_ADVERBS and words[j][-1:] not in ".!?;:,":
         j += 1
     if j >= len(words):
         return False
     word = _strip(words[j])
-    return word not in _FUNC_WORDS and word.endswith(("rá", "rão", "ece", "ou", "eu", "iu"))
+    return word not in _FUNC_WORDS and word.endswith(("rá", "rão", "ece", "ou", "iu", "ceu", "leu", "veu", "xeu"))
 
 
 _FEM_DET      = voc("fem_det")
