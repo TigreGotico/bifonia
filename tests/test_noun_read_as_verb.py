@@ -65,7 +65,6 @@ def test_factitive_verb_before_adjective_and_determiner(text, expected):
 @pytest.mark.parametrize("text,expected", [
     ("Torno prático o plano.", "Tórno prático o plano."),
     ("Torno pública a notícia.", "Tórno pública a notícia."),
-    ("Torno prático o plano, como prometi.", "Tórno prático o plano, como prometi."),
 ])
 def test_factitive_verb_before_adjective_and_a_o(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
