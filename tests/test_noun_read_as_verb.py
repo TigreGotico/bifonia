@@ -79,3 +79,15 @@ def test_factitive_verb_before_adjective_and_a_o(text, expected):
 ])
 def test_noun_phrase_before_a_or_o_keeps_noun_mark(text, expected):
     assert add_extra_diacritics(text, lang="pt-PT") == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Selo histórico um dia valerá muito", "Sêlo histórico um dia valerá muito"),
+    ("Selo histórico uma semana valerá muito", "Sêlo histórico uma semana valerá muito"),
+    ("Erro ortográfico um dia aparece.", "Êrro ortográfico um dia aparece."),
+    ("Peso ligeiro uma noite pesará pouco.", "Pêso ligeiro uma noite pesará pouco."),
+    ("Torno prático um dia o plano simples.", "Tórno prático um dia o plano simples."),
+    ("Torno prático um dia inteiro o plano simples.", "Tórno prático um dia inteiro o plano simples."),
+])
+def test_time_adverbial_after_adjective_is_not_factitive_object(text, expected):
+    assert add_extra_diacritics(text, lang="pt-PT") == expected
