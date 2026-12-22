@@ -1,0 +1,21 @@
+# sede_imperative_adverbs.voc — Adverbs that can stand between the imperative
+# "sede" (2pl of «ser») and its predicative: "Sede sempre justos", "Sede pois
+# imitadores", "Sede muito bem-vindos". The predicative after them decides.
+# They never count as the plural word themselves ("Sede mais nova" is a seat).
+# "ambos" and "todos" are no adverbs: they agree with "vós" and are plural words.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+mais
+menos
+muito
+sempre
+pois
+apenas
+somente
+só
+antes
+bem
+também
+já
+ainda

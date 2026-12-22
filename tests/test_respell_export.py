@@ -66,7 +66,7 @@ def test_para_takes_no_mark_and_other_words_pass_through(built):
 def test_each_value_is_what_add_extra_diacritics_writes_for_the_dominant_sense(built, monkeypatch):
     senses = respell.dominant()
     words = built[0]["respell"]["words"]
-    assert len(words) == 91
+    assert len(words) == 92
     wrong = []
     for word, value in words.items():
         monkeypatch.setattr(bifonia, "guess_sense", lambda *a, s=senses[word], **k: s)

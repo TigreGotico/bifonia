@@ -1,0 +1,9 @@
+# verb_eu_adverbs.voc — Adverbs between "eu" and a 1sg verb that need a verb complement after the word:
+# "eu já apoio essa causa", but "eu até bolo fiz" is a noun.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+já
+só
+até
+mesmo

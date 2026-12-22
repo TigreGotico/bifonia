@@ -14,7 +14,7 @@ bifonia picks the reading of a European-Portuguese heterophonic homograph from i
 
 | path | contents |
 |---|---|
-| `bifonia/__init__.py` | public API: `tokenize`, `is_ambiguous`, `guess_sense`, `guess_pos`, `disambiguate`, `add_extra_diacritics`, `proper_flags` |
+| `bifonia/__init__.py` | public API: `tokenize`, `is_ambiguous`, `guess_sense`, `sense_is_sure`, `guess_pos`, `disambiguate`, `add_extra_diacritics`, `proper_flags` |
 | `bifonia/scoring.py` | the rule engine entry: `guess_pos`, with the ADP and ADJ context scores |
 | `bifonia/noun_rules.py`, `bifonia/verb_rules.py` | the NOUN and VERB context scores |
 | `bifonia/senses.py` | `resolve_sense`: narrows the POS to a meaning slug |

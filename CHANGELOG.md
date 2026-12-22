@@ -1,5 +1,135 @@
 # Changelog
 
+## [1.4.2a1](https://github.com/TigreGotico/bifonia/tree/1.4.2a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a2...1.4.2a1)
+
+**Merged pull requests:**
+
+- fix: time adverbial after an adjective is not the factitive object [\#271](https://github.com/TigreGotico/bifonia/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.4.1a2](https://github.com/TigreGotico/bifonia/tree/1.4.1a2) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a1...1.4.1a2)
+
+**Merged pull requests:**
+
+- refactor: put the diacritized-map comment above its code [\#268](https://github.com/TigreGotico/bifonia/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read factitive verbs before a/o objects [\#267](https://github.com/TigreGotico/bifonia/pull/267) ([kafiussamhanus](https://github.com/kafiussamhanus))
+- feat: public marked\_forms\(\) for the homograph diacritic table [\#266](https://github.com/TigreGotico/bifonia/pull/266) ([kafiussamhanus](https://github.com/kafiussamhanus))
+
+## [1.4.1a1](https://github.com/TigreGotico/bifonia/tree/1.4.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.0a1...1.4.1a1)
+
+**Merged pull requests:**
+
+- fix: the imperative sede of ser \(supersedes \#261\) [\#264](https://github.com/TigreGotico/bifonia/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.4.0a1](https://github.com/TigreGotico/bifonia/tree/1.4.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.3.0a1...1.4.0a1)
+
+**Merged pull requests:**
+
+- feat: the pairs logo, meta and percebe [\#262](https://github.com/TigreGotico/bifonia/pull/262) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.3.0a1](https://github.com/TigreGotico/bifonia/tree/1.3.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a3...1.3.0a1)
+
+**Merged pull requests:**
+
+- feat: the plural of a noun pair in -a or -e gets the reading of its sense [\#259](https://github.com/TigreGotico/bifonia/pull/259) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.2.0a3](https://github.com/TigreGotico/bifonia/tree/1.2.0a3) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a2...1.2.0a3)
+
+**Merged pull requests:**
+
+- refactor: verb-form word lists come from lemma lists and the tugamorph conjugator [\#257](https://github.com/TigreGotico/bifonia/pull/257) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.2.0a2](https://github.com/TigreGotico/bifonia/tree/1.2.0a2) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.2.0a1...1.2.0a2)
+
+**Merged pull requests:**
+
+- docs: the dataset card describes the upos configuration [\#255](https://github.com/TigreGotico/bifonia/pull/255) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.2.0a1](https://github.com/TigreGotico/bifonia/tree/1.2.0a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.2a1...1.2.0a1)
+
+**Merged pull requests:**
+
+- feat: sentences for the 27 roster words that had none [\#251](https://github.com/TigreGotico/bifonia/pull/251) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.2a1](https://github.com/TigreGotico/bifonia/tree/1.1.2a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.1a1...1.1.2a1)
+
+**Merged pull requests:**
+
+- fix: read a clause-initial para as the preposition unless a verb cue follows [\#252](https://github.com/TigreGotico/bifonia/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.1a1](https://github.com/TigreGotico/bifonia/tree/1.1.1a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.1.0a1...1.1.1a1)
+
+**Merged pull requests:**
+
+- fix: 'a colher' before a comma, an adjective phrase or a finite verb reads as the spoon [\#248](https://github.com/TigreGotico/bifonia/pull/248) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.0a1](https://github.com/TigreGotico/bifonia/tree/1.1.0a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.5a1...1.1.0a1)
+
+**Merged pull requests:**
+
+- feat: 13 new homographs \(controlo, reembolso, concerto, endereço, segredo, confesso, demos, pesa, pesas, olha, olhas, solta, soltas\) [\#246](https://github.com/TigreGotico/bifonia/pull/246) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.5a1](https://github.com/TigreGotico/bifonia/tree/1.0.5a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.4a1...1.0.5a1)
+
+**Merged pull requests:**
+
+- fix: each occurrence of a homograph takes the sense of its own context [\#244](https://github.com/TigreGotico/bifonia/pull/244) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.4a1](https://github.com/TigreGotico/bifonia/tree/1.0.4a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.3a1...1.0.4a1)
+
+**Merged pull requests:**
+
+- fix: write the mark of a close noun reading that the rules read open [\#242](https://github.com/TigreGotico/bifonia/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.3a1](https://github.com/TigreGotico/bifonia/tree/1.0.3a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.2a1...1.0.3a1)
+
+**Merged pull requests:**
+
+- fix: sentence-initial nouns, repeated list items, sobre ambas and tenho sede de [\#240](https://github.com/TigreGotico/bifonia/pull/240) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.2a1](https://github.com/TigreGotico/bifonia/tree/1.0.2a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.1a1...1.0.2a1)
+
+**Merged pull requests:**
+
+- fix: pt-BR verb readings after adverbs, nine new homographs and a regression set [\#238](https://github.com/TigreGotico/bifonia/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.1a1](https://github.com/TigreGotico/bifonia/tree/1.0.1a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a2...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: forma, sede and six noun/verb homographs \(apoio, rodo, bolo, cerca, tropeço, este\) [\#236](https://github.com/TigreGotico/bifonia/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a2](https://github.com/TigreGotico/bifonia/tree/1.0.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.0.0a1...1.0.0a2)
@@ -266,137 +396,69 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.10a1...0.7.11a1)
 
-**Merged pull requests:**
-
-- fix: guess\_sense returns None for a word outside the roster [\#143](https://github.com/TigreGotico/bifonia/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.10a1](https://github.com/TigreGotico/bifonia/tree/0.7.10a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.9a1...0.7.10a1)
-
-**Merged pull requests:**
-
-- fix: keep a bare subject noun after an opening time adverb [\#140](https://github.com/TigreGotico/bifonia/pull/140) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.9a1](https://github.com/TigreGotico/bifonia/tree/0.7.9a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.8a1...0.7.9a1)
 
-**Merged pull requests:**
-
-- fix: a time adverb at a clause start keeps a 1sg verb against the noun prior [\#137](https://github.com/TigreGotico/bifonia/pull/137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.8a1](https://github.com/TigreGotico/bifonia/tree/0.7.8a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.7a1...0.7.8a1)
-
-**Merged pull requests:**
-
-- fix: a noun prior keeps the dominant reading on one weak verb cue [\#133](https://github.com/TigreGotico/bifonia/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.7a1](https://github.com/TigreGotico/bifonia/tree/0.7.7a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.6a1...0.7.7a1)
 
-**Merged pull requests:**
-
-- fix: read "sopro de \<state noun\>" as the noun phrase [\#129](https://github.com/TigreGotico/bifonia/pull/129) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.6a1](https://github.com/TigreGotico/bifonia/tree/0.7.6a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.5a1...0.7.6a1)
-
-**Merged pull requests:**
-
-- fix: state nouns without a suffix keep the 1sg verb before "de" [\#127](https://github.com/TigreGotico/bifonia/pull/127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.5a1](https://github.com/TigreGotico/bifonia/tree/0.7.5a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.4a1...0.7.5a1)
 
-**Merged pull requests:**
-
-- fix: a word before "de" and a bare noun takes the noun reading [\#124](https://github.com/TigreGotico/bifonia/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.4a1](https://github.com/TigreGotico/bifonia/tree/0.7.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.3a1...0.7.4a1)
-
-**Merged pull requests:**
-
-- fix: a word alone takes its default class in guess\_pos \(colher\) [\#121](https://github.com/TigreGotico/bifonia/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.3a1](https://github.com/TigreGotico/bifonia/tree/0.7.3a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.2a2...0.7.3a1)
 
-**Merged pull requests:**
-
-- fix: a word alone takes the default reading, not the sentence-initial verb [\#120](https://github.com/TigreGotico/bifonia/pull/120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.2a2](https://github.com/TigreGotico/bifonia/tree/0.7.2a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.2a1...0.7.2a2)
-
-**Merged pull requests:**
-
-- docs: the support table gives the measured rules accuracy [\#117](https://github.com/TigreGotico/bifonia/pull/117) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.2a1](https://github.com/TigreGotico/bifonia/tree/0.7.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a5...0.7.2a1)
 
-**Merged pull requests:**
-
-- fix: an adverb after a clause-initial verb does not make para the verb [\#114](https://github.com/TigreGotico/bifonia/pull/114) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.1a5](https://github.com/TigreGotico/bifonia/tree/0.7.1a5) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a4...0.7.1a5)
-
-**Merged pull requests:**
-
-- ci: check the docs standard on each pull request [\#111](https://github.com/TigreGotico/bifonia/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.1a4](https://github.com/TigreGotico/bifonia/tree/0.7.1a4) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a3...0.7.1a4)
 
-**Merged pull requests:**
-
-- docs: link the demo Space from the README [\#109](https://github.com/TigreGotico/bifonia/pull/109) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.1a3](https://github.com/TigreGotico/bifonia/tree/0.7.1a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a2...0.7.1a3)
-
-**Merged pull requests:**
-
-- refactor: round 1 [\#106](https://github.com/TigreGotico/bifonia/pull/106) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.1a2](https://github.com/TigreGotico/bifonia/tree/0.7.1a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.1a1...0.7.1a2)
 
-**Merged pull requests:**
-
-- docs: benchmark table from committed results, scope line [\#102](https://github.com/TigreGotico/bifonia/pull/102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.1a1](https://github.com/TigreGotico/bifonia/tree/0.7.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.0a1...0.7.1a1)
 
-**Merged pull requests:**
-
-- fix: drop the trema where orthography2ipa reads the glide unmarked [\#100](https://github.com/TigreGotico/bifonia/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.0a1](https://github.com/TigreGotico/bifonia/tree/0.7.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.6.0a3...0.7.0a1)
-
-**Merged pull requests:**
-
-- feat: write the trema for the pt-PT lects where Infopédia says \[ɡw\] or \[kw\] [\#96](https://github.com/TigreGotico/bifonia/pull/96) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.6.0a3](https://github.com/TigreGotico/bifonia/tree/0.6.0a3) (2026-11-25)
 

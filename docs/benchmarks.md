@@ -28,8 +28,8 @@ The script downloads `test.jsonl` from [`TigreGotico/bifonia-pt-homographs-wild`
 
 | approach (continued) | wild-set accuracy (6,640 sentences, 110 words) |
 |---|---|
-| **rules (no model)** | **92.9%** |
-| ensemble (`guess_sense`) | 92.9% |
+| **rules (no model)** | **93.0%** |
+| ensemble (`guess_sense`) | 93.0% |
 
 *In-sample: LLM-labelled, rules tuned on this set.*
 <!-- /results:ood -->
@@ -44,12 +44,12 @@ The script also scores spaCy (`pt_core_news_lg`) and Stanza (`pt`) when those pa
 
 The dataset is keyed on **(sense, POS) combos**: each meaning slug carries the set of parts of speech it can realize. A word is **POS-separable** when every POS maps to exactly one reading, so a tagger resolves it. A word is **POS-ambiguous** when one POS carries two readings with different IPA (`sede`, `molho`, `corte`, `forma`, `tola`, `bola`, `cor`, `lobo`, `polo`). A tagger cannot separate those readings by construction.
 
-`guess_sense(words, idx, postag=<tag>)` and `disambiguate(words, idx, postag=<tag>)` fuse any external POS tagger with the rules. The tag decides only when it maps to exactly one sense, and the rules decide otherwise. The package needs no tagger, and the caller supplies the tag. No script in this repository scores the hybrid. The recorded numbers are in [Results without a reproduction command](#results-without-a-reproduction-command).
+`guess_sense(words, idx, postag=<tag>)` and `disambiguate(words, idx, postag=<tag>)` fuse any external POS tagger with the rules. The tag decides only when it maps to exactly one sense, and the rules decide otherwise. The package needs no tagger, and the caller supplies the tag. `scripts/benchmark_extra_tagger.py` scores the TugaTagger tags ([Usage](usage.md#measured-effect)). No script scores the spaCy or Stanza hybrid on the balanced sets. The recorded numbers are in [Results without a reproduction command](#results-without-a-reproduction-command).
 
 ### Reading these numbers
 
 - bifonia's rule engine is **offline and deterministic, with no model**. Unlike a POS tagger, it disambiguates **same-POS lexical pairs** (`sede` thirst/seat, `corte` cut/court, `forma` mould/shape, `molho` sauce/bundle), where a POS tagger can only fall back to the majority sense.
-- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules on the wild set (85.1% and 86.2% against 92.9%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and scores lower on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
+- **The learned per-word models (Naive-Bayes, perceptron) cover every roster word** but trail the rules on the wild set (85.1% and 86.2% against 93.0%). The rule engine produced the corpus labels, so a model trained on them can at best mimic the rules in-distribution and scores lower on real sentences. The models serve as a full-roster baseline and as the corpus QC engine (see [data_quality.md](data_quality.md)).
 - The wild set is encyclopedic and noun-heavy, so one reading dominates most words. A high score on it partly reflects the dominant sense. The balanced sets in the last section test the minority readings.
 - For a noun whose other reading is a finite verb form (`gosto`, `peso`, `esboço`), the rules add a small noun prior that one weak verb cue cannot overcome. The prior does not apply at a clause start, after `só`, or in a sentence with a first- or second-person word, where the 1sg verb reading is frequent.
 
@@ -65,12 +65,14 @@ The script scores the train, test and full splits of the synthetic corpus, then 
 <!-- results:synthetic -->
 | split | n | rules (free) | most-common | Naive-Bayes | perceptron | ensemble |
 |---|---|---|---|---|---|---|
-| train | 124,459 | 97.79% | 52.65% | 99.45% | 99.78% | 97.79% |
-| test | 30,968 | 97.79% | 52.67% | 99.13% | 99.37% | 97.79% |
-| full | 155,427 | 97.79% | 52.65% | 99.39% | 99.70% | 97.79% |
+| train | 155,498 | 93.55% | 52.58% | 79.60% | 79.86% | 93.62% |
+| test | 38,700 | 93.53% | 52.60% | 79.33% | 79.51% | 93.61% |
+| full | 194,198 | 93.55% | 52.58% | 79.54% | 79.79% | 93.62% |
+
+*The Naive-Bayes and perceptron models were trained before the corpus gained 30 words, so they have no model for those words and count them as wrong.*
 <!-- /results:synthetic -->
 
-The rule engine labelled the synthetic corpus, so the learned models score higher here than on the wild set.
+The rule engine labelled the synthetic corpus, except for 30 words whose sentences a judge model labelled. The rules score lower on those words, so the totals above are lower than they are on the other words.
 
 ## Why POS-tagging isn't the whole story
 

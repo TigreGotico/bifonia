@@ -49,6 +49,15 @@ True if the word is a known heterophonic homograph.
 ### `guess_sense(words, idx, pos=None, proper=False, postag=None) → str | None`
 Returns None for a word that is not a homograph in the roster. Primary entry point. Returns the most likely **meaning slug** (the label to predict) for the word at position *idx* based on its context, for example `"thirst"`, `"seat"`, `"stop"`. A diacritized token (*séde*, *pára*) gives its sense directly. Otherwise this uses the **per-word ensemble**: the learned model serves words that it is routed to and clears its margin on, and the rule engine serves the rest. In the shipped model no word is routed to the model, so the rule engine answers for every word. Pass `pos=` to force the rule resolver within that POS. Pass `proper=True` for a mid-sentence capitalised token, which biases the NOUN reading and skips the model. A first word that has a preposition reading (*pelo*, *para*, *sobre*) takes the preposition when it carries this flag ("Pelo Pedro", "Para Maria"). The exception is a first word, then a comma, then one name that ends a clause. That word gets no NOUN bias, so an imperative with a vocative keeps the verb reading: `add_extra_diacritics("Para, Rui!")` returns "Pára, Rui!". A first *para* before *todos* or *todas* is the preposition: `add_extra_diacritics("Para todos os gostos.")` returns "Para todos os gostos.". In a question, a word between a first *que* and a finite verb is a noun: `add_extra_diacritics("Que jogo jogas?")` returns "Que jôgo jogas?". A first word and a comma that start a list of nouns to the end of the sentence give a noun: `add_extra_diacritics("Almoço, jantar e ceia.")` returns "Almôço, jantar e ceia.". `proper_flags(text)` gives this flag for each token. A word written all in capitals is not a name signal on its own. After a first word in title case, an all-caps token such as an acronym, a roman numeral or an initial still marks that first word as a name. Pass `postag=` to supply an external POS tag (for example from spaCy or Stanza). The tag decides only when that POS maps to exactly one sense of the word. Otherwise the ensemble decides.
 
+### `sense_is_sure(words, idx, proper=False) → bool`
+Returns `True` when a diacritic, a rule, a cue or the model chose the sense that `guess_sense` gives. Returns `False` when that sense is a fallback: the default reading, a tie, or a choice that only a word-frequency prior makes. It also returns `False` for a word that is not a homograph. It does not say whether the sense is correct: a rule can be sure and wrong.
+
+```python
+from bifonia import sense_is_sure, tokenize
+sense_is_sure(tokenize("Eu jogo à bola."), 1)   # True
+sense_is_sure(tokenize("Jogo"), 0)              # False
+```
+
 ### `guess_pos(words, idx, proper=False) → str | None`
 Returns None for a word that is not a homograph in the roster. Otherwise returns the **lexical class that selects the word's pronunciation**: `"ADP"`, `"ADV"`, `"NOUN"`, `"VERB"`, or `"ADJ"`. For a plain token it returns the rule scorer's winning class (`bifonia.scoring.guess_pos`), with no learned model. For a diacritized token it maps the sense from `guess_sense` back to its lexical class.
 
@@ -65,7 +74,7 @@ proper_flags("Ontem o Porto ganhou ao Benfica.")
 # [False, False, True, False, False, True]
 ```
 
-An external tag decides only where one part of speech maps to exactly one sense. Both readings of `sede` are nouns, so the rules decide here:
+An external tag decides only where one part of speech maps to exactly one sense. The seat and thirst senses of `sede` are both nouns, so the rules decide here:
 
 ```python
 from bifonia import tokenize, guess_sense
@@ -92,7 +101,7 @@ print(add_extra_diacritics(sentence))           # Resolveu o problema desta fór
 `add_extra_diacritics` rewrites each homograph with a disambiguating diacritic (acute for the open vowel, circumflex for the closed vowel) that a downstream grapheme-to-phoneme stage can read directly.
 
 ### `AMBIGUOUS_WORDS` and `HOMOGRAPHS`
-`AMBIGUOUS_WORDS` is the set of the 132 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
+`AMBIGUOUS_WORDS` is the set of the 162 roster words that `is_ambiguous` tests. `HOMOGRAPHS` maps each word to its `{sense: ipa}` readings. See [Word coverage](#word-coverage).
 
 ### `add_extra_diacritics(sentence, lang="pt-PT", *, context_free=True, tagger=None) → str`
 Returns the sentence with non-canonical diacritics inserted on ambiguous words, to force correct downstream G2P output. *lang* selects the lect, and `None` means the default. bifonia reads Portuguese only. It reads a tag case-insensitively, with `_` read as `-`: `pt`, `pt_PT` and `PT-pt` give `pt-PT`, and `pt_br` gives `pt-BR`. A tag without a region gives `pt-PT`. A tag of another language, such as `en` or `es-ES`, raises `ValueError`. `pt-BR`, `pt-UY` and their sub-lects apply the rows in `bifonia/data/lect_overrides.csv`; every other Portuguese tag keeps the European marks. See [Lects](lects.md).
@@ -110,6 +119,16 @@ add_extra_diacritics("O dia subsequente.", lang="pt-BR", context_free=False)  # 
 | `ô` / `ê` | /o/ / /e/ | closed vowel |
 
 The African and Asian lects pt-AO, pt-MZ, pt-CV, pt-GW, pt-ST, pt-TL and pt-MO have no rows and keep the European marks. See [Lects](lects.md).
+
+### `marked_forms() → frozenset[tuple[str, str]]`
+
+`marked_forms()` returns the `(bare word, marked form)` pairs of the homograph diacritic table, such as `("sede", "séde")` and `("sede", "sêde")`. Senses that share a mark yield one pair, so a word can appear more than once but never with the same marked form. Only homograph marks are included, not the context-free marks that `add_extra_diacritics` also writes. A caller that writes its own marks, such as a text-to-speech front end, can read the table from here instead of keeping a private copy:
+
+```python
+from bifonia import marked_forms
+
+("sede", "séde") in marked_forms()  # True
+```
 
 ## Part-of-speech hint
 
@@ -138,11 +157,11 @@ In these sentences a verb follows a time phrase or a conjunction, and the rules 
 
 A wrong tag gives a wrong sense. With `postag="NOUN"`, the same three calls return `game`, `agreement` and `taste`.
 
-The hint does not help a word whose senses share one part of speech. Both senses of `sede` are nouns, so the rules decide for every tag.
+The hint does not help a word whose senses share one part of speech. The seat and thirst senses of `sede` are both nouns, so the rules decide between them for every noun tag.
 
 ### Take the hint from TugaTagger
 
-`add_extra_diacritics` can take the hint from a tagger. Install the extra:
+`add_extra_diacritics` can ask a tagger where its rules are unsure. Install the extra:
 
 ```bash
 uv pip install --prerelease=allow "bifonia[tagger]"
@@ -153,42 +172,55 @@ The extra installs `tugatagger`. It is never a required dependency. The `tagger`
 | `tagger` | Effect |
 |---|---|
 | `None` or `False` (default) | No tagging. The output is the same with and without the extra. |
-| `True` | The `rules` engine of TugaTagger tags the sentence. Without the extra this means no tagging, and no warning appears. |
+| `True` | The `rules` engine of TugaTagger. Without the extra this means no tagging, and no warning appears. |
 | an object | Its `tag(sentence)` method must return `(token, UPOS)` pairs, as `TugaTagger(engine=...).tag` does. |
 
-The function tags the sentence once, and only when it holds a homograph. It gives each homograph the tag of the tagger token that covers exactly the characters of the word. A word that the tagger splits or merges gets no hint.
+The tag never replaces a rule. The function tags a sentence only when `sense_is_sure` is `False` for one of its homographs, and it tags that sentence once. The tag then decides only if it names exactly one sense of the word. A word takes the tag of the tagger token that covers exactly its characters, so a word that the tagger splits or merges gets no hint.
 
 ```python
 from bifonia import add_extra_diacritics
-print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras."))
-print(add_extra_diacritics("Torre: movimenta-se em direção reta pelas colunas ou fileiras.", tagger=True))
-# Tórre: movimenta-se em direção reta pelas colunas ou fileiras.
-# Tôrre: movimenta-se em direção reta pelas colunas ou fileiras.
+sentence = "No chuveiro choro e a água leva as lágrimas."
+print(add_extra_diacritics(sentence))               # No chuveiro chôro e a água leva as lágrimas.
+print(add_extra_diacritics(sentence, tagger=True))  # No chuveiro chóro e a água leva as lágrimas.
 ```
 
 ### Measured effect
 
-`scripts/benchmark_extra_tagger.py` scores `guess_sense` with the tag of each TugaTagger engine and without a tag. The score is the share of records whose sense matches the gold sense. The tugatagger version is 3.1.0a1. The engines `auto` and `brill` give the same tags here, because no ONNX model loads.
+`scripts/benchmark_extra_tagger.py` scores each record three ways: the rules alone, the tag as `postag` for every record ("override"), and the tag only where the rules are unsure, as `add_extra_diacritics` does it. The result is in `benchmarks/extra_tagger.json`, with TugaTagger 3.19.1a1. A record is right when its sense equals the gold sense. "Asked" counts the records that used a tag. "Fixed" and "broken" compare a record with the rules alone.
 
-| Set | Records | No tag | `rules` | `brill` | `auto` |
-|---|---|---|---|---|---|
-| `hf/test.jsonl` | 30,968 | 97.74% | 59.87% | 59.33% | 59.33% |
-| `tests/test_sentences.jsonl` | 1,984 | 98.94% | 65.93% | 66.48% | 66.48% |
-| wild set (real sentences) | 6,640 | 92.92% | 93.69% | 91.51% | 91.51% |
+| Set | Reading | Right | Wrong | Accuracy | Asked | Fixed | Broken |
+|---|---|---|---|---|---|---|---|
+| `hf/test.jsonl`, 38,700 | rules alone | 36,226 | 2,474 | 93.61% | | | |
+| | override, `rules` | 25,513 | 13,187 | 65.93% | 38,700 | 362 | 11,075 |
+| | unsure only, `rules` | 36,270 | 2,430 | 93.72% | 5,252 | 204 | 160 |
+| | override, `onnx` | 36,183 | 2,517 | 93.50% | 38,700 | 1,820 | 1,863 |
+| | unsure only, `onnx` | 37,694 | 1,006 | 97.40% | 5,252 | 1,479 | 11 |
+| `tests/test_sentences.jsonl`, 1,984 | rules alone | 1,963 | 21 | 98.94% | | | |
+| | override, `rules` | 1,375 | 609 | 69.30% | 1,984 | 0 | 588 |
+| | unsure only, `rules` | 1,963 | 21 | 98.94% | 94 | 0 | 0 |
+| | override, `onnx` | 1,812 | 172 | 91.33% | 1,984 | 6 | 157 |
+| | unsure only, `onnx` | 1,966 | 18 | 99.09% | 94 | 3 | 0 |
+| wild set, 6,640 | rules alone | 6,175 | 465 | 93.00% | | | |
+| | override, `rules` | 6,232 | 408 | 93.86% | 6,640 | 172 | 115 |
+| | unsure only, `rules` | 6,173 | 467 | 92.97% | 744 | 1 | 3 |
+| | override, `onnx` | 6,305 | 335 | 94.95% | 6,640 | 196 | 66 |
+| | unsure only, `onnx` | 6,176 | 464 | 93.01% | 744 | 3 | 2 |
 
-On the two bundled sets, every engine is worse than no tag. Most of those records are short sentences that start with a verb or follow a subject noun (*Acordo ao primeiro toque*, *O comboio para em todas as estações*). The tagger reads such a verb as a noun or as a preposition, and the hint then overrides the rules. On the wild set, only the `rules` engine helps, by 0.77 points. The wild set is in-sample for the rules and LLM-labelled.
+`tagger=True` has no measured gain on real sentences. On the wild set it loses 2 records, on `tests/test_sentences.jsonl` it changes nothing, and on `hf/test.jsonl` it gains 44 records. For this reason the hint is off by default.
 
-For this reason the hint is off by default, and `tagger=True` uses the `rules` engine, the best of the engines measured. Check a tagger on your own text before you rely on its tags.
+The `onnx` engine gains 3.79 points on `hf/test.jsonl`. Of its 1,479 fixed records, 1,395 are on the words whose corpus sentences a language model wrote and judged ([Methodology](methodology.md)). On the other words it fixes 84 records and breaks 1. On the two other sets it changes 5 records or fewer. To use it, pass `TugaTagger(engine="onnx", model=..., revision=...)` as `tagger`. It needs `tugatagger[onnx,bert]`, which the `tagger` extra does not install.
+
+The override helps on the wild set because it also replaces rules that are sure and wrong. The same override loses on the two other sets. The wild set is in-sample for the rules and LLM-labelled.
 
 ## Word coverage
 
-The roster has 132 words and 300 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
+The roster has 162 words and 363 `(word, sense)` readings. The IPA for each reading is in `bifonia/data/heterophonic_homographs.csv`, keyed on `(word, sense)`, and `HOMOGRAPHS` holds the same table in Python:
 
 ```python
 from bifonia import HOMOGRAPHS
-len(HOMOGRAPHS)                          # 132
-sum(map(len, HOMOGRAPHS.values()))       # 300
-HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
+len(HOMOGRAPHS)                          # 176
+sum(map(len, HOMOGRAPHS.values()))       # 400
+HOMOGRAPHS["sede"]                       # {'seat': 'ˈsɛdɨ', 'thirst': 'ˈsedɨ', 'be': 'ˈsedɨ', 'legal_context': 'ˈsɛdɨ'}
 ```
 
 The disambiguation axis is **vowel quality** (open ɔ/ɛ against closed o/e). The hard core is the same-POS pairs that a tagger cannot separate: `sede`, `corte`, `forma`, `molho`, `bola`, `cor`, `lobo`, `polo` and `tola`.

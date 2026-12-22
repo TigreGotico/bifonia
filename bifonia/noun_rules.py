@@ -3,15 +3,32 @@
 from bifonia.data import DET, NUMERIC, POS_AMBIGUOUS, PRON, QUANT
 from bifonia.text import fold as _fold, strip_punct as _strip
 from bifonia.vocab import voc
+from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COORDINATION, _COPULA,
     _DEFERRAL_ADV, _DET_QUANT, _DE_CONTRACTIONS, _EVALUATIVE_ADJ, _INTENSIFIERS, _NEG_ADV,
     _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TRANS_VERB, _is_infinitive, _left,
-    _next, _next2, _prev, _prev2, _right,
+    _next, _next2, _prev, _prev2, _right, _FUNC_WORDS,
 )
 
 
 _SOBRE_INTENS = voc("sobre_intensifiers")
+_TIME_ADVERBS = voc("time_adverbs")
+
+
+def _finite_after(words: list, j: int) -> bool:
+    """A finite verb at *j*, or after one time adverb there: the clause goes on
+    past a time adverbial. Only endings that an adjective does not take count
+    ("valerá", "aparece", "caiu"), so "uma noite clara" stays the object.
+    "-eu" counts only after c/l/v/x: "europeu", "ateu", "judeu" are adjectives."""
+    if j < len(words) and _strip(words[j]) in _TIME_ADVERBS and words[j][-1:] not in ".!?;:,":
+        j += 1
+    if j >= len(words):
+        return False
+    word = _strip(words[j])
+    return word not in _FUNC_WORDS and word.endswith(("rá", "rão", "ece", "ou", "iu", "ceu", "leu", "veu", "xeu"))
+
+
 _FEM_DET      = voc("fem_det")
 _COURT_TERMS  = voc("court_terms")
 _HEAD_VERBS   = voc("head_verbs")
@@ -23,6 +40,10 @@ _MOULD_CUES   = voc("mould_cues")
 _HEAD_STATE   = voc("head_state")
 _FORMA_SHAPE_PREV = voc("forma_shape_prev")
 _FORMA_SHAPE_NEXT = voc("forma_shape_next")
+_FORMA_LIGHT_VERBS = voc("forma_light_verbs")
+_MOULD_FORMA_HEADS = {"pão", "pães"}
+_FORMA_MANNER_COMPLEMENTS = {"alguma", "nenhuma", "geral", "que", "tal"}
+_CLAUSE_MOULD_CUES = {"asse", "unte"}
 _ADJ_OBJECT_DET = {"os", "as", "um", "uma", "uns", "umas", "este", "esta", "esse",
                    "essa", "aquele", "aquela"}
 _SING_ARTICLES = voc("sing_articles")
@@ -104,6 +125,36 @@ def _molho_takes_object(words: list, idx: int) -> bool:
     return False
 
 
+def forma_is_shape_construction(words: list, idx: int) -> bool:
+    """Return True for "forma" in a fixed shape construction, before any mould cue:
+    a bare "forma" after a form of dar, ganhar, tomar or perder ("dá forma"), and
+    "de forma" as manner ("de forma lenta"), except "pão de forma". A bare "forma"
+    after a comma, or with a mould cue after it, is the object of the verb."""
+    prev_word = _prev(words, idx)
+    if prev_word in _FORMA_LIGHT_VERBS:
+        # "Ganhei forma de silicone", "Toma, forma de bolo para ti": the mould as an object.
+        after = _next2(words, idx) if _next(words, idx) == "de" else _next(words, idx)
+        return after not in _MOULD_CUES and words[idx - 1][-1:] != ","
+    return prev_word == "de" and not forma_is_mould_compound(words, idx)
+
+
+def _clause(words: list, idx: int) -> list:
+    """The tokens of the clause of *idx*: a token that ends in . ; ! or ? closes a clause."""
+    start, end = idx, idx
+    while start > 0 and words[start - 1][-1:] not in ".;!?":
+        start -= 1
+    while end < len(words) - 1 and words[end][-1:] not in ".;!?":
+        end += 1
+    return words[start:end + 1]
+
+
+def forma_is_mould_compound(words: list, idx: int) -> bool:
+    """Return True for "forma" in "pão de forma": the loaf takes its name from the
+    mould. "de forma alguma" stays the manner."""
+    return (_prev(words, idx) == "de" and _prev2(words, idx) in _MOULD_FORMA_HEADS
+            and _next(words, idx) not in _FORMA_MANNER_COMPLEMENTS)
+
+
 def score_noun(words: list, idx: int, tail: str = "") -> int:
     prev_word = _prev(words, idx)
     next_word = _next(words, idx)
@@ -116,7 +167,7 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
             and (prev_word in _FEM_DET or prev_word.endswith(("a", "s"))) \
             and (prev_word != "a" or next_word == "menos"):
         return 0
-    score = 0
+    score = 3 if initial_noun_head(words, idx) else 0
     # An intensifier before "sobre" is an adverb ("sabe muito sobre X"), and
     # "a/uma tola" fits the noun and the substantive adjective equally.
     if prev_word in _DET_QUANT and not (word == "sobre" and prev_word in _SOBRE_INTENS) \
@@ -159,11 +210,27 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # The -ico/-ica adjectives are proparoxytone and carry an accent ("ortográfico"),
     # while the verbs fico/explico/indica do not.
     # A determiner after the adjective makes the word a factitive verb ("Torno
-    # prático este plano"). "a" and "o" stay out: they are also a preposition and
-    # a clitic ("erro ortográfico a corrigir").
+    # prático este plano", "Torno prático o plano"). "a"/"o" count only when
+    # the adjective and a clause-final object agree ("Torno pública a notícia").
+    next3 = _strip(words[idx + 3]) if idx + 3 < len(words) else ""
+    a_o_object = (next2 in ("a", "o") and next_word.endswith(next2)
+        and next3.endswith(next2) and next3 not in _A_LOCUTIONS
+        and not _is_infinitive(next3)
+        and (idx + 3 == len(words) - 1 or words[idx + 3][-1:] in ".!?;:"))
+    # "um/uma" + time noun with more of the clause after it is an adverbial
+    # ("selo histórico um dia valerá muito"). A time phrase that ends the
+    # clause, takes "de"/"que", or comes before an object determiner is the
+    # factitive object ("torno mágica esta noite", "torno pública uma semana
+    # de trabalho", "torno prático um dia o plano").
+    after_time = idx + 4
+    if after_time < len(words) and _strip(words[after_time]) in _DURATION_MODIFIERS:
+        after_time += 1
+    time_adverbial = (next2 in ("um", "uma") and next3 in _TIME_NOUNS
+                      and words[after_time - 1][-1:] not in ".!?;:,"
+                      and _finite_after(words, after_time))
     if idx == 0 and (next_word in ("ligeiro", "ligeira")
                      or next_word.endswith(("ico", "ica")) and next_word != _fold(next_word)) \
-            and _next2(words, idx) not in _ADJ_OBJECT_DET:
+            and (next2 not in _ADJ_OBJECT_DET or time_adverbial) and not a_o_object:
         score += 4
     # A prenominal adjective before it makes it the noun head ("o atual governo").
     if prev_word in _PRENOMINAL_ADJ:
@@ -242,7 +309,10 @@ def score_noun(words: list, idx: int, tail: str = "") -> int:
     # other sense (shape, manner, 3sg formar) shares the open-o VERB reading, so
     # the noun keeps its score only with a mould cue.
     if word == "forma":
-        toks = [_strip(w) for w in words]
+        # The imperatives count in their own clause only: "Asse o bolo; a forma dele
+        # ficou perfeita" is the shape. Every other cue reads the whole text.
+        clause = {_strip(w) for w in _clause(words, idx)}
+        toks = [t for t in map(_strip, words) if t not in _CLAUSE_MOULD_CUES or t in clause]
         # Shape and manner idioms win over a stray cooking word ("a forma de
         # preparar a massa").
         # "tem (a) forma de", "é uma forma de": the shape or kind of a thing.

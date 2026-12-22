@@ -14,8 +14,10 @@ import unicodedata
 from bifonia.vocab import portuguese_tag, voc
 
 _CSV = pathlib.Path(__file__).parent / "data" / "heterophonic_homographs.csv"
+_PLURAL_CSV = pathlib.Path(__file__).parent / "data" / "plural_forms.csv"
 _LECT_CSV = pathlib.Path(__file__).parent / "data" / "lect_overrides.csv"
 _MARKS_CSV = pathlib.Path(__file__).parent / "data" / "context_free_marks.csv"
+_SENSE_MARKS_CSV = pathlib.Path(__file__).parent / "data" / "lect_sense_marks.csv"
 
 # Each reading of a word is a meaning slug with the parts of speech it takes at
 # that pronunciation. A slug carries several when a noun and a homographic verb
@@ -40,6 +42,30 @@ with _CSV.open(encoding="utf-8") as fh:
         SENSE_POSES.setdefault(w, {})[s] = poses
         for p in poses:
             POS_SENSES.setdefault(w, {}).setdefault(p, []).append(s)
+
+
+# The plural of a noun pair in -a or -e (scripts/gen_plural_forms.py): word → its singular. The
+# plural rows join HOMOGRAPHS, SENSE_POS and SENSE_POSES with the same sense slugs as the
+# singular. The scorer tables (POS_SENSES, DEFAULT_POS) keep the roster words only, because the
+# rules read a plural through its singular.
+PLURAL_OF: dict = {}
+PLURAL_DEFAULT: dict = {}     # plural → the sense it takes when no rule or cue fired
+PLURAL_VERB: dict = {}        # plural → the sense of its second-person verb form
+PLURAL_VERB_ONLY: set = set()  # (plural, sense) rows that hold a verb form and no noun
+with _PLURAL_CSV.open(encoding="utf-8") as fh:
+    for row in csv.DictReader(fh):
+        w, s = row["word"], row["sense"]
+        PLURAL_OF[w] = w[:-1]
+        poses = tuple(p for p in row["pos"].split("|") if p)
+        HOMOGRAPHS.setdefault(w, {})[s] = row["ipa"]
+        SENSE_POS.setdefault(w, {})[s] = poses[0]
+        SENSE_POSES.setdefault(w, {})[s] = poses
+        if row["default"]:
+            PLURAL_DEFAULT[w] = s
+        if "VERB" in poses:
+            PLURAL_VERB[w] = s
+        if poses == ("VERB",):
+            PLURAL_VERB_ONLY.add((w, s))
 
 AMBIGUOUS_WORDS: set = set(HOMOGRAPHS)
 
@@ -72,6 +98,15 @@ with _LECT_CSV.open(encoding="utf-8") as fh:
         word = row["word"]
         form = _form(_LECT_CSV, reader.line_num, word, row["form"])
         LECT_OVERRIDES.setdefault(row["lang"], {})[word] = form
+
+# Per-lect marks of one sense: lect tag → {(word, sense): form}. They replace the
+# European mark of that sense only, for a word whose senses differ between lects.
+LECT_SENSE_MARKS: dict = {}
+with _SENSE_MARKS_CSV.open(encoding="utf-8") as fh:
+    reader = csv.DictReader(fh)
+    for row in reader:
+        form = _form(_SENSE_MARKS_CSV, reader.line_num, row["word"], row["form"])
+        LECT_SENSE_MARKS.setdefault(row["lang"], {})[(row["word"], row["sense"])] = form
 
 # Marks that need no context: lect code → {word: form}. Each row names the
 # orthography2ipa lect codes where it passed the checks of
@@ -111,6 +146,12 @@ def lect_overrides(lang: str) -> dict:
     raises ``ValueError``.
     """
     return _for_lect(LECT_OVERRIDES, lang) if lang else {}
+
+
+def lect_sense_marks(lang: str) -> dict:
+    """Return the {(word, sense): form} marks for the lect tag *lang*, read as in
+    :func:`lect_overrides`."""
+    return _for_lect(LECT_SENSE_MARKS, lang) if lang else {}
 
 
 def context_free_marks(lang: str) -> dict:
@@ -183,6 +224,8 @@ DEFAULT_POS: dict = {
     "choco": "ADJ",
     # deverbal noun (closed) vs 1sg -ar/-er verb (open) — IPA from infopedia.
     "almoço": "NOUN", "rolo": "NOUN", "soco": "NOUN",
+    # noun closed, 1sg verb open (Wiktionary, Brazil and Portugal lines)
+    "rodo": "NOUN", "bolo": "NOUN", "cerca": "NOUN", "tropeço": "NOUN", "apoio": "NOUN",
     "esforço": "NOUN", "conforto": "NOUN", "aborto": "NOUN", "adorno": "NOUN",
     "reforço": "NOUN", "soldo": "NOUN", "esboço": "NOUN",
     "governo": "NOUN", "emprego": "NOUN", "selo": "NOUN", "gelo": "NOUN",
@@ -265,9 +308,32 @@ DEFAULT_POS: dict = {
     # adverb (open) vs the pluperfect of ser/ir (closed). The adverb is the
     # frequent reading, and only a cue of the verb overrides it (scoring.py).
     "fora": "ADV",
+    # east and the demonstrative are both NOUN rows; cues pick the sense (cues.py).
+    "este": "NOUN",
+    # the noun is closed and the 1sg verb (or the subjunctive of interesse) open;
+    # the verb needs a direct cue (senses.py)
+    "aposto": "NOUN", "boto": "NOUN", "esgoto": "NOUN", "esposo": "NOUN",
+    "interesse": "NOUN", "modelo": "NOUN", "namoro": "NOUN", "nego": "NOUN",
+    # noun with a closed vowel, verb with an open one: the generic noun and verb rules decide
+    "controlo": "NOUN", "reembolso": "NOUN", "concerto": "NOUN", "endereço": "NOUN",
+    "segredo": "NOUN",
+    # "confesso que ...": the verb is the common reading, the adjective needs a noun before it
+    "confesso": "VERB",
+    # both senses are verbs (preterite and present subjunctive); a resolver decides (senses.py)
+    "demos": "VERB",
+    # a verb with a stem-stressed open vowel and a noun (or adjective) with a closed one: the
+    # verb is the default, and the noun needs a positive cue
+    "pesa": "VERB", "pesas": "VERB", "olha": "VERB", "olhas": "VERB",
+    "solta": "VERB", "soltas": "VERB",
+    # the adverb (open) is the common reading, and the noun needs a cue (senses.py)
+    "logo": "ADV",
+    # the noun (open) is the default; the subjunctive of meter (closed) needs a cue
+    "meta": "NOUN",
+    # the verb (open) is the default; the goose barnacle (closed) needs a cue
+    "percebe": "VERB",
 }
-assert set(DEFAULT_POS) == AMBIGUOUS_WORDS, (
-    f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(DEFAULT_POS)}"
+assert set(DEFAULT_POS) == AMBIGUOUS_WORDS - set(PLURAL_OF), (
+    f"DEFAULT_POS missing: {AMBIGUOUS_WORDS - set(PLURAL_OF) - set(DEFAULT_POS)}"
 )
 
 # European Portuguese frequency priors, added to each POS score before the

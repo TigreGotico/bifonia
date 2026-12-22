@@ -14,12 +14,13 @@ advérbio"; Infopédia (https://www.infopedia.pt/dicionarios/lingua-portuguesa/f
 from bifonia.data import AUX_VERBS, DET, NUMERIC, PRON, QUANT, STOPPABLE_THINGS
 from bifonia.text import looks_verb as _looks_verb, strip_punct as _strip
 from bifonia.vocab import voc
+from bifonia.initial_noun import initial_noun_head
 from bifonia.context import (
     _ADVERBIAL_DE, _ADV_BRIDGE, _ARTICLES, _COMPLEMENT_PREPS, _COPULA, _DET_QUANT,
     _DE_CONTRACTIONS, _ENCLITICS, _EVALUATIVE_ADJ, _FUNC_EXTRA, _FUNC_WORDS, _NEG_ADV,
     _PASSIVE_AUX, _POR_CONTRACTIONS, _POST_VERB_ADVERBS, _PRENOMINAL_ADJ, _TEMPORAL_CONJ,
-    _TRANS_VERB, _is_infinitive, _is_participle, _is_verb_form, _left, _list_item, _next,
-    _next2, _prev, _prev2, _right,
+    _TRANS_VERB, _is_infinitive, _is_participle, _is_verb_form, _left,
+    _list_item, _next, _next2, _prev, _prev2, _right,
 )
 
 
@@ -28,6 +29,7 @@ _MASC_DET     = voc("masc_det")
 _CUT_NOUNS    = voc("cut_context")
 _COLHER_CTRL  = voc("colher_control_verbs")
 _COLHER_ASPECT = voc("colher_aspect_verbs")
+_COLHER_LIST_GOVERNORS = _COLHER_ASPECT | voc("colher_list_governors")
 _PARA_VERB_NEXT = voc("para_verb_next")
 _OPTATIVE_ADV = voc("optative_adv")     # talvez/oxalá/tomara → present subjunctive
 _FIRST_PERSON_NOUNS = voc("first_person_nouns")
@@ -49,6 +51,11 @@ _POSTPOSED_QUANT = {"todo", "toda", "todos", "todas", "mesmo", "mesma", "inteiro
 _SUBJ_DET = DET - _LOCATIVE_CONTRACTIONS
 # Words that make a following "colher" the spoon noun.
 _COLHER_DET = DET | QUANT | NUMERIC | _POR_CONTRACTIONS
+# "sede": plural endings of a predicative after the 2pl imperative
+# ("bem-vindos", "felizes", "bons"). The noun is singular, so a plural
+# word after it cannot modify it.
+_SEDE_IMPERATIVE_ENDINGS = ("os", "as", "es", "ais", "éis", "óis", "ns")
+_SEDE_ADVERBS = voc("sede_imperative_adverbs")
 _GOZO_EXCL_PREV = DET | QUANT | _PREP_GOVERNING
 _DET_QUANT_PRON_FUNC = DET | QUANT | PRON | _FUNC_EXTRA
 _DET_QUANT_PREP_TRANS = DET | QUANT | _COMPLEMENT_PREPS | _TRANS_VERB
@@ -104,6 +111,32 @@ def _fora_is_verb(words: list, idx: int) -> bool:
             and prev_word not in _DET_QUANT_PRON_FUNC)
 
 
+def _sede_is_imperative(words: list, idx: int) -> bool:
+    """Return True when "sede" is the 2pl imperative of «ser»: the pronoun
+    "vós", "ambos"/"todos", or a plural predicative follows it ("Sede
+    bem-vindos.", "Sede felizes.", "Sede sempre justos."). Adverbs of
+    sede_imperative_adverbs.voc between them are skipped. A determiner or a
+    contraction of "de" after it ("Sede da empresa") is a noun frame, a singular
+    word ("Sede mais nova do partido") modifies the noun, and a punctuation mark
+    on the word ("Que sede! Todos ...", "Sede, fortes e unidos") ends the frame. A singular predicative
+    ("Sede feliz.") is not covered: it cannot be told from a noun modifier.
+    The imperative opens its clause: after any other word ("mudou a sede duas
+    vezes", "Tenho sede todos os dias") the word is the noun.
+    """
+    if words[idx][-1:] in ".,;:!?":
+        return False
+    if idx and words[idx - 1][-1:] not in ".,;:!?":
+        return False
+    pos = idx + 1
+    while pos < len(words) and _strip(words[pos]).lower() in _SEDE_ADVERBS:
+        pos += 1
+    nxt = _strip(words[pos]).lower() if pos < len(words) else ""
+    if nxt in {"vós", "ambos", "todos"}:
+        return True
+    return bool(nxt) and nxt not in _DET_QUANT and nxt not in _DE_CONTRACTIONS \
+        and nxt.endswith(_SEDE_IMPERATIVE_ENDINGS)
+
+
 def _after_opening_time_adverb(words: list, idx: int) -> bool:
     """Return True if only time adverbs stand between a clause start (or "que")
     and *idx*: "Hoje apelo", "A seguir troco", "disse que hoje sossego"."""
@@ -142,6 +175,29 @@ def _subject_predicate_follows(words: list, idx: int) -> bool:
     return nxt[-1] in "ae" and _next2(words, idx) in _POST_VERB_ADVERBS
 
 
+# After these, "a" is the clitic before the infinitive ("depois de a colher").
+_CLITIC_PREPS = {"de", "para", "sem", "até", "por", "após", "ao"}
+
+
+def _governed_by_a_verb(words: list, idx: int) -> bool:
+    """Return True when one of the 3 words before the "a" of "a colher" governs
+    "a" + infinitive. Enclitic tokens ("-lhe") do not count as words."""
+    pos = [i for i in range(idx - 2, max(idx - 8, -1), -1) if not words[i].startswith("-")][:3]
+    return any(_strip(words[i]) in _COLHER_LIST_GOVERNORS for i in pos)
+
+
+def _noun_list_after(words: list, idx: int) -> bool:
+    """Return True when "DET NOUN" after *idx* is a list item: the noun ends the
+    sentence or a list item, or "e", "ou" or "nem" follows it. A word after the noun
+    ("a avó cozinhou") makes it the subject of a new clause."""
+    j = idx + 2
+    if j < len(words) and _strip(words[j]) in _DET_QUANT:
+        j += 1
+    if j >= len(words) or _is_infinitive(_strip(words[j])):
+        return False
+    return j + 1 == len(words) or words[j][-1:] in ".,;:!?" or _strip(words[j + 1]) in ("e", "ou", "nem")
+
+
 def score_verb(words: list, idx: int, tail: str = "") -> int:
     word = words[idx]
     prev_word = _prev(words, idx)
@@ -160,8 +216,20 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     score = 0
 
     # Sentence-initial, so no article before it: likely a 1st-person verb.
-    if idx == 0 or _after_opening_time_adverb(words, idx):
-        score += 3
+    # "sede" is a 2pl imperative, not a 1sg form, so the cue fires for it
+    # only in the imperative frame (see _sede_is_imperative): a bare
+    # sentence-initial noun ("Sede social ...", "Sede de poder ...")
+    # must not take it. initial_noun_head does not cover "sede" (it is
+    # not in initial_nouns.voc), so the gate is needed even with it.
+    if idx == 0 and not initial_noun_head(words, idx) or _after_opening_time_adverb(words, idx):
+        if word != "sede" or _sede_is_imperative(words, idx):
+            score += 3
+
+    # A mid-sentence imperative after a comma or colon: "Por favor, sede
+    # bem-vindos.", "Ele disse: Sede bem-vindos."
+    if (word == "sede" and idx > 0 and _sede_is_imperative(words, idx)
+            and words[idx - 1][-1:] in ",:"):
+        score += 4
 
     if prev_word in PRON:
         score += 5
@@ -202,7 +270,7 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     if (word != "para" and next_word in _DET_QUANT and next_word not in _CONTRACTED_DET
             and next_word not in _POSTPOSED_QUANT and not posto_inf):
         score += 3
-    elif idx == 0 and next_word in _DE_CONTRACTIONS:
+    elif idx == 0 and next_word in _DE_CONTRACTIONS and not initial_noun_head(words, idx):
         score += 1
 
     # The verb bucket of "corte" is the cut (a masculine noun) and the
@@ -280,10 +348,6 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
     # ("a colher", the spoon).
     if _is_infinitive(word) and prev_word not in _DET_QUANT:
         score += 5
-    # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
-    if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
-            and next_word not in _CONTRACTED_DET:
-        score += 6
     # A control verb 2 to 4 tokens before "a colher" ("começou a colher"), unless
     # an infinitive sits between them ("aprendeu a usar a colher").
     left4 = _left(words, idx, 4)
@@ -294,6 +358,22 @@ def score_verb(words: list, idx: int, tail: str = "") -> int:
         score += 6
     aspect_a = word == "colher" and prev_word == "a" and not _is_infinitive(prev2_word) \
         and any(w in _COLHER_ASPECT for w in left4[1:])
+    # "a colher o/os X" (to harvest the X), against "a colher de X" (the spoon).
+    # A verb that takes "a" + infinitive before it keeps the harvest. Ungoverned,
+    # "a colher" is the spoon before a comma that opens a noun list ("Não a
+    # colher, a casa", "Dá-me a colher, a faca e o garfo") and before "muito"
+    # plus an adjective or a verb that ends its clause with a comma ("Nunca a
+    # colher muito grande", "Quando a colher muito cresce, paro").
+    no_object = prev2_word not in _CLITIC_PREPS and (
+        tail == "," and _noun_list_after(words, idx)
+        or next_word == "muito" and (
+            next2_word in _EVALUATIVE_ADJ or next2_word in _PRENOMINAL_ADJ
+            or _is_verb_form(next2_word)
+            or next2_word.endswith(("e", "es")) and words[idx + 2][-1:] == ","))
+    if word == "colher" and prev_word == "a" and next_word in _DET_QUANT \
+            and next_word not in _CONTRACTED_DET \
+            and (control_a or aspect_a or not no_object or _governed_by_a_verb(words, idx)):
+        score += 6
     # "colher de manhã/madrugada/noite": a time or manner adverbial after "de"
     # hangs on the infinitive. A determiner before "colher" marks the spoon
     # noun, unless that "a" is the infinitive marker after a control verb.

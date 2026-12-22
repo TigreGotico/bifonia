@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: the homograph task framed as diacritics restoration
-source: `bifonia/__init__.py:add_extra_diacritics`, `tests/test_diacritized_input.py`
+source: `bifonia/__init__.py:add_extra_diacritics`, `bifonia/scoring.py`, `tests/test_diacritized_input.py`, `tests/test_para_clause_initial.py`
 generated: no
-verify: python -m pytest -q tests/test_diacritized_input.py
+verify: python -m pytest -q tests/test_diacritized_input.py tests/test_para_clause_initial.py
 see: `docs/dataset.md`, `docs/word_references.md`
 -->
 
@@ -48,6 +48,7 @@ The task: for each ambiguous token, decide whether to insert a diacritic and whi
 | Canonical (continued) | Restored | Sense | Vowel |
 |-----------|----------|-------|-------|
 | sede | **sêde** | thirst (NOUN) | closed e |
+| sede | **sêde** | be (VERB) | closed e |
 | sede | **séde** | seat (NOUN) | open ɛ |
 | sobre | **sôbre** | sail (NOUN) | closed o (nautical sail) |
 | sobre | **sóbre** | leftover (VERB) | open ɔ (to be left over) |
@@ -109,6 +110,7 @@ The scorer inspects a **±4-word window**. Representative signals:
 - Copular verb before (é, está, ficou) → ADJ (+5)
 - `DET NOUN ADJ` attributive pattern (DET at −2) → ADJ (+4), guarded at clause boundaries
 - Control verb (aprendeu, começou, and others) in prev2–prev4 before `a colher` → VERB (+6)
+- `para` that opens a clause (first word, or after `.,;:!?`), with no punctuation on it and a next word that is neither an `AFTER_PREP` word nor in `para_initial_verb_next.voc` → ADP (+4). The words `de`, `com`, `aí`, `aqui`, `ali`, `agora`, `imediatamente`, `tudo`, `enquanto`, `e`, `ou`, `mas`, `senão`, `por`, `quieto`, `quieta`, `quietos` and `quietas` keep the verb *parar*. Any other word reads the preposition (`Para mais informações`, `Para já`, `Para sempre`, `Para quando`, `Para 821 mil`). Known limits: `Para já com isso!`, `Para isso!`, `Para lá com isso!` and `Para logo que puderes.` read the preposition, and `Para aqui chegar, demorei.` and `Para com ele, fui sincero.` read the verb.
 
 ### Where it struggles
 
@@ -148,9 +150,9 @@ python scripts/dataset.py --out data/
 
 | Metric | Value |
 |--------|-------|
-| Total sentences | 155,427 |
-| Train / test split | 124,459 / 30,968 |
-| Unique ambiguous words | 132 |
+| Total sentences | 194,198 |
+| Train / test split | 155,498 / 38,700 |
+| Unique ambiguous words | 162 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Domain coverage | science, medicine, engineering, biology, animals, objects, day-to-day, chit-chat, news, books/literature |
 
@@ -207,7 +209,7 @@ Run the test suite as a sanity check:
 python -m pytest tests/test_disambiguate.py -v
 ```
 
-The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
+The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. A sentence that the committed split holds keeps its side when the corpus grows, so a model trained on an earlier train set never sees a test sentence of a later release. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
 
 Key metrics: sense accuracy, precision/recall per `sense`, and the per-bucket breakdown that isolates the minority shared-POS senses (`sede`, `forma`, `molho`), the hardest cases.
 
