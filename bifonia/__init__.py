@@ -610,8 +610,9 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
 def sense_is_sure(words: list, idx: int, proper: bool = False) -> bool:
     """Return True when a diacritic, a rule, a cue or the model chose the sense of the word at
     *idx*. Return False when :func:`guess_sense` gives a fallback: the default reading, a tie,
-    or a choice that only a word-frequency prior makes. A word that is not a homograph gives
-    False. This says nothing about whether the sense is correct.
+    or a choice that only a word-frequency prior makes. The default reading of "este" and a cue
+    tie of "bola" still give True. A word that is not a homograph gives False.
+    This says nothing about whether the sense is correct.
     """
     return _guess_sense(words, idx, None, proper, None)[1]()
 
