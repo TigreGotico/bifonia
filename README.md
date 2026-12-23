@@ -51,4 +51,6 @@ print(disambiguate(words, i))    # ˈsɛdɨ
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+The code is Apache-2.0. See [`LICENSE`](LICENSE).
+
+The package also holds readings and definitions from Infopédia, the dictionary of Porto Editora, and readings from Michaelis, the dictionary of Editora Melhoramentos. The label of this data is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no commercial use, and a changed version keeps the same licence. The publishers hold the rights to the dictionaries and gave no licence for this copy. The label gives no permission from them, and a commercial use of their data needs their permission. [`LICENSE.infopedia`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/LICENSE.infopedia) and [`LICENSE.michaelis`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/LICENSE.michaelis) name the files.

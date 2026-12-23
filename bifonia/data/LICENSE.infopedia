@@ -1,0 +1,17 @@
+Some data in this directory comes from Infopédia
+(https://www.infopedia.pt/), the dictionary of Porto Editora:
+
+- infopedia_pt.csv: the entries whose url column names Infopédia.
+- heterophonic_homographs.csv: the readings whose source column names
+  Infopédia. The ipa values of plural_forms.csv, meaning_inventory.csv and
+  corpus.jsonl repeat these readings or add a plural ending to them.
+- context_free_marks.csv: the transcriptions whose pronunciation_source column
+  names Infopédia.
+
+Porto Editora holds the rights to the dictionary and gave no licence for this
+copy. The label of this data is
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The label gives no permission from Porto Editora. A commercial use of the data
+needs its permission.

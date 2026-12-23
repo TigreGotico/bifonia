@@ -38,7 +38,7 @@ The bucket key is the **meaning** (`sense`), not part of speech. Each record als
 | Sentences per sense (median / minimum) | 569 / 1 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Language | European Portuguese (pt-PT) |
-| License | Apache-2.0 |
+| License | Apache-2.0 for the sentences. The `ipa` values from Infopédia have the label [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) ([notice](../bifonia/data/LICENSE.infopedia)) |
 
 `python scripts/dataset.py --out <dir>` prints the corpus totals. The snippet under [Usage](#usage) prints the sentence count of each sense of a word.
 
@@ -153,7 +153,7 @@ huggingface-cli upload TigreGotico/bifonia-pt-homographs hf/ --repo-type dataset
   title  = {bifonia: Portuguese Heterophonic Homograph Disambiguation},
   author = {JarbasAI / TigreGotico},
   url    = {https://github.com/TigreGotico/bifonia},
-  license = {Apache-2.0},
+  license = {Apache-2.0 AND CC-BY-NC-SA-4.0},
 }
 ```
 
