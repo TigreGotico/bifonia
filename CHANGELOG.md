@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.3a1](https://github.com/TigreGotico/bifonia/tree/1.4.3a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.2a1...1.4.3a1)
+
+**Merged pull requests:**
+
+- ci: start fewer workflow runs for a pull request [\#276](https://github.com/TigreGotico/bifonia/pull/276) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: label the Infopédia and Michaelis data CC BY-NC-SA 4.0 [\#275](https://github.com/TigreGotico/bifonia/pull/275) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.2a1](https://github.com/TigreGotico/bifonia/tree/1.4.2a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.1a2...1.4.2a1)
@@ -372,25 +381,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.0a2...0.8.1a1)
 
-**Merged pull requests:**
-
-- fix: indefinite and postposed subjects keep para the verb after an adverb [\#149](https://github.com/TigreGotico/bifonia/pull/149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.8.0a2](https://github.com/TigreGotico/bifonia/tree/0.8.0a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.0a1...0.8.0a2)
 
-**Merged pull requests:**
-
-- chore: retire the context-free marks build script [\#148](https://github.com/TigreGotico/bifonia/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.8.0a1](https://github.com/TigreGotico/bifonia/tree/0.8.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.7.11a1...0.8.0a1)
-
-**Merged pull requests:**
-
-- feat: export a dominant-reading respell IR fragment [\#145](https://github.com/TigreGotico/bifonia/pull/145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.11a1](https://github.com/TigreGotico/bifonia/tree/0.7.11a1) (2026-12-01)
 
