@@ -1,0 +1,13 @@
+Some data in this directory comes from Michaelis
+(https://michaelis.uol.com.br/), the dictionary of Editora Melhoramentos:
+
+- context_free_marks.csv: the transcriptions whose pronunciation_source column
+  names Michaelis.
+
+Editora Melhoramentos holds the rights to the dictionary and gave no licence for this
+copy. The label of this data is
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The label gives no permission from Editora Melhoramentos. A commercial use of
+the data needs its permission.

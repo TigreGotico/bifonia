@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,21 +7,22 @@ name = "bifonia"
 dynamic = ["version"]
 description = "Portuguese heterophonic homograph disambiguation (rule-based + learned)"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+# Apache-2.0: the code. CC-BY-NC-SA-4.0: the Infopédia and Michaelis data.
+license = "Apache-2.0 AND CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "bifonia/data/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
 dependencies = []
 keywords = ["portuguese", "nlp", "homograph", "ipa", "phonetics", "g2p", "tts"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Apache Software License",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Text Processing :: Linguistic",
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "orthography2ipa>=7.144.1a2", "tugamorph>=1.3.0a1"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/bifonia"
@@ -32,7 +33,7 @@ where = ["."]
 include = ["bifonia*"]
 
 [tool.setuptools.package-data]
-bifonia = ["data/*.csv", "data/*.py", "data/*.jsonl", "data/*.json", "locale/**/*.voc"]
+bifonia = ["data/*.csv", "data/*.py", "data/*.jsonl", "data/*.json", "data/LICENSE.*", "locale/**/*.voc"]
 
 [tool.setuptools.dynamic]
 version = { attr = "bifonia.version.VERSION_STR" }
