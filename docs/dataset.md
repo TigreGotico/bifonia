@@ -153,7 +153,7 @@ huggingface-cli upload TigreGotico/bifonia-pt-homographs hf/ --repo-type dataset
   title  = {bifonia: Portuguese Heterophonic Homograph Disambiguation},
   author = {JarbasAI / TigreGotico},
   url    = {https://github.com/TigreGotico/bifonia},
-  license = {Apache-2.0},
+  license = {Apache-2.0 AND CC-BY-NC-SA-4.0},
 }
 ```
 
