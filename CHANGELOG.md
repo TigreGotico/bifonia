@@ -1,8 +1,8 @@
 # Changelog
 
-## [1.4.3a1](https://github.com/TigreGotico/bifonia/tree/1.4.3a1) (2026-12-23)
+## [1.4.3a2](https://github.com/TigreGotico/bifonia/tree/1.4.3a2) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.2a1...1.4.3a1)
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.2a1...1.4.3a2)
 
 **Merged pull requests:**
 
