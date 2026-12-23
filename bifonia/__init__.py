@@ -18,6 +18,7 @@ Quick start::
 """
 
 import re
+from functools import cache, partial
 
 from bifonia.data import (
     ADP_IPA, AMBIGUOUS_WORDS, HOMOGRAPHS, NOUNS_IPA, PLURAL_DEFAULT, PLURAL_OF, PLURAL_VERB, PLURAL_VERB_ONLY, POS_SENSES, SENSE_POS,
@@ -37,6 +38,7 @@ __all__ = [
     "is_ambiguous",
     "guess_pos",
     "guess_sense",
+    "sense_is_sure",
     "disambiguate",
     "add_extra_diacritics",
     "marked_forms",
@@ -516,11 +518,23 @@ _DIACRITIZED_TO_SENSES: dict = {
 }
 
 
+_DEFAULT_ENGINE = "rules"
 _UPOS_NORM = {"PROPN": "NOUN", "AUX": "VERB"}
+# Senses that a hand-written resolver gives only on a frame; sense_evidence does not list them.
+_FRAME_SENSES = frozenset({("sede", "be"), ("molho", "bundle"), ("demos", "give_subj")})
 
 
-def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, postag: str) -> str | None:
-    """Return the sense of the generated plural *base* at *idx*, or None.
+def _sure() -> bool:
+    return True
+
+
+def _unsure() -> bool:
+    return False
+
+
+def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, postag: str) -> tuple:
+    """Return (sense, sure) of the generated plural *base* at *idx*, as :func:`_guess_sense` does.
+    The sense can be None.
 
     A second-person frame makes the form the verb of its singular (None when the singular has no
     verb sense that the form shares). Otherwise the singular rules read a copy of the sentence
@@ -529,30 +543,32 @@ def _plural_sense(words: list, idx: int, base: str, pos: str, proper: bool, post
     counts as no evidence outside the second-person frame.
     """
     if second_person(words, idx):
-        return PLURAL_VERB.get(base)
+        return PLURAL_VERB.get(base), _sure
     singular = PLURAL_OF[base]
     if base == "cortes":
         gender = governing_gender(words, idx)
         if gender == "m":
-            return "cut"
+            return "cut", _sure
         if gender == "f" or court_cue(words, idx):
-            return "court"
+            return "court", _sure
     if base == "metas" and meta_verb_frame(words, idx):
-        return PLURAL_VERB[base]
+        return PLURAL_VERB[base], _sure
     if base == "percebes" and idx and _strip_edge(words[idx - 1]).lower() in _PERCEBE_TRADE_VERBS:
-        return "barnacle"
+        return "barnacle", _sure
     if base == "formas":
         if mould_plural_cue(words, idx):
-            return "mould"
+            return "mould", _sure
         if mould_purpose_verb(words, idx):
-            return PLURAL_DEFAULT.get(base)
+            return PLURAL_DEFAULT.get(base), _unsure
     copy = singular_context(words, idx, singular)
-    sense = guess_sense(copy, idx, pos=pos, proper=proper, postag=postag)
+    sense, sure = _guess_sense(copy, idx, pos, proper, postag)
     if (base, sense) in PLURAL_VERB_ONLY or sense not in HOMOGRAPHS[base]:
-        return PLURAL_DEFAULT.get(base)
-    if pos is not None or postag is not None or _rule_evidence(copy, idx, singular, proper):
-        return sense
-    return PLURAL_DEFAULT.get(base)
+        return PLURAL_DEFAULT.get(base), _unsure
+    if pos is not None or postag is not None:
+        return sense, sure
+    if _rule_evidence(copy, idx, singular, proper):
+        return sense, sure
+    return PLURAL_DEFAULT.get(base), _unsure
 
 
 def _rule_evidence(copy: list, idx: int, singular: str, proper: bool) -> bool:
@@ -588,48 +604,131 @@ def guess_sense(words: list, idx: int, pos: str = None, proper: bool = False,
     and the singular rules choose the sense. When that sense is a verb sense, which no
     plural row holds, the result is None.
     """
+    return _guess_sense(words, idx, pos, proper, postag)[0]
+
+
+def sense_is_sure(words: list, idx: int, proper: bool = False) -> bool:
+    """Return True when a diacritic, a rule, a cue or the model chose the sense of the word at
+    *idx*. Return False when :func:`guess_sense` gives a fallback: the default reading, a tie,
+    or a choice that only a word-frequency prior makes. The default reading of "este" and a cue
+    tie of "bola" still give True. A word that is not a homograph gives False.
+    This says nothing about whether the sense is correct.
+    """
+    return _guess_sense(words, idx, None, proper, None)[1]()
+
+
+def _rules_chose(base: str, words: list, normalised: list, idx: int, sense: str,
+                 proper: bool, tail: str) -> bool:
+    """Return True when a rule or cue chose *sense*, not a fallback."""
+    if (base, sense) in _FRAME_SENSES:
+        return True
+    pos, evidence = pos_with_evidence(normalised, idx, proper=proper, tail=tail, priors=False)
+    return _sense_chosen(base, words, idx, pos, evidence)
+
+
+def _sense_chosen(base: str, words: list, idx: int, pos: str, pos_evidence: bool) -> bool:
+    """:func:`sense_evidence`, except that senses of one POS with one pronunciation need only
+    the evidence of the POS."""
+    senses = POS_SENSES.get(base, {}).get(pos, [])
+    if base not in _CUE_ONLY and len({HOMOGRAPHS[base][s] for s in senses}) == 1:
+        return pos_evidence
+    return sense_evidence(base, words, idx, pos, pos_evidence)
+
+
+def _by_rules(base: str, words: list, normalised: list, idx: int, proper: bool = False,
+              tail: str = "") -> tuple:
+    """Return (sense, sure) of the rule scorer's POS for *base*."""
+    sense = _resolve_sense(base, words, idx,
+                           _scoring_guess_pos(normalised, idx, proper=proper, tail=tail))
+    return sense, partial(_rules_chose, base, words, normalised, idx, sense, proper, tail)
+
+
+def _guess_sense(words: list, idx: int, pos: str, proper: bool, postag: str) -> tuple:
+    """Return (sense, sure) for :func:`guess_sense`. ``sure()`` is :func:`sense_is_sure`; it is
+    a callable so that a caller who wants only the sense does not pay for it."""
     raw = words[idx]
     token = _strip_edge(raw)
     senses = _DIACRITIZED_TO_SENSES.get(token)
     if senses and len(senses) == 1:
-        return senses[0]
+        return senses[0], _sure
     base = _DIACRITIZED_TO_BASE.get(token, token)
     if base not in AMBIGUOUS_WORDS:
-        return None
+        return None, _unsure
     normalised = words
     if base != raw:
         normalised = list(words)
         normalised[idx] = base
     if senses:
-        sense = guess_sense(normalised, idx, pos=pos, proper=proper, postag=postag)
-        return sense if sense in senses else senses[0]
+        sense, sure = _guess_sense(normalised, idx, pos, proper, postag)
+        return (sense, sure) if sense in senses else (senses[0], _unsure)
     if base in PLURAL_OF:
         return _plural_sense(words, idx, base, pos, proper, postag)
     if postag is not None:
         cands = POS_SENSES.get(base, {}).get(_UPOS_NORM.get(postag, postag))
         if cands and len(cands) == 1:
-            return cands[0]
+            return cands[0], _sure
     # The sense cues read the raw tokens: a comma on the target breaks a frame.
     if pos is not None:
-        return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx))
+        return _resolve_sense(base, words, idx, pos or _scoring_guess_pos(normalised, idx)), _sure
     # A clause-initial preposition never takes a comma: "Para, todos!", "gritou: Para, Rui!".
     tail = raw[len(raw.rstrip(".,;:!?")):]
     if tail == "," and base in ADP_IPA and (idx == 0 or words[idx - 1][-1:] in ".!?:"):
-        return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
+        return _by_rules(base, words, normalised, idx, tail=tail)
     # A first word, then a name between commas and a clause, is a verb with a
     # vocative ("Acordo, Rui, e saio."); "Porto, Portugal." is a place.
     vocative = idx == 0 and tail == "," and len(words) > 2 and words[1][-1:] == "," \
         and words[2][-1:] not in ".,;:!?"
     # A first word heading a list of nouns ("Almoço, jantar e ceia.") is a noun.
     if base in NOUNS_IPA and idx == 0 and _scoring_list_head(words):
-        return _resolve_sense(base, words, idx, "NOUN")
+        sense = _resolve_sense(base, words, idx, "NOUN")
+        return sense, partial(_sense_chosen, base, words, idx, "NOUN", True)
     if proper and not vocative:
-        return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, proper=True))
+        return _by_rules(base, words, normalised, idx, proper=True)
     model = SenseModel.load()
     if (model.has(base) and model.route(base) == "model"
             and model.margin(base, normalised, idx) >= model.margin_tau(base)):
-        return model.predict(base, normalised, idx)
-    return _resolve_sense(base, words, idx, _scoring_guess_pos(normalised, idx, tail=tail))
+        return model.predict(base, normalised, idx), _sure
+    return _by_rules(base, words, normalised, idx, tail=tail)
+
+
+@cache
+def _default_tagger():
+    """Return a ``tugatagger.TugaTagger``, or None when the ``tagger`` extra is absent."""
+    try:
+        from tugatagger import TugaTagger
+    except ImportError:
+        return None
+    return TugaTagger(engine=_DEFAULT_ENGINE)
+
+
+def _postags(sentence: str, tagger) -> list:
+    """Return one UPOS tag per ``\\w+`` word of *sentence*, in :func:`tokenize` order.
+
+    *tagger* is any object whose ``tag(sentence)`` returns ``(token, UPOS)`` pairs.
+    A word gets the tag of the tagger token that covers exactly its characters;
+    a word that the tagger splits or merges gets None.
+    """
+    spans, cursor = {}, 0
+    for token, upos in tagger.tag(sentence):
+        start = sentence.find(token, cursor)
+        if start >= 0:
+            spans[(start, start + len(token))] = upos
+            cursor = start + len(token)
+    return [spans.get(m.span()) for m in _WORD.finditer(sentence)]
+
+
+def _hinted_sense(words: list, idx: int, proper: bool, postags) -> str | None:
+    """Return the sense of :func:`guess_sense`. When it is not sure, ``postags()[idx]`` is asked,
+    and that tag decides if it names exactly one sense of the word."""
+    sense, sure = _guess_sense(words, idx, None, proper, None)
+    if sure():
+        return sense
+    base = _strip_edge(words[idx])
+    tag = postags()[idx]
+    cands = POS_SENSES.get(PLURAL_OF.get(base, base), {}).get(_UPOS_NORM.get(tag, tag), [])
+    if len(cands) == 1 and cands[0] in HOMOGRAPHS[base] and (base, cands[0]) not in PLURAL_VERB_ONLY:
+        return cands[0]
+    return sense
 
 
 def guess_pos(words: list, idx: int, proper: bool = False) -> str | None:
@@ -714,7 +813,8 @@ def _next_hyphen_is_compound(words: list, idx: int) -> bool:
     return nxt.startswith("-") and _strip_edge(nxt) not in _ENCLITICS
 
 
-def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True) -> str:
+def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bool = True,
+                         tagger=None) -> str:
     """Return *sentence* with non-AO1990 diacritics on its heterophonic homographs.
 
     The marks make a rule-based G2P say the right vowel: acute (ó/é) is open
@@ -740,12 +840,22 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
     and ``pt`` mean ``pt-PT``; other lects get none of these marks.
     The table follows what orthography2ipa reads, so a caller with another G2P
     can pass ``context_free=False`` to write the homograph marks only.
+
+    *tagger* helps only where :func:`sense_is_sure` is False: the sentence is then
+    tagged, once, and the tag decides if it names one sense of the word. ``None``
+    or ``False`` means no tagging. ``True`` uses the ``rules`` engine of tugatagger
+    (``bifonia[tagger]``), and without that extra it means no tagging. Any
+    object whose ``tag(sentence)`` returns ``(token, UPOS)`` pairs also works.
+    docs/usage.md gives the measured effect.
     """
     overrides = lect_overrides(lang)
     sense_marks = lect_sense_marks(lang)
     marks = context_free_marks(lang) if context_free else {}
     words = tokenize(sentence)
     caps = proper_flags(sentence)
+    if tagger is True:
+        tagger = _default_tagger()
+    postags = cache(lambda: _postags(sentence, tagger))
     replacements = {}
     for i, word in enumerate(words):
         base = _strip_edge(word)
@@ -758,7 +868,7 @@ def add_extra_diacritics(sentence: str, lang: str = "pt-PT", *, context_free: bo
         elif stem in overrides:
             diacritized = overrides[stem] and overrides[stem] + ending
         else:
-            sense = guess_sense(words, i, proper=caps[i])
+            sense = _hinted_sense(words, i, caps[i], postags) if tagger else guess_sense(words, i, proper=caps[i])
             if (stem, sense) in sense_marks:
                 diacritized = sense_marks[(stem, sense)] and sense_marks[(stem, sense)] + ending
             else:
