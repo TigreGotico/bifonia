@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: the IPA, senses and cues of each of the 162 roster words
-source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/plural_forms.csv`, `bifonia/data/infopedia_pt.csv`
+source: `bifonia/data/heterophonic_homographs.csv`, `bifonia/data/plural_forms.csv`
 generated: no
-verify: python scripts/gen_plural_forms.py --check && python -m pytest -q tests/test_infopedia.py tests/test_plural_forms.py
+verify: python scripts/gen_plural_forms.py --check && python -m pytest -q tests/test_plural_forms.py
 see: `docs/usage.md`, `README.md`
 -->
 
@@ -565,7 +565,7 @@ The table gives the PDF page of the Commons scan that holds the entry. Where the
 
 The vocabulary does not settle eight words:
 
-- *bola*: the vocabulary has no *bôla*. Infopédia prints both readings, ball /ˈbɔlɐ/ and the bread /ˈbolɐ/ (`bifonia/data/infopedia_pt.csv` holds the definitions of both).
+- *bola*: the vocabulary has no *bôla*. Infopédia prints both readings, ball /ˈbɔlɐ/ and the bread /ˈbolɐ/.
 - *abono, aceno, desempeno, domo, empeno, soma*: the vocabulary gives the noun with no circumflex and the verb with no cross-reference, so it records no contrast. Infopédia prints the closed vowel of the noun. The open vowel of the verb form has no source here yet.
 - *entorno*: the vocabulary does not list the noun. Infopédia prints the closed vowel of the noun, and the open vowel of the verb form has no source here yet.
 
@@ -657,7 +657,7 @@ Quoted strings of the saved sources:
 - *meta*, noun: ABL 1943 p. 887 «meta, s. f./Cf. mêta, do v. meter.», and en.wiktionary *meta*, /ˈmɛ.tɐ/ for Brazil and Portugal. Verb form: ABL 1943 p. 889 «meter, v. Pres. conj.: mêta, mêtas, etc./Cf. meta e pl. metas.», and Cunha & Cintra p. 432 «o português do Brasil mantém em todas as formas a vogal [e] ou [o]».
 - *percebe*, verb: Cunha & Cintra p. 432 a), the rule for the verbs of the second conjugation with *e* in the stem: «as formas rizotônicas apresentam uma alternância da vogal semifechada [e] e [o]» with the open vowel in the 2nd and 3rd person. Noun: ABL 1943 p. 1011 «percêbe, s. m. Pl.: percêbes./Cf. percebe e percebes, do v. perceber.», and en.wiktionary *percebe*.
 
-Lects. *meta* and *percebe* have a source for the two readings in Portugal and in Brazil, and the two lects take the same marks. The noun *logo* is closed in Brazil (Aulete, en.wiktionary). The only European source is en.wiktionary, which gives the noun an open stressed vowel in Portugal. No Portuguese dictionary entry for the noun was found, and `bifonia/data/infopedia_pt.csv` has none. So the noun is open in pt-PT, and the row of `bifonia/data/lect_sense_marks.csv` closes it for pt-BR and pt-UY (*lôgo*). The pt-UY row follows pt-BR and is an inference. The final vowel of the Portuguese noun, /ɔ/, is not written in the mark.
+Lects. *meta* and *percebe* have a source for the two readings in Portugal and in Brazil, and the two lects take the same marks. The noun *logo* is closed in Brazil (Aulete, en.wiktionary). The only European source is en.wiktionary, which gives the noun an open stressed vowel in Portugal. No Portuguese dictionary entry for the noun was found. So the noun is open in pt-PT, and the row of `bifonia/data/lect_sense_marks.csv` closes it for pt-BR and pt-UY (*lôgo*). The pt-UY row follows pt-BR and is an inference. The final vowel of the Portuguese noun, /ɔ/, is not written in the mark.
 
 Marks, in both lects: *lógo* for the adverb, *méta* for the goal, *mêta* for the verb form, *percébe* for the verb and *percêbe* for the barnacle. The plural forms *metas* and *percebes* come from `scripts/gen_plural_forms.py` and take the mark of their sense and an *s*. *metas* defaults to the goal, and *percebes* defaults to the verb. The generator needs no change except these two `PLURAL_DEFAULT` entries: the verb row of *percebes* is the second-person form, a verb-only sense, so a verb reading outside a frame gives the default, which is the verb.
 

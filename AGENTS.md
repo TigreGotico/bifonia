@@ -46,7 +46,7 @@ CI runs the same suite on Python 3.11 to 3.14 (`.github/workflows/build-tests.ym
 ## Rules the repository docs state
 
 - Keep bifonia free of runtime dependencies (`pyproject.toml`, `docs/usage.md`). Language tags are read with the standard library (`bifonia/vocab.py`). Evaluation code that needs numpy, spaCy or Hugging Face stays in `scripts/`.
-- Take pronunciations from Infopédia (`docs/lects.md`, `docs/word_references.md`). `bifonia/data/infopedia_pt.csv` holds the extracted entries. `scripts/rebuild_infopedia.py` builds that file. It needs the `pyinfopedia` client and a FlareSolverr service (`--flaresolverr URL`), because Infopédia refuses plain scripted requests.
+- Take pronunciations from Infopédia (`docs/lects.md`, `docs/word_references.md`), and give the entry URL in the `source` column of `bifonia/data/heterophonic_homographs.csv`.
 - `bifonia/data/corpus.jsonl` is the single source of truth for the corpus (`docs/dataset.md`). Regenerate `hf/` with `python scripts/dataset.py --hf` after a corpus change.
 - `scripts/train.py` trains only on `hf/train.jsonl`, never on the test split (`docs/methodology.md`).
 - Give every row of `bifonia/data/lect_overrides.csv` a source in its `source` column (`docs/lects.md`).

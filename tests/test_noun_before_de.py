@@ -1,6 +1,6 @@
 """A word followed by "de" and a bare noun takes the noun reading (#119).
 
-Expected IPA: bifonia/data/infopedia_pt.csv (espeto NOUN ɨʃˈpetu, sopro NOUN ˈsopɾu,
+Expected IPA: bifonia/data/heterophonic_homographs.csv (espeto NOUN ɨʃˈpetu, sopro NOUN ˈsopɾu,
 conserto NOUN [e]).
 """
 import pytest
