@@ -7,9 +7,8 @@ name = "bifonia"
 dynamic = ["version"]
 description = "Portuguese heterophonic homograph disambiguation (rule-based + learned)"
 readme = "README.md"
-# Apache-2.0: the code. CC-BY-NC-SA-4.0: the Infopédia and Michaelis data.
-license = "Apache-2.0 AND CC-BY-NC-SA-4.0"
-license-files = ["LICENSE", "bifonia/data/LICENSE.*"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
 dependencies = []
@@ -33,7 +32,7 @@ where = ["."]
 include = ["bifonia*"]
 
 [tool.setuptools.package-data]
-bifonia = ["data/*.csv", "data/*.py", "data/*.jsonl", "data/*.json", "data/LICENSE.*", "locale/**/*.voc"]
+bifonia = ["data/*.csv", "data/*.py", "data/*.jsonl", "data/*.json", "data/CREDITS.*", "locale/**/*.voc"]
 
 [tool.setuptools.dynamic]
 version = { attr = "bifonia.version.VERSION_STR" }

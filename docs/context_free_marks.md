@@ -40,7 +40,7 @@ The `lects` column lists the orthography2ipa codes where the row passed. A tag t
 - Plurals and other inflections that the maps do not list, such as *jóias*.
 - The grave accent of the 1945 norm (*sòmente*) and the silent consonants (*acção*). The maps hold no grave rows, and a consonant is a letter, not a mark.
 
-The committed CSV is the source of truth. Its rows come from the tugalex maps, the [`TigreGotico/portuguese-unified-pronunciation-lexicon`](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset, o2i-lexicons, `bifonia/data/infopedia_pt.csv` and orthography2ipa. tugalex 3.0 moved the AO1990 maps to desacordo_ortografico, so no script builds the table. To change a row, edit the CSV and record the evidence for the three checks in its columns. Keep the rows sorted by `word`. `tests/test_context_free_marks.py` checks the format and the evidence of each row.
+The committed CSV is the source of truth. Its rows come from the tugalex maps, the [`TigreGotico/portuguese-unified-pronunciation-lexicon`](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset, o2i-lexicons, Infopédia and orthography2ipa. tugalex 3.0 moved the AO1990 maps to desacordo_ortografico, so no script builds the table. To change a row, edit the CSV and record the evidence for the three checks in its columns. Keep the rows sorted by `word`. `tests/test_context_free_marks.py` checks the format and the evidence of each row.
 
 ---
 [← Diacritics restoration](diacritics_restoration.md) · [Index](index.md) · [Lects →](lects.md)

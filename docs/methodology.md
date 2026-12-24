@@ -141,7 +141,6 @@ bifonia/features.py  language-agnostic features, incl. CUE:<sense> from the regi
 bifonia/model.py     loads and scores the learned NB / perceptron JSON models
 bifonia/corpus.py    loads bifonia/data/corpus.jsonl into CORPUS
 bifonia/vocab.py     loads the .voc wordlists of a locale
-bifonia/infopedia.py loads bifonia/data/infopedia_pt.csv, the Infopédia entries
 bifonia/data/        roster CSVs, corpus.jsonl, lect_overrides.csv, context_free_marks.csv, model JSON
 bifonia/locale/<lang>/*.voc   editable context + meaning wordlists
 scripts/             training, dataset export and benchmark scripts
@@ -208,7 +207,7 @@ Some diacritized forms are unambiguous: *pára* (stop), *pêlo* (hair), *côrte*
 - **`pelo` hair vs by_the:** the body-hair NOUN reading is recognised by possession verbs (`ter`, `possuir`) governing `pelo` and by past-participle context for the passive-agent `by_the` ADP pattern, handled by suffix heuristics in the scorer.
 - **Context window:** the scorer inspects only ±4 words. Long-range dependencies, for example a subject noun phrase 5+ words before the verb, are outside its reach and are an irreducible error source for a local rule-based system.
 - **Sentence-level ambiguity:** a small number of sentences are genuinely ambiguous without full semantic interpretation, for example `para sempre` = *stop* "stops always" vs *purpose* "forever". These are handled as known limitations rather than with fragile rules.
-- **Dataset licence:** sentence content is original, and no copyrighted text is used. The sentences are Apache-2.0. The `ipa` values from Infopédia have the label [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and Porto Editora gave no permission for them ([notice](../bifonia/data/LICENSE.infopedia)).
+- **Dataset licence:** sentence content is original, and no copyrighted text is used. The dataset is Apache-2.0. Some `ipa` values come from Infopédia ([credit](../bifonia/data/CREDITS.infopedia)).
 
 ---
 [← Usage](usage.md) · [Index](index.md) · [Benchmarks →](benchmarks.md)

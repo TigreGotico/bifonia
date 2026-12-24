@@ -1,0 +1,8 @@
+Some readings in this directory come from Infopédia
+(https://www.infopedia.pt/), the dictionary of Porto Editora:
+
+- heterophonic_homographs.csv: the readings whose source column names
+  Infopédia. The ipa values of plural_forms.csv, meaning_inventory.csv and
+  corpus.jsonl repeat these readings or add a plural ending to them.
+- context_free_marks.csv: the transcriptions whose pronunciation_source column
+  names Infopédia.
