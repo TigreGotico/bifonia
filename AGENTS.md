@@ -14,7 +14,7 @@ bifonia picks the reading of a European-Portuguese heterophonic homograph from i
 
 | path | contents |
 |---|---|
-| `bifonia/__init__.py` | public API: `tokenize`, `is_ambiguous`, `guess_sense`, `guess_pos`, `disambiguate`, `add_extra_diacritics`, `proper_flags` |
+| `bifonia/__init__.py` | public API: `tokenize`, `is_ambiguous`, `guess_sense`, `sense_is_sure`, `guess_pos`, `disambiguate`, `add_extra_diacritics`, `proper_flags` |
 | `bifonia/scoring.py` | the rule engine entry: `guess_pos`, with the ADP and ADJ context scores |
 | `bifonia/noun_rules.py`, `bifonia/verb_rules.py` | the NOUN and VERB context scores |
 | `bifonia/senses.py` | `resolve_sense`: narrows the POS to a meaning slug |
@@ -23,7 +23,7 @@ bifonia picks the reading of a European-Portuguese heterophonic homograph from i
 | `bifonia/features.py`, `bifonia/model.py` | features and inference for the learned NB / perceptron models |
 | `bifonia/data/` | `heterophonic_homographs.csv` (roster and IPA), `corpus.jsonl`, `lect_overrides.csv`, `context_free_marks.csv`, model JSON |
 | `bifonia/locale/pt-pt/*.voc` | context and meaning wordlists |
-| `scripts/` | `train.py`, `dataset.py`, `benchmark_tagger.py`, `benchmark_ood.py`, `baselines.py` |
+| `scripts/` | `train.py`, `dataset.py`, `benchmark_tagger.py`, `benchmark_extra_tagger.py`, `benchmark_ood.py`, `baselines.py` |
 | `hf/` | the train and test split published as `TigreGotico/bifonia-pt-homographs` |
 | `tests/` | pytest suite. `test_sentences.jsonl` is also the behavioural set for the route gate |
 | `docs/` | reference pages. [docs/index.md](docs/index.md) lists them in reading order |

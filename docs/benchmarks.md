@@ -44,7 +44,7 @@ The script also scores spaCy (`pt_core_news_lg`) and Stanza (`pt`) when those pa
 
 The dataset is keyed on **(sense, POS) combos**: each meaning slug carries the set of parts of speech it can realize. A word is **POS-separable** when every POS maps to exactly one reading, so a tagger resolves it. A word is **POS-ambiguous** when one POS carries two readings with different IPA (`sede`, `molho`, `corte`, `forma`, `tola`, `bola`, `cor`, `lobo`, `polo`). A tagger cannot separate those readings by construction.
 
-`guess_sense(words, idx, postag=<tag>)` and `disambiguate(words, idx, postag=<tag>)` fuse any external POS tagger with the rules. The tag decides only when it maps to exactly one sense, and the rules decide otherwise. The package needs no tagger, and the caller supplies the tag. No script in this repository scores the hybrid. The recorded numbers are in [Results without a reproduction command](#results-without-a-reproduction-command).
+`guess_sense(words, idx, postag=<tag>)` and `disambiguate(words, idx, postag=<tag>)` fuse any external POS tagger with the rules. The tag decides only when it maps to exactly one sense, and the rules decide otherwise. The package needs no tagger, and the caller supplies the tag. `scripts/benchmark_extra_tagger.py` scores the TugaTagger tags ([Usage](usage.md#measured-effect)). No script scores the spaCy or Stanza hybrid on the balanced sets. The recorded numbers are in [Results without a reproduction command](#results-without-a-reproduction-command).
 
 ### Reading these numbers
 

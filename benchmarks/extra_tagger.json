@@ -1,0 +1,262 @@
+{
+ "command": "python scripts/benchmark_extra_tagger.py --sets test sentences wild --engines rules brill onnx --out benchmarks/extra_tagger.json",
+ "tugatagger": "3.19.1a1",
+ "sets": {
+  "test": {
+   "records": 38700,
+   "scored": 38700,
+   "rules alone": {
+    "n": 38700,
+    "right": 36226,
+    "wrong": 2474,
+    "accuracy": 93.61
+   },
+   "rules alone where sure": {
+    "n": 33448,
+    "right": 32663,
+    "wrong": 785,
+    "accuracy": 97.65
+   },
+   "rules alone where unsure": {
+    "n": 5252,
+    "right": 3563,
+    "wrong": 1689,
+    "accuracy": 67.84
+   },
+   "engines": {
+    "rules": {
+     "override": {
+      "n": 38700,
+      "right": 25513,
+      "wrong": 13187,
+      "accuracy": 65.93,
+      "asked": 38700,
+      "fixed": 362,
+      "broken": 11075
+     },
+     "only where unsure": {
+      "n": 38700,
+      "right": 36270,
+      "wrong": 2430,
+      "accuracy": 93.72,
+      "asked": 5252,
+      "fixed": 204,
+      "broken": 160
+     }
+    },
+    "brill": {
+     "override": {
+      "n": 38700,
+      "right": 22754,
+      "wrong": 15946,
+      "accuracy": 58.8,
+      "asked": 38700,
+      "fixed": 396,
+      "broken": 13868
+     },
+     "only where unsure": {
+      "n": 38700,
+      "right": 36254,
+      "wrong": 2446,
+      "accuracy": 93.68,
+      "asked": 5252,
+      "fixed": 292,
+      "broken": 264
+     }
+    },
+    "onnx": {
+     "override": {
+      "n": 38700,
+      "right": 36183,
+      "wrong": 2517,
+      "accuracy": 93.5,
+      "asked": 38700,
+      "fixed": 1820,
+      "broken": 1863
+     },
+     "only where unsure": {
+      "n": 38700,
+      "right": 37694,
+      "wrong": 1006,
+      "accuracy": 97.4,
+      "asked": 5252,
+      "fixed": 1479,
+      "broken": 11
+     }
+    }
+   }
+  },
+  "sentences": {
+   "records": 1984,
+   "scored": 1984,
+   "rules alone": {
+    "n": 1984,
+    "right": 1963,
+    "wrong": 21,
+    "accuracy": 98.94
+   },
+   "rules alone where sure": {
+    "n": 1890,
+    "right": 1872,
+    "wrong": 18,
+    "accuracy": 99.05
+   },
+   "rules alone where unsure": {
+    "n": 94,
+    "right": 91,
+    "wrong": 3,
+    "accuracy": 96.81
+   },
+   "engines": {
+    "rules": {
+     "override": {
+      "n": 1984,
+      "right": 1375,
+      "wrong": 609,
+      "accuracy": 69.3,
+      "asked": 1984,
+      "fixed": 0,
+      "broken": 588
+     },
+     "only where unsure": {
+      "n": 1984,
+      "right": 1963,
+      "wrong": 21,
+      "accuracy": 98.94,
+      "asked": 94,
+      "fixed": 0,
+      "broken": 0
+     }
+    },
+    "brill": {
+     "override": {
+      "n": 1984,
+      "right": 1320,
+      "wrong": 664,
+      "accuracy": 66.53,
+      "asked": 1984,
+      "fixed": 2,
+      "broken": 645
+     },
+     "only where unsure": {
+      "n": 1984,
+      "right": 1963,
+      "wrong": 21,
+      "accuracy": 98.94,
+      "asked": 94,
+      "fixed": 0,
+      "broken": 0
+     }
+    },
+    "onnx": {
+     "override": {
+      "n": 1984,
+      "right": 1812,
+      "wrong": 172,
+      "accuracy": 91.33,
+      "asked": 1984,
+      "fixed": 6,
+      "broken": 157
+     },
+     "only where unsure": {
+      "n": 1984,
+      "right": 1966,
+      "wrong": 18,
+      "accuracy": 99.09,
+      "asked": 94,
+      "fixed": 3,
+      "broken": 0
+     }
+    }
+   }
+  },
+  "wild": {
+   "records": 6640,
+   "scored": 6640,
+   "rules alone": {
+    "n": 6640,
+    "right": 6175,
+    "wrong": 465,
+    "accuracy": 93.0
+   },
+   "rules alone where sure": {
+    "n": 5896,
+    "right": 5541,
+    "wrong": 355,
+    "accuracy": 93.98
+   },
+   "rules alone where unsure": {
+    "n": 744,
+    "right": 634,
+    "wrong": 110,
+    "accuracy": 85.22
+   },
+   "engines": {
+    "rules": {
+     "override": {
+      "n": 6640,
+      "right": 6232,
+      "wrong": 408,
+      "accuracy": 93.86,
+      "asked": 6640,
+      "fixed": 172,
+      "broken": 115
+     },
+     "only where unsure": {
+      "n": 6640,
+      "right": 6173,
+      "wrong": 467,
+      "accuracy": 92.97,
+      "asked": 744,
+      "fixed": 1,
+      "broken": 3
+     }
+    },
+    "brill": {
+     "override": {
+      "n": 6640,
+      "right": 6216,
+      "wrong": 424,
+      "accuracy": 93.61,
+      "asked": 6640,
+      "fixed": 175,
+      "broken": 134
+     },
+     "only where unsure": {
+      "n": 6640,
+      "right": 6173,
+      "wrong": 467,
+      "accuracy": 92.97,
+      "asked": 744,
+      "fixed": 1,
+      "broken": 3
+     }
+    },
+    "onnx": {
+     "override": {
+      "n": 6640,
+      "right": 6305,
+      "wrong": 335,
+      "accuracy": 94.95,
+      "asked": 6640,
+      "fixed": 196,
+      "broken": 66
+     },
+     "only where unsure": {
+      "n": 6640,
+      "right": 6176,
+      "wrong": 464,
+      "accuracy": 93.01,
+      "asked": 744,
+      "fixed": 3,
+      "broken": 2
+     }
+    }
+   }
+  }
+ },
+ "onnx model": [
+  "bertimbau-base-ud-equal-int8",
+  "a1f5c845e91182a577bad405d61fe810307c4055"
+ ]
+}

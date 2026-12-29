@@ -337,9 +337,12 @@ def guess_pos(words: list, idx: int, proper: bool = False, tail: str = "") -> st
     return pos_with_evidence(words, idx, proper, tail)[0]
 
 
-def pos_with_evidence(words: list, idx: int, proper: bool = False, tail: str = "") -> tuple:
+def pos_with_evidence(words: list, idx: int, proper: bool = False, tail: str = "",
+                      priors: bool = True) -> tuple:
     """Return (POS, evidence) of :func:`guess_pos`. The evidence is False when the POS is the
-    DEFAULT_POS of a word with no positive score or with a tie, and True when a rule decided."""
+    DEFAULT_POS of a word with no positive score or with a tie, and True when a rule decided.
+    With *priors* False, the evidence is also False unless the rules alone, without the
+    frequency priors (BASE_SCORE, NOUN_PRIOR), give this POS the only highest positive score."""
     word = words[idx]
     # A word alone is a citation form: no context, so its default reading.
     if len(words) == 1:
@@ -375,8 +378,10 @@ def pos_with_evidence(words: list, idx: int, proper: bool = False, tail: str = "
     if word in ADJ_IPA:
         scores["ADJ"] = score_adj(words, idx, tail) + bias.get("ADJ", 0)
 
+    prior = dict(bias)
     if word in _PRIOR_WORDS and "VERB" in scores and _noun_prior_applies(words, idx):
         scores["NOUN"] += NOUN_PRIOR
+        prior["NOUN"] = prior.get("NOUN", 0) + NOUN_PRIOR
 
     if proper and "NOUN" in scores:
         nxt = _next(words, idx)
@@ -395,5 +400,9 @@ def pos_with_evidence(words: list, idx: int, proper: bool = False, tail: str = "
 
     winners = [pos for pos, s in scores.items() if s == best_score]
     if len(winners) == 1:
-        return winners[0], True
+        if priors:
+            return winners[0], True
+        rules = {pos: s - prior.get(pos, 0) for pos, s in scores.items()}
+        best = rules.pop(winners[0])
+        return winners[0], best > 0 and all(best > s for s in rules.values())
     return DEFAULT_POS.get(word, winners[0]), False
