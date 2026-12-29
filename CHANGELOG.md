@@ -1,8 +1,20 @@
 # Changelog
 
+## [1.4.4a1](https://github.com/TigreGotico/bifonia/tree/1.4.4a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.3a2...1.4.4a1)
+
+**Merged pull requests:**
+
+- fix: remove the non-commercial label from the package data [\#280](https://github.com/TigreGotico/bifonia/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.3a2](https://github.com/TigreGotico/bifonia/tree/1.4.3a2) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.2a1...1.4.3a2)
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.3a1...1.4.3a2)
+
+## [1.4.3a1](https://github.com/TigreGotico/bifonia/tree/1.4.3a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/bifonia/compare/1.4.2a1...1.4.3a1)
 
 **Merged pull requests:**
 
@@ -365,17 +377,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.2a1...0.8.3a1)
 
-**Merged pull requests:**
-
-- fix: keep the dominant reading of list items and sede frames [\#153](https://github.com/TigreGotico/bifonia/pull/153) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.8.2a1](https://github.com/TigreGotico/bifonia/tree/0.8.2a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/bifonia/compare/0.8.1a1...0.8.2a1)
-
-**Merged pull requests:**
-
-- fix: keep only stable dominant readings in the respell fragment [\#152](https://github.com/TigreGotico/bifonia/pull/152) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.8.1a1](https://github.com/TigreGotico/bifonia/tree/0.8.1a1) (2026-12-01)
 
