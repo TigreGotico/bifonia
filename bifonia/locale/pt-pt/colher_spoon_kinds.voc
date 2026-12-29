@@ -1,0 +1,15 @@
+# colher_spoon_kinds.voc — Words after 'colher de' that name a kind or a measure
+# of spoon ('colher de chá', 'colher de sopa', 'colher de pau'). They make
+# colher the spoon NOUN, not the infinitive VERB (to harvest) → score_noun +8.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+café
+chá
+madeira
+pau
+pedreiro
+plástico
+prata
+sobremesa
+sopa

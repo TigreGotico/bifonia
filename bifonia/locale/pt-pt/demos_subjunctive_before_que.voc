@@ -1,0 +1,31 @@
+# demos_subjunctive_before_que.voc — Words and word pairs that make the "que" after them open a
+# subjunctive clause (para que demos, é preciso que demos). "que" after another word keeps the
+# indicative ("disse que demos"), so "que" itself is no trigger.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+antes
+ainda
+até
+basta
+convém
+deseja
+desejo
+duvido
+espera
+esperam
+esperamos
+exige
+fim de
+importante
+necessário
+para
+pede
+pedem
+peço
+preciso
+quer
+querem
+queremos
+queria
+sem

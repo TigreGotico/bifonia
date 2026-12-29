@@ -1,0 +1,16 @@
+# verb_object_start.voc — Words that start the object of a clause-initial verb: "Apoio o plano",
+# "Rodo tudo", "Apoio quem precisa". The bare "a" is out, because it is also a preposition
+# ("Apoio a idosos" is a noun).
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+o
+os
+as
+quem
+isso
+isto
+aquilo
+tudo
+você
+vocês

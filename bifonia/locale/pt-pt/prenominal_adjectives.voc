@@ -1,0 +1,54 @@
+# prenominal_adjectives.voc — Adjectives that stand between a plural determiner and a noun
+# ("as grandes cortes", "os novos cortes"). The determiner gives the gender of the noun, so the
+# list holds both genders. Only real prenominal adjectives belong here, never a noun: a noun
+# between the determiner and the form ("para as pessoas cortes") is a different phrase.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+antigas
+novas
+velhas
+grandes
+pequenas
+primeiras
+últimas
+próprias
+mesmas
+outras
+várias
+diversas
+numerosas
+famosas
+antigos
+novos
+velhos
+pequenos
+primeiros
+últimos
+próprios
+mesmos
+outros
+vários
+diversos
+numerosos
+sucessivos
+constantes
+fortes
+profundos
+severos
+drásticos
+recentes
+futuros
+enormes
+pesados
+duros
+sérios
+ligeiros
+maiores
+menores
+piores
+melhores
+principais
+eventuais
+possíveis
+inevitáveis

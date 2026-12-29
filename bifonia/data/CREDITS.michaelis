@@ -1,0 +1,5 @@
+Some readings in this directory come from Michaelis
+(https://michaelis.uol.com.br/), the dictionary of Editora Melhoramentos:
+
+- context_free_marks.csv: the transcriptions whose pronunciation_source column
+  names Michaelis.

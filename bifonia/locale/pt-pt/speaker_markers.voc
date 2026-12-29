@@ -1,0 +1,37 @@
+# speaker_markers.voc — First- and second-person words. A sentence that has one
+# is speech to or from a person, where a bare 1sg verb form ("gosto", "olho")
+# is frequent, so the noun prior of scoring.guess_pos does not apply.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+eu
+me
+-me
+mim
+comigo
+meu
+minha
+meus
+minhas
+nós
+-nos
+connosco
+nosso
+nossa
+nossos
+nossas
+tu
+te
+-te
+ti
+contigo
+teu
+tua
+teus
+tuas
+você
+vocês
+vou
+estou
+sou
+tenho
+fui

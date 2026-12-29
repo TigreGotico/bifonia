@@ -1,0 +1,16 @@
+# default: finite,-pres_ind 1sg
+ficar
+ir
+vir
+voltar
+seguir
+sair
+chegar	pres_ind 3sg,pret_perf 3sg,infinitive
+correr
+passar
+
+# extra
+vou	# form of ir outside the filter
+passa	# noun: raisin; the hand list had it
+vinha	# after a determiner 32 of 138 times in the corpus; the hand list had it
+volta	# after a determiner 215 of 472 times in the corpus; the hand list had it

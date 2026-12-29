@@ -1,0 +1,20 @@
+# court_plural_cues.voc — Words right after a plural "cortes" (or after "do/da/de" and then the
+# word) that mark the royal courts or the parliament, closed-o NOUN. They are the evidence for the
+# court sense of the plural when no determiner shows the gender: a masculine determiner means cut
+# and a feminine one means court. Only words that point to a court by meaning stay; an invariable
+# adjective (reais, gerais) also follows a masculine cut. Singular rules do not read this list.
+#
+# Format: one term per line, lowercase; '#' starts a comment.
+
+reino
+reinos
+rei
+reis
+rainha
+régias
+europeias
+ibéricas
+medievais
+portuguesas
+espanholas
+constituintes

@@ -1,5 +1,13 @@
 # Diacritics restoration as a homograph disambiguation task
 
+<!-- agent-hint
+covers: the homograph task framed as diacritics restoration
+source: `bifonia/__init__.py:add_extra_diacritics`, `bifonia/scoring.py`, `tests/test_diacritized_input.py`, `tests/test_para_clause_initial.py`
+generated: no
+verify: python -m pytest -q tests/test_diacritized_input.py tests/test_para_clause_initial.py
+see: `docs/dataset.md`, `docs/word_references.md`
+-->
+
 ## The problem
 
 Portuguese has heterophonic homographs: words whose spelling is identical but whose pronunciation depends on their **meaning** (`sense`). A rule-based G2P engine that does not disambiguate the sense will systematically mispronounce them.
@@ -40,6 +48,7 @@ The task: for each ambiguous token, decide whether to insert a diacritic and whi
 | Canonical (continued) | Restored | Sense | Vowel |
 |-----------|----------|-------|-------|
 | sede | **sêde** | thirst (NOUN) | closed e |
+| sede | **sêde** | be (VERB) | closed e |
 | sede | **séde** | seat (NOUN) | open ɛ |
 | sobre | **sôbre** | sail (NOUN) | closed o (nautical sail) |
 | sobre | **sóbre** | leftover (VERB) | open ɔ (to be left over) |
@@ -64,7 +73,7 @@ The polarity tracks **vowel quality**, not POS: where a word's senses share a PO
 
 ### Marks that need no context
 
-A word with one reading can also lose its vowel signal under AO1990. Pre-AO *assembléia*, *heróico* and *lingüiça* told a G2P the vowel. *assembleia*, *heroico* and *linguiça* do not. After it marks the homographs, `add_extra_diacritics` restores such a mark from a second table, `bifonia/data/context_free_marks.csv`. These words have one reading of the bare form in the lect, so the restoration is a lookup per lect code:
+A word with one reading can also lose its vowel signal under AO1990. Pre-AO *assembléia*, *heróico* and *seqüela* told a G2P the vowel. *assembleia*, *heroico* and *sequela* do not. After it marks the homographs, `add_extra_diacritics` restores such a mark from a second table, `bifonia/data/context_free_marks.csv`. These words have one reading of the bare form in the lect, so the restoration is a lookup per lect code:
 
 | Canonical | pt-PT | pt-BR | Evidence for the vowel |
 |-----------|-------|-------|------------------------|
@@ -72,20 +81,20 @@ A word with one reading can also lose its vowel signal under AO1990. Pre-AO *ass
 | voo | **vôo** | voo | Infopédia [ˈvou]. In pt-BR, orthography2ipa already says [o] |
 | assembleia | assembleia | **assembléia** | Infopédia [ɐsẽˈblɐjɐ], Michaelis [asẽˈblɛjɐ] |
 | heroico | heroico | **heróico** | In pt-PT, orthography2ipa already says [ɔ]. Michaelis [eˈɾɔjku] |
-| linguiça | linguiça | **lingüiça** | orthography2ipa drops pt-PT ⟨ü⟩, so ⟨gi⟩ gives [ʒi]. Michaelis [lĩˈɡwisɐ]. Not for most pt-BR sub-lects |
+| sequela | **seqüela** | **seqüela** | Infopédia [sɨˈkwɛlɐ], Michaelis [seˈkwɛlɐ]. orthography2ipa reads the bare form without the glide. Not for most pt-BR sub-lects |
 
-A row enters the table for a lect code only when it passes three checks. A cited norm wrote the mark. Every reading of the bare form in the lect's sources says the vowel of the mark. orthography2ipa gives that vowel for the marked form and another vowel for the unmarked form, in that code. The README section on marks that need no context gives the sources and the classes that stay out.
+A row enters the table for a lect code only when it passes three checks. A cited norm wrote the mark. Every reading of the bare form in the lect's sources says the vowel of the mark. orthography2ipa gives that vowel for the marked form and another vowel for the unmarked form, in that code. [Marks that need no context](context_free_marks.md) gives the sources and the classes that stay out.
 
 ## Engines and accuracy
 
 `bifonia` resolves the sense with **two interchangeable engines**, both pure Python (see `docs/methodology.md`):
 
-- a **rule engine** (`scoring.py`): a hand-crafted context scorer that inspects a ±4-word window using integer signals for determiners, pronouns, passive auxiliaries, copular verbs, infinitive markers, degree adverbs, and governing verbs, then narrows the winning POS to a `sense`. It needs no corpus.
+- a **rule engine** (`scoring.py`, `noun_rules.py`, `verb_rules.py`, `senses.py`): a hand-crafted context scorer that inspects a ±4-word window using integer signals for determiners, pronouns, passive auxiliaries, copular verbs, infinitive markers, degree adverbs, and governing verbs, then narrows the winning POS to a `sense`. It needs no corpus.
 - **learned per-word models** (`model.py`, trained by `scripts/train.py`): a Naive-Bayes log-odds classifier and an averaged perceptron, fit from the labelled corpus over the language-agnostic features in `features.py`.
 
 `guess_sense` is a per-word ensemble. A word goes to the model only when the model passes the route gate in [`methodology.md`](methodology.md), and the rule engine serves every other word.
 
-[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the out-of-distribution set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The OOD set is the more representative measure: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
+[`benchmarks.md`](benchmarks.md) gives the accuracy of each approach on the synthetic split (`scripts/benchmark_tagger.py`) and on the wild set of real Wikipedia and web sentences (`scripts/benchmark_ood.py`, `TigreGotico/bifonia-pt-homographs-wild`). The rules were developed on the wild set, so it measures regression, not generalisation. Its sentences are real, but agents labelled them: synthetic train and test sentences share phrasing, so synthetic accuracy runs higher, and neither score is held out. The POS taggers plateau because they cannot separate two senses that share a POS (for example `sede`): they get the dominant noun sense right and miss the minority one by construction.
 
 ### When the scorer succeeds
 
@@ -101,6 +110,7 @@ The scorer inspects a **±4-word window**. Representative signals:
 - Copular verb before (é, está, ficou) → ADJ (+5)
 - `DET NOUN ADJ` attributive pattern (DET at −2) → ADJ (+4), guarded at clause boundaries
 - Control verb (aprendeu, começou, and others) in prev2–prev4 before `a colher` → VERB (+6)
+- `para` that opens a clause (first word, or after `.,;:!?`), with no punctuation on it and a next word that is neither an `AFTER_PREP` word nor in `para_initial_verb_next.voc` → ADP (+4). The words `de`, `com`, `aí`, `aqui`, `ali`, `agora`, `imediatamente`, `tudo`, `enquanto`, `e`, `ou`, `mas`, `senão`, `por`, `quieto`, `quieta`, `quietos` and `quietas` keep the verb *parar*. Any other word reads the preposition (`Para mais informações`, `Para já`, `Para sempre`, `Para quando`, `Para 821 mil`). Known limits: `Para já com isso!`, `Para isso!`, `Para lá com isso!` and `Para logo que puderes.` read the preposition, and `Para aqui chegar, demorei.` and `Para com ele, fui sincero.` read the verb.
 
 ### Where it struggles
 
@@ -115,7 +125,7 @@ Common failure modes:
 
 `forma` carries two senses on two IPA forms: *mould* (`ˈfoɾmɐ`, closed-o, `NOUN`) and *shape* (`ˈfɔɾmɐ`, open-o, `VERB`), where *shape* absorbs manner/way/geometric-form readings and 3sg *formar*. The closed-o mould reading fires only on explicit baking-tin cues; everything else defaults to open-o. `molho` is parallel: *sauce* (`ˈmoʎu`, `NOUN`) vs *bundle* (`ˈmɔʎu`, `VERB`). Separating "baking mould" from "manner/way", or "sauce" from "bundle of keys", requires comprehension of the noun phrase that local context cannot always supply.
 
-The learned models were trained to address these cases. On the real-text OOD set they trail the rule engine ([`benchmarks.md`](benchmarks.md)), so the shipped model routes no word away from the rules.
+The learned models were trained to address these cases. On the real-text wild set they trail the rule engine ([`benchmarks.md`](benchmarks.md)), so the shipped model routes no word away from the rules.
 
 ## Learned statistical models
 
@@ -124,7 +134,7 @@ The learned models were trained to address these cases. On the real-text OOD set
 - **Naive-Bayes**: per-sense log-odds of each feature. It is interpretable, and the weights *are* the learned lexicons.
 - **Averaged perceptron**: warm-started from the NB weights, discounting correlated cues NB double-counts. This is the model the ensemble ships.
 
-Inference is a sparse dot product in pure stdlib (no numpy/sklearn), so the learned engine runs under the same zero-dependency install as the rules. The rule engine is the corpus-free baseline and the fallback for any word the model is not routed to.
+Inference is a sparse dot product in pure stdlib (no numpy/sklearn), so the learned engine needs no package beyond the rules' own install. The rule engine is the corpus-free baseline and the fallback for any word the model is not routed to.
 
 The rule scorer is a manual decision tree with soft (additive) edges: it degrades gracefully when signals conflict, and each of its signals corresponds to a learnable feature (DET before, PRON before, CONJ_SUBJ before) that the learned models pick up automatically from the corpus.
 
@@ -140,9 +150,9 @@ python scripts/dataset.py --out data/
 
 | Metric | Value |
 |--------|-------|
-| Total sentences | 155,427 |
-| Train / test split | 124,519 / 30,987 |
-| Unique ambiguous words | 132 |
+| Total sentences | 194,198 |
+| Train / test split | 155,498 / 38,700 |
+| Unique ambiguous words | 162 |
 | POS attributes | NOUN, VERB, ADP, ADJ, ADV, and the pairs NOUN\|VERB and ADJ\|NOUN |
 | Domain coverage | science, medicine, engineering, biology, animals, objects, day-to-day, chit-chat, news, books/literature |
 
@@ -158,11 +168,11 @@ Sense-prediction accuracy for every approach is in [`benchmarks.md`](benchmarks.
 | `ipa` | IPA transcription this `(word, sense)` reading carries |
 | `sentence` | Source sentence using the plain (undiacritized) word form |
 
-The IPA table `bifonia/data/heterophonic_homographs.csv` carries the same fields minus `sentence` (columns `word,sense,pos,ipa`), one row per `(word, sense)`.
+The IPA table `bifonia/data/heterophonic_homographs.csv` carries the same fields minus `sentence` (columns `word,sense,pos,ipa,source,status`), one row per `(word, sense)`.
 
 ## Heavier model architectures
 
-The learned engine is a lightweight per-word linear model. Larger neural models can push past it, particularly on the long-range and shared-POS cases, at the cost of the zero-dependency runtime. The corpus and `{word, sense, ipa}` labels support all of them.
+The learned engine is a lightweight per-word linear model. Larger neural models can push past it, particularly on the long-range and shared-POS cases, at the cost of a heavier runtime. The corpus and `{word, sense, ipa}` labels support all of them.
 
 ### BiLSTM (sequence labeller)
 
@@ -175,7 +185,7 @@ Loss:   cross-entropy, ignore non-ambiguous positions
 
 ### BERTimbau fine-tune
 
-BERTimbau (neuralmind/bert-base-portuguese-cased) provides rich contextual embeddings. Fine-tune with a token classification head on the corpus records. The model has seen the ambiguous words in diverse contexts, so it generalizes well even on the harder (long-range dependency) cases.
+BERTimbau (neuralmind/bert-base-portuguese-cased) provides rich contextual embeddings. Fine-tune with a token classification head on the corpus records. The model has seen the ambiguous words in diverse contexts. No score for it is recorded in this repository.
 
 Input: the `sentence` field.
 Label: the position of the ambiguous word is tagged with its `sense` class.
@@ -199,7 +209,7 @@ Run the test suite as a sanity check:
 python -m pytest tests/test_disambiguate.py -v
 ```
 
-The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
+The `hf/train.jsonl` / `hf/test.jsonl` split is shuffled and stratified per `(word, sense)` with a fixed seed, so train and test are independently and identically distributed. A sentence that the committed split holds keeps its side when the corpus grows, so a model trained on an earlier train set never sees a test sentence of a later release. Use it directly, or build stratified k-folds over the corpus records by `(word, sense)` for cross-validation.
 
 Key metrics: sense accuracy, precision/recall per `sense`, and the per-bucket breakdown that isolates the minority shared-POS senses (`sede`, `forma`, `molho`), the hardest cases.
 
@@ -208,7 +218,7 @@ Key metrics: sense accuracy, precision/recall per `sense`, and the per-bucket br
 The `sense` label and per-reading `ipa` make this a heterophonic-homograph disambiguation benchmark, published as two datasets (schema `{word, sense, pos, ipa, sentence}`):
 
 - [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs): the synthetic corpus with stratified train/test splits, for training and synthetic evaluation.
-- [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): real Wikipedia and web sentences forming an OOD test set, labels annotated by an LLM, licensed CC-BY-SA-4.0.
+- [`TigreGotico/bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): real Wikipedia and web sentences labelled by language-model agents, a regression set for the rules, licensed CC-BY-SA-4.0.
 
 ```python
 from datasets import load_dataset
@@ -216,7 +226,7 @@ synthetic = load_dataset("TigreGotico/bifonia-pt-homographs")
 wild = load_dataset("TigreGotico/bifonia-pt-homographs-wild")
 ```
 
-Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies the out-of-distribution measure that synthetic splits cannot.
+Together they fill a gap: no other PT-PT benchmark targets heterophonic-homograph pronunciation disambiguation at the sense level, and the wild set supplies a regression check on real sentences that the synthetic splits cannot.
 
 ---
-[← Dataset](dataset.md) · [Home](../README.md) · [Word references →](word_references.md)
+[← Dataset](dataset.md) · [Index](index.md) · [Marks that need no context →](context_free_marks.md)

@@ -1,0 +1,128 @@
+form	expected	sentence
+bolas	open	As crianças guardam as bolas no armário.
+bolas	open	Ele comprou três bolas de ténis.
+bolas	open	Bolas de cristal não existem.
+bolas	open	Quantas bolas tem a caixa?
+bolas	open	As bolas rolaram pela rampa abaixo.
+bolas	open	Vermelhas e azuis, as bolas enfeitam a árvore.
+bolas	open	Os jogadores chutaram bolas para a bancada.
+bolas	open	Com bolas de golfe novas, joga melhor.
+bolas	open	O cão adora perseguir bolas.
+bolas	open	Há bolas de futebol no balneário.
+bolas	open	Algumas bolas ficaram presas na rede.
+bolas	open	Duas bolas de bilhar caíram no chão.
+bolas	open	Onde estão as bolas de ping-pong?
+bolas	open	O treinador contou as bolas gastas.
+bolas	open	Pintámos bolas de esferovite para o presépio.
+cortes	open	As empresas fazem cortes.
+cortes	open	As empresas fizeram cortes nos salários.
+cortes	open	As medidas de cortes foram aprovadas.
+cortes	open	As câmaras anunciaram cortes de água.
+cortes	open	Algumas famílias sofreram cortes de luz.
+cortes	open	Muitas escolas tiveram cortes.
+cortes	open	As pessoas temem cortes.
+cortes	open	Duas semanas de cortes de energia.
+cortes	open	Às vezes há cortes de luz.
+cortes	open	Nas férias houve cortes de água.
+cortes	closed	As cortes de Lisboa e de Coimbra reuniram-se no século XV.
+cortes	open	Os cortes no orçamento preocupam todos.
+cortes	open	Aprendi vários cortes de cabelo.
+cortes	closed	Os reis convocaram as cortes em Tomar.
+cortes	open	Quantos cortes de carne há no talho?
+formas	open	As formas das nuvens mudam depressa.
+formas	open	Há várias formas de fazer isso.
+formas	open	Existem outras formas de fazer negócio.
+formas	open	Há formas para fazer isso.
+formas	open	Vi formas estranhas no escuro.
+formas	closed	O bolo cresceu nas formas de silicone.
+formas	closed	Retirei as formas de bolo do forno.
+formas	open	Há formas de vida em Marte?
+formas	open	Todas as formas de arte merecem respeito.
+formas	open	Quais são as formas de pagamento?
+formas	open	As formas de governo mudaram.
+formas	open	Há formas de cozinhar peixe sem óleo.
+formas	closed	Usei formas de gelo para o cocktail.
+formas	open	Aprendi formas para assar um frango.
+formas	open	As formas geométricas são fáceis de desenhar.
+forças	closed	As forças armadas desfilaram.
+forças	closed	Recuperei as forças depois da doença.
+forças	closed	Faltam-lhe forças para subir.
+forças	closed	Com todas as forças, empurrou a porta.
+forças	closed	Que forças movem os planetas?
+forças	closed	Duas forças opostas anularam-se.
+forças	closed	Reuni forças e comecei de novo.
+forças	closed	As forças de segurança chegaram cedo.
+forças	closed	Forças políticas dividem o país.
+forças	closed	Tens forças para continuar?
+forças	closed	Os atletas poupam forças para a final.
+forças	closed	As forças da natureza são imprevisíveis.
+forças	open	Tu forças a porta todos os dias.
+forças	open	Se forças o motor, ele avaria.
+forças	open	Não forças a fechadura!
+interesses	closed	Os interesses dos clientes vêm primeiro.
+interesses	closed	Ela defende os interesses da empresa.
+interesses	closed	Tenho interesses muito variados.
+interesses	closed	Que interesses tens fora do trabalho?
+interesses	closed	Vários interesses cruzam-se nesta decisão.
+interesses	closed	Muitos interesses estão em jogo.
+interesses	closed	Interesses económicos pesam na decisão.
+interesses	closed	Entre os teus interesses está a música?
+interesses	closed	Os interesses de ambas as partes são legítimos.
+interesses	closed	Alguns interesses mudam com a idade.
+interesses	open	Não te interesses por isso.
+interesses	open	Espero que tu interesses os alunos.
+interesses	open	Tu interesses os alunos com histórias.
+interesses	closed	O conflito de interesses é grave.
+interesses	closed	Nas reuniões surgem interesses opostos.
+cercas	closed	As cercas da quinta são de madeira.
+cercas	closed	Os pastores consertaram as cercas.
+cercas	closed	Cercas elétricas protegem o gado.
+cercas	closed	Duas cercas separam os campos.
+cercas	closed	Há cercas de arame por toda a serra.
+cercas	closed	Pintei as cercas de branco.
+cercas	closed	O vento derrubou várias cercas.
+cercas	closed	Que cercas altas!
+cercas	closed	Nas cercas pendem trepadeiras.
+cercas	closed	Os coelhos saltaram as cercas.
+cercas	open	Tu cercas a casa de noite.
+cercas	open	Se cercas o terreno, ganhas privacidade.
+cercas	closed	Quantas cercas tem a quinta?
+cercas	closed	Algumas cercas ficaram partidas.
+cercas	closed	Reparámos cercas e portões.
+sedes	open	As sedes das empresas ficam em Lisboa.
+sedes	open	Muitas sedes de bancos fecharam.
+sedes	open	Duas sedes do partido foram assaltadas.
+sedes	open	As sedes das federações mudaram-se.
+sedes	open	Visitámos as sedes das duas equipas.
+sedes	open	Há sedes regionais em cada distrito.
+sedes	open	Que sedes tem o clube?
+sedes	open	Várias sedes foram vendidas.
+sedes	open	As sedes sociais estão registadas.
+sedes	open	Sedes de empresas ocupam o prédio.
+sedes	open	Procuram novas sedes para os serviços.
+sedes	open	Os bancos têm sedes em Londres.
+sedes	open	Quantas sedes tem a multinacional?
+sedes	open	Nas sedes dos jornais há muito movimento.
+sedes	open	Mudaram as sedes para o Porto.
+torres	closed	As torres da igreja são altas.
+torres	closed	Construíram duas torres de vigia.
+torres	closed	Há torres de telemóvel na serra.
+torres	closed	Vimos as torres ao longe.
+torres	closed	Torres de marfim isolam os académicos.
+torres	closed	No xadrez, as torres movem-se em linha.
+torres	closed	Quantas torres tem o castelo?
+torres	closed	As torres de controlo guiam os aviões.
+torres	closed	Os bombeiros subiram às torres.
+torres	closed	Várias torres caíram com o sismo.
+torres	closed	Os arquitetos desenharam torres de vidro.
+torres	closed	Entre as torres corria o vento.
+torres	closed	O rei mandou erguer novas torres.
+torres	closed	Gosto das torres do palácio.
+torres	closed	Torres de água abastecem a vila.
+cortes	open	Para as pessoas cortes são sempre maus.
+cortes	open	Para as famílias cortes nos apoios são graves.
+cortes	open	Para as empresas cortes são um risco.
+formas	open	Há formas para fazer pão sem forno.
+formas	open	Há formas para fazer bolos sem açúcar.
+formas	open	Existem formas para fazer queijo em casa.
+formas	open	Aprendi formas para cozer pão mais depressa.
