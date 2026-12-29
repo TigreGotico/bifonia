@@ -323,6 +323,7 @@ _DIACRITIZED: dict = {
     ("reboco", "tow"): "rebóco",
     ("decoro", "decorum"): "decôro",
     ("decoro", "memorize"): "decóro",
+    ("decoro", "decorate"): "decóro",
     ("estofo", "stuffing"): "estôfo",
     ("estofo", "upholster"): "estófo",
     ("estofo", "mettle"): "estôfo",
