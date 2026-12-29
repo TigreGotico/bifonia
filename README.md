@@ -53,4 +53,4 @@ print(disambiguate(words, i))    # ˈsɛdɨ
 
 Apache-2.0. See [`LICENSE`](LICENSE).
 
-Some readings come from the dictionaries [Infopédia](https://www.infopedia.pt/) (Porto Editora) and [Michaelis](https://michaelis.uol.com.br/) (Editora Melhoramentos). [`CREDITS.infopedia`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/CREDITS.infopedia) and [`CREDITS.michaelis`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/CREDITS.michaelis) name the files.
+Some readings and definitions come from the dictionaries [Infopédia](https://www.infopedia.pt/) (Porto Editora) and [Michaelis](https://michaelis.uol.com.br/) (Editora Melhoramentos). [`CREDITS.infopedia`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/CREDITS.infopedia) and [`CREDITS.michaelis`](https://github.com/TigreGotico/bifonia/blob/dev/bifonia/data/CREDITS.michaelis) name the files.

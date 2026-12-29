@@ -141,6 +141,7 @@ bifonia/features.py  language-agnostic features, incl. CUE:<sense> from the regi
 bifonia/model.py     loads and scores the learned NB / perceptron JSON models
 bifonia/corpus.py    loads bifonia/data/corpus.jsonl into CORPUS
 bifonia/vocab.py     loads the .voc wordlists of a locale
+bifonia/infopedia.py loads bifonia/data/infopedia_pt.csv, the Infopédia entries
 bifonia/data/        roster CSVs, corpus.jsonl, lect_overrides.csv, context_free_marks.csv, model JSON
 bifonia/locale/<lang>/*.voc   editable context + meaning wordlists
 scripts/             training, dataset export and benchmark scripts
